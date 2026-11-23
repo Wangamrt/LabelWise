@@ -14,3 +14,4 @@ easyocr>=1.7
 transformers>=4.40
 imagehash>=4.3
 pytest>=8
+pillow-heif>=0.16

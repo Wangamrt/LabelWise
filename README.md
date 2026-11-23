@@ -34,7 +34,10 @@ làm đáp án câu hỏi đánh giá (`eval_nutrition`, `eval_ingredients`). C�
 
 Test: `python -m pytest tests`
 
-Ảnh tự chụp: xem [data/raw/self/README.md](data/raw/self/README.md).
+Ảnh tự chụp: chép ảnh gốc từ điện thoại vào `data/raw/self/inbox/<ngày>_<nơi>/` rồi chạy
+`organize_self` (nhóm ảnh theo mã vạch, phân loại, đặt tên) → `quality_check self` → `extract_self`
+(tra Open Food Facts + LLM đọc OCR → `products_self.csv` để duyệt tay). Hướng dẫn chụp và duyệt:
+[data/raw/self/README.md](data/raw/self/README.md).
 
 ## Nguồn dữ liệu và giấy phép
 

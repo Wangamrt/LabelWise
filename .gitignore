@@ -233,3 +233,5 @@ cache/**
 !data/raw/self/README.md
 !data/raw/self/capture_log.csv
 !data/raw/off/REVISION
+!data/raw/self/manifest.csv
+!data/raw/self/products_self.csv
