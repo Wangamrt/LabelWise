@@ -1,0 +1,13 @@
+# Tuần 1: dữ liệu
+duckdb>=1.1
+pandas>=2.2
+pyarrow>=15
+requests>=2.31
+huggingface_hub>=0.24
+tqdm>=4.66
+opencv-python>=4.9
+numpy>=1.26
+Pillow>=10
+
+# Mô hình (torch cài riêng theo GPU, xem README)
+easyocr>=1.7
