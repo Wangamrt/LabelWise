@@ -12,6 +12,7 @@ Kết quả: data/processed/quality_<nguồn>.csv
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -43,11 +44,9 @@ FRONT_DARK = 35.0  # ảnh mặt trước tối hẳn mới loại; hơi tối v
 
 
 def image_type(name: str) -> str:
-    stem = Path(name).stem.lower()
-    for t in ("front", "ingredients", "nutrition"):
-        if stem.endswith(t):
-            return t
-    return "label"  # ViFoodLabel: một ảnh nhãn chứa cả thành phần + dinh dưỡng
+    # <mã>_<loại>.jpg hoặc <mã>_<loại>_2.jpg (ảnh tự chụp trùng loại)
+    m = re.search(r"_(front|ingredients|nutrition|label|barcode|extra)(?:_\d+)?$", Path(name).stem.lower())
+    return m.group(1) if m else "label"  # ViFoodLabel: một ảnh nhãn chứa cả thành phần + dinh dưỡng
 
 
 def glare_fraction(gray: np.ndarray) -> float:
