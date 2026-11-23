@@ -13,6 +13,8 @@ Kết quả: data/processed/off_products.parquet (+ in thống kê)
 from __future__ import annotations
 
 import argparse
+import html
+import re
 from pathlib import Path
 
 import duckdb
@@ -21,6 +23,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data" / "raw" / "off" / "food.parquet"
 OUT = ROOT / "data" / "processed" / "off_products.parquet"
+# Danh sách SP đã chọn, đưa vào git để tái tạo đúng tập (chỉ mã vạch + nguồn)
+SELECTION = ROOT / "data" / "off_selection.csv"
 
 # danh mục ưu tiên (đề cương: sữa, đồ uống, snack, mì, gia vị, bánh kẹo) -> tag OFF
 CATEGORY_MAP = {
@@ -85,8 +89,17 @@ def pick_lang_text(items, prefer: list[str]) -> str | None:
     for lang in prefer:
         for x in items:
             if x["lang"] == lang:
-                return x["text"].strip()
-    return items[0]["text"].strip() if items else None
+                return clean_text(x["text"])
+    return clean_text(items[0]["text"]) if items else None
+
+
+_TAG = re.compile(r"<[^>]+>")
+
+
+def clean_text(s: str) -> str:
+    """OFF nhúng HTML vào văn bản, vd <span class="allergen">Wheat</span> -> bỏ thẻ, giải mã &amp;."""
+    s = html.unescape(_TAG.sub("", s))
+    return re.sub(r"[ \t]+", " ", s).strip()
 
 
 def pick_image(imgs, prefer: list[str]) -> dict | None:
@@ -120,6 +133,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--intl", type=int, default=700, help="số SP quốc tế tối đa")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--reselect", action="store_true",
+                    help="bỏ danh sách ghim, chọn lại (sẽ phải tải ảnh/OCR cho SP mới)")
     args = ap.parse_args()
 
     con = duckdb.connect()
@@ -161,16 +176,25 @@ def main() -> None:
         })
     out = pd.DataFrame(rows)
 
-    vn = out[out.source == "OFF-VN"]
-    intl = out[out.source == "OFF-INTL"]
-    # quốc tế: ưu tiên danh mục mục tiêu, chia đều, trong mỗi danh mục ưu tiên SP được quét nhiều
-    intl = intl[intl.category != "other"].copy()
-    intl["_rank"] = intl.groupby("category")["scans_n"].rank(ascending=False, method="first")
-    per_cat = max(1, args.intl // intl.category.nunique()) if len(intl) else 0
-    intl = (intl[intl._rank <= per_cat].drop(columns="_rank")
-            .sample(frac=1, random_state=args.seed).head(args.intl))
-
-    final = pd.concat([vn, intl], ignore_index=True)
+    if SELECTION.exists() and not args.reselect:
+        # Danh sách đã ghim (có trong git): ảnh và OCR đã làm cho đúng tập này.
+        keep = pd.read_csv(SELECTION, dtype=str)["product_id"]
+        final = out.set_index("product_id").loc[keep].reset_index()
+        print(f"Dùng danh sách ghim {SELECTION.relative_to(ROOT)} ({len(final)} SP)")
+    else:
+        vn = out[out.source == "OFF-VN"]
+        intl = out[out.source == "OFF-INTL"]
+        # quốc tế: ưu tiên danh mục mục tiêu, chia đều, trong mỗi danh mục ưu tiên SP được quét nhiều.
+        # Sắp xếp theo (scans_n, product_id) trước để kết quả không phụ thuộc thứ tự dòng của DuckDB.
+        intl = (intl[intl.category != "other"]
+                .sort_values(["scans_n", "product_id"], ascending=[False, True]).copy())
+        intl["_rank"] = intl.groupby("category").cumcount() + 1
+        per_cat = max(1, args.intl // intl.category.nunique()) if len(intl) else 0
+        intl = (intl[intl._rank <= per_cat].drop(columns="_rank")
+                .sample(frac=1, random_state=args.seed).head(args.intl))
+        final = pd.concat([vn.sort_values("product_id"), intl], ignore_index=True)
+        final[["product_id", "source"]].to_csv(SELECTION, index=False)
+        print(f"Ghi danh sách chọn mới -> {SELECTION.relative_to(ROOT)}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     final.to_parquet(OUT, index=False)
 
