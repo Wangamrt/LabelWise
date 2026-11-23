@@ -1,0 +1,2 @@
+Báo cáo 1.5-2 điểm.
+Usecase rõ, kiến trúc offline/online và luồng dữ liệu hợp lý 1 điểm, Search, caption/VQA và grounded RAG phối hợp đúng 2 điểm, Model registry, lazy loading, cache, device và xử lý lỗi được thiết kế tốt 1 điểm, có baseline, ablation, metric chất lượng, latency, memory và phân tích lỗi 2 điểm, Gradio rõ ràng, ổn định, phản hồi tốt và có trace/citation 1.5 điểm
