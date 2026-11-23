@@ -21,9 +21,18 @@ pip install -r requirements.txt
 | 1. ViFoodLabel (~2 GB) | `python -m src.data.download_vifoodlabel` | `data/raw/vifoodlabel/` |
 | 2. Chuẩn hóa ViFoodLabel | `python -m src.data.load_vifoodlabel` | `data/processed/vifoodlabel.parquet` |
 | 3. Open Food Facts dump (~7.7 GB) | `python -m src.data.download_off` | `data/raw/off/food.parquet` (ghim commit trong `data/raw/off/REVISION`) |
-| 4. Lọc OFF | `python -m src.data.filter_off` | `data/processed/off_products.parquet` |
+| 4. Lọc OFF | `python -m src.data.filter_off` | `data/processed/off_products.parquet` (đúng tập SP ghim trong `data/off_selection.csv`) |
 | 5. Tải ảnh OFF | `python -m src.data.download_off_images` | `data/raw/off/images/` |
-| 6. Kiểm tra chất lượng ảnh | `python -m src.data.quality_check {vifoodlabel,off,self}` | `data/processed/quality_*.csv` |
+| 6. OCR (GPU) | `python -m src.offline.run_ocr {vifoodlabel,off,self}` | `cache/ocr/*.parquet` |
+| 7. Kiểm tra chất lượng ảnh | `python -m src.data.quality_check {vifoodlabel,off,self}` | `data/processed/quality_*.csv` |
+| 8. Kiểm chứng + làm sạch OFF | `python -m src.data.clean_off` | `data/processed/off_clean.parquet` |
+
+`off_clean.parquet` gắn cho mỗi sản phẩm: ảnh nào dùng được (`usable_*`, loại ảnh kém và ảnh sai loại),
+số liệu metadata có khớp nhãn không (`nut_*`, `label_basis`, `ing_overlap`), và sản phẩm nào đủ tin cậy
+làm đáp án câu hỏi đánh giá (`eval_nutrition`, `eval_ingredients`). Các ngưỡng được hiệu chỉnh bằng xem
+ảnh mẫu; lý do ghi ngay trong code.
+
+Test: `python -m pytest tests`
 
 Ảnh tự chụp: xem [data/raw/self/README.md](data/raw/self/README.md).
 
