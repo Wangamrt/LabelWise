@@ -128,7 +128,8 @@ Mở PowerShell tại `D:\LabelWise`:
 .venv\Scripts\activate
 python -m src.data.organize_self     # 1. nhóm ảnh theo mã vạch, phân loại, đặt tên -> images/, manifest.csv
 python -m src.data.quality_check self # 2. chấm chất lượng -> retake/retake.csv (ảnh cần chụp lại)
-python -m src.data.extract_self      # 3. tra Open Food Facts + LLM đọc OCR -> products_self.csv
+python -m src.data.review_self       # 3. trang duyệt nhóm ảnh (xem mục 7a), duyệt xong --apply-review
+python -m src.data.extract_self      # 4. tra Open Food Facts + LLM đọc OCR -> products_self.csv
 ```
 
 Bước 1 mất ~3 giây/ảnh (đọc mã vạch, OCR, CLIP), bước 3 ~10 giây/sản phẩm. Chạy lại bao nhiêu lần cũng được:
@@ -138,7 +139,21 @@ Bước 1 mất ~3 giây/ảnh (đọc mã vạch, OCR, CLIP), bước 3 ~10 gi�
 
 ## 7. Duyệt kết quả
 
-**a. Nhóm ảnh** (`manifest.csv`, ~5 phút): xem mục **CẦN XEM LẠI** mà bước 1 in ra.
+**a. Nhóm ảnh: dùng trang duyệt** (~20–30 phút cho ~350 ảnh). Chụp ở cửa hàng thường không theo
+thứ tự cố định (mặt sau trước, mặt trước sau, quay lại sản phẩm cũ), nên script chỉ nhóm đúng khoảng 70–80%.
+
+```powershell
+python -m src.data.review_self                  # tạo data/raw/self/review/index.html
+```
+Mở `index.html` bằng trình duyệt (bấm đúp). Ảnh xếp theo giờ chụp, mỗi sản phẩm một màu viền:
+- **✂** trên một ảnh: sản phẩm mới bắt đầu từ ảnh đó (bấm lại để bỏ).
+- Ô đầu mỗi nhóm: **mã vạch**. Ô đỏ `NOBC-...` = chưa đọc được mã, gõ dãy số dưới mã vạch (bấm ảnh để phóng to).
+  Cùng một sản phẩm chụp ở 2 đoạn khác nhau thì gõ cùng mã cho cả 2 nhóm.
+- Ô chọn dưới ảnh: loại ảnh; `bỏ` = không dùng ảnh này (mờ, trùng, chụp nhầm).
+- Xong bấm **Tải file sửa** rồi chạy `python -m src.data.organize_self --apply-review`
+  (tự tìm `review_fix.csv` trong Downloads). Trang tự lưu nháp, đóng mở lại không mất.
+
+Cách khác (ít ảnh): xem mục **CẦN XEM LẠI** mà bước 1 in ra và sửa thẳng `manifest.csv`.
 
 | Cảnh báo | Nghĩa là | Làm gì |
 |---|---|---|

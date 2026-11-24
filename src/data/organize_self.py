@@ -238,38 +238,90 @@ def analyse(paths: list[Path]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def assign(df: pd.DataFrame) -> pd.DataFrame:
-    """Gom ảnh theo mã vạch (theo thứ tự thời gian) rồi đặt loại cho từng ảnh."""
-    df = df.sort_values("time").reset_index(drop=True)
-    current, pid = None, []
-    # Ảnh có mã là "mốc". Ảnh không có mã thuộc về mốc ngay trước hoặc ngay sau nó: chọn bên có
-    # ảnh mốc giống nó hơn (CLIP). Nhờ vậy chụp mặt trước TRƯỚC rồi mới chụp mã vạch vẫn đúng
-    # (thực tế IMG_0752/0757: chụp mặt trước trước). Hòa nhau thì theo quy ước "mã vạch trước".
+# Tách sản phẩm (hiệu chỉnh trên 354 ảnh chụp tại cửa hàng 24/11/2026: trong một sản phẩm hai
+# ảnh liên tiếp cách nhau ~5 s (trung vị), giữa hai sản phẩm thường >= 30 s; ảnh cầm tay trên nền kệ hàng)
+GAP_NEW = 25.0        # giây: khoảng nghỉ đủ dài để có thể là sản phẩm mới...
+SIM_KEEP = 0.85       # ...trừ khi ảnh vẫn rất giống đoạn đang chụp
+SIM_BREAK = 0.70      # khác hẳn đoạn đang chụp thì tách dù không nghỉ
+SIM_MERGE = 0.86      # đoạn không mã vạch gộp vào đoạn kề bên nếu giống đến mức này và chụp liền
+
+
+def _unit(v):
+    return v / (np.linalg.norm(v) + 1e-9)
+
+
+def segment(df: pd.DataFrame) -> tuple[list, list]:
+    """Chia dãy ảnh (theo giờ chụp) thành từng sản phẩm.
+
+    Mã vạch khác -> sản phẩm khác. Không có mã vạch thì dựa vào khoảng nghỉ giữa hai lần chụp và
+    độ giống ảnh (CLIP). Đoạn không đọc được mã vạch thành sản phẩm riêng "NOBC-<ảnh đầu>" để người
+    duyệt điền mã, không bị ép vào sản phẩm có mã gần nhất (chai xốt IMG_0890 bị gán nhầm sang
+    nước mắm IMG_0932 ở thuật toán cũ).
+    """
     codes = [c if isinstance(c, str) and c else None for c in df.barcode_in_image]
-    emb = np.array(df.clip_emb.tolist(), dtype=float) if "clip_emb" in df else None
-    anchors = [i for i, c in enumerate(codes) if c]
-    notes = [""] * len(df)
-    for i, c in enumerate(codes):
-        if c:
-            pid.append(c)
-            continue
-        prev = max((a for a in anchors if a < i), default=None)
-        nxt = min((a for a in anchors if a > i), default=None)
-        cands = [codes[a] for a in (prev, nxt) if a is not None]
-        if not cands:
-            pid.append(None)
-            continue
-        if len(set(cands)) == 1 or emb is None:
-            pid.append(cands[0])
-            continue
-        sim = {cd: max(float(emb[i] @ emb[a]) for a in anchors if codes[a] == cd) for cd in cands}
-        best = max(cands, key=sim.get)
-        if abs(sim[cands[0]] - sim[cands[1]]) < 0.02:
-            best = cands[0]
-        pid.append(best)
-        notes[i] = f"giống {sim[cands[0]]:.2f} (trước) / {sim[cands[1]]:.2f} (sau)"
-        if abs(sim[cands[0]] - sim[cands[1]]) < 0.05:
-            notes[i] += " - SÁT NÚT"
+    E = np.array(df.clip_emb.tolist(), dtype=float)
+    t = pd.to_datetime(df.time).astype("int64").to_numpy() / 1e9
+    segs: list[dict] = []
+    for i in range(len(df)):
+        cur = segs[-1] if segs else None
+        new = cur is None
+        if cur is not None:
+            s = float(E[i] @ _unit(E[cur["m"]].mean(0)))
+            gap = t[i] - t[cur["m"][-1]]
+            if codes[i] and cur["code"] and codes[i] != cur["code"]:
+                new = True
+            elif (gap > GAP_NEW and s < SIM_KEEP) or s < SIM_BREAK:
+                new = True
+        if new:
+            segs.append({"m": [i], "code": codes[i]})
+        else:
+            cur["m"].append(i)
+            cur["code"] = cur["code"] or codes[i]
+
+    # Ở ranh giới hai sản phẩm có mã: ảnh cuối đoạn trước (thường là mặt trước của sản phẩm sau,
+    # chụp trước mã vạch) chuyển sang đoạn sau nếu giống đoạn sau hơn.
+    for a, b in zip(segs, segs[1:]):
+        while len(a["m"]) > 1 and not codes[a["m"][-1]] and b["code"]:
+            j = a["m"][-1]
+            sa = float(E[j] @ _unit(E[a["m"][:-1]].mean(0)))
+            sb = float(E[j] @ _unit(E[b["m"]].mean(0)))
+            if sb > sa + 0.02 and t[b["m"][0]] - t[j] <= GAP_NEW:
+                b["m"].insert(0, a["m"].pop())
+            else:
+                break
+
+    # Đoạn không mã: gộp vào đoạn kề bên có mã nếu rất giống và chụp liền, không thì để riêng.
+    merged: list[dict] = []
+    for k, sg in enumerate(segs):
+        if sg["code"] is None:
+            best, best_s = None, SIM_MERGE
+            for nb in ([merged[-1]] if merged else []) + ([segs[k + 1]] if k + 1 < len(segs) else []):
+                if nb["code"] is None:
+                    continue
+                gap = min(abs(t[sg["m"][0]] - t[nb["m"][-1]]), abs(t[nb["m"][0]] - t[sg["m"][-1]]))
+                s = float(_unit(E[sg["m"]].mean(0)) @ _unit(E[nb["m"]].mean(0)))
+                if s >= best_s and gap <= GAP_NEW:
+                    best, best_s = nb, s
+            if best is not None:
+                best["m"] = sorted(best["m"] + sg["m"])
+                continue
+        merged.append(sg)
+
+    pid, notes = [None] * len(df), [""] * len(df)
+    for sg in merged:
+        first = Path(str(df.src_file.iloc[sg["m"][0]])).stem
+        code = sg["code"] or f"NOBC-{re.sub(r'[^0-9A-Za-z]', '', first)}"
+        for i in sg["m"]:
+            pid[i] = code
+            if not sg["code"]:
+                notes[i] = "KHÔNG ĐỌC ĐƯỢC MÃ VẠCH"
+    return pid, notes
+
+
+def assign(df: pd.DataFrame) -> pd.DataFrame:
+    """Chia ảnh thành sản phẩm rồi đặt loại cho từng ảnh."""
+    df = df.sort_values("time").reset_index(drop=True)
+    pid, notes = segment(df)
     df["product_id"] = pid
     df["assign_note"] = notes
     df["type"], df["warning"] = None, ""
@@ -300,6 +352,8 @@ def assign(df: pd.DataFrame) -> pd.DataFrame:
                 df.loc[i, "type"] = "nutrition"
             elif texty_code[i] and s_ing[i]:
                 df.loc[i, "type"] = "ingredients"
+            elif g.n_chars[i] >= 150:  # mặt sau mì gói: mã vạch + chữ nhỏ OCR không ra từ khóa
+                df.loc[i, "type"] = "label"
             else:
                 df.loc[i, "type"] = "barcode"
         rest = g[~has_code]
@@ -324,12 +378,10 @@ def assign(df: pd.DataFrame) -> pd.DataFrame:
             warn.append("thiếu ảnh mặt trước")
         if not {"label", "ingredients", "nutrition"} & set(types):
             warn.append("thiếu ảnh thành phần/dinh dưỡng")
-        if (g.p_front >= 0.4).sum() > 1:
-            warn.append("nhiều ảnh giống mặt trước: có thể quên chụp mã vạch giữa 2 sản phẩm")
-        close = df.loc[idx, "assign_note"].str.contains("SÁT NÚT")
-        if close.any():
-            files = ", ".join(Path(f).name for f in df.loc[idx[close.values], "src_file"])
-            warn.append(f"chưa chắc ảnh {files} thuộc sản phẩm này hay sản phẩm kề bên")
+        if str(prod).startswith("NOBC-"):
+            warn.append("không đọc được mã vạch: điền mã vào cột product_id trong manifest")
+        if len(g) > 10:
+            warn.append(f"{len(g)} ảnh: có thể gộp 2 sản phẩm")
         expected = n_photos.get(prod)
         if expected and expected != len(g):
             warn.append(f"nhật ký ghi {expected} ảnh nhưng nhóm có {len(g)} ảnh")
@@ -405,7 +457,28 @@ def report(df: pd.DataFrame) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply-manifest", action="store_true")
+    ap.add_argument("--apply-review", nargs="?", const=str(SELF / "review_fix.csv"), default=None,
+                    help="file tải từ trang duyệt (mặc định data/raw/self/review_fix.csv)")
     args = ap.parse_args()
+
+    if args.apply_review:
+        path = Path(args.apply_review)
+        if not path.exists():  # trình duyệt lưu file tải về vào Downloads
+            cands = sorted(Path.home().joinpath("Downloads").glob("review_fix*.csv"),
+                           key=lambda p: p.stat().st_mtime)
+            if not cands:
+                raise SystemExit(f"Không thấy {path} hay Downloads/review_fix*.csv")
+            path = cands[-1]
+        args.apply_review = str(path)
+        fix = pd.read_csv(path, dtype=str, encoding="utf-8-sig").fillna("")
+        man = pd.read_csv(MANIFEST, dtype=str)
+        man = man.drop(columns=["product_id", "type"]).merge(fix, on="src_file", how="left")
+        man["product_id"] = man.product_id.str.strip().map(
+            lambda c: normalize_code(c) if c.isdigit() else c)
+        man["type"] = man["type"].replace({"bỏ": "unassigned", "": "unassigned"})
+        man.to_csv(MANIFEST, index=False, encoding="utf-8-sig")
+        print(f"Đã áp dụng {args.apply_review} vào manifest ({fix.product_id.nunique()} sản phẩm)")
+        args.apply_manifest = True
 
     if args.apply_manifest:
         df = pd.read_csv(MANIFEST, dtype={"product_id": str, "barcode_in_image": str})
