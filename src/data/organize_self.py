@@ -307,6 +307,28 @@ def segment(df: pd.DataFrame) -> tuple[list, list]:
                 continue
         merged.append(sg)
 
+    # Đoạn không mã chỉ gồm ảnh ít chữ (mặt trước) + đoạn có mã ngay sau nó không có ảnh nào ít chữ
+    # (chỉ có mặt sau) -> cùng một sản phẩm: chụp mặt trước rồi mới lật ra sau (24/11/2026:
+    # NOBC-IMG0807 + 8935311110761, NOBC-IMG0813 + 8935311110600...). Mặt trước và mặt sau của cùng
+    # bao bì trông khác nhau nên bước trên không gộp được.
+    def fronty(i):
+        return not codes[i] and df.n_chars.iloc[i] < 150
+
+    out: list[dict] = []
+    k = 0
+    while k < len(merged):
+        sg = merged[k]
+        nxt = merged[k + 1] if k + 1 < len(merged) else None
+        if (sg["code"] is None and nxt is not None and nxt["code"]
+                and all(fronty(i) for i in sg["m"]) and not any(fronty(i) for i in nxt["m"])
+                and t[nxt["m"][0]] - t[sg["m"][-1]] <= 90):
+            nxt["m"] = sg["m"] + nxt["m"]
+            k += 1
+            continue
+        out.append(sg)
+        k += 1
+    merged = out
+
     pid, notes = [None] * len(df), [""] * len(df)
     for sg in merged:
         first = Path(str(df.src_file.iloc[sg["m"][0]])).stem
@@ -321,7 +343,18 @@ def segment(df: pd.DataFrame) -> tuple[list, list]:
 def assign(df: pd.DataFrame) -> pd.DataFrame:
     """Chia ảnh thành sản phẩm rồi đặt loại cho từng ảnh."""
     df = df.sort_values("time").reset_index(drop=True)
+    # OpenCV đôi khi giải sai mà vẫn đúng số kiểm tra (IMG_0791 in 8934563182144, OpenCV ra
+    # 0112121121127; IMG_0837 ra 0779661110549). Không tự sửa bằng OCR: OCR cũng ghép nhầm số điện
+    # thoại thành mã "hợp lệ" (IMG_0797: 8193456517061, ghi đè mã đúng). Chỉ gắn cờ để người duyệt
+    # xem: mã ngoài đầu số Việt Nam (893), chỉ ở 1 ảnh, OCR không đọc ra cùng dãy số.
+    counts = df.barcode_in_image.value_counts()
+    doubt = [""] * len(df)
+    for i, (code, text) in enumerate(zip(df.barcode_in_image, df.ocr_text.fillna(""))):
+        if (isinstance(code, str) and not code.startswith("893") and counts.get(code, 0) == 1
+                and code not in {normalize_code(c) for c in ocr_codes(text)}):
+            doubt[i] = f"mã {code} có thể đọc sai (không phải đầu số 893, OCR không xác nhận): đối chiếu với ảnh"
     pid, notes = segment(df)
+    notes = [d or n for d, n in zip(doubt, notes)]
     df["product_id"] = pid
     df["assign_note"] = notes
     df["type"], df["warning"] = None, ""
@@ -378,6 +411,9 @@ def assign(df: pd.DataFrame) -> pd.DataFrame:
             warn.append("thiếu ảnh mặt trước")
         if not {"label", "ingredients", "nutrition"} & set(types):
             warn.append("thiếu ảnh thành phần/dinh dưỡng")
+        dnote = df.loc[idx, "assign_note"].str.extract(r"(mã \d+ có thể đọc sai.*)")[0].dropna()
+        if len(dnote):
+            warn.append(dnote.iloc[0])
         if str(prod).startswith("NOBC-"):
             warn.append("không đọc được mã vạch: điền mã vào cột product_id trong manifest")
         if len(g) > 10:
