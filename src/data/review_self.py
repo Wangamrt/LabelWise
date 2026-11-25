@@ -1,7 +1,7 @@
 """Tạo trang duyệt ảnh tự chụp: data/raw/self/review/index.html (mở bằng trình duyệt, không cần mạng).
 
 Ảnh xếp theo giờ chụp, mỗi sản phẩm một màu. Người duyệt:
-  - bấm "✂" trên một ảnh để bắt đầu sản phẩm mới từ ảnh đó (bấm lại để bỏ),
+  - bấm "Tách từ đây" để bắt đầu sản phẩm mới từ ảnh đó, "Gộp nhóm trước" để bỏ đường tách,
   - gõ mã vạch vào ô đầu mỗi nhóm (nhóm NOBC-... là chưa đọc được mã),
   - đổi loại ảnh bằng ô chọn ("bỏ" = không dùng ảnh này),
   - bấm "Tải file sửa" -> review_fix.csv (lưu vào data/raw/self/), rồi chạy
@@ -47,9 +47,10 @@ main{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px}
 .card img{width:100%;height:200px;object-fit:cover;display:block;cursor:zoom-in;background:#888}
 .meta{padding:5px 6px;display:grid;gap:4px}
 .row{display:flex;gap:4px;align-items:center;justify-content:space-between}
-.n{font-weight:600} .bc{color:#c62828;font-size:12px}
-.cut{padding:2px 7px}
-.card.start .cut{background:var(--fg);color:var(--bg)}
+.n{font-weight:600} .bc{color:var(--muted);font-size:11px}
+.cut{padding:2px 6px;font-size:12px;white-space:nowrap}
+.card.hide{display:none}
+.gap{flex-basis:100%;color:var(--muted);font-size:12px;text-align:center}
 input.pid{width:100%;box-sizing:border-box;font:inherit;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
 input.pid.nobc{border-color:#c62828;background:#c628281a}
 select{font:inherit;width:100%}
@@ -57,12 +58,16 @@ select{font:inherit;width:100%}
 #zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9}
 #zoom img{max-width:96vw;max-height:96vh}
 .help{color:var(--muted);font-size:13px;flex-basis:100%}
+#out{position:fixed;inset:5vh 5vw;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:none;flex-direction:column;gap:8px;z-index:10;box-shadow:0 10px 40px #0006}
+#out textarea{flex:1;font:12px monospace;background:var(--bg);color:var(--fg)}
 </style></head><body>
 <header><b>Duyệt ảnh tự chụp</b><span class="s" id="stat"></span>
 <button class="p" onclick="download()">Tải file sửa (review_fix.csv)</button>
+<label><input type="checkbox" id="only" checked onchange="render()"> Chỉ hiện nhóm cần xem</label>
 <button onclick="if(confirm('Bỏ mọi chỉnh sửa, quay về kết quả của script?')){localStorage.removeItem(KEY);location.reload()}">Làm lại từ đầu</button>
-<span class="help">✂ = sản phẩm mới bắt đầu từ ảnh này. Ô đầu nhóm: mã vạch (đỏ = chưa có mã, gõ dãy số dưới mã vạch).
+<span class="help">"Tách từ đây" = ảnh này và các ảnh sau là sản phẩm khác. "Gộp nhóm trước" = nhóm này với nhóm ngay trước là cùng một sản phẩm. Ô đầu nhóm: mã vạch (đỏ = chưa có mã, gõ dãy số dưới mã vạch).
 Cùng một sản phẩm chụp ở 2 chỗ khác nhau: gõ cùng mã cho cả 2 nhóm. Bấm ảnh để phóng to.</span></header>
+<div id="out"><b>Kết quả duyệt</b><span class="s">Nếu file không tự tải về: bấm "Chép", rồi trong VS Code tạo file <code>data/raw/self/review_fix.csv</code>, dán vào và lưu (Ctrl+S).</span><textarea readonly id="csv"></textarea><div class="row"><button class="p" onclick="copyCsv()">Chép</button><button onclick="document.getElementById('out').style.display='none'">Đóng</button></div></div>
 <main id="m"></main><div id="zoom" onclick="this.style.display='none'"><img></div>
 <script>
 const DATA = __DATA__, TYPES = __TYPES__, KEY = "labelwise-review-v1";
@@ -73,16 +78,21 @@ const save = () => localStorage.setItem(KEY, JSON.stringify(st));
 const COLORS = ["#1f77b4","#ff7f0e","#2ca02c","#d62728","#9467bd","#8c564b","#e377c2","#17becf","#bcbd22","#7f7f7f"];
 function groups(){ const g=[]; let cur=-1; DATA.forEach((d,i)=>{ if(st.start[i]||cur<0){cur=i;} g.push(cur); }); st.start[0]=true; return g; }
 function render(){
-  const m=document.getElementById("m"); m.innerHTML=""; const g=groups(); let k=-1;
+  const m=document.getElementById("m"); m.innerHTML=""; const g=groups(); const col={}; let k=0;
+  const flag=new Set(); DATA.forEach((d,i)=>{ if(d.flag||/^NOBC/.test(st.pid[g[i]]||"")) flag.add(g[i]); });
+  const only=document.getElementById("only").checked; let hidden=false;
   DATA.forEach((d,i)=>{
-    if(g[i]===i) k++;
-    const c=document.createElement("div"); c.className="card"+(g[i]===i?" start":""); c.style.setProperty("--c",COLORS[k%COLORS.length]);
+    const pk=st.pid[g[i]]||("#"+g[i]); if(col[pk]===undefined) col[pk]=k++;
+    const hide=only&&!flag.has(g[i]);
+    if(hide){ hidden=true; return; }
+    if(hidden){ const s=document.createElement("div"); s.className="gap"; s.textContent="··· các nhóm không có cảnh báo đã ẩn ···"; m.appendChild(s); hidden=false; }
+    const c=document.createElement("div"); c.className="card"+(g[i]===i?" start":""); c.style.setProperty("--c",COLORS[col[pk]%COLORS.length]);
     const head = g[i]===i ? `<input class="pid ${/^NOBC/.test(st.pid[i]||"")?"nobc":""}" value="${st.pid[i]||""}" placeholder="mã vạch"
         onchange="st.pid[${i}]=this.value.trim();save();render()">${d.warn?`<div class="warn">${d.warn}</div>`:""}` : "";
     c.innerHTML=`<img loading="lazy" src="thumbs/${d.thumb}" onclick="zoom('${d.thumb}')">
       <div class="meta">${head}
-      <div class="row"><span class="n">${d.name}</span>${d.code?`<span class="bc">${d.code}</span>`:""}
-        <button class="cut" title="Sản phẩm mới từ ảnh này" onclick="st.start[${i}]=!st.start[${i}];if(st.start[${i}]&&!st.pid[${i}])st.pid[${i}]='${d.code||"NOBC-"+d.name}';save();render()">✂</button></div>
+      <div class="row"><span class="n">${d.name}</span>${d.code?`<span class="bc" title="Số máy đọc được trên riêng ảnh này, có thể sai. Mã dùng thật là ô ở đầu nhóm.">${d.code}</span>`:""}
+        ${i===0?"":`<button class="cut" onclick="st.start[${i}]=!st.start[${i}];if(st.start[${i}]&&!st.pid[${i}])st.pid[${i}]='${d.code||"NOBC-"+d.name}';save();render()">${g[i]===i?"Gộp nhóm trước":"Tách từ đây"}</button>`}</div>
       <select onchange="st.type[${i}]=this.value;save()">${TYPES.map(t=>`<option ${t===st.type[i]?"selected":""}>${t}</option>`).join("")}</select></div>`;
     m.appendChild(c);
   });
@@ -94,8 +104,12 @@ function download(){
   const g=groups(); const rows=[["src_file","product_id","type"]];
   DATA.forEach((d,i)=>rows.push([d.src, st.pid[g[i]]||"", st.type[i]]));
   const csv="﻿"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="review_fix.csv"; a.click();
+  try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="review_fix.csv"; a.click(); }catch(e){}
+  document.getElementById("csv").value=csv.slice(1); document.getElementById("out").style.display="flex";
 }
+function copyCsv(){ const t=document.getElementById("csv"); t.select();
+  (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand("copy"))
+    .finally(()=>alert("Đã chép. Dán vào file data/raw/self/review_fix.csv rồi lưu.")); }
 render();
 </script></body></html>
 """
@@ -106,6 +120,8 @@ def main() -> None:
     thumbs = OUT / "thumbs"
     thumbs.mkdir(parents=True, exist_ok=True)
     data, prev = [], None
+    pid_all = man.product_id.where(man.product_id.notna(), None)
+    flagged = set(pid_all[man.warning.notna()]) | {None}   # nhóm có cảnh báo hoặc chưa có mã
     for r in man.itertuples():
         src = SELF / Path(*PureWindowsPath(r.src_file).parts)
         stem = src.parent.name + "_" + src.stem
@@ -122,6 +138,7 @@ def main() -> None:
             "code": r.barcode_in_image if isinstance(r.barcode_in_image, str) else "",
             "pid": pid, "start": pid != prev, "type": r.type if isinstance(r.type, str) else "extra",
             "warn": r.warning if isinstance(r.warning, str) else "",
+            "flag": (r.product_id if isinstance(r.product_id, str) else None) in flagged,
         })
         prev = pid
     html = HTML.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace(

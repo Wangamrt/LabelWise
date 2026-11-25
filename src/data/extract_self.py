@@ -21,7 +21,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from src.data.filter_off import clean_text, pick_lang_text
+from src.data.filter_off import as_list, clean_text, pick_lang_text
 from src.data.organize_self import IMAGES, MANIFEST, OCR_CACHE, ROOT, SELF, read_log
 
 OUT = SELF / "products_self.csv"
@@ -64,13 +64,13 @@ def off_lookup(codes: list[str]) -> dict[str, dict]:
     """
     out = {}
     for r in duckdb.sql(q).df().itertuples():
-        nut = {x["name"]: x["100g"] for x in (r.nutriments if r.nutriments is not None else [])}
+        nut = {x["name"]: x["100g"] for x in as_list(r.nutriments)}
         out[r.code] = {
             "product_name": pick_lang_text(r.product_name, ["vi", "en"]),
             "brand": r.brands,
             "net_weight": r.quantity,
             "ingredients_text": pick_lang_text(r.ingredients_text, ["vi", "en"]),
-            "allergen_warning": ", ".join(t.split(":")[-1] for t in (r.allergens_tags if r.allergens_tags is not None else [])) or None,
+            "allergen_warning": ", ".join(t.split(":")[-1] for t in as_list(r.allergens_tags)) or None,
             **{k: nut.get(v) for k, v in OFF_NUT.items()},
         }
         if out[r.code]["sodium_mg"] is not None:
