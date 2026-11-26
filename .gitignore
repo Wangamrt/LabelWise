@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LabelWise: dữ liệu và cache không đưa lên git (khác giấy phép, dung lượng lớn)
+data/raw/**
+data/processed/**
+cache/**
+!data/raw/**/
+!data/processed/**/
+!cache/**/
+!**/.gitkeep
+!data/raw/self/README.md
+!data/raw/self/capture_log.csv
+!data/raw/off/REVISION
+!data/raw/self/manifest.csv
+!data/raw/self/products_self.csv
