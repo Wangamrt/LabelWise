@@ -23,6 +23,27 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
+from src.data.filter_off import CATEGORY_MAP
+
+# Excel hiện tên tiếng Việt (7 nhóm theo kế hoạch chụp); CSV vẫn lưu mã của filter_off để gộp với OFF.
+CATEGORY_VI = {
+    "noodle": "Mì, phở, cháo ăn liền",
+    "condiment": "Gia vị, nước chấm, dầu ăn",
+    "dairy": "Sữa, sữa chua, sữa hạt",
+    "canned_cereal": "Đồ hộp, đông lạnh, ngũ cốc",
+    "biscuit_candy": "Bánh quy, kẹo",
+    "snack": "Snack",
+    "beverage": "Đồ uống",
+}
+assert set(CATEGORY_VI) == set(CATEGORY_MAP)
+VI_TO_CODE = {v.lower(): k for k, v in CATEGORY_VI.items()}
+
+
+def cat_to_code(v: str) -> str:
+    """Tên tiếng Việt (hoặc mã) -> mã; chữ lạ giữ nguyên để không mất dữ liệu."""
+    v = v.strip()
+    return VI_TO_CODE.get(v.lower(), v)
+
 SELF = Path("data/raw/self")
 CSV = SELF / "products_self.csv"
 XLSX = SELF / "products_self_review.xlsx"
@@ -121,6 +142,8 @@ def export() -> None:
             if name.startswith("_"):
                 continue
             v = _clean(row[name])
+            if name == "category":
+                v = CATEGORY_VI.get(v, v)
             if name in NUM_COLS and v:
                 try:
                     c.value = float(v)
@@ -186,6 +209,18 @@ def export() -> None:
     ws.add_data_validation(dv)
     dv.add(f"{st}2:{st}{last}")
 
+    cat = get_column_letter(col["category"])
+    # Tên có dấu phẩy nên không ghi thẳng vào danh sách được: để ở sheet ẩn rồi tham chiếu
+    lst = wb.create_sheet("DanhMuc")
+    for i, v in enumerate(CATEGORY_VI.values(), start=1):
+        lst.cell(row=i, column=1, value=v)
+    lst.sheet_state = "hidden"
+    dv_cat = DataValidation(type="list", formula1=f"=DanhMuc!$A$1:$A${len(CATEGORY_VI)}",
+                            allow_blank=True, showErrorMessage=False, promptTitle="Loại sản phẩm",
+                            prompt="Chọn 1 trong 7 nhóm. Script đã điền sẵn (từ OFF hoặc đoán theo tên): kiểm lại.")
+    ws.add_data_validation(dv_cat)
+    dv_cat.add(f"{cat}2:{cat}{last}")
+
     ws.freeze_panes = ws.cell(row=2, column=col["product_name"])
     ws.auto_filter.ref = f"A1:{last_col}{last}"
 
@@ -227,7 +262,8 @@ def _legend(ws, n: int, df: pd.DataFrame) -> None:
     steps = [
         "1. Sang trang 'Duyệt sản phẩm'. Cột 'Ảnh nhãn' có link: bấm để mở ảnh (file Excel phải nằm cạnh thư mục images/).",
         "2. Sửa trực tiếp trong ô. Không thêm, xóa hay đổi thứ tự cột; không sửa mã vạch.",
-        "3. Dòng nào xong thì chọn ok ở cột 'Duyệt (ok)'.",
+        "3. Cột 'Loại': bấm ô, chọn 1 trong 7 nhóm: " + "; ".join(CATEGORY_VI.values()) + ".",
+        "   Dòng nào xong thì chọn ok ở cột 'Duyệt (ok)'.",
         "4. Lưu file (giữ định dạng .xlsx), rồi chạy: python -m src.data.review_xlsx import",
         "   Lệnh này ghi các ô đã sửa ngược vào products_self.csv.",
         "Số dinh dưỡng tính trên đơn vị ở cột 'Tính trên' (vd 100g). Natri tính bằng mg.",
@@ -274,6 +310,8 @@ def do_import() -> None:
             new = _fmt_num(v) if name in NUM_COLS else ("" if v is None else str(v).strip())
             if name == "review_status":
                 new = new.lower()
+            elif name == "category":
+                new = cat_to_code(new)
             old = _clean(df.at[pid, name])
             if name in NUM_COLS:
                 old = _fmt_num(old)

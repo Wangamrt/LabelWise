@@ -8,20 +8,27 @@ Chạy sau organize_self. Với mỗi sản phẩm (theo mã vạch):
      số không tìm thấy bị ghi vào cột `unverified` để người duyệt xem kỹ.
   4. Tên trong capture_log (cột product_name, nếu điền) được ưu tiên hơn OFF và LLM.
 
+Loại sản phẩm (category): capture_log > danh mục OFF (categories_tags) > đoán theo từ khóa
+trong tên / chữ mặt trước. Nhãn giống filter_off: dairy, beverage, noodle, snack, biscuit_candy,
+condiment, canned_cereal, other.
+
 Dòng đã duyệt (review_status = ok) không bị ghi đè khi chạy lại.
 
     python -m src.data.extract_self
+    python -m src.data.extract_self --fill-category   # chỉ điền ô category còn trống, không chạy LLM
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 import duckdb
 import pandas as pd
 
-from src.data.filter_off import as_list, clean_text, pick_lang_text
+from src.data.filter_off import CATEGORY_MAP, as_list, category_of, clean_text, pick_lang_text
 from src.data.organize_self import IMAGES, MANIFEST, OCR_CACHE, ROOT, SELF, read_log
 
 OUT = SELF / "products_self.csv"
@@ -71,11 +78,52 @@ def off_lookup(codes: list[str]) -> dict[str, dict]:
             "net_weight": r.quantity,
             "ingredients_text": pick_lang_text(r.ingredients_text, ["vi", "en"]),
             "allergen_warning": ", ".join(t.split(":")[-1] for t in as_list(r.allergens_tags)) or None,
+            "category": (lambda c: None if c == "other" else c)(category_of(r.categories_tags)),
             **{k: nut.get(v) for k, v in OFF_NUT.items()},
         }
         if out[r.code]["sodium_mg"] is not None:
             out[r.code]["sodium_mg"] = round(out[r.code]["sodium_mg"] * 1000, 1)  # OFF lưu g
     return out
+
+
+CATEGORIES = [*CATEGORY_MAP, "other"]
+# Từ khóa (không dấu, chữ thường) đoán loại khi OFF không có. Thứ tự quan trọng: từ chỉ DẠNG
+# sản phẩm (mì, snack, bánh, kẹo) xét trước từ chỉ nguyên liệu/vị (sữa, phô mai) — "kẹo sữa" là
+# kẹo, "snack phô mai" là snack; "nuoc mam" (condiment) xét trước "nuoc" (beverage).
+# Cháo/súp ăn liền xếp cùng mì (nhóm "mì, cháo, phở ăn liền").
+CATEGORY_KEYWORDS = [
+    ("condiment", r"nuoc mam|nuoc tuong|tuong ot|tuong ca|tuong an|xi dau|hat nem|bot nem|gia vi"
+                  r"|dau an|dau hao|dau (?:dau )?nanh|dau me|sauces?|ketchup|mayonnaise|seasoning|bot ngot"
+                  # "giam" (giấm) chỉ ở đầu tên: tránh "giảm ngọt"
+                  r"|mi chinh|muoi|^giam|giam (?:an|gao|tao)|vinegar|maggi|sa te|soy"
+                  r"|duong (?:kinh|cat|tinh)|tinh? luyen"),
+    ("noodle", r"mi|my|mien|pho(?! mai)|bun|hu tieu|banh canh|banh da|chao|porridge|soups?|sup"
+               r"|noodles?|ramen|udon|pasta|spaghetti"),
+    ("snack", r"snacks?|bim bim|khoai tay|chips|crackers?|rong bien|seaweed|hat dieu|dau phong|popcorn"),
+    ("biscuit_candy", r"banh|keo|chocolate|socola|so co la|biscuits?|cookies?|candy|candies|wafers?"
+                      r"|cakes?|pancakes?|mochi|marshmallows?|xop|gum|jelly|thach"),
+    ("canned_cereal", r"do hop|hop thit|ca hop|thit hop|pate|mortadelle|xuc xich|sausages?|ca ngu|tuna"
+                      r"|chan ga|ngu coc|cereals?|granola|yen mach|oat|oatmeal|canned"),
+    ("dairy", r"sua chua|yogurt|yaourt|sua|milk|creamer|phomai|pho mai|cheese|kem|bo sua"
+              r"|vinamilk|nesvita|true nut"),
+    ("beverage", r"nuoc|tra|tea|ca phe|coffee|cafe|drink|juice|soda|tang luc|energy"
+                 r"|bia|beer|nuoc ngot|cola|sprite|pepsi|water"),
+]
+
+
+def _plain(s: str) -> str:
+    s = unicodedata.normalize("NFD", str(s).lower().replace("đ", "d"))
+    return re.sub(r"\s+", " ", "".join(c for c in s if unicodedata.category(c) != "Mn"))
+
+
+def guess_category(*texts: str) -> str | None:
+    """Đoán loại từ tên trước; không ra thì từ chữ mặt trước. None = không đoán được."""
+    for t in texts:
+        t = _plain(t or "")
+        for cat, pat in CATEGORY_KEYWORDS:  # khớp nguyên từ: "mi" không khớp "mini"
+            if re.search(rf"(?<![a-z])(?:{pat})(?![a-z])", t):
+                return cat
+    return None
 
 
 class Extractor:
@@ -216,6 +264,8 @@ def main() -> None:
             name_source = "capture_log"
         if pid in log.index and str(log.loc[pid].get("category", "")).strip():
             rec["category"] = str(log.loc[pid]["category"]).strip()
+        if not rec.get("category"):
+            rec["category"] = guess_category(rec.get("product_name") or "", front[:600])
         for k in ("ingredients_text", "product_name"):
             if isinstance(rec.get(k), str):
                 rec[k] = clean_text(rec[k])
@@ -238,5 +288,36 @@ def main() -> None:
     print(f"\n-> {OUT}\nMở file, sửa ô sai, ghi 'ok' vào cột review_status cho dòng đã duyệt.")
 
 
+def fill_category() -> None:
+    """Chỉ điền category còn trống trong products_self.csv; mọi cột khác giữ nguyên."""
+    df = pd.read_csv(OUT, dtype=str, encoding="utf-8-sig")
+    empty = df.category.fillna("").str.strip().eq("")
+    man = pd.read_csv(MANIFEST, dtype=str)
+    man = man[man.out_file.notna() & man.type.eq("front")]
+    ocr = pd.read_parquet(OCR_CACHE, columns=["file", "ocr_text"]).set_index("file").ocr_text
+    front = man.groupby("product_id").out_file.apply(lambda fs: "\n".join(ocr.get(f, "") for f in fs))
+    log = read_log().set_index("code")
+    off = off_lookup(df.loc[empty, "product_id"].tolist())
+    src = {"capture_log": 0, "off": 0, "keyword": 0, "none": 0}
+    for i in df.index[empty]:
+        pid = df.at[i, "product_id"]
+        cat, how = None, "none"
+        if pid in log.index and str(log.loc[pid].get("category", "")).strip():
+            cat, how = str(log.loc[pid]["category"]).strip(), "capture_log"
+        elif off.get(pid, {}).get("category"):
+            cat, how = off[pid]["category"], "off"
+        else:
+            cat = guess_category(df.at[i, "product_name"] or "", front.get(pid, "")[:600])
+            how = "keyword" if cat else "none"
+        src[how] += 1
+        df.at[i, "category"] = cat or ""
+        print(f"  {pid}: {cat or '(không đoán được)'} [{how}]  {df.at[i, 'product_name']}")
+    df.to_csv(OUT, index=False, encoding="utf-8-sig")
+    print(f"-> {OUT}: điền {int(empty.sum())} ô category {src}")
+
+
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fill-category", action="store_true",
+                    help="chỉ điền category còn trống trong products_self.csv, không chạy LLM")
+    fill_category() if ap.parse_args().fill_category else main()
