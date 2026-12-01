@@ -298,3 +298,28 @@ không mất gì), chạy `official.sh`, rồi chạy lại `overnight_kb.sh` (t
   cùng hãng khác vị, nhầm đơn vị (100 g / khẩu phần), bỏ sót chất dị ứng, LLM bịa số, từ chối nhầm, không từ chối.
 - Thử app với người dùng thật, quay video demo dự phòng.
 - A1 đầy đủ (OCR toàn kho bằng PaddleOCR/VietOCR) nếu còn thời gian: ~7 giờ GPU.
+
+## Chấm tay và sửa bộ chấm (02/12)
+
+- **Chấm tay xong** (`results/manual_summary.md`). Groundedness 50 câu B5 vòng 1: **1,46/2** (62% đạt 2 điểm, 16%
+  bị 0). Thấp nhất là câu bao bì (0,62), sau đó là thông tin chung (1,11). Các kiểu thiếu căn cứ: câu đúng nhưng
+  trích ảnh mặt trước trong khi thông tin nằm ở mặt sau; dùng thông tin từ metadata không có trên ảnh; trích dẫn
+  thừa ảnh của SP khác.
+- **Phân loại 48 ca lỗi:** từ chối nhầm 13 (10 ca do bộ dò mâu thuẫn báo nhầm: OCR lẫn dòng, chữ "đường" trong
+  dòng thành phần, khoảng "58–70"), LLM bịa/diễn giải 9, không từ chối khi cần 7, nhầm SP cùng hãng 6 (4 ca SP
+  ngoài kho có tên chứa tên SP trong kho), khác 6 (5 ca là lỗi dữ liệu metadata gốc, 1 ca bộ tách câu cắt tại "?!"
+  trong tên SP), đáp án mẫu/chấm sai 4, OCR 2, bỏ sót dị ứng 1. Các lỗi của hệ thống này được phát hiện trên bộ
+  chính thức nên **không sửa**; chỉ đưa vào phần hạn chế.
+- **Sửa bộ chấm** theo 4 ca chấm sai mà người chấm phát hiện (F006 "bottles", E080/E086 "Orion Vinà/Viná",
+  Q067 "chai" cho câu tiếng Anh). Đây là sửa cách đo, áp dụng cho MỌI cấu hình và MỌI lần chạy, không phải chỉnh hệ
+  thống:
+  (1) câu bao bì: đúng khi câu trả lời nêu đúng một loại bao bì trùng loại của đáp án (chai = bottle, nhận số
+  nhiều); câu trả lời nêu từ 2 loại trở lên vẫn tính sai;
+  (2) đáp án dài từ 3 từ trở lên, không có số: so khớp bỏ dấu (LLM hay sai dấu tên công ty).
+  Đã so từng câu bị đổi kết quả trên 131 lần chạy: chỉ các câu kể trên, G005, Q069 ("gói/túi"), MX039 ("Viná")
+  thành đúng; M028 thành đúng ("Có chứa sửa, lecithin đầu nành": sai dấu khi đọc nhãn, nội dung đúng); A8 F006 thành
+  sai (nhắc cả chai và lon, trước đây được tính đúng oan).
+- **Số liệu sau khi sửa:** B5 vòng 1 bộ chính 81,4 → **83,4%**; B4 78,9 → 79,9%; Oracle 89,4 → 90,5%. B5 vòng 2
+  84,9 → **86,4%** (Δ so với vòng 1 +3,0 điểm, CI95 [+1,0; +5,5]). eval2 không đổi (83,3 → 90,0%). Nhóm
+  không-metadata B5 vòng 1 43,5 → 44,9%, vòng 2 giữ 73,9%. Kết luận so sánh giữa các cấu hình không đổi.
+  `results/error_cases.csv` còn 44 ca; bảng chấm tay vẫn giữ đủ 48 ca, trong đó có 4 ca "chấm sai".

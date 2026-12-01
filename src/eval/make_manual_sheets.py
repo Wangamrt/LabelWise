@@ -113,21 +113,23 @@ def make() -> None:
 def summarize() -> None:
     out = ["# Kết quả chấm tay\n"]
     g = pd.DataFrame(load_workbook(RES / "manual_groundedness.xlsx")["groundedness"].values)
-    g.columns, g = g.iloc[0], g.iloc[1:]
+    g = g.iloc[1:].set_axis(list(g.iloc[0]), axis=1)
     g = g[g["diem"].astype(str).str.strip().isin(["0", "1", "2"])]
     if len(g):
         g["diem"] = g["diem"].astype(int)
+        qt = {q["qid"]: q["type"] for q in E._read_questions()}
+        g["loai"] = g["qid"].map(qt).fillna(g["loai"])  # lấy loại câu theo qid (ô `loai` có thể bị xóa khi chấm)
         out += [f"## Groundedness ({len(g)} câu)\n", f"Điểm trung bình {g.diem.mean():.2f}/2; tỷ lệ 2 điểm "
                 f"{(g.diem == 2).mean():.0%}, 0 điểm {(g.diem == 0).mean():.0%}\n",
                 g.groupby("loai").diem.mean().round(2).to_markdown()]
     e = pd.DataFrame(load_workbook(RES / "manual_errors.xlsx")["loi"].values)
-    e.columns, e = e.iloc[0], e.iloc[1:]
+    e = e.iloc[1:].set_axis(list(e.iloc[0]), axis=1)
     e = e[e["manual_category"].fillna("").astype(str).str.strip() != ""]
     if len(e):
         out += [f"\n\n## Phân loại lỗi thủ công ({len(e)} ca)\n",
                 e.manual_category.value_counts().rename("so_ca").to_markdown(),
                 "\n\nĐối chiếu với phân loại tự động theo Oracle:\n",
-                pd.crosstab(e.manual_category, e.category).to_markdown()]
+                pd.crosstab(e.manual_category, e.category.astype(str).str.replace(r"\s*\(.*$", "", regex=True)).to_markdown()]
     (RES / "manual_summary.md").write_text("\n".join(out), encoding="utf-8")
     print("-> results/manual_summary.md")
 

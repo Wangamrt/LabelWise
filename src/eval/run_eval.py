@@ -129,12 +129,23 @@ def canon(s: str) -> str:
     return s
 
 
+def fold(s: str) -> str:
+    """Bỏ dấu tiếng Việt (đ -> d)."""
+    s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D"))
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
 def answer_hit(pred: str, gold: str, aliases: list[str]) -> bool:
     # "đóng gói" là động từ (to package), không phải đáp án "gói": "được đóng gói trong chai" không khớp "gói"
     p = re.sub(r"đóng gói", " ", canon(pred))
     for a in [gold, *aliases]:
         a = canon(a)
         if a and re.search(rf"(?<![\w.]){re.escape(a)}(?!\w|\.\d)", p):
+            return True
+        # đáp án dài không có số (tên công ty): bỏ qua sai dấu của LLM ("Orion Vinà" = "Orion Vina");
+        # chỉ áp cho >= 3 từ để không nhập nhằng từ ngắn khác dấu (gói / gối)
+        if a and len(a.split()) >= 3 and not re.search(r"\d", a) and re.search(
+                rf"(?<![\w.]){re.escape(fold(a))}(?!\w|\.\d)", fold(p)):
             return True
     # đáp án rất dài (nhà sản xuất kèm địa chỉ, nhiều công ty ghép lại): đúng khi nêu đúng thực thể đầu tiên
     if len(tokens(gold)) >= 10 and not re.search(r"\d", gold.split(",")[0]):
@@ -250,7 +261,8 @@ def pack_kinds(pred: str, question: str = "") -> set[str]:
     qw = re.findall(r"\w+", re.sub(r"\(.*?\)", " ", unicodedata.normalize("NFC", question.lower())))
     for a, b in zip(qw, qw[1:]):
         t = re.sub(rf"(?<!\w){re.escape(a)}\s+{re.escape(b)}(?!\w)", " ", t)
-    return {k for k, ws in PACK.items() if any(re.search(rf"(?<!\w){w}(?!\w)", t) for w in ws)}
+    return {k for k, ws in PACK.items()
+            if any(re.search(rf"(?<!\w){w}(?:e?s)?(?!\w)" if w.isascii() else rf"(?<!\w){w}(?!\w)", t) for w in ws)}
 
 
 def score_row(row: dict, q: dict) -> dict:
@@ -276,8 +288,12 @@ def score_row(row: dict, q: dict) -> dict:
         ok = polarity(ans) == yn
     else:
         ok = answer_hit(ans_v, gold, q.get("answer_aliases", [])) or bool(nk)
-        if q["type"] == "answerable_visual" and len(pack_kinds(ans, q.get("question", ""))) >= 2:
-            ok = False  # trả lời nước đôi giữa nhiều loại bao bì ("túi hoặc hộp") không tính là đúng
+        if q["type"] == "answerable_visual":
+            pk, gk = pack_kinds(ans, q.get("question", "")), pack_kinds(gold)
+            if len(gk) == 1 and pk == gk:
+                ok = True  # cùng loại bao bì, khác ngôn ngữ / số nhiều ("chai nhựa" = "bottle", "bottles")
+            if len(pk) >= 2:
+                ok = False  # trả lời nước đôi giữa nhiều loại bao bì ("túi hoặc hộp") không tính là đúng
     s["hit"] = float(answerable and not row["abstained"] and ok)
     cited, gids = set(row["citations"]), set(q["evidence_ids"])
     s["cit_p"] = len(cited & gids) / len(cited) if cited and answerable else None
