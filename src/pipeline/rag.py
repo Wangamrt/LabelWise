@@ -555,6 +555,9 @@ class Pipeline:
         kws = list(nut[1]) if nut else []
         if qtype == "ingredients":
             kws += ["thanh phan", "ingredient", "chua", "contain", "di ung", "allerg"]
+        if qtype == "general":  # nhà sản xuất / khối lượng tịnh / xuất xứ thường in cuối nhãn
+            kws += ["san xuat", "manufactur", "product of", "produced", "cong ty", "company", "co., ltd", "khoi luong",
+                    "net weight", "net wt", "trong luong", "xuat xu", "origin", "made in", "phan phoi", "distribut"]
         kws += [w for w in _fold(q).split() if len(w) >= 4]
         hits = [i for i, ln in enumerate(lines) if any(k in _fold(ln) for k in kws)]
         if not hits:
@@ -646,12 +649,15 @@ class Pipeline:
             if nut[0] == "sodium":
                 val = val * 1000  # nhãn ghi mg
             for r in rows[rows.image_type.isin(["nutrition", "label", "barcode"])].itertuples():
-                if not _s(r.ocr_text) or (r.ocr_conf or 0) < 0.6 or "100" not in r.ocr_text:
+                if (not _s(r.ocr_text) or (r.ocr_conf or 0) < 0.6
+                        or not re.search(r"100\s*(g|ml|gr|gam)\b", r.ocr_text, re.I)):
                     continue
                 lines = r.ocr_text.split("\n")
                 for i, ln in enumerate(lines):
                     if not has_kw(ln, nut[1]):
                         continue
+                    if ln.startswith("[VLM]") and "(per" in ln and not re.search(r"per 100\s*(g|ml)", ln, re.I):
+                        continue  # VLM đọc theo khẩu phần (30 g, 1 gói): không so với số /100 g của metadata
                     # dòng danh sách thành phần ("Thành phần: Đường, nước, nước cốt chanh 12%") không phải dòng
                     # giá trị dinh dưỡng — OCR tốt hơn (VietOCR) đọc đúng chữ "Đường" nên trước đây bị báo mâu thuẫn nhầm
                     fl = _fold(ln)
@@ -745,13 +751,32 @@ class Pipeline:
                     facts.append(f"[{cite}] {name} — allergens: {', '.join(tags) or 'none listed'}"
                                  + (f"; may contain traces of: {', '.join(traces)}" if traces else ""))
                 else:
-                    facts.append(f"[{cite}] {name} — no allergen warning recorded for this product")
+                    # metadata trống hoặc bị ẩn: đọc cảnh báo từ ảnh (dòng VLM trước, rồi dòng OCR); không đọc được
+                    # thì KHÔNG khẳng định "không có cảnh báo" (trước đây câu này xúi LLM trả lời sai)
+                    vl, ol = self._label_lines(pev, r"\[vlm\] canh bao di ung", r"di ung|allerg|co chua|contains|may contain|co the chua")
+                    if vl:
+                        facts.append(f"[{vl[0]}] {name} — allergen warning read from the label image: \"{vl[1]}\"")
+                        self._fstruct[pid] = {"kind": "warning", "text": vl[1], "cite": vl[0], "name": name}
+                    elif ol:
+                        facts.append(f"[{ol[0]}] {name} — label text about allergens (OCR, may contain errors): "
+                                     f"\"{ol[1][:200]}\"")
+                    elif pid not in self._blind:
+                        facts.append(f"[{cite}] {name} — no allergen warning recorded for this product")
                 continue
             if first:
+                src_cite, from_vlm = cite, False
+                if not ing:  # metadata trống/bị ẩn: danh sách thành phần đọc từ ảnh (VLM trước, rồi OCR)
+                    vl, ol = self._label_lines(pev, r"\[vlm\] thanh phan", r"thanh phan|ingredient")
+                    if vl:
+                        src_cite, ing, from_vlm = vl[0], vl[1], True
+                    elif ol:
+                        src_cite, ing = ol[0], re.split(r":\s*", ol[1], maxsplit=1)[-1]
                 if ing:
                     item = re.split(r"[,;]\s*(?![^()]*\))", ing)[0].strip().rstrip(".")
-                    facts.append(f"[{cite}] {name} — first listed ingredient: {item}")
-                    self._fstruct[pid] = {"kind": "first", "item": item, "cite": cite, "name": name}
+                    facts.append(f"[{src_cite}] {name} — first listed ingredient: {item}"
+                                 + (" (read from the label image)" if src_cite != cite or from_vlm else ""))
+                    if src_cite == cite or from_vlm:  # chỉ dựng câu trả lời mẫu từ metadata hoặc VLM, không từ OCR
+                        self._fstruct[pid] = {"kind": "first", "item": item, "cite": src_cite, "name": name}
                 continue
             ocr = " ".join(e["ocr"] for e in pev if e["ocr"])
             src = list(dict.fromkeys(find_sources(al, ing) + find_sources(al, ocr)))
@@ -774,6 +799,20 @@ class Pipeline:
             self._fstruct[pid] = {"kind": "allergen", "al": al, "name": name, "cite": cite, "words": src[:3],
                                   "contains": True if (src or tags) else "traces" if traces else False if ing else None}
         return facts
+
+    @staticmethod
+    def _label_lines(pev: list[dict], vlm_pat: str, ocr_pat: str) -> tuple:
+        """Tìm dòng trên ảnh: (img_id, nội dung sau dấu ':') của dòng [VLM] khớp vlm_pat, và (img_id, dòng) của dòng
+        OCR khớp ocr_pat. Trả (vlm | None, ocr | None)."""
+        vl = ol = None
+        for e in pev:
+            for ln in (e.get("ocr") or "").split(" / "):
+                f = _fold(ln)
+                if vl is None and re.search(vlm_pat, f):
+                    vl = (e["img_id"], ln.split(":", 1)[-1].strip())
+                elif ol is None and not f.startswith("[vlm]") and re.search(ocr_pat, f):
+                    ol = (e["img_id"], ln.strip())
+        return vl, ol
 
     AL_VI = {"gluten": "gluten", "milk": "sữa", "soybeans": "đậu nành", "peanuts": "đậu phộng", "nuts": "các loại hạt",
              "eggs": "trứng", "fish": "cá", "crustaceans": "giáp xác (tôm, cua)", "sesame": "mè (vừng)"}
@@ -1128,7 +1167,9 @@ class Pipeline:
         ev_text = {e["img_id"]: " ".join([e["ocr"], e["metadata"], e["caption"], e["vqa"]]) for e in res.evidence}
         all_text = " ".join(ev_text.values())
         # bỏ số chỉ khẩu phần ("100 ml", "per 100 g") — không phải giá trị được hỏi
-        nums = [r for r in numbers_in_text(body) if r.kind == "exact" and r.value != 100]
+        qnums = {round(x.value, 4) for x in numbers_in_text(res.question)}  # LLM nhắc lại số trong câu hỏi
+        nums = [r for r in numbers_in_text(body) if r.kind == "exact" and r.value != 100
+                and round(r.value, 4) not in qnums]
         unsupported = [r.raw.strip() for r in nums if not find_value(r.value, all_text)]
         if unsupported:
             problems.append(f"số không có trong bằng chứng: {unsupported[:3]}")

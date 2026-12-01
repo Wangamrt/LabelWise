@@ -38,7 +38,28 @@ def used_pids() -> set:
     return pids - {None}
 
 
+def make_dev() -> None:
+    """Bản DEV của nhóm không-metadata: các câu có đáp án của bộ dev, trả lời khi ẩn metadata của SP được hỏi.
+    Dùng để QUYẾT ĐỊNH bật VLM (bộ dev thường có metadata đầy đủ nên không đo được giá trị của VLM);
+    nhóm không-metadata chính thức chỉ để báo cáo."""
+    src = [json.loads(x) for x in (ROOT / "eval" / "questions_dev.jsonl").read_text(encoding="utf-8").splitlines()
+           if x.strip()]
+    items = []
+    for q in src:
+        if q["should_abstain"] or not q["type"].startswith("answerable_") or q["type"] == "answerable_visual" \
+                or not q["evidence_ids"]:
+            continue
+        it = dict(q, qid="MD" + q["qid"][1:], type=q["type"].replace("answerable_", "nometa_"), no_metadata=True)
+        items.append(it)
+    out = ROOT / "eval" / "questions_nometa_dev.jsonl"
+    out.write_text("".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items), encoding="utf-8")
+    print(f"{len(items)} câu -> {out.relative_to(ROOT)}")
+
+
 def main() -> None:
+    import sys
+    if "--dev" in sys.argv:
+        return make_dev()
     used = used_pids()
     mq.SEED = 777
     rng = random.Random(mq.SEED)

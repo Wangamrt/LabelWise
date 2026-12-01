@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+import src.eval.run_eval as E  # noqa: E402
 from src.eval.run_eval import RUNS, summarize  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,8 +83,30 @@ def md(df: pd.DataFrame, cols=None, nd=3) -> str:
 
 
 def load(tag: str) -> pd.DataFrame | None:
+    """Một lần chạy, CHẤM LẠI bằng hàm chấm hiện tại (cột hit lưu trong file là của lúc chạy)."""
     f = RUNS / f"{tag}.jsonl"
-    return pd.read_json(f, lines=True) if f.exists() else None
+    if not f.exists():
+        return None
+    d = pd.read_json(f, lines=True)
+    qm = {q["qid"]: q for q in E._read_questions()}
+    d = d[d.qid.isin(qm)].copy()
+    s = pd.DataFrame([E.score_row(r, qm[r["qid"]]) for r in d.to_dict("records")], index=d.index)
+    for c in s.columns:
+        d[c] = s[c]
+    return d
+
+
+def other_table(qfile: str, runs: str) -> pd.DataFrame | None:
+    """summarize() cho bộ câu hỏi / thư mục kết quả khác (dev, nhóm không-metadata), rồi trả lại như cũ."""
+    p = ROOT / runs
+    if not p.exists() or not any(p.glob("*.jsonl")):
+        return None
+    old = (E.QOVERRIDE, E.RUNS)
+    E.QOVERRIDE, E.RUNS = (ROOT / qfile).resolve(), p.resolve()
+    try:
+        return E.summarize()
+    finally:
+        E.QOVERRIDE, E.RUNS = old
 
 
 def error_cases(b5: pd.DataFrame, orc: pd.DataFrame) -> pd.DataFrame:
@@ -125,11 +148,25 @@ def main() -> None:
          FIG / "ocr_word_recall.png")
     bars(rec.system.tolist(), rec.CER.tolist(), "OCR chỉ nhận dạng: CER (thấp hơn là tốt hơn)",
          FIG / "ocr_rec_cer.png", fmt="{:.1%}", ymax=max(0.2, rec.CER.max()))
+    pf = RES / "ocr_postfix.csv"
+    if pf.exists():
+        t = pd.read_csv(pf)
+        t = t[t.split == "test"]
+        out += ["\n### 1b. O1 – hậu xử lý OCR theo từ điển miền (chọn biến thể trên split dev, báo cáo split test)\n",
+                md(t, ["system", "variant", "CER", "word_R", "word_P"])]
+    vx = RES / "vlm_extract.csv"
+    if vx.exists():
+        t = pd.read_csv(vx)
+        out += ["\n\n### 1c. Trích đúng giá trị dinh dưỡng (284 trường KIE, split test) — OCR + dò dòng vs VLM đọc ra JSON (O2)\n",
+                md(t)]
+        bars(t.system.str.replace(" + dò dòng", "").str.replace("OCR ", "").tolist(), t.field_acc.tolist(),
+             "Trích đúng giá trị dinh dưỡng trên nhãn (split test)", FIG / "field_extraction.png",
+             highlight={t.system.iloc[-1].replace(" + dò dòng", "").replace("OCR ", "")})
 
     # --- bảng chính ---
     s = summarize()
     main_t = s[s.config.isin(MAIN)].set_index("config").reindex([c for c in MAIN if c in set(s.config)]).reset_index()
-    cols = ["config", "n", "R@1", "R@5", "MRR", "R@5_pre", "MRR_pre", "EM", "F1", "num_acc", "answer_hit",
+    cols = ["config", "n", "R@1", "R@1_name", "R@5", "MRR", "R@5_pre", "MRR_pre", "EM", "F1", "num_acc", "answer_hit",
             "cit_P", "cit_R", "abst_acc", "abst_P", "abst_R", "lat_p50_ms", "lat_p95_ms", "vram_peak_mb"]
     out += ["\n## 2. Bảng kết quả chính (B0–B5, Oracle)\n", md(main_t, cols),
             "\n\n`answer_hit` = đáp án (hoặc alias / mọi con số, sai số ≤1%) nằm trong câu trả lời; EM thấp là bình "
@@ -144,7 +181,8 @@ def main() -> None:
     abl = s[s.config.str.match(r"^A\d")].copy()
     if len(abl):
         abl["id"] = abl.config.str.extract(r"^(A\d+)")[0]
-        abl = abl.sort_values(["id", "config"])
+        abl["_n"] = abl.id.str[1:].astype(int)  # A2 < A10 (sắp theo số, không theo chuỗi)
+        abl = abl.sort_values(["_n", "config"]).drop(columns="_n")
         b5 = s[s.config == "B5"]
         out += ["\n## 3. Ablation (đổi một biến trên nền B5)\n",
                 "Hàng B5 để so sánh. A3–A6 chạy retrieval-only (không LLM) nên chỉ xem cột retrieval.\n\n",
@@ -194,6 +232,34 @@ def main() -> None:
                                                                                               ascending=False)),
                     "\n\nTheo nguồn:\n", md(pd.crosstab(err.category, err.source).reset_index()),
                     f"\n\nChi tiết {len(err)} ca: `results/error_cases.csv` (cột manual_category để phân loại tay).\n"]
+    # --- chọn cấu hình trên dev ---
+    dev = other_table("eval/questions_dev.jsonl", "results/dev_runs")
+    if dev is not None:
+        keep = ["dev_B4_v4", "dev_B5_v4", "dev_B5_v4_thr0", "dev_B5_v4_thr0_fact", "dev_B5_v4_thr0_names",
+                "dev_B5_v4_thr0_rescue", "dev_B5_v4_thr0_guard", "dev_B5_v4_thr0_notr", "dev_B5_v4_qwen3b",
+                "dev_B5_v5", "dev_B5_final_novlm", "dev_B5_final_vlm"]
+        t = dev.set_index("config").reindex([k for k in keep if k in set(dev.config)]).reset_index()
+        out += ["\n\n## 6. Chọn cấu hình trên bộ DEV (99 câu, không trùng SP với bộ đánh giá)\n",
+                "Mọi lựa chọn (ngưỡng, bước thêm, VLM) đều quyết trên dev; bộ chính chỉ chạy một lần với cấu hình cuối.\n\n",
+                md(t, ["config", "R@1", "answer_hit", "num_acc", "cit_P", "cit_R", "abst_acc", "abst_R", "lat_p50_ms"])]
+
+    # --- nhóm không metadata ---
+    nm = other_table("eval/questions_nometa.jsonl", "results/nometa_final")
+    if nm is not None:
+        out += ["\n\n## 7. Nhóm câu không có metadata (35 câu, chỉ được đọc ảnh nhãn)\n",
+                "Đo giá trị thật của OCR / VLM khi sản phẩm chưa có dữ liệu cấu trúc. *Lưu ý: nhóm này đã được dùng "
+                "để tìm lỗi code (không chỉnh tham số) nên không còn hoàn toàn \"chưa nhìn thấy\".*\n\n",
+                md(nm, ["config", "R@1", "answer_hit", "num_acc", "cit_R", "abst_acc", "lat_p50_ms"])]
+        bars(nm.config.tolist(), nm.answer_hit.tolist(), "Nhóm không metadata: tỷ lệ trả lời đúng",
+             FIG / "nometa_answer_hit.png", highlight={"B5_vlm"})
+
+    # --- câu hỏi thực tế ---
+    nz = RES / "noisy_final" / "noisy_table.csv"
+    if nz.exists():
+        out += ["\n\n## 8. Câu hỏi thực tế (88 câu test: nhiễu, lạc đề, chèn lệnh, giá, sức khỏe, thiếu tên SP, nhiều ý)\n",
+                md(pd.read_csv(nz)), "\n\nTheo loại câu (hành vi đúng / định tuyến đúng):\n",
+                pd.read_csv(RES / "noisy_final" / "noisy_by_intent.csv", header=[0, 1], index_col=0).round(2)
+                .to_markdown()]
     (RES / "summary.md").write_text("\n".join(out), encoding="utf-8")
     print(f"-> {(RES / 'summary.md').relative_to(ROOT)}, {len(list(FIG.glob('*.png')))} biểu đồ")
 

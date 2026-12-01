@@ -20,7 +20,10 @@ python -m src.eval.run_ablation --force
 echo "[$(date +%H:%M:%S)] 3. Nhóm không có metadata"
 NM="--questions eval/questions_nometa.jsonl --runs-dir results/nometa_final"
 python -m src.eval.run_eval B4 B5 $NM
-python -m src.eval.run_eval B5 $NM --tag B5_noocr --set use_ocr=false
+# luôn có cả hai: VLM bật / tắt (đo O2 trên nhóm không-metadata bất kể cấu hình chính chọn gì)
+LABELWISE_VLM=1 python -m src.eval.run_eval B5 $NM --tag B5_vlm
+LABELWISE_VLM=0 python -m src.eval.run_eval B5 $NM --tag B5_novlm
+LABELWISE_VLM=0 python -m src.eval.run_eval B5 $NM --tag B5_noocr --set use_ocr=false
 echo "[$(date +%H:%M:%S)] 3b. Câu hỏi thực tế (test): có / không lọc guard"
 NZ="--questions eval/questions_noisy_test.jsonl --runs-dir results/noisy_final"
 python -m src.eval.run_eval B5 $NZ --tag test_guard --set guard=true

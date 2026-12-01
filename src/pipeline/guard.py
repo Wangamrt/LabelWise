@@ -107,7 +107,7 @@ FILLER = set("""cai nay do kia no san pham sp loai hang mon the nay vay a a oi a
 hoi xin vui long giup voi nhe nha ha co khong ko bao nhieu nhieu it la gi gi nao the nao nhu trong tren moi cua
 va hay hoac duoc dung khi ve thi sao con roi chua contain contains does do is are the a an this that it its how
 much many what which of in per for about please tell me product item one there any some
-g gr gram ml mg kcal kj 100""".split()) | {w for g in GREET for w in g.split()} | {"ai", "nhieu", "nha", "lam"}
+g gr gram ml mg kcal kj 100""".split()) | {w for g in GREET for w in g.split()} | {"ai", "nhieu", "nha", "lam", "and", "also", "else", "more", "then", "too", "nua", "them"}
 
 
 def content_tokens(q: str) -> list[str]:
