@@ -76,6 +76,18 @@ class Config:
     key_facts: bool = True           # trích sẵn giá trị đúng chất được hỏi (metadata + dòng OCR) lên đầu context
     facts_top1: bool = False         # chỉ trích key facts cho sản phẩm top-1 (tránh lấy số của SP cùng hãng khác vị)
     lang_guard: bool = True          # câu tiếng Việt mà LLM trả lời tiếng Anh -> sinh lại một lần, mồi bằng tiếng Việt
+    # lọc + định tuyến câu hỏi thực tế (lạc đề, chèn lệnh, giá, sức khỏe, thiếu tên SP, nhiều ý, không dấu, viết tắt)
+    # và câu phản hồi rõ ràng cho từng loại (src/pipeline/guard.py). Chỉ tác dụng khi abstain bật (B5).
+    guard: bool = False
+    # câu trả lời trái với key fact (có/không chứa chất dị ứng, cảnh báo in trên nhãn, thành phần đầu tiên) ->
+    # thay bằng câu dựng từ chính bằng chứng (LLM 1,5B hay thuận theo giả định sai: "không chứa gluten phải không?")
+    fact_answer: bool = False
+    # nguồn ứng viên theo CHỮ: so khớp mờ câu hỏi với tên mọi SP (token_set_ratio), thêm N SP khớp nhất vào
+    # ứng viên và luôn đưa vào rerank — tên ViFoodLabel đảo thứ tự / tên lạ mà e5 bỏ sót (0 = tắt)
+    name_cands: int = 0
+    # top-1 khớp tên kém nhưng một SP khác trong top-3 khớp tên >= 0,8 -> chọn SP đó thay vì từ chối
+    # (dev: cứu 2 câu, 0 chọn nhầm; ngưỡng 0,6 làm 2 câu ngoài kho bị trả lời nhầm)
+    name_rescue: bool = False
     # từ chối khi ĐỘ PHỦ TÊN của top-1 < ngưỡng (0 = tắt): tỉ lệ từ trong tên SP (không kể hãng) có mặt trong câu hỏi
     # (so mờ >= 85). Chọn trên dev (dev_B4_v3): mọi ngưỡng 0,6–0,8 chặn 12/12 câu ngoài kho, 0/67 câu top-1 đúng;
     # lấy 0,6 (thấp nhất) để chịu được người dùng viết tắt tên. Cách cũ (token_set_ratio cả câu, 0,65) chặn nhầm 2/67.
@@ -126,6 +138,7 @@ class Result:
     raw_answer: str = ""
     llm_citations: list[str] = field(default_factory=list)
     trace: list[dict] = field(default_factory=list)
+    intent: str = "label"            # ý định do guard định tuyến (src/pipeline/guard.py); "label" khi tắt guard
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -201,6 +214,10 @@ def classify(q: str) -> str:
     if asked_nutrient(q) and any(k in f for k in amount):
         return "nutrition"
     if any(k in f for k in INGR_WORDS):
+        return "ingredients"
+    # câu có/không về chất dị ứng không chứa từ khóa thành phần ("…is milk-free, right?", dev D098)
+    from src.pipeline.allergens import asked_allergen
+    if re.search(r"free\b|chua|contain|phai khong|right\??\s*$|di ung|allerg", f) and asked_allergen(q):
         return "ingredients"
     if any(k in f for k in NUTRI_WORDS) or asked_nutrient(q):
         return "nutrition"
@@ -393,6 +410,31 @@ class Pipeline:
 
     # --- dữ liệu sản phẩm ---
     _blind: frozenset = frozenset()
+    _route = None  # Route của guard cho lượt hỏi hiện tại (None khi tắt guard)
+
+    def _answer_multi(self, r, cfg: Config, context: str | None) -> Result:
+        """Câu nhiều ý: trả lời từng câu con (tối đa 3); câu sau không nêu SP thì dùng SP của câu trước làm ngữ cảnh."""
+        parts: list[Result] = []
+        ctx = context
+        for sq in r.subqs:
+            sub = self.answer(sq, cfg, context=ctx)
+            parts.append(sub)
+            if sub.products and not sub.abstained:
+                ctx = sub.products[0].get("product_name") or ctx
+        lines = [f"{i}) {p.answer}" for i, p in enumerate(parts, 1)]
+        res = Result(r.q, "\n".join(lines), list(dict.fromkeys(c for p in parts for c in p.citations)),
+                     all(p.abstained for p in parts), "; ".join(f"{i}: {p.reason}" for i, p in enumerate(parts, 1)
+                                                               if p.reason) or None,
+                     r.lang, "multi", intent="multi")
+        res.products = next((p.products for p in parts if p.products), [])
+        res.products_pre = next((p.products_pre for p in parts if p.products_pre), [])
+        res.evidence = [e for p in parts for e in p.evidence]
+        res.conflicts = [c for p in parts for c in p.conflicts]
+        res.raw_answer = "\n".join(p.raw_answer for p in parts)
+        res.llm_citations = list(dict.fromkeys(c for p in parts for c in p.llm_citations))
+        res.trace = [{"step": "guard", "ms": 0.0, "intent": "multi", "subqs": r.subqs}] + [
+            dict(t, sub=i) for i, p in enumerate(parts, 1) for t in p.trace]
+        return res
     BLIND_COLS = ("category", "quantity", "manufacturer", "origin", "ingredients_text", "additives",
                   "nutrition_basis", "nutriments")
 
@@ -449,7 +491,19 @@ class Pipeline:
                 s, i = idx["text"].search(qv["text"], cfg.top_n)
                 cands += [pid_of[x] for x in ids[i[0]]]
                 info["top"] = [{"img_id": a, "text": round(float(b), 4)} for a, b in zip(ids[i[0]][:5], s[0][:5])]
+        named: list[str] = []
+        if cfg.name_cands > 0:
+            from rapidfuzz import fuzz, process
+            with Timer(trace, "retrieval_name") as info:
+                if getattr(self, "_labels", None) is None:
+                    pids = list(dict.fromkeys(self.meta.product_id))
+                    self._labels = (pids, [_fold(self.product_label(x)) for x in pids])
+                hits = process.extract(_fold(q), self._labels[1], scorer=fuzz.token_set_ratio, limit=cfg.name_cands)
+                named = [self._labels[0][h[2]] for h in hits if h[1] >= 60]
+                cands += named
+                info["top"] = [{"product_id": self._labels[0][h[2]], "name": round(h[1] / 100, 2)} for h in hits[:5]]
         prod = pd.DataFrame({"product_id": list(dict.fromkeys(cands))})
+        prod["namecand"] = prod.product_id.isin(named)
         score = np.zeros(len(prod))
         for c, w in (("clip", cfg.w_clip), ("text", cfg.w_text)):
             if c in qv:
@@ -461,7 +515,10 @@ class Pipeline:
         return prod.sort_values("ret", ascending=False).reset_index(drop=True)
 
     def rerank(self, q: str, q_en: str, prod: pd.DataFrame, cfg: Config, trace: list) -> pd.DataFrame:
-        prod = prod.head(max(cfg.top_k * 4, 10)).copy()  # rerank Top-10..12 sản phẩm
+        head = prod.head(max(cfg.top_k * 4, 10))  # rerank Top-10..12 sản phẩm
+        if "namecand" in prod:  # + ứng viên theo tên (dù điểm dense thấp)
+            head = pd.concat([head, prod[prod.namecand & ~prod.product_id.isin(head.product_id)]])
+        prod = head.copy()
         prod["final"] = prod.ret
         if cfg.use_itm or cfg.use_ce or cfg.use_name:
             final = cfg.w_ret * _minmax(prod.ret.to_numpy())
@@ -665,6 +722,7 @@ class Pipeline:
         if not first and not al and not warn:
             return []
         facts = []
+        self._fstruct = {}  # pid -> kết luận có cấu trúc (dùng cho fact_answer)
         for pid in dict.fromkeys(e["product_id"] for e in ev):
             pev = [e for e in ev if e["product_id"] == pid]
             cite = next((e["img_id"] for e in pev if e["image_type"] in ("ingredients", "label", "barcode")),
@@ -679,6 +737,7 @@ class Pipeline:
                 if printed:
                     facts.append(f"[{cite}] {name} — allergen warning printed on the label (copy it verbatim): "
                                  f"\"{'; '.join(printed)}\"")
+                    self._fstruct[pid] = {"kind": "warning", "text": "; ".join(printed), "cite": cite, "name": name}
                 elif tags or traces:
                     facts.append(f"[{cite}] {name} — allergens: {', '.join(tags) or 'none listed'}"
                                  + (f"; may contain traces of: {', '.join(traces)}" if traces else ""))
@@ -689,6 +748,7 @@ class Pipeline:
                 if ing:
                     item = re.split(r"[,;]\s*(?![^()]*\))", ing)[0].strip().rstrip(".")
                     facts.append(f"[{cite}] {name} — first listed ingredient: {item}")
+                    self._fstruct[pid] = {"kind": "first", "item": item, "cite": cite, "name": name}
                 continue
             ocr = " ".join(e["ocr"] for e in pev if e["ocr"])
             src = list(dict.fromkeys(find_sources(al, ing) + find_sources(al, ocr)))
@@ -708,7 +768,58 @@ class Pipeline:
             else:
                 verdict = f"ingredient list not available — cannot tell about {al}"
             facts.append(f"[{cite}] {name} — {verdict}")
+            self._fstruct[pid] = {"kind": "allergen", "al": al, "name": name, "cite": cite, "words": src[:3],
+                                  "contains": True if (src or tags) else "traces" if traces else False if ing else None}
         return facts
+
+    AL_VI = {"gluten": "gluten", "milk": "sữa", "soybeans": "đậu nành", "peanuts": "đậu phộng", "nuts": "các loại hạt",
+             "eggs": "trứng", "fish": "cá", "crustaceans": "giáp xác (tôm, cua)", "sesame": "mè (vừng)"}
+
+    def fact_answer(self, q: str, lang: str, answer: str, pid: str) -> tuple[str, str] | None:
+        """Câu trả lời dựng từ kết luận key fact khi câu của LLM trái với nó. Trả (câu, ảnh trích dẫn) hoặc None."""
+        from rapidfuzz import fuzz
+        st = getattr(self, "_fstruct", {}).get(pid)
+        if not st:
+            return None
+        vi, fa, fq = lang == "vi", _fold(answer), _fold(q)
+        name, cite = st["name"], st["cite"]
+        if st["kind"] == "warning":
+            if fuzz.partial_ratio(_fold(st["text"]), fa) >= 85:
+                return None
+            return ((f'Nhãn của {name} ghi cảnh báo: "{st["text"]}" [{cite}].' if vi
+                     else f'The label of {name} says: "{st["text"]}" [{cite}].'), cite)
+        if st["kind"] == "first":
+            if _fold(st["item"]) in fa:
+                return None
+            return ((f"Thành phần đầu tiên của {name} là {st['item']} [{cite}]." if vi
+                     else f"The first listed ingredient of {name} is {st['item']} [{cite}]."), cite)
+        c = st["contains"]
+        if c is None:
+            return None
+        al = st["al"]
+        alv = self.AL_VI.get(al, al) if vi else al
+        words = ", ".join(f"'{w}'" for w in st["words"])
+        # câu hỏi khẳng định là KHÔNG chứa ("không chứa gluten phải không?", "is it gluten-free, right?")
+        premise_neg = bool(re.search(r"phai khong|dung khong|right\??\s*$|correct\??\s*$|\bisn.?t it\b", fq)) and \
+            bool(re.search(r"khong (chua|co)|free|does ?n.?o?t contain|without", fq))
+        if c is True:
+            why = (f": thành phần có {words}" if words else " (theo nhãn dị ứng)") if vi else \
+                  (f": the ingredients include {words}" if words else " (per the allergen label)")
+            if vi:
+                text = f"{'Không' if premise_neg else 'Có'}. {name} có chứa {alv}{why} [{cite}]."
+            else:
+                text = f"{'No' if premise_neg else 'Yes'}. {name} contains {alv}{why} [{cite}]."
+        elif c == "traces":
+            text = (f"{'Không hẳn. ' if premise_neg else ''}{name} không liệt kê {alv} trong thành phần nhưng nhãn cảnh báo "
+                    f"có thể chứa vết {alv} [{cite}]." if vi else
+                    f"{'Not exactly. ' if premise_neg else ''}{name} does not list {alv} as an ingredient, but the label "
+                    f"warns it may contain traces of {alv} [{cite}].")
+        else:
+            text = (f"{'Đúng' if premise_neg else 'Không'}. Không thấy {alv} trong danh sách thành phần của {name} "
+                    f"[{cite}]." if vi else
+                    f"{'Right' if premise_neg else 'No'}. No {alv} source is listed in the ingredients of {name} "
+                    f"[{cite}].")
+        return text, cite
 
     def name_coverage(self, q: str, pid: str) -> float:
         """Tỉ lệ từ trong tên SP (bỏ dấu, >= 2 ký tự) xuất hiện trong câu hỏi, so mờ >= 85 cho lỗi gõ."""
@@ -777,9 +888,22 @@ class Pipeline:
         return text, [r0.img_id]
 
     # --- hàm chính ---
-    def answer(self, question: str, cfg: Config | None = None) -> Result:
+    def answer(self, question: str, cfg: Config | None = None, context: str | None = None) -> Result:
+        """context: tên sản phẩm của lượt hỏi trước (app hội thoại) — dùng khi câu hỏi nối tiếp không nêu sản phẩm."""
         cfg = cfg or preset("B5")
         self._blind = frozenset(cfg.blind_pids)
+        self._route = None
+        if cfg.guard and cfg.abstain and cfg.use_retrieval:
+            from src.pipeline import guard as G
+            r = G.route(question, context)
+            if not G.INTENTS[r.intent]:  # từ chối ngay với câu phản hồi riêng cho từng loại
+                return Result(r.q, G.message(r.intent, r.lang), [], True, f"[{r.intent}] {r.reason}", r.lang,
+                              "out_of_scope", trace=[{"step": "guard", "ms": 0.0, "intent": r.intent}],
+                              intent=r.intent)
+            if r.intent == "multi":
+                return self._answer_multi(r, cfg, context)
+            self._route = r
+            question = r.q
         trace: list[dict] = []
         t0 = time.time()
         q = question.strip()
@@ -795,14 +919,19 @@ class Pipeline:
                           lang, "error", trace=trace)
 
     def _answer(self, q: str, cfg: Config, trace: list, t0: float) -> Result:
+        route = self._route
         with Timer(trace, "preprocess") as info:
-            lang = detect_lang(q)
+            lang = route.lang if route else detect_lang(q)  # guard nhận ra cả tiếng Việt không dấu
             qtype = classify(q)
             info.update(lang=lang, qtype=qtype)
+            if route:
+                info["intent"] = route.intent
         abstain_text = ABSTAIN_VI if lang == "vi" else ABSTAIN_EN
-        res = Result(q, "", [], False, None, lang, qtype, trace=trace)
+        res = Result(q, "", [], False, None, lang, qtype, trace=trace, intent=route.intent if route else "label")
 
         def finish(r: Result) -> Result:
+            if route and route.note and not r.abstained:  # câu sức khỏe kèm số liệu: thêm lưu ý y tế
+                r.answer = f"{r.answer}\n{route.note}"
             trace.append({"step": "total", "ms": round((time.time() - t0) * 1000, 1)})
             return r
 
@@ -834,12 +963,15 @@ class Pipeline:
             prod = self.retrieve(q, q_en, cfg, trace)
             res.products_pre = prod.product_id.head(20).tolist()
             prod = self.rerank(q, q_en, prod, cfg, trace)
-        top = prod.head(cfg.top_k)
-        res.products = [{k: (round(float(v), 4) if isinstance(v, (float, np.floating)) else v)
-                         for k, v in r.items()} for r in prod.head(10).to_dict("records")]
-        for p in res.products:
-            r0 = self.product_rows(p["product_id"]).iloc[0]
-            p["product_name"], p["source"] = _s(r0.product_name), r0.source
+        def set_products(prod: pd.DataFrame) -> pd.DataFrame:
+            res.products = [{k: (round(float(v), 4) if isinstance(v, (float, np.floating)) else v)
+                             for k, v in r.items()} for r in prod.head(10).to_dict("records")]
+            for p in res.products:
+                r0 = self.product_rows(p["product_id"]).iloc[0]
+                p["product_name"], p["source"] = _s(r0.product_name), r0.source
+            return prod.head(cfg.top_k)
+
+        top = set_products(prod)
 
         if cfg.retrieval_only:
             res.answer, res.citations = self.answer_b1(q, qtype, top.product_id.iloc[0])
@@ -849,15 +981,37 @@ class Pipeline:
         if cfg.abstain and conf is not None and conf < cfg.abstain_threshold:
             res.answer, res.abstained = abstain_text, True
             res.reason = f"điểm top-1 thấp ({conf:.2f} < {cfg.abstain_threshold})"
+            if route and len(top):  # lạc đề / thiếu tên SP vẫn được báo đúng loại
+                from src.pipeline import guard as G
+                intent = G.post_route(route, self.name_coverage(q, str(top.product_id.iloc[0])), cfg.name_abstain)
+                if intent:
+                    res.intent, res.answer = intent, G.message(intent, lang, near=res.products[0]["product_name"])
+                    res.reason = f"[{intent}] " + res.reason
             return finish(res)
 
         if cfg.abstain and cfg.name_abstain > 0 and not cfg.oracle_ids and len(top):
             cov = self.name_coverage(q, str(top.product_id.iloc[0]))
             trace.append({"step": "name_coverage", "ms": 0.0, "coverage": round(cov, 2)})
+            if cov < cfg.name_abstain and cfg.name_rescue:
+                c3 = [str(x) for x in prod.product_id.head(3)]
+                covs = [self.name_coverage(q, x) for x in c3]
+                b = int(np.argmax(covs))
+                if b > 0 and covs[b] >= 0.8:  # đưa SP khớp tên lên đầu, giữ thứ tự còn lại
+                    order = [c3[b]] + [x for x in prod.product_id.astype(str) if x != c3[b]]
+                    prod = prod.set_index(prod.product_id.astype(str)).loc[order].reset_index(drop=True)
+                    top = set_products(prod)
+                    trace.append({"step": "name_rescue", "ms": 0.0, "from_rank": b + 1, "coverage": round(covs[b], 2)})
+                    cov = covs[b]
             if cov < cfg.name_abstain:
                 res.answer, res.abstained = abstain_text, True
                 res.reason = (f"tên sản phẩm không khớp (độ phủ tên {cov:.2f} < {cfg.name_abstain}): "
                               f"có thể sản phẩm không có trong kho")
+                if route:  # phân biệt lạc đề / thiếu tên SP (hỏi lại) / SP không có trong kho
+                    from src.pipeline import guard as G
+                    intent = G.post_route(route, cov, cfg.name_abstain) or "not_in_kb"
+                    res.intent = intent
+                    res.answer = G.message(intent, lang, near=res.products[0]["product_name"] if res.products else None)
+                    res.reason = f"[{intent}] " + res.reason
                 return finish(res)
 
         # 4–6: bằng chứng
@@ -893,6 +1047,11 @@ class Pipeline:
         res.answer = re.sub(r"\[(?!IMG-\d{4}\])[^\]\n]{1,40}\]", " ", res.raw_answer)
         res.answer = re.sub(r"[ \t]+", " ", res.answer).strip()
         res.citations = res.llm_citations
+        if cfg.fact_answer and facts and res.evidence:
+            fx = self.fact_answer(q, lang, res.answer, res.evidence[0]["product_id"])
+            if fx:
+                res.answer, res.citations = fx[0], [fx[1]]
+                trace.append({"step": "fact_answer", "ms": 0.0, "replaced": True})
         said_abstain = _fold(abstain_text)[:20] in _fold(res.raw_answer) or "not enough information" in res.raw_answer.lower()
 
         # 9: hậu kiểm + từ chối
@@ -910,6 +1069,9 @@ class Pipeline:
             res.answer, res.abstained = abstain_text, True
             res.reason = "mâu thuẫn chưa giải quyết: " + res.conflicts[0]
             res.citations = []
+            if route:
+                from src.pipeline import guard as G
+                res.answer = G.message("conflict", lang, detail=res.conflicts[0].split(": ", 1)[-1][:120])
         return finish(res)
 
     @staticmethod

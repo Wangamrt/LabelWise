@@ -16,3 +16,13 @@ def test_context_diacritics_uppercase():
 
 def test_short_words_untouched():
     assert fix_text("NƯỚC TĂNG LỰC CÓ GA", min_len=3).endswith("GA")
+
+
+def test_vlm_salvage_truncated_json():
+    from src.offline.vlm_extract import parse_json, to_lines
+    raw = ('```json\n{"nutrition_basis": "100 g", "nutrients": [{"name": "Năng lượng", "value": "140", "unit": "kcal"}, '
+           '{"name": "Đường", "value": "5", "unit": "g"}], "ingredients": ["sữa", "sữa", "sữa",')
+    d = parse_json(raw)
+    assert d["nutrition_basis"] == "100 g" and len(d["nutrients"]) == 2
+    assert "[VLM] Đường: 5 g (per 100 g)" in to_lines(d)
+    assert "sữa, đường" in to_lines({"ingredients": ["sữa", "sữa", "đường"]}).lower()

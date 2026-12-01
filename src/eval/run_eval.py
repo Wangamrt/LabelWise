@@ -114,17 +114,34 @@ def yesno_gold(gold: str) -> int | None:
     return None
 
 
+SYN = [(r"\bviet ?nam\b|\bvietnam\b", "việt nam"), (r"\bcty\b", "công ty"), (r"\bcp\b", "cổ phần"),
+       (r"\bctcp\b", "công ty cổ phần")]
+
+
+def canon(s: str) -> str:
+    """Chuẩn hóa để so khớp: từ đồng nghĩa hay gặp trong đáp án (Vietnam = Việt Nam, Cty = công ty, CP = cổ phần)."""
+    s = norm_text(s)
+    for pat, rep in SYN:
+        s = re.sub(pat, rep, s)
+    return s
+
+
 def answer_hit(pred: str, gold: str, aliases: list[str]) -> bool:
     # "đóng gói" là động từ (to package), không phải đáp án "gói": "được đóng gói trong chai" không khớp "gói"
-    p = re.sub(r"đóng gói", " ", norm_text(pred))
+    p = re.sub(r"đóng gói", " ", canon(pred))
     for a in [gold, *aliases]:
-        a = norm_text(a)
+        a = canon(a)
         if a and re.search(rf"(?<!\w){re.escape(a)}(?!\w)", p):
+            return True
+    # đáp án rất dài (nhà sản xuất kèm địa chỉ, nhiều công ty ghép lại): đúng khi nêu đúng thực thể đầu tiên
+    if len(tokens(gold)) >= 10 and not re.search(r"\d", gold.split(",")[0]):
+        head = canon(gold.split(",")[0])
+        if len(head.split()) >= 2 and re.search(rf"(?<!\w){re.escape(head)}(?!\w)", p):
             return True
     # đáp án dạng danh sách ("Bột mì, tôm, cá, sữa."): đúng khi có đủ mọi mục, không phụ thuộc dấu phẩy / "và" / gạch
     # đầu dòng; áp cho cả alias (vd bản tiếng Việt của đáp án tiếng Anh)
     for a in [gold, *aliases]:
-        items = [x for x in (norm_text(x) for x in re.split(r"[,;]", a)) if x]
+        items = [x for x in (canon(x) for x in re.split(r"[,;]", a)) if x]
         if len(items) >= 2 and not re.search(r"\d", a) and all(
                 re.search(rf"(?<!\w){re.escape(x)}(?!\w)", p) for x in items):
             return True
@@ -159,7 +176,7 @@ def run(cfg_name: str, overrides: dict, tag: str, limit: int | None) -> Path:
                 kw["blind_pids"] = tuple(dict.fromkeys(meta.loc[q["evidence_ids"]].product_id))
             cfg = preset("B5" if cfg_name == "Oracle" and not q["evidence_ids"] else cfg_name, **kw)
             t = time.time()
-            r = pipe.answer(q["question"], cfg)
+            r = pipe.answer(q["question"], cfg, context=q.get("context_product"))
             ms = (time.time() - t) * 1000
             gold_pids = list(dict.fromkeys(meta.loc[q["evidence_ids"]].product_id)) if q["evidence_ids"] else []
             ranked = [p["product_id"] for p in r.products]
@@ -171,7 +188,8 @@ def run(cfg_name: str, overrides: dict, tag: str, limit: int | None) -> Path:
                 "reason": r.reason, "qtype_pred": r.qtype, "ranked": ranked[:10], "ranked_pre": r.products_pre[:10],
                 "gold_pids": gold_pids, "evidence_ids": [e["img_id"] for e in r.evidence],
                 "conflicts": r.conflicts, "ms": round(ms, 1),
-                "conf": r.products[0].get("conf") if r.products else None,
+                "conf": r.products[0].get("conf") if r.products else None, "intent": r.intent,
+                "intent_gold": q.get("intent_gold"),
                 "trace": [{k: v for k, v in s.items() if k in ("step", "ms")} for s in r.trace],
             }
             row.update(score_row(row, q))
@@ -181,6 +199,32 @@ def run(cfg_name: str, overrides: dict, tag: str, limit: int | None) -> Path:
                   flush=True)
     peak = REGISTRY.vram_peak_mb()
     (RUNS / f"{tag}.vram").write_text(f"{peak:.0f}", encoding="utf-8")
+    return out
+
+
+_NAMEKEY: dict | None = None
+
+
+def name_twins(pids: list[str]) -> set[str]:
+    """SP trùng tên + hãng (sau chuẩn hóa) với các SP vàng — kho có 29 nhóm trùng (ViFoodLabel chụp cùng SP nhiều lần).
+    Chỉ dùng cho chỉ số phụ R@1_name; R@1 chính vẫn so đúng product_id."""
+    global _NAMEKEY
+    if _NAMEKEY is None:
+        m = pd.read_parquet(ROOT / "data" / "processed" / "metadata.parquet",
+                            columns=["product_id", "product_name", "brand"]).drop_duplicates("product_id")
+
+        def key(n, b):
+            f = unicodedata.normalize("NFD", str(n or "").lower().replace("đ", "d"))
+            f = re.sub(r"[^a-z0-9]+", " ", "".join(c for c in f if unicodedata.category(c) != "Mn")).strip()
+            return f + "|" + str(b or "").split(",")[0].strip().lower() if f else None
+        m["k"] = [key(n, b) for n, b in zip(m.product_name, m.brand)]
+        _NAMEKEY = {"pid2k": dict(zip(m.product_id, m.k)),
+                    "k2pids": m.dropna(subset=["k"]).groupby("k").product_id.apply(set).to_dict()}
+    out = set(pids)
+    for pid in pids:
+        k = _NAMEKEY["pid2k"].get(pid)
+        if k:
+            out |= _NAMEKEY["k2pids"].get(k, set())
     return out
 
 
@@ -212,6 +256,7 @@ def score_row(row: dict, q: dict) -> dict:
     answerable = not q["should_abstain"]
     rk, rk_pre = rank_of(row["ranked"], row["gold_pids"]), rank_of(row["ranked_pre"], row["gold_pids"])
     s["rank"], s["rank_pre"] = rk, rk_pre
+    s["rank_name"] = rank_of(row["ranked"], sorted(name_twins(row["gold_pids"]))) if row["gold_pids"] else None
     s["em"] = float(answerable and not row["abstained"] and norm_text(ans) == norm_text(gold))
     s["f1"] = f1(ans, gold) if answerable and not row["abstained"] else 0.0
     # bỏ cụm khẩu phần ("trong 100 g", "per 100 ml"): không phải giá trị được hỏi, tránh chấm đúng oan khi đáp án
@@ -257,7 +302,7 @@ def summarize() -> pd.DataFrame:
         vram = (RUNS / f"{f.stem}.vram")
         rows.append({
             "config": f.stem, "n": len(d),
-            "R@1": rr("rank", 1), "R@5": rr("rank", 5), "R@10": rr("rank", 10), "MRR": mrr("rank"),
+            "R@1": rr("rank", 1), "R@1_name": rr("rank_name", 1), "R@5": rr("rank", 5), "R@10": rr("rank", 10), "MRR": mrr("rank"),
             "R@5_pre": rr("rank_pre", 5), "MRR_pre": mrr("rank_pre"),
             "EM": ans.em.mean(), "F1": ans.f1.mean(), "num_acc": ans.num_ok.dropna().mean(),
             "answer_hit": ans.hit.mean(),

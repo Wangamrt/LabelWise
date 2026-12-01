@@ -28,7 +28,16 @@ EXAMPLES = [
     "How much sugar is in Monster Energy Ultra per 100 ml?",
     "Hộp sữa này giá bao nhiêu?",
     "Ai sản xuất kẹo dẻo Boom vị nho?",
+    "coca cola co bao nhieu duong",
+    "Còn chất béo thì sao?",
+    "Coca-Cola có bao nhiêu đường và năng lượng trên 100 ml?",
+    "Tôi bị tiểu đường có nên uống Coca-Cola không?",
+    "Cái này có chứa sữa không?",
 ]
+INTENT_VI = {"chitchat": "chào hỏi", "injection": "chèn lệnh / đổi vai", "off_topic": "lạc đề",
+             "price_buy": "hỏi giá / nơi mua", "health_advice": "xin lời khuyên sức khỏe",
+             "health_fact": "sức khỏe + số liệu nhãn", "missing_product": "thiếu tên sản phẩm",
+             "not_in_kb": "sản phẩm không có trong kho", "multi": "nhiều ý", "invalid": "không hợp lệ"}
 FOOTER = ("Dữ liệu: Open Food Facts (ODbL, ảnh CC BY-SA), ViFoodLabel (CC BY-NC 4.0, Huynh Thi Cam Dung et al.), "
           "ảnh tự chụp của nhóm. Hệ thống chỉ cung cấp thông tin in trên nhãn, **không phải tư vấn y tế**.")
 
@@ -50,12 +59,17 @@ def warmup() -> str:
     return f"Đã nạp sẵn {len(REGISTRY.loaded)} mô hình."
 
 
-def ask(question, cfg_name, top_k, threshold, llm, history):
+def ask(question, cfg_name, top_k, threshold, llm, use_guard, history, ctx):
     history = history or []
-    cfg = preset(cfg_name, top_k=int(top_k), abstain_threshold=float(threshold), llm=llm)
-    res = pipe().answer(question, cfg)
+    cfg = preset(cfg_name, top_k=int(top_k), abstain_threshold=float(threshold), llm=llm, guard=bool(use_guard))
+    # ngữ cảnh hội thoại: sản phẩm của lượt trước, dùng khi câu nối tiếp không nêu tên ("Còn chất béo thì sao?")
+    res = pipe().answer(question, cfg, context=ctx if use_guard else None)
+    if res.products and not res.abstained:
+        ctx = res.products[0].get("product_name") or ctx
 
     answer = res.answer
+    if res.intent != "label":
+        answer = f"_🔎 Nhận diện: {INTENT_VI.get(res.intent, res.intent)}_\n\n" + answer
     if res.abstained and res.reason:
         answer += f"\n\n_Lý do từ chối: {res.reason}_"
     if res.conflicts:
@@ -80,7 +94,11 @@ def ask(question, cfg_name, top_k, threshold, llm, history):
                                                ensure_ascii=False, default=str)[:300]} for s in res.trace])
     prods = pd.DataFrame(res.products)[[c for c in ("product_id", "product_name", "source", "ret", "itm", "ce", "final")
                                         if res.products and c in res.products[0]]] if res.products else pd.DataFrame()
-    return history, gallery, ev, tr, prods, res.prompt or "(không gọi LLM)", ""
+    return history, gallery, ev, tr, prods, res.prompt or "(không gọi LLM)", "", ctx, ctx_text(ctx)
+
+
+def ctx_text(ctx) -> str:
+    return f"Đang nói về: **{ctx}** (câu hỏi nối tiếp sẽ dùng sản phẩm này)" if ctx else "Đang nói về: _(chưa có)_"
 
 
 def build() -> gr.Blocks:
@@ -101,6 +119,9 @@ def build() -> gr.Blocks:
                 top_k = gr.Slider(1, 5, value=3, step=1, label="Top-K sản phẩm")
                 thr = gr.Slider(0.0, 0.9, value=0.01, step=0.01, label="Ngưỡng từ chối (độ tin cậy top-1)")
                 llm = gr.Dropdown(LLMS, value=LLMS[0], label="LLM")
+                use_guard = gr.Checkbox(value=True, label="Lọc câu hỏi thực tế (lạc đề, chèn lệnh, giá, sức khỏe, "
+                                                          "thiếu tên SP, nhiều ý, không dấu, viết tắt)")
+                ctx_md = gr.Markdown(ctx_text(None))
                 status = gr.Markdown("")
         gr.Markdown("### Bằng chứng (★ = được trích dẫn)")
         gallery = gr.Gallery(columns=6, height=260, label="Evidence gallery")
@@ -111,10 +132,12 @@ def build() -> gr.Blocks:
             prompt = gr.Textbox(label="Prompt gửi LLM", lines=8)
         gr.Markdown(FOOTER)
 
-        outs = [chat, gallery, ev, tr, prods, prompt, q]
-        send.click(ask, [q, cfg, top_k, thr, llm, chat], outs)
-        q.submit(ask, [q, cfg, top_k, thr, llm, chat], outs)
-        clear.click(lambda: ([], [], None, None, None, "", ""), None, outs)
+        ctx = gr.State(None)  # sản phẩm đang nói tới trong hội thoại
+        outs = [chat, gallery, ev, tr, prods, prompt, q, ctx, ctx_md]
+        ins = [q, cfg, top_k, thr, llm, use_guard, chat, ctx]
+        send.click(ask, ins, outs)
+        q.submit(ask, ins, outs)
+        clear.click(lambda: ([], [], None, None, None, "", "", None, ctx_text(None)), None, outs)
     return demo
 
 

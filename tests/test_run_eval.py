@@ -101,3 +101,9 @@ def test_score_basis_and_visual_hedge():
          "evidence_ids": []}
     assert score_row({**base, "answer": "Được đóng gói trong một túi hoặc hộp."}, v)["hit"] == 0
     assert score_row({**base, "answer": "Sản phẩm đựng trong túi."}, v)["hit"] == 1
+
+
+def test_classify_allergen_free_question():
+    from src.pipeline.rag import classify
+    assert classify("Mallow Bombs Mango Explosion (Markenburg) is milk-free, right?") == "ingredients"
+    assert classify("Who manufactures Monster Energy Sugar Free?") == "general"

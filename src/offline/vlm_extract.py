@@ -45,7 +45,25 @@ def parse_json(text: str) -> dict | None:
             return d if isinstance(d, dict) else None
         except json.JSONDecodeError:
             continue
-    return None
+    return salvage(text)
+
+
+def salvage(text: str) -> dict | None:
+    """JSON bị cụt (VLM sinh lặp danh sách thành phần tới hết token — 3/20 ảnh đầu): cứu phần đã sinh trọn vẹn —
+    khẩu phần và từng chất dinh dưỡng {name, value, unit} đóng ngoặc đầy đủ."""
+    out: dict = {}
+    m = re.search(r'"nutrition_basis"\s*:\s*"([^"]*)"', text or "")
+    if m:
+        out["nutrition_basis"] = m.group(1)
+    nut = []
+    for obj in re.findall(r"\{[^{}]*\"name\"[^{}]*\}", text or ""):
+        try:
+            nut.append(json.loads(obj))
+        except json.JSONDecodeError:
+            continue
+    if nut:
+        out["nutrients"] = nut
+    return out or None
 
 
 def to_lines(d: dict | None) -> str:
@@ -60,7 +78,10 @@ def to_lines(d: dict | None) -> str:
                        + (f" (per {basis})" if basis else ""))
     for k, lab in (("ingredients", "Thành phần"), ("allergen_warning", "Cảnh báo dị ứng"),
                    ("net_weight", "Khối lượng tịnh"), ("manufacturer", "Nhà sản xuất")):
-        v = str(d.get(k) or "").strip()
+        v = d.get(k) or ""
+        if isinstance(v, list):  # VLM đôi khi trả danh sách thay vì chuỗi; bỏ mục lặp
+            v = ", ".join(dict.fromkeys(str(x).strip() for x in v if str(x).strip()))
+        v = str(v).strip()
         if v:
             out.append(f"[VLM] {lab}: {v}")
     return "\n".join(out)

@@ -7,6 +7,8 @@ NM="--questions eval/./././questions_nometa.jsonl --runs-dir results/nometa_runs
 echo "[$(date +%H:%M:%S)] 7. VLM trích JSON: split test ViFoodLabel + đánh giá trường"
 python -m src.offline.vlm_extract run vfl-test
 python -m src.offline.vlm_extract eval
+# móc: việc GPU chen vào giữa (vd đánh giá câu hỏi thực tế); file viết sau, chỉ chạy nếu có
+[ -f scripts/hook_noisy.sh ] && bash scripts/hook_noisy.sh
 echo "[$(date +%H:%M:%S)] 8. VLM trích JSON: ảnh của SP trong các bộ câu hỏi (~478 ảnh)"
 python -m src.offline.vlm_extract run qa
 echo "[$(date +%H:%M:%S)] 9. Đo trên câu trả lời"

@@ -21,6 +21,11 @@ echo "[$(date +%H:%M:%S)] 3. Nhóm không có metadata"
 NM="--questions eval/questions_nometa.jsonl --runs-dir results/nometa_final"
 python -m src.eval.run_eval B4 B5 $NM
 python -m src.eval.run_eval B5 $NM --tag B5_noocr --set use_ocr=false
+echo "[$(date +%H:%M:%S)] 3b. Câu hỏi thực tế (test): có / không lọc guard"
+NZ="--questions eval/questions_noisy_test.jsonl --runs-dir results/noisy_final"
+python -m src.eval.run_eval B5 $NZ --tag test_guard --set guard=true
+python -m src.eval.run_eval B5 $NZ --tag test_noguard --set guard=false
+python -m src.eval.noisy_report --runs-dir results/noisy_final
 echo "[$(date +%H:%M:%S)] 4. Báo cáo"
 python -m src.eval.report
 echo "[$(date +%H:%M:%S)] XONG CHÍNH THỨC"
