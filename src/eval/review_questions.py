@@ -132,14 +132,14 @@ def do_import() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["export", "import"])
-    ap.add_argument("--set", default="main", choices=["main", "nometa"],
-                    help="nometa: nhóm câu không có metadata (eval/questions_nometa*.jsonl, file Excel riêng)")
+    ap.add_argument("--set", default="main", choices=["main", "nometa", "extra"],
+                    help="nometa: nhóm câu không có metadata; extra: đợt câu bổ sung cho bộ chính (file Excel riêng)")
     a = ap.parse_args()
-    if a.set == "nometa":
+    if a.set != "main":
         global DRAFT, FINAL, XLSX
-        DRAFT = ROOT / "eval" / "questions_nometa_draft.jsonl"
-        FINAL = ROOT / "eval" / "questions_nometa.jsonl"
-        XLSX = ROOT / "eval" / "questions_nometa_review.xlsx"
+        DRAFT = ROOT / "eval" / f"questions_{a.set}_draft.jsonl"
+        FINAL = ROOT / "eval" / f"questions_{a.set}.jsonl"
+        XLSX = ROOT / "eval" / f"questions_{a.set}_review.xlsx"
     {"export": export, "import": do_import}[a.action]()
 
 

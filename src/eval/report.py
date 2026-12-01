@@ -9,6 +9,7 @@ cần người làm trên results/error_cases.csv.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import matplotlib
@@ -109,6 +110,31 @@ def other_table(qfile: str, runs: str) -> pd.DataFrame | None:
         E.QOVERRIDE, E.RUNS = old
 
 
+def boot_ci(x: np.ndarray, n: int = 2000, seed: int = 0) -> tuple[float, float]:
+    """Khoảng tin cậy 95% của trung bình theo bootstrap trên câu hỏi."""
+    x = np.asarray(x, dtype=float)
+    if len(x) == 0:
+        return np.nan, np.nan
+    rng = np.random.default_rng(seed)
+    m = x[rng.integers(0, len(x), (n, len(x)))].mean(1)
+    return float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+
+
+def paired(base: pd.DataFrame, other: pd.DataFrame, col: str, n: int = 2000, seed: int = 0) -> dict:
+    """So sánh ghép cặp trên CÙNG các câu: chênh lệch trung bình (other − base), CI 95% bootstrap, và tỉ lệ mẫu
+    bootstrap có chênh lệch cùng dấu (≈ 1 − p một phía). Chênh lệch có CI không chứa 0 mới nên coi là thật."""
+    j = base[["qid", col]].merge(other[["qid", col]], on="qid", suffixes=("_b", "_o")).dropna()
+    d = (j[f"{col}_o"].astype(float) - j[f"{col}_b"].astype(float)).to_numpy()
+    if len(d) == 0:
+        return {}
+    lo, hi = boot_ci(d, n, seed)
+    rng = np.random.default_rng(seed)
+    m = d[rng.integers(0, len(d), (n, len(d)))].mean(1)
+    return {"n": len(d), "diff": float(d.mean()), "ci_lo": lo, "ci_hi": hi,
+            "chac_chan": float((m > 0).mean() if d.mean() >= 0 else (m < 0).mean()),
+            "co_y_nghia": bool(lo > 0 or hi < 0)}
+
+
 def error_cases(b5: pd.DataFrame, orc: pd.DataFrame) -> pd.DataFrame:
     o = orc.set_index("qid")
     rows = []
@@ -171,6 +197,39 @@ def main() -> None:
     out += ["\n## 2. Bảng kết quả chính (B0–B5, Oracle)\n", md(main_t, cols),
             "\n\n`answer_hit` = đáp án (hoặc alias / mọi con số, sai số ≤1%) nằm trong câu trả lời; EM thấp là bình "
             "thường vì câu trả lời là câu hoàn chỉnh. cit_P/R so với evidence_ids (ảnh); R@K theo product_id.\n"]
+    # độ chắc chắn: CI 95% bootstrap theo câu hỏi + so sánh ghép cặp với B5
+    runs = {c: load(c) for c in list(main_t.config) + list(s.config[s.config.str.match(r"^A\d")])}
+    runs = {k: v for k, v in runs.items() if v is not None}
+    if "B5" in runs:
+        ci = []
+        for c in main_t.config:
+            if c not in runs:
+                continue
+            d = runs[c]
+            a = d[~d.should_abstain]
+            lo, hi = boot_ci(a.hit)
+            alo, ahi = boot_ci((d.abstained == d.should_abstain).astype(float))
+            ci.append({"config": c, "answer_hit": a.hit.mean(), "CI95_answer_hit": f"[{lo:.3f}, {hi:.3f}]",
+                       "abst_acc": (d.abstained == d.should_abstain).mean(), "CI95_abst_acc": f"[{alo:.3f}, {ahi:.3f}]"})
+        b5r_ = runs["B5"].assign(ok=lambda x: (x.abstained == x.should_abstain).astype(float))
+        b5a = b5r_[~b5r_.should_abstain]
+        pr = []
+        for c, d in runs.items():
+            if c == "B5" or re.match(r"^A[3-6]_", c):  # A3–A6 chỉ chạy retrieval, không sinh câu trả lời
+                continue
+            d = d.assign(ok=(d.abstained == d.should_abstain).astype(float))
+            r1 = paired(b5a, d[~d.should_abstain], "hit")
+            r2 = paired(b5r_, d, "ok")
+            if r1:
+                pr.append({"so_với_B5": c, "Δ answer_hit": r1["diff"], "CI95": f"[{r1['ci_lo']:+.3f}, {r1['ci_hi']:+.3f}]",
+                           "có ý nghĩa": "có" if r1["co_y_nghia"] else "không",
+                           "Δ abst_acc": r2.get("diff", np.nan),
+                           "có ý nghĩa ": "có" if r2.get("co_y_nghia") else "không"})
+        out += ["\n\n**Độ chắc chắn** (bootstrap 2.000 lần theo câu hỏi; bộ chính ~79 câu có đáp án nên mỗi câu ≈ 1,3 "
+                "điểm %):\n", md(pd.DataFrame(ci)),
+                "\n\n**So sánh ghép cặp với B5** (Δ = cấu hình − B5 trên cùng các câu; \"có ý nghĩa\" = CI 95% không chứa 0). "
+                "Chênh lệch không có ý nghĩa nên viết là \"không khác biệt rõ\", không kết luận hơn/kém:\n",
+                md(pd.DataFrame(pr))]
     if len(main_t):
         bars(main_t.config.tolist(), main_t.answer_hit.tolist(), "Tỷ lệ trả lời đúng theo cấu hình",
              FIG / "main_answer_hit.png", highlight={"B5", "Oracle"})

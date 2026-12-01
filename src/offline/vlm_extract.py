@@ -125,7 +125,8 @@ def targets(name: str) -> pd.DataFrame:
         # thứ tự ưu tiên (dừng giữa chừng vẫn dùng được): nhóm không-metadata -> bộ chính -> dev
         prio: dict[str, int] = {}
         for k, f in enumerate(("questions_nometa_draft.jsonl", "questions_nometa.jsonl", "questions_draft.jsonl",
-                               "questions.jsonl", "questions_dev.jsonl")):
+                               "questions.jsonl", "questions_dev.jsonl", "questions_nometa_dev.jsonl",
+                               "questions_extra.jsonl")):
             p = ROOT / "eval" / f
             if p.exists():
                 for x in p.read_text(encoding="utf-8").splitlines():

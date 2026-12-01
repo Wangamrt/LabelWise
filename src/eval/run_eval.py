@@ -45,9 +45,12 @@ def load_questions() -> list[dict]:
     return _QCACHE
 
 
+QEXTRA = ROOT / "eval" / "questions_extra.jsonl"  # đợt câu bổ sung đã duyệt (gộp vào bộ chính)
+
+
 def _read_questions() -> list[dict]:
-    f = QOVERRIDE or (QFILE if QFILE.exists() else QDRAFT)
-    qs = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
+    files = [QOVERRIDE] if QOVERRIDE else [QFILE if QFILE.exists() else QDRAFT] + ([QEXTRA] if QEXTRA.exists() else [])
+    qs = [json.loads(line) for f in files for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
     return [q for q in qs if q.get("review") != "drop"]
 
 

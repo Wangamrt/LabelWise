@@ -39,6 +39,11 @@ PY
 log "quyết định VLM theo dev: $FLAG"
 python scripts/apply_final_config.py $FLAG || { log "LỖI áp cấu hình"; exit 1; }
 set -a; . configs/final.env; set +a
+if [ "$FLAG" = "--vlm" ] && [ -f eval/questions_extra.jsonl ]; then
+  log "VLM bật + có đợt câu bổ sung: đọc bù VLM cho SP mới (~200 ảnh, ~2 giờ)"
+  python -m src.offline.vlm_extract run qa
+fi
+[ -f eval/questions_extra.jsonl ] && log "đợt câu bổ sung đã duyệt: $(wc -l < eval/questions_extra.jsonl) câu sẽ gộp vào bộ chính"   || log "CHƯA có eval/questions_extra.jsonl -> chạy chính thức chỉ với bộ chính"
 
 log "cổng kiểm tra: cấu hình cuối so với dev_B5_v5"
 python - <<'PY' || { log "DỪNG: cấu hình cuối kém v5 trên dev — cần xem lại, KHÔNG chạy chính thức"; exit 2; }
