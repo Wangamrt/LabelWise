@@ -96,6 +96,7 @@ hãng khác vị, vd hỏi Sting dưa lưới → trả lời Sting dâu).
 | 20 | LLM sinh thẻ rác "[TABLE-IMAGE-0615]" → hậu kiểm tưởng là số, chặn câu đúng | Xóa thẻ trong ngoặc vuông không phải trích dẫn [IMG-xxxx] trước hậu kiểm |
 | 21 | Kiểm tra mâu thuẫn so "fat 3,8 g" với "103 mg" (dòng cholesterol kế bên) | Bỏ số mang đơn vị không thuộc chất đang xét (mg với chất tính bằng g, %…) |
 | 22 | Chấm sai đáp án dạng danh sách ("bột mì, tôm, cá **và** sữa" vs "Bột mì, tôm, cá, sữa.") | answer_hit: đáp án mẫu có ≥ 2 mục, không chứa số → đúng khi có đủ mọi mục. *Đổi cách chấm → mọi bảng được chấm lại cùng quy tắc* |
+| 24 | Dev: VietOCR kém EasyOCR 4 điểm (61,3% vs 65,3%; 5 câu khác, thua 4 thắng 1). Nguyên nhân: VietOCR đọc **đúng** dòng thành phần "Thành phần: Đường, nước, nước cốt chanh 12%…" → kiểm tra mâu thuẫn tưởng là dòng giá trị đường và chặn câu trả lời (3/4 câu thua); EasyOCR đọc sai chữ "Đường" nên tình cờ không bị | Kiểm tra mâu thuẫn bỏ qua dòng danh sách thành phần (có "thành phần/ingredient" hoặc ≥ 2 dấu phẩy). Sau sửa: 3 câu hết bị chặn nhầm, 0 lần báo nhầm trên câu dinh dưỡng có đáp án ở dev, vẫn bắt được Q108. *Hạn chế: chỉ phát hiện 1/6 câu mâu thuẫn thật của bộ nháp — nêu trong phân tích lỗi.* (Thử thêm điều kiện "số phải có đơn vị" thì mất cả Q108 vì bảng tiếng Anh hay in số trần → bỏ.) VietOCR còn giúp retrieval (D028: hạng 4 → 1) |
 | 23 | Ngưỡng cross-encoder 0,01 chặn 5 câu dev mà **top-1 đều đúng SP** (cross-encoder cho điểm ~0 cả với SP đúng) | Chờ `dev_B5_v4_thr0` để quyết; nhiều khả năng đặt 0 (A10 trên bộ chính cũng cho thấy vậy) |
 
 Phân tích dev_B5_v3 vs dev_B4_v3 (13 câu B4 đúng mà B5 sai): ngưỡng cross-encoder 5, tên 3, chấm danh sách 2,
@@ -130,7 +131,9 @@ A3–A6 chạy `retrieval_only` (không gọi LLM) nên chỉ đọc cột R@1/M
 | EasyOCR | 32,2% | 66,0% | 16,8% | 58,3% | 69,1% |
 | EasyOCR + VietOCR | **28,3%** | **83,2%** | **8,1%** | **78,9%** | 84,4% |
 | PaddleOCR (PP-OCRv6) | 39,7% | 44,8% | 16,9% | 46,4% | 76,7% |
-| Qwen3-VL-2B (VLM) | *đang chạy* | | — | — | — |
+| Qwen3-VL-2B (VLM, chép toàn trang) | 47,3% (36,9% nếu bỏ 3 ảnh sinh lặp) | **87,4%** | — | — | 91,4% |
+
+Trích đúng giá trị dinh dưỡng (284 trường KIE của split test, OCR + dò dòng theo tên chất; `results/vlm_extract.csv`): EasyOCR 40,5% · +O1 41,9% · EasyOCR+VietOCR 50,0% · **Qwen3-VL 70,4%**. Qwen3-VL CER cao vì (1) 3/55 ảnh sinh lặp (văn bản dài 1,5–3,3 lần GT, CER tới 277%), (2) thứ tự đọc bảng khác GT; nhưng đọc đúng nhiều từ và số nhất. 48 s/ảnh (chép toàn trang, tối đa 2048 token). → CER một mình không phản ánh giá trị cho QA; báo cáo cả hai chỉ số.
 
 Nhận xét: VietOCR giảm một nửa lỗi nhận dạng; PaddleOCR đọc chữ cái tốt nhưng mất gần hết dấu tiếng Việt
 (46% → 77% khi bỏ dấu). CER cả trang còn cao vì tính cả lỗi thứ tự đọc (gom dòng theo tọa độ).
@@ -172,6 +175,15 @@ trên ảnh (`eval/questions_nometa_review.xlsx`). Chạy so: VietOCR / EasyOCR 
 | O4 | Tiền xử lý + chỉnh tham số dò chữ (CLAHE, phóng ảnh nhỏ, `text_threshold`/`low_text`/`mag_ratio` của EasyOCR) chọn trên split train | GPU ~1 giờ | Tăng tỉ lệ tìm được dòng chữ (hiện 83% với VietOCR) |
 | O5 | Gộp nhiều bộ theo độ tin cậy từng dòng (EasyOCR / VietOCR / VLM) | thấp | Làm sau khi có O2 |
 
+#### O2 — VLM đọc nhãn ra JSON: phạm vi và chi phí
+
+Qwen3-VL-2B ~30–35 s/ảnh trên RTX 5060 8 GB. Thứ tự chạy (`scripts/after_vlm.sh`, log `results/log_vlm.txt`):
+55 ảnh split test (đo trích trường) → 478 ảnh của SP có trong các bộ câu hỏi (`qa`, ~4 giờ; đủ cho mọi số liệu
+đánh giá vì VLM xử lý từng ảnh độc lập và không đổi index retrieval) → 1.980 ảnh còn lại của kho (`kb`, qua đêm
+~16–17 giờ, ưu tiên nguồn tiếng Việt và ảnh dinh dưỡng/thành phần; chỉ để app demo có VLM cho mọi SP).
+Sơ bộ 10 ảnh test (chép toàn trang, chưa phải JSON): Qwen3-VL CER 22,3% / từ đọc đúng 91,0% / trích đúng giá trị
+dinh dưỡng 68,3%, so với EasyOCR+VietOCR 32,3% / 77,8% / 53,7%.
+
 #### Kết quả O1 — hậu xử lý theo từ điển miền (`src/offline/ocr_postfix.py`, `results/ocr_postfix.csv`)
 
 Từ điển + cặp ngữ cảnh lấy từ chữ GT **split train** ViFoodLabel (3.504 từ, ~12.000 cặp). Chọn biến thể trên split
@@ -194,6 +206,24 @@ Trên dev: EasyOCR 70,0% → 79,1%. Các bước đều có ích; lớn nhất l
 Bật trong pipeline bằng `LABELWISE_OCRFIX=1` (sửa toàn kho lúc nạp, ~15 s, 2.564/3.539 ảnh có thay đổi).
 *Lưu ý báo cáo:* từ điển lấy từ GT train ViFoodLabel; ảnh train cũng nằm trong kho nên câu hỏi về SP thuộc split train
 được lợi một phần (từ điển chỉ chứa từ, không chứa số) — kết quả CER chính thức chỉ lấy trên split test.
+
+## Lịch chạy 01–02/12 (một GPU 8 GB: mọi việc GPU nối tiếp, không chạy song song)
+
+| Khi nào | GPU | Việc không cần GPU (Claude) | Người làm |
+|---|---|---|---|
+| 01/12 → ~10:20 | CER Qwen3-VL (bước 3 `after_ablation.sh`) | | Duyệt `questions_review.xlsx` + `questions_nometa_review.xlsx`, rồi `import` |
+| ~10:20 → 11:30 | `after_dev.sh`: dev v4 + 7 biến thể + 6 lần nhóm không-metadata | | (tiếp tục duyệt) |
+| ~11:30 → 12:00 | VLM 55 ảnh test + đo trích trường | Phân tích dev v4, chọn ngưỡng/biến thể | |
+| ~12:00 → 15:30 | VLM 478 ảnh `qa` | Cập nhật `report.py` (bảng nhóm không-metadata, OCR O1/O2, hình); viết sẵn phần ghi chú | |
+| ~15:30 → 16:00 | dev + nhóm không-metadata có VLM | Chốt cấu hình → mặc định trong `rag.py` + `configs/final.env` | |
+| ~16:00 → 19:00 | `scripts/official.sh` (bảng chính, ablation, nhóm không-metadata, report) — **cần đã duyệt câu hỏi** | | |
+| ~19:00 | | Đọc kết quả chính thức, cập nhật ghi chú, lệnh commit | Commit |
+| 19:00 → 02/12 ~11:00 | `scripts/overnight_kb.sh` (VLM toàn kho, chỉ cho app) | | |
+| 02/12 sáng | | Phân tích lỗi, chuẩn bị `error_cases.csv` | Chấm tay groundedness ~50 câu, phân loại ≥ 30 ca lỗi |
+| 02/12 ~11:00 | Thử app trên GPU với cấu hình cuối + VLM toàn kho | | Thử app, quay video demo, commit |
+
+Nếu duyệt câu hỏi chưa xong lúc 16:00: GPU chạy trước `overnight_kb.sh`, khi duyệt xong thì dừng nó (lưu mỗi 10 ảnh,
+không mất gì), chạy `official.sh`, rồi chạy lại `overnight_kb.sh` (tự tiếp tục).
 
 ## 5. Việc còn mở / người cần làm
 

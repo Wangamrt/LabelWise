@@ -16,7 +16,7 @@ python -m src.eval.run_eval B5 $DEV --tag dev_B5_v4_ocrfb --set ocr_mode=fallbac
 LABELWISE_OCRFIX=1 python -m src.eval.run_eval B5 $DEV --tag dev_B5_v4_ocrfix
 python -m src.eval.run_eval $DEV --summarize
 echo "[$(date +%H:%M:%S)] 6. Nhóm câu không có metadata (bản nháp, chưa duyệt): VietOCR / EasyOCR / không OCR"
-NM="--questions eval/questions_nometa_draft.jsonl --runs-dir results/nometa_runs"
+NM="--questions eval/./././questions_nometa.jsonl --runs-dir results/nometa_runs"
 python -m src.eval.run_eval B5 $NM --tag nm_B5_vietocr
 LABELWISE_VARIANT=easyocr python -m src.eval.run_eval B5 $NM --tag nm_B5_easyocr
 python -m src.eval.run_eval B5 $NM --tag nm_B5_noocr --set use_ocr=false

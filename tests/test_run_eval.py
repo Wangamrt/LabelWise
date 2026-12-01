@@ -82,3 +82,10 @@ def test_answer_hit_list_gold():
     from src.eval.run_eval import answer_hit
     assert answer_hit("có cảnh báo dị ứng với bột mì, tôm, cá và sữa.", "Bột mì, tôm, cá, sữa.", [])
     assert not answer_hit("chứa bột mì và tôm", "Bột mì, tôm, cá, sữa.", [])
+
+
+def test_answer_hit_dong_goi_and_alias_list():
+    from src.eval.run_eval import answer_hit
+    assert not answer_hit("Sugasaus được đóng gói trong chai.", "gói", ["túi", "bag"])
+    assert answer_hit("Sản phẩm đóng gói dạng gói nhỏ.", "gói", [])
+    assert answer_hit("Lúa mì, đậu nành, cá và tôm.", "Wheat, soybean, fish, shrimp.", ["Lúa mì, đậu nành, cá, tôm"])

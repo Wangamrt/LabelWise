@@ -94,15 +94,25 @@ def targets(name: str) -> pd.DataFrame:
         return meta[(meta.source == "ViFoodLabel") & meta.file.isin(files)]
     text_imgs = meta.image_type.isin(["label", "nutrition", "ingredients", "barcode"]) & meta.usable
     if name == "kb":  # ảnh có chữ cần đọc trong toàn kho (~2.500 ảnh, chạy qua đêm)
-        return meta[text_imgs]
+        # ưu tiên nguồn tiếng Việt (OCR yếu nhất) và ảnh dinh dưỡng/thành phần: dừng giữa chừng vẫn có phần quan trọng
+        sel = meta[text_imgs]
+        src = {"self": 0, "ViFoodLabel": 1, "OFF-VN": 2, "OFF-INTL": 3}
+        typ = {"nutrition": 0, "ingredients": 0, "label": 1, "barcode": 2}
+        return sel.assign(_s=sel.source.map(src), _t=sel.image_type.map(typ)).sort_values(
+            ["_s", "_t", "img_id"]).drop(columns=["_s", "_t"])
     if name == "qa":  # chỉ SP có trong các bộ câu hỏi (chính / dev / không-metadata): đủ để đo hiệu quả QA
-        pids = set()
-        for f in ("questions_draft.jsonl", "questions.jsonl", "questions_dev.jsonl", "questions_nometa_draft.jsonl",
-                  "questions_nometa.jsonl"):
+        # thứ tự ưu tiên (dừng giữa chừng vẫn dùng được): nhóm không-metadata -> bộ chính -> dev
+        prio: dict[str, int] = {}
+        for k, f in enumerate(("questions_nometa_draft.jsonl", "questions_nometa.jsonl", "questions_draft.jsonl",
+                               "questions.jsonl", "questions_dev.jsonl")):
             p = ROOT / "eval" / f
             if p.exists():
-                pids |= {json.loads(x).get("product_id") for x in p.read_text(encoding="utf-8").splitlines() if x.strip()}
-        return meta[text_imgs & meta.product_id.isin(pids)]
+                for x in p.read_text(encoding="utf-8").splitlines():
+                    pid = json.loads(x).get("product_id") if x.strip() else None
+                    if pid:
+                        prio.setdefault(pid, k)
+        sel = meta[text_imgs & meta.product_id.isin(prio)]
+        return sel.assign(_p=sel.product_id.map(prio)).sort_values(["_p", "img_id"]).drop(columns="_p")
     raise ValueError(name)
 
 
@@ -111,7 +121,12 @@ def run(name: str, limit: int | None) -> None:
     out = OUT / f"{name}.parquet"
     done = pd.read_parquet(out) if out.exists() else pd.DataFrame(columns=["img_id", "raw", "secs"])
     todo = targets(name)
-    todo = todo[~todo.img_id.isin(set(done.img_id))].head(limit)
+    # bỏ ảnh đã đọc ở bất kỳ phạm vi nào (vfl-test, qa, kb dùng chung kết quả)
+    seen = set(done.img_id)
+    for f in OUT.glob("*.parquet"):
+        if f != out:
+            seen |= set(pd.read_parquet(f, columns=["img_id"]).img_id)
+    todo = todo[~todo.img_id.isin(seen)].head(limit)
     print(f"{len(todo)} ảnh cần đọc -> {out.relative_to(ROOT)}", flush=True)
     if todo.empty:
         return

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Lần chạy CHÍNH THỨC (~3 giờ GPU). Điều kiện trước khi chạy:
+#   1. đã duyệt + import: eval/questions.jsonl và eval/questions_nometa.jsonl tồn tại
+#   2. cấu hình cuối đã chốt trên dev và ghi vào configs/final.env (vd LABELWISE_OCRFIX=1, LABELWISE_VLM=1)
+#      + mặc định của Config trong src/pipeline/rag.py
+#   3. không có tiến trình GPU nào khác (VLM toàn kho phải dừng trước)
+# Chạy: bash scripts/official.sh > results/log_official.txt 2>&1
+set -eu
+export PYTHONIOENCODING=utf-8 TQDM_DISABLE=1 PYTHONUNBUFFERED=1
+for f in eval/questions.jsonl eval/questions_nometa.jsonl configs/final.env; do
+  [ -f "$f" ] || { echo "THIẾU $f — chưa đủ điều kiện chạy chính thức"; exit 1; }
+done
+set -a; . configs/final.env; set +a
+echo "[$(date +%H:%M:%S)] cấu hình: $(grep -v '^#' configs/final.env | tr '\n' ' ')"
+mkdir -p results/runs_draft && mv results/runs/*.jsonl results/runs/*.vram results/runs_draft/ 2>/dev/null || true
+echo "[$(date +%H:%M:%S)] 1. Bảng chính B0–B5 + Oracle"
+python -m src.eval.run_eval B0 B1 B2 B3 B4 B5 Oracle
+echo "[$(date +%H:%M:%S)] 2. Ablation A1–A15 + quét ngưỡng A10"
+python -m src.eval.run_ablation --force
+echo "[$(date +%H:%M:%S)] 3. Nhóm không có metadata"
+NM="--questions eval/questions_nometa.jsonl --runs-dir results/nometa_final"
+python -m src.eval.run_eval B4 B5 $NM
+python -m src.eval.run_eval B5 $NM --tag B5_noocr --set use_ocr=false
+echo "[$(date +%H:%M:%S)] 4. Báo cáo"
+python -m src.eval.report
+echo "[$(date +%H:%M:%S)] XONG CHÍNH THỨC"

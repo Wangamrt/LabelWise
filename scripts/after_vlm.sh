@@ -3,7 +3,7 @@
 set -u
 export PYTHONIOENCODING=utf-8 TQDM_DISABLE=1 PYTHONUNBUFFERED=1
 DEV="--questions eval/questions_dev.jsonl --runs-dir results/dev_runs"
-NM="--questions eval/questions_nometa_draft.jsonl --runs-dir results/nometa_runs"
+NM="--questions eval/./././questions_nometa.jsonl --runs-dir results/nometa_runs"
 echo "[$(date +%H:%M:%S)] 7. VLM trích JSON: split test ViFoodLabel + đánh giá trường"
 python -m src.offline.vlm_extract run vfl-test
 python -m src.offline.vlm_extract eval

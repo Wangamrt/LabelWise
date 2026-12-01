@@ -595,6 +595,11 @@ class Pipeline:
                 for i, ln in enumerate(lines):
                     if not has_kw(ln, nut[1]):
                         continue
+                    # dòng danh sách thành phần ("Thành phần: Đường, nước, nước cốt chanh 12%") không phải dòng
+                    # giá trị dinh dưỡng — OCR tốt hơn (VietOCR) đọc đúng chữ "Đường" nên trước đây bị báo mâu thuẫn nhầm
+                    fl = _fold(ln)
+                    if re.search(r"thanh phan|ingredient", fl) or ln.count(",") >= 2:
+                        continue
                     window = " ".join(lines[i:i + 3])
                     nums = numbers_in_text(window)  # gồm cả cách đọc đã sửa lỗi OCR ("<05g" -> 0.5)
                     # bỏ số mang đơn vị không phải của chất này ("Fat 3,8 g ... Cholesterol 103 mg" -> bỏ 103 mg)

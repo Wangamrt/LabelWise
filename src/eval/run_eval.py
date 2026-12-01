@@ -115,16 +115,19 @@ def yesno_gold(gold: str) -> int | None:
 
 
 def answer_hit(pred: str, gold: str, aliases: list[str]) -> bool:
-    p = norm_text(pred)
+    # "đóng gói" là động từ (to package), không phải đáp án "gói": "được đóng gói trong chai" không khớp "gói"
+    p = re.sub(r"đóng gói", " ", norm_text(pred))
     for a in [gold, *aliases]:
         a = norm_text(a)
         if a and re.search(rf"(?<!\w){re.escape(a)}(?!\w)", p):
             return True
-    # đáp án dạng danh sách ("Bột mì, tôm, cá, sữa."): đúng khi có đủ mọi mục, không phụ thuộc dấu phẩy / "và" / gạch đầu dòng
-    items = [norm_text(x) for x in re.split(r"[,;]", gold)]
-    items = [x for x in items if x]
-    if len(items) >= 2 and not re.search(r"\d", gold):
-        return all(re.search(rf"(?<!\w){re.escape(x)}(?!\w)", p) for x in items)
+    # đáp án dạng danh sách ("Bột mì, tôm, cá, sữa."): đúng khi có đủ mọi mục, không phụ thuộc dấu phẩy / "và" / gạch
+    # đầu dòng; áp cho cả alias (vd bản tiếng Việt của đáp án tiếng Anh)
+    for a in [gold, *aliases]:
+        items = [x for x in (norm_text(x) for x in re.split(r"[,;]", a)) if x]
+        if len(items) >= 2 and not re.search(r"\d", a) and all(
+                re.search(rf"(?<!\w){re.escape(x)}(?!\w)", p) for x in items):
+            return True
     return False
 
 
