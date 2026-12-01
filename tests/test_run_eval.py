@@ -89,3 +89,15 @@ def test_answer_hit_dong_goi_and_alias_list():
     assert not answer_hit("Sugasaus được đóng gói trong chai.", "gói", ["túi", "bag"])
     assert answer_hit("Sản phẩm đóng gói dạng gói nhỏ.", "gói", [])
     assert answer_hit("Lúa mì, đậu nành, cá và tôm.", "Wheat, soybean, fish, shrimp.", ["Lúa mì, đậu nành, cá, tôm"])
+
+
+def test_score_basis_and_visual_hedge():
+    from src.eval.run_eval import score_row
+    base = {"qid": "X", "abstained": False, "ranked": [], "ranked_pre": [], "gold_pids": [], "citations": []}
+    q = {"answer": "100 g", "answer_aliases": [], "should_abstain": False, "type": "nometa_nutrition", "evidence_ids": []}
+    assert score_row({**base, "answer": "Chất béo 100 g trong 100 g."}, q)["hit"] == 1
+    assert score_row({**base, "answer": "Chất béo 50 g trong 100 g."}, q)["hit"] == 0
+    v = {"answer": "gói", "answer_aliases": ["túi", "bag"], "should_abstain": False, "type": "answerable_visual",
+         "evidence_ids": []}
+    assert score_row({**base, "answer": "Được đóng gói trong một túi hoặc hộp."}, v)["hit"] == 0
+    assert score_row({**base, "answer": "Sản phẩm đựng trong túi."}, v)["hit"] == 1

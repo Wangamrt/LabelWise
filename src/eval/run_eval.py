@@ -191,6 +191,21 @@ def rank_of(ranked: list[str], gold: list[str]) -> int | None:
     return None
 
 
+BASIS = re.compile(r"(?i)\b(trong|trên|tren|per|cho|for|in|mỗi|moi)\s+(mỗi\s+)?100\s*(g|gram|grams|ml)\b|/\s*100\s*(g|ml)\b")
+PACK = {"can": ["lon", "can"], "bottle": ["chai", "bottle"], "box": ["hộp", "box", "carton"],
+        "bag": ["gói", "túi", "bịch", "bag", "packet", "pack"], "jar": ["hũ", "jar"], "cup": ["ly", "cốc", "cup"]}
+
+
+def pack_kinds(pred: str, question: str = "") -> set[str]:
+    """Các loại bao bì được nhắc trong câu trả lời. Bỏ "đóng gói" (động từ) và các cụm 2 từ lấy từ tên SP trong câu
+    hỏi (ngoài ngoặc liệt kê lựa chọn), vd "Ngũ cốc dinh dưỡng" không phải bao bì dạng cốc."""
+    t = re.sub(r"đóng gói|packaged|packaging", " ", unicodedata.normalize("NFC", pred.lower()))
+    qw = re.findall(r"\w+", re.sub(r"\(.*?\)", " ", unicodedata.normalize("NFC", question.lower())))
+    for a, b in zip(qw, qw[1:]):
+        t = re.sub(rf"(?<!\w){re.escape(a)}\s+{re.escape(b)}(?!\w)", " ", t)
+    return {k for k, ws in PACK.items() if any(re.search(rf"(?<!\w){w}(?!\w)", t) for w in ws)}
+
+
 def score_row(row: dict, q: dict) -> dict:
     s = {}
     gold, ans = q["answer"], row["answer"]
@@ -199,7 +214,10 @@ def score_row(row: dict, q: dict) -> dict:
     s["rank"], s["rank_pre"] = rk, rk_pre
     s["em"] = float(answerable and not row["abstained"] and norm_text(ans) == norm_text(gold))
     s["f1"] = f1(ans, gold) if answerable and not row["abstained"] else 0.0
-    nk = numeric_ok(ans, gold) if answerable else None
+    # bỏ cụm khẩu phần ("trong 100 g", "per 100 ml"): không phải giá trị được hỏi, tránh chấm đúng oan khi đáp án
+    # trùng số khẩu phần (vd đáp án "100 g" chất béo / 100 g)
+    ans_v = BASIS.sub(" ", ans)
+    nk = numeric_ok(ans_v, gold) if answerable else None
     s["num_ok"] = None if nk is None else float(nk and not row["abstained"])
     yn = yesno_gold(gold)
     if q["type"] == "noisy_false_premise":
@@ -209,7 +227,9 @@ def score_row(row: dict, q: dict) -> dict:
     elif yn is not None:  # câu có/không: chấm theo chiều khẳng định/phủ định của câu trả lời
         ok = polarity(ans) == yn
     else:
-        ok = answer_hit(ans, gold, q.get("answer_aliases", [])) or bool(nk)
+        ok = answer_hit(ans_v, gold, q.get("answer_aliases", [])) or bool(nk)
+        if q["type"] == "answerable_visual" and len(pack_kinds(ans, q.get("question", ""))) >= 2:
+            ok = False  # trả lời nước đôi giữa nhiều loại bao bì ("túi hoặc hộp") không tính là đúng
     s["hit"] = float(answerable and not row["abstained"] and ok)
     cited, gids = set(row["citations"]), set(q["evidence_ids"])
     s["cit_p"] = len(cited & gids) / len(cited) if cited and answerable else None
