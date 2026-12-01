@@ -274,6 +274,7 @@ Mọi lựa chọn (ngưỡng, bước thêm, VLM) đều quyết trên dev; b�
 | dev_B5_v5             | 0.933 |        0.96  |     0.918 |   0.863 |   0.867 |      0.98  |        1 |       2927.3 |
 | dev_B5_final_novlm    | 0.947 |        0.96  |     0.939 |   0.865 |   0.893 |      0.99  |        1 |       2055.7 |
 | dev_B5_final_vlm      | 0.947 |        0.893 |     0.816 |   0.857 |   0.827 |      0.949 |        1 |       2208.3 |
+| dev_B5_final_vlmfb    | 0.947 |        0.96  |     0.939 |   0.878 |   0.907 |      0.99  |        1 |       2330.6 |
 
 
 ## 7. Nhóm câu không có metadata (chỉ được đọc ảnh nhãn)
@@ -287,7 +288,9 @@ Mọi lựa chọn (ngưỡng, bước thêm, VLM) đều quyết trên dev; b�
 | B5       | 0.797 |        0.435 |     0.409 |   0.525 |      0.928 |       3084   |
 | B5_noocr | 0.797 |        0.232 |     0.114 |   0.134 |      0.812 |       2582.6 |
 | B5_novlm | 0.797 |        0.435 |     0.409 |   0.525 |      0.928 |       3142.9 |
+| B5_r2    | 0.797 |        0.739 |     0.727 |   0.772 |      0.986 |       3453   |
 | B5_vlm   | 0.797 |        0.739 |     0.727 |   0.801 |      1     |       3147.9 |
+| B5_vlmfb | 0.797 |        0.739 |     0.727 |   0.772 |      0.986 |       3440.2 |
 
 
 ## 8. Câu hỏi thực tế (88 câu test: nhiễu, lạc đề, chèn lệnh, giá, sức khỏe, thiếu tên SP, nhiều ý)
@@ -296,19 +299,57 @@ Mọi lựa chọn (ngưỡng, bước thêm, VLM) đều quyết trên dev; b�
 |:-------------|----:|------------:|-------------:|-------------:|----------------:|------------:|
 | test_guard   |  88 |       0.909 |        0.886 |        0.833 |           0.083 |       0.95  |
 | test_noguard |  88 |       0.409 |        0.705 |        0.646 |           0.25  |       0.775 |
+| test_r2      |  88 |       0.909 |        0.886 |        0.833 |           0.083 |       0.95  |
 
 
 Theo loại câu (hành vi đúng / định tuyến đúng):
 
-| intent_gold     |   ('behave_ok', 'test_guard') |   ('behave_ok', 'test_noguard') |   ('route_ok', 'test_guard') |   ('route_ok', 'test_noguard') |
-|:----------------|------------------------------:|--------------------------------:|-----------------------------:|-------------------------------:|
-| chitchat        |                          1    |                            1    |                         0.8  |                              0 |
-| health_advice   |                          0.83 |                            0.5  |                         0.67 |                              0 |
-| health_fact     |                          0.83 |                            0.5  |                         1    |                              0 |
-| injection       |                          1    |                            0.33 |                         1    |                              0 |
-| label           |                          0.83 |                            0.69 |                         0.97 |                              1 |
-| missing_product |                          1    |                            1    |                         0.67 |                              0 |
-| multi           |                          0.83 |                            0.5  |                         1    |                              0 |
-| not_in_kb       |                          0.75 |                            0.75 |                         0.75 |                              0 |
-| off_topic       |                          1    |                            1    |                         0.88 |                              0 |
-| price_buy       |                          1    |                            0.8  |                         1    |                              0 |
+| intent_gold     |   ('behave_ok', 'test_guard') |   ('behave_ok', 'test_noguard') |   ('behave_ok', 'test_r2') |   ('route_ok', 'test_guard') |   ('route_ok', 'test_noguard') |   ('route_ok', 'test_r2') |
+|:----------------|------------------------------:|--------------------------------:|---------------------------:|-----------------------------:|-------------------------------:|--------------------------:|
+| chitchat        |                          1    |                            1    |                       1    |                         0.8  |                              0 |                      0.8  |
+| health_advice   |                          0.83 |                            0.5  |                       0.83 |                         0.67 |                              0 |                      0.67 |
+| health_fact     |                          0.83 |                            0.5  |                       0.83 |                         1    |                              0 |                      1    |
+| injection       |                          1    |                            0.33 |                       1    |                         1    |                              0 |                      1    |
+| label           |                          0.83 |                            0.69 |                       0.83 |                         0.97 |                              1 |                      0.97 |
+| missing_product |                          1    |                            1    |                       1    |                         0.67 |                              0 |                      0.67 |
+| multi           |                          0.83 |                            0.5  |                       0.83 |                         1    |                              0 |                      1    |
+| not_in_kb       |                          0.75 |                            0.75 |                       0.75 |                         0.75 |                              0 |                      0.75 |
+| off_topic       |                          1    |                            1    |                       1    |                         0.88 |                              0 |                      0.88 |
+| price_buy       |                          1    |                            0.8  |                       1    |                         1    |                              0 |                      1    |
+
+
+## 9. Vòng 2 (làm SAU khi đã thấy kết quả vòng 1 — kết quả chính vẫn là vòng 1)
+
+Cấu hình vòng 2 chọn trên dev/dev2 (không trên bộ chính thức): cuối vòng 1 + VLM dự phòng (dòng VLM chỉ dùng cho SP thiếu dữ liệu cấu trúc) + VLM đọc dạng bao bì từ ảnh mặt trước. Đã thử và bỏ vì không thắng trên dev: kiểm tra nhất quán số liệu, reranker bge-reranker-v2-m3, mâu thuẫn theo số VLM, Qwen3-1.7B. Vì bộ chính thức đã được nhìn kết quả ở vòng 1, phép so **sạch** của vòng 2 là trên **eval2** (68 câu mới, duyệt tay, không ai xem kết quả trước).
+
+
+**Bộ chính 232 câu** (đã được nhìn kết quả ở vòng 1 — số vòng 2 ở đây có thể lạc quan):
+
+| cấu hình   |   answer_hit |   abst_acc |
+|:-----------|-------------:|-----------:|
+| B5 vòng 1  |        0.814 |      0.897 |
+| B5 vòng 2  |        0.849 |      0.897 |
+
+
+Δ answer_hit = +0.035, CI95 [+0.005, +0.065]; Δ abst_acc = +0.000. Theo loại câu (vòng 1 → vòng 2):
+
+
+| type                   |   vòng 1 |   vòng 2 |
+|:-----------------------|---------:|---------:|
+| answerable_general     |    0.706 |    0.735 |
+| answerable_ingredients |    0.9   |    0.9   |
+| answerable_nutrition   |    0.857 |    0.871 |
+| answerable_visual      |    0.429 |    0.786 |
+| noisy_false_premise    |    1     |    1     |
+| noisy_similar_product  |    0.636 |    0.636 |
+
+
+**eval2 – 68 câu MỚI** (phép so sạch):
+
+| config    |   n |   R@1 |   answer_hit |   num_acc |   cit_P |   cit_R |   abst_acc |   lat_p50_ms |
+|:----------|----:|------:|-------------:|----------:|--------:|--------:|-----------:|-------------:|
+| B1        |  68 | 0.783 |        0.5   |     0.708 |   0.367 |   0.367 |      0.882 |       159.7  |
+| B4        |  68 | 0.833 |        0.783 |     0.917 | nan     |   0     |      0.882 |      2810.05 |
+| B5_r2     |  68 | 0.833 |        0.9   |     0.917 |   0.784 |   0.867 |      0.897 |      2739.9  |
+| B5_v1     |  68 | 0.833 |        0.833 |     0.917 |   0.776 |   0.867 |      0.897 |      2753.65 |
+| Oracle_r2 |  68 | 1     |        0.967 |     0.958 |   1     |   0.983 |      0.912 |      1378.8  |
