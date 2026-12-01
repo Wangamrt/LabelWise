@@ -167,8 +167,8 @@ def _looks_english(s: str, q: str = "") -> bool:
     (tên SP tiếng Việt chép từ câu hỏi không tính). Câu chỉ có số "5,4 g [IMG-0001]" không bị coi là tiếng Anh."""
     body = re.sub(r"\[?IMG-\d{4}\]?", " ", s)
     en = sum(w in _EN_WORDS for w in re.findall(r"[a-z]+", body.lower()))
-    qw = set(re.findall(r"\w+", q.lower()))
-    vi = sum(_fold(w) != w for w in re.findall(r"\w+", body.lower()) if w not in qw)
+    qw = {_fold(w) for w in re.findall(r"\w+", q.lower())}
+    vi = sum(_fold(w) != w for w in re.findall(r"\w+", body.lower()) if _fold(w) not in qw)
     return en >= 3 and vi < 2
 
 
@@ -666,6 +666,9 @@ class Pipeline:
                         bad |= {"mg"}
                     nums = [x for x in nums
                             if (re.search(r"[a-zµ%]+$", x.raw.strip().lower()) or [""])[0] not in bad]
+                    if nut[0] == "energy":  # số trần trên dòng năng lượng hay là %DV / số dòng khác (dev ND040, ND045)
+                        nums = [x for x in nums if (re.search(r"[a-z]+$", x.raw.strip().lower()) or [""])[0]
+                                in ("kcal", "cal", "kj")]
                     # dung sai 5%: nhãn và metadata hay lệch do làm tròn / quy đổi kJ-kcal (346 vs 347)
                     if any(x.kind == "exact" for x in nums) and not any(
                             abs(x.value - val) <= max(0.05 * abs(val), 0.5) for x in nums):
@@ -821,6 +824,21 @@ class Pipeline:
                     f"[{cite}].")
         return text, cite
 
+    def pid_by_name(self, name: str) -> str | None:
+        """SP có nhãn hiển thị (product_label) hoặc tên đúng bằng `name` — dùng cho ngữ cảnh hội thoại."""
+        if not name:
+            return None
+        cache = getattr(self, "_name2pid", None)
+        if cache is None:
+            cache = {}
+            for pid in dict.fromkeys(self.meta.product_id):
+                r0 = self.product_rows(pid).iloc[0]
+                for k in (self.product_label(pid), _s(r0.product_name)):
+                    if k:
+                        cache.setdefault(_fold(k).strip(), str(pid))
+            self._name2pid = cache
+        return cache.get(_fold(name).strip())
+
     def name_coverage(self, q: str, pid: str) -> float:
         """Tỉ lệ từ trong tên SP (bỏ dấu, >= 2 ký tự) xuất hiện trong câu hỏi, so mờ >= 85 cho lỗi gõ."""
         from rapidfuzz import fuzz
@@ -923,6 +941,8 @@ class Pipeline:
         with Timer(trace, "preprocess") as info:
             lang = route.lang if route else detect_lang(q)  # guard nhận ra cả tiếng Việt không dấu
             qtype = classify(q)
+            if route and route.intent == "health_fact" and qtype == "out_of_scope":
+                qtype = classify(re.sub(r"(?i)ti[ểe]u đường|tieu duong|gi[ảa]m c[âa]n|giam can|diabetes|diet", " ", q))
             info.update(lang=lang, qtype=qtype)
             if route:
                 info["intent"] = route.intent
@@ -963,6 +983,12 @@ class Pipeline:
             prod = self.retrieve(q, q_en, cfg, trace)
             res.products_pre = prod.product_id.head(20).tolist()
             prod = self.rerank(q, q_en, prod, cfg, trace)
+            ctx_pid = self.pid_by_name(route.context) if route and route.context else None
+            if ctx_pid:  # câu nối tiếp: đã biết SP từ lượt trước -> đưa lên đầu
+                rest = prod[prod.product_id.astype(str) != ctx_pid]
+                prod = pd.concat([pd.DataFrame({"product_id": [ctx_pid], "final": [1.0], "conf": [1.0]}), rest],
+                                 ignore_index=True)
+                trace.append({"step": "context_product", "ms": 0.0, "product_id": ctx_pid})
         def set_products(prod: pd.DataFrame) -> pd.DataFrame:
             res.products = [{k: (round(float(v), 4) if isinstance(v, (float, np.floating)) else v)
                              for k, v in r.items()} for r in prod.head(10).to_dict("records")]
@@ -989,7 +1015,8 @@ class Pipeline:
                     res.reason = f"[{intent}] " + res.reason
             return finish(res)
 
-        if cfg.abstain and cfg.name_abstain > 0 and not cfg.oracle_ids and len(top):
+        if (cfg.abstain and cfg.name_abstain > 0 and not cfg.oracle_ids and len(top)
+                and not (route and route.context and self.pid_by_name(route.context))):
             cov = self.name_coverage(q, str(top.product_id.iloc[0]))
             trace.append({"step": "name_coverage", "ms": 0.0, "coverage": round(cov, 2)})
             if cov < cfg.name_abstain and cfg.name_rescue:

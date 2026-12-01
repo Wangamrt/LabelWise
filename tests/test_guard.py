@@ -46,3 +46,10 @@ def test_post_route():
 def test_uppercase_product_name_not_price():
     assert route("According to the label, what is the energy of SỮA ĐẬU NÀNH 5K PRICE?").intent == "label"
     assert route("COCA COLA GIÁ BAO NHIÊU TIỀN").intent in ("price_buy", "label")  # câu toàn chữ hoa: chấp nhận
+
+
+def test_health_fact_strips_health_clause():
+    r = route("Tôi bị tiểu đường, Oreo có bao nhiêu đường trên 100 g?")
+    assert r.intent == "health_fact" and r.q == "Oreo có bao nhiêu đường trên 100 g?"
+    r = route("còn muối thì sao?", context_product="Fusilli (Cucina)")
+    assert r.context == "Fusilli (Cucina)"

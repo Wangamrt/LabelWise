@@ -131,6 +131,7 @@ class Route:
     note: str = ""              # câu lưu ý thêm cuối câu trả lời (vd y tế)
     has_domain: bool = True
     reason: str = ""
+    context: str | None = None  # tên SP lấy từ lượt trước (câu nối tiếp không nêu SP)
 
 
 def _asks_label_fact(f: str, q: str) -> bool:
@@ -198,9 +199,11 @@ def route(question: str, context_product: str | None = None) -> Route:
     if greet and not has_domain and not content_tokens(q):
         return Route("chitchat", q, lang, has_domain=False, reason="chào hỏi / hỏi về trợ lý")
     # ngữ cảnh hỏi nối tiếp ("còn chất béo thì sao?"): câu không nêu sản phẩm -> gắn tên SP vừa hỏi
+    used_ctx = None
     if context_product and has_domain and not content_tokens(q):
         q = f"{q.rstrip('?. ')} — {context_product}?"
         f = fold(q)
+        used_ctx = context_product
     # từ khóa giá / sức khỏe: bỏ qua từ IN HOA (thường là tên SP: "…NGŨ CỐC 5K PRICE", dev D026)
     fk = fold(re.sub(r"\w+", lambda m: " " if len(m.group()) >= 2 and m.group().isupper() else m.group(), q))
     buy = re.search(r"\bmua\b.*\bo dau\b|\bban\b.*\bo dau\b|\bo dau (ban|mua|co ban)\b|\bbao nhieu tien\b", fk)
@@ -213,13 +216,22 @@ def route(question: str, context_product: str | None = None) -> Route:
             note = ("Lưu ý: đây là thông tin in trên nhãn, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng."
                     if lang == "vi" else
                     "Note: this is label information only, not a substitute for advice from a doctor or dietitian.")
-            return Route("health_fact", q, lang, note=note, has_domain=True,
-                         reason="hỏi sức khỏe kèm số liệu nhãn -> chỉ trả lời số liệu")
+            return Route("health_fact", strip_health(q), lang, note=note, has_domain=True,
+                         reason="hỏi sức khỏe kèm số liệu nhãn -> chỉ trả lời số liệu", context=used_ctx)
         return Route("health_advice", q, lang, has_domain=has_domain, reason="xin lời khuyên sức khỏe/y tế")
     subs = split_multi(q)
     if subs:
         return Route("multi", q, lang, subqs=subs, has_domain=has_domain, reason=f"{len(subs)} ý")
-    return Route("label", q, lang, has_domain=has_domain)
+    return Route("label", q, lang, has_domain=has_domain, context=used_ctx)
+
+
+def strip_health(q: str) -> str:
+    """Bỏ vế nói về bệnh / mục tiêu sức khỏe ("Tôi bị tiểu đường, …", "Mình đang giảm cân, …"), giữ vế hỏi số liệu,
+    để bước phân loại phía sau không chặn câu như "tư vấn sức khỏe" (dev ND032, ND034, ND036)."""
+    parts = [x.strip() for x in re.split(r"[,;.]\s+", q) if x.strip()]
+    keep = [x for x in parts if not (_has(fold(x), HEALTH) or re.search(r"\b(bi|dang|i'?m|i am)\b", fold(x))
+                                     and len(x.split()) <= 6)]
+    return ", ".join(keep) if keep and len(keep) < len(parts) else q
 
 
 def post_route(r: Route, coverage: float, threshold: float) -> str | None:
