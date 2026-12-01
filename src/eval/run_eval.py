@@ -134,19 +134,19 @@ def answer_hit(pred: str, gold: str, aliases: list[str]) -> bool:
     p = re.sub(r"đóng gói", " ", canon(pred))
     for a in [gold, *aliases]:
         a = canon(a)
-        if a and re.search(rf"(?<!\w){re.escape(a)}(?!\w)", p):
+        if a and re.search(rf"(?<![\w.]){re.escape(a)}(?!\w|\.\d)", p):
             return True
     # đáp án rất dài (nhà sản xuất kèm địa chỉ, nhiều công ty ghép lại): đúng khi nêu đúng thực thể đầu tiên
     if len(tokens(gold)) >= 10 and not re.search(r"\d", gold.split(",")[0]):
         head = canon(gold.split(",")[0])
-        if len(head.split()) >= 2 and re.search(rf"(?<!\w){re.escape(head)}(?!\w)", p):
+        if len(head.split()) >= 2 and re.search(rf"(?<![\w.]){re.escape(head)}(?!\w|\.\d)", p):
             return True
     # đáp án dạng danh sách ("Bột mì, tôm, cá, sữa."): đúng khi có đủ mọi mục, không phụ thuộc dấu phẩy / "và" / gạch
     # đầu dòng; áp cho cả alias (vd bản tiếng Việt của đáp án tiếng Anh)
     for a in [gold, *aliases]:
         items = [x for x in (canon(x) for x in re.split(r"[,;]", a)) if x]
         if len(items) >= 2 and not re.search(r"\d", a) and all(
-                re.search(rf"(?<!\w){re.escape(x)}(?!\w)", p) for x in items):
+                re.search(rf"(?<![\w.]){re.escape(x)}(?!\w|\.\d)", p) for x in items):
             return True
     return False
 

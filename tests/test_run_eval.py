@@ -107,3 +107,11 @@ def test_classify_allergen_free_question():
     from src.pipeline.rag import classify
     assert classify("Mallow Bombs Mango Explosion (Markenburg) is milk-free, right?") == "ingredients"
     assert classify("Who manufactures Monster Energy Sugar Free?") == "general"
+
+
+def test_answer_hit_number_boundary():
+    from src.eval.run_eval import answer_hit
+    assert not answer_hit("Theo nhãn, chất béo là 7.0 g.", "0 g", [])
+    assert not answer_hit("Đường 5.5 g", "5", [])
+    assert answer_hit("Chất béo 0 g [IMG-0001].", "0 g", [])
+    assert answer_hit("Có 5 g đường.", "5 g", [])
