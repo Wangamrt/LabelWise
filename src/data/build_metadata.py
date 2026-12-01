@@ -115,9 +115,18 @@ def _quality(name: str) -> pd.DataFrame:
     return q[["file", "quality", "issues", "width", "height"]].rename(columns={"issues": "quality_issues"})
 
 
+OCR_ENGINE = "easyocr"  # đặt bởi --ocr; "vietocr" = dùng cache/ocr/<nguồn>*_vietocr.parquet cho ảnh đã có
+
+
 def _ocr(name: str) -> pd.DataFrame:
-    o = pd.read_parquet(ROOT / "cache" / "ocr" / f"{name}.parquet",
-                        columns=["file", "ocr_text", "ocr_conf", "n_chars"])
+    cols = ["file", "ocr_text", "ocr_conf", "n_chars"]
+    o = pd.read_parquet(ROOT / "cache" / "ocr" / f"{name}.parquet", columns=cols)
+    if OCR_ENGINE == "vietocr":
+        for f in sorted((ROOT / "cache" / "ocr").glob(f"{name}*_vietocr.parquet")):
+            v = pd.read_parquet(f, columns=cols + ["error"])
+            v = v[v.error.isna() & v.ocr_text.notna()].drop(columns="error")
+            o = pd.concat([o[~o.file.isin(v.file)], v], ignore_index=True)  # ảnh có bản VietOCR thì thay
+            print(f"OCR {name}: {len(v)} ảnh dùng VietOCR ({f.name})")
     return o
 
 
@@ -275,7 +284,6 @@ def build() -> pd.DataFrame:
     missing = ~df.image_path.map(lambda p: (ROOT / p).is_file())
     if missing.any():
         print(f"CẢNH BÁO: {missing.sum()} ảnh không thấy file, vd {df.image_path[missing].head(3).tolist()}")
-    df["caption"] = None  # sinh ở bước offline (BLIP)
     for c in ("eval_nutrition", "eval_ingredients"):
         df[c] = df[c].astype("boolean")
     df["usable"] = df.usable.fillna(False).astype(bool)
@@ -284,10 +292,21 @@ def build() -> pd.DataFrame:
                 else pd.DataFrame(columns=["img_id", "source", "file"]))
     df["img_id"], registry = assign_ids(df, registry)
     registry.to_csv(ID_REGISTRY, index=False)
+
+    # caption sinh ở bước offline (python -m src.offline.embed caption), gộp vào nếu đã có
+    caps = ROOT / "cache" / "captions" / "blip.parquet"
+    df["caption"] = (df.img_id.map(pd.read_parquet(caps).set_index("img_id").caption)
+                     if caps.exists() else None)
     return df[COLUMNS]
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+    global OCR_ENGINE
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ocr", choices=["easyocr", "vietocr"], default="easyocr",
+                    help="vietocr: thay OCR bằng kết quả run_ocr_vietocr cho những ảnh đã có")
+    OCR_ENGINE = ap.parse_args(argv).ocr
     df = build()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(OUT, index=False)
