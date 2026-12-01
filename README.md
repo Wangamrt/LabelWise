@@ -27,6 +27,51 @@ pip install -r requirements.txt
 | 7. Kiểm tra chất lượng ảnh | `python -m src.data.quality_check {vifoodlabel,off,self}` | `data/processed/quality_*.csv` |
 | 8. Kiểm chứng + làm sạch OFF | `python -m src.data.clean_off` | `data/processed/off_clean.parquet` |
 
+| 9. Gộp 4 nguồn | `python -m src.data.build_metadata` | `data/processed/metadata.parquet` (img_id cố định qua `data/img_ids.csv`) |
+| 10. Caption BLIP, CLIP + e5 + FAISS | `python -m src.offline.embed all` | `cache/captions/blip.parquet`, `cache/{clip,text}.{npy,faiss}`, `cache/index_ids.csv` |
+
+### So sánh OCR (CER trên ViFoodLabel, split test)
+
+```bash
+python -m src.eval.ocr_cer e2e easyocr            # và easyocr_vietocr, qwen3vl
+python -m src.eval.ocr_cer rec easyocr            # và vietocr
+python -m src.eval.ocr_cer report                 # -> results/ocr_cer.{csv,md}
+```
+PaddleOCR xung đột numpy/opencv với môi trường chính nên chạy trong môi trường riêng:
+```bash
+python -m venv .venv-paddle
+.venv-paddle\Scripts\pip install paddlepaddle==3.2.0 paddleocr pandas pyarrow rapidfuzz tqdm
+.venv-paddle\Scripts\python -m src.eval.ocr_cer e2e paddle
+.venv-paddle\Scripts\python -m src.eval.ocr_cer rec paddle
+```
+
+### Hệ thống hỏi đáp và đánh giá
+
+| Việc | Lệnh |
+|---|---|
+| App Gradio | `python -m app.app` (http://127.0.0.1:7860) |
+| Sinh nháp câu hỏi | `python -m src.eval.make_questions` → `eval/questions_draft.jsonl` |
+| Duyệt câu hỏi bằng Excel | `python -m src.eval.review_questions export` → sửa `eval/questions_review.xlsx` → `... import` → `eval/questions.jsonl` |
+| Bảng kết quả chính | `python -m src.eval.run_eval B0 B1 B2 B3 B4 B5 Oracle` → `results/main_table.csv`, chi tiết từng câu `results/runs/*.jsonl` |
+| Ablation (đổi 1 biến trên B5) | `python -m src.eval.run_eval B5 --set llm=flan-t5-large --tag A11_flan_large` |
+| Bộ ablation A1–A15 + quét ngưỡng A10 | `python -m src.eval.run_ablation` (`--only A3 A7`, `--force`, `--sweep`) |
+| Bộ dev (chọn tham số, không chạm bộ đánh giá) | `python -m src.eval.make_dev_questions`; chạy với `--questions eval/questions_dev.jsonl --runs-dir results/dev_runs` |
+| Nhóm câu "không có metadata" | `python -m src.eval.make_nometa_questions`; duyệt: `review_questions export/import --set nometa`; chạy với `--questions eval/questions_nometa.jsonl --runs-dir results/nometa_runs` |
+| LLM lớn (Qwen2.5-3B) trên 8 GB VRAM | thêm `--aux-cpu` (mô hình phụ chạy CPU) |
+| Báo cáo + hình | `python -m src.eval.report` → `results/summary.md`, `results/figures/`, `results/error_cases.csv` |
+
+Cải thiện OCR (chi tiết và số liệu: `docs/ghi_chu_thuc_nghiem.md`):
+
+| Việc | Lệnh |
+|---|---|
+| OCR lại ảnh tự chụp bằng EasyOCR + VietOCR | `python -m src.offline.run_ocr_vietocr self` → `python -m src.data.build_metadata --ocr vietocr` → `python -m src.offline.embed text` |
+| O1 hậu xử lý theo từ điển miền | `python -m src.offline.ocr_postfix build` / `eval dev` / `eval test` → `results/ocr_postfix.csv`; bật trong pipeline: `LABELWISE_OCRFIX=1` |
+| O2 VLM đọc nhãn ra JSON (offline, GPU) | `python -m src.offline.vlm_extract run vfl-test` / `run qa` / `eval` → `results/vlm_extract.csv`; bật: `LABELWISE_VLM=1` |
+| Chạy với dữ liệu EasyOCR cũ | `LABELWISE_VARIANT=easyocr` (dùng `metadata_easyocr.parquet`, `text_easyocr.*`) |
+
+Mô hình khai báo trong `configs/models.yaml`, nạp qua `ModelRegistry` (`src/pipeline/registry.py`); pipeline 9 bước
+trong `src/pipeline/rag.py`, cấu hình B0–B5/Oracle là các bộ cờ của `Config`.
+
 `off_clean.parquet` gắn cho mỗi sản phẩm: ảnh nào dùng được (`usable_*`, loại ảnh kém và ảnh sai loại),
 số liệu metadata có khớp nhãn không (`nut_*`, `label_basis`, `ing_overlap`), và sản phẩm nào đủ tin cậy
 làm đáp án câu hỏi đánh giá (`eval_nutrition`, `eval_ingredients`). Các ngưỡng được hiệu chỉnh bằng xem
