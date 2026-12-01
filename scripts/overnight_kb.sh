@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sau lần chạy chính thức (01/12). Dev cho thấy VLM giúp khi THIẾU metadata (+17,7 điểm) nhưng hại khi CÓ metadata
 # (−6,7 điểm) -> đánh giá chế độ VLM dự phòng (LABELWISE_VLM=fallback: chỉ dùng VLM cho SP thiếu dữ liệu cấu trúc).
-# VLM toàn kho chỉ chạy khi cấu hình cuối bật VLM luôn (=1). Log: results/log_kb.txt
+# VLM toàn kho chỉ chạy khi cấu hình cuối bật VLM luôn (=1); ở chế độ dự phòng chỉ cần SP thiếu dữ liệu (run gaps). Log: results/log_kb.txt
 export PYTHONIOENCODING=utf-8 TQDM_DISABLE=1 PYTHONUNBUFFERED=1
 # lưới an toàn: nếu canh chừng bộ nhớ đã dừng tiến trình ablation, chạy nốt các ablation còn thiếu (bỏ qua cái đã có;
 # không thử lại A11/Qwen 3B), rồi cập nhật báo cáo
@@ -14,6 +14,8 @@ LABELWISE_VLM=fallback python -m src.eval.run_eval B5 --questions eval/questions
 LABELWISE_VLM=fallback python -m src.eval.run_eval B5 --questions eval/questions_nometa_all.jsonl --runs-dir results/nometa_final --tag B5_vlmfb
 python -m src.eval.report
 echo "[$(date +%H:%M:%S)] VLM dự phòng xong"
+echo "[$(date +%H:%M:%S)] VLM cho SP thiếu dữ liệu cấu trúc (~90 ảnh, ~45 phút) — đủ cho app ở chế độ dự phòng"
+python -m src.offline.vlm_extract run gaps
 if ! grep -q "^LABELWISE_VLM=1" configs/final.env 2>/dev/null; then
   echo "[$(date +%H:%M:%S)] Cấu hình cuối KHÔNG bật VLM luôn -> bỏ qua VLM toàn kho (tiết kiệm ~20 giờ GPU)"
   exit 0

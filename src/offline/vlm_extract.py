@@ -121,6 +121,11 @@ def targets(name: str) -> pd.DataFrame:
         typ = {"nutrition": 0, "ingredients": 0, "label": 1, "barcode": 2}
         return sel.assign(_s=sel.source.map(src), _t=sel.image_type.map(typ)).sort_values(
             ["_s", "_t", "img_id"]).drop(columns=["_s", "_t"])
+    if name == "gaps":  # SP thiếu bảng dinh dưỡng hoặc thành phần: nơi duy nhất chế độ VLM dự phòng dùng tới (~111 ảnh)
+        p = meta.drop_duplicates("product_id")
+        has = lambda c: p[c].fillna("").astype(str).str.strip().ne("") & p[c].astype(str).ne("{}")  # noqa: E731
+        miss = set(p[~has("nutriments") | ~has("ingredients_text")].product_id)
+        return meta[text_imgs & meta.product_id.isin(miss)]
     if name == "dec":  # đủ để QUYẾT ĐỊNH bật VLM + so công bằng: nhóm không-metadata + dev + dev không-metadata
         pids = set()
         for f in ("questions_nometa.jsonl", "questions_nometa_extra.jsonl", "questions_dev.jsonl",
