@@ -235,3 +235,10 @@ cache/**
 !data/raw/off/REVISION
 !data/raw/self/manifest.csv
 !data/raw/self/products_self.csv
+
+# môi trường riêng cho PaddleOCR (xung đột numpy/opencv với môi trường chính)
+.venv-paddle/
+
+# log chạy dài (nhiều cảnh báo, tái tạo được) và kết quả lần chạy hỏng (hai chuỗi chạy chồng, hết RAM)
+results/log_*.txt
+results/dev_runs_broken/

@@ -173,6 +173,9 @@ Cột `type` nhận: `front`, `label`, `ingredients`, `nutrition`, `barcode`, `e
   các trường ghi trong cột `unverified` (số LLM đưa ra mà không tìm thấy trong chữ OCR).
 - `meta_source = off+ocr`: lấy từ Open Food Facts, thường đúng hơn. `ocr+llm`: đọc từ ảnh, cần xem kỹ hơn.
 - Sửa ô sai, ghi **`ok`** vào cột `review_status` cho dòng đã duyệt.
+- Dễ hơn: `python -m src.data.review_xlsx export` tạo `products_self_review.xlsx` (ảnh mặt trước thu nhỏ,
+  link mở ảnh nhãn, tô màu ô cần xem). Sửa trong Excel, lưu, rồi `python -m src.data.review_xlsx import`
+  để ghi ngược vào CSV. Chạy lại `export` sẽ ghi đè file Excel.
 
 ---
 

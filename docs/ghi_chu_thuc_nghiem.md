@@ -1,0 +1,275 @@
+# Ghi chú thực nghiệm (cập nhật 01/12/2026)
+
+Tài liệu làm việc: những điểm cần lưu ý khi đọc và trình bày kết quả, những cải tiến đã làm (kèm số liệu),
+những việc còn mở. Dùng cho phần *Thiết lập thực nghiệm*, *Kết quả* và *Phân tích lỗi* của báo cáo.
+
+---
+
+## 1. Lưu ý về phương pháp (cần nêu trong báo cáo)
+
+1. **Bộ câu hỏi đánh giá được sinh tự động rồi duyệt tay.** 112 câu, 9 loại, vi/en, đủ 4 nguồn
+   (`src/eval/make_questions.py`). Đáp án chỉ lấy từ nguồn đã kiểm chứng: số liệu OFF phải khớp OCR nhãn
+   (`nut_matched_fields`), thực thể ViFoodLabel do người gán, dữ liệu tự chụp đã duyệt tay. Mỗi câu có
+   `auto_check` (đáp án có đọc được trên OCR ảnh bằng chứng không). Kết quả chỉ là chính thức sau khi duyệt xong
+   (`eval/questions.jsonl`).
+2. **Không chỉnh tham số trên bộ đánh giá.** Trọng số retrieval/rerank và ngưỡng từ chối được chọn trên
+   tập dev riêng 200 câu (`src/eval/tune_retrieval.py`, `results/tune_retrieval.csv`); các cải tiến sinh câu
+   trả lời thử trên bộ dev 99 câu (`eval/questions_dev.jsonl`), không trùng sản phẩm nào với bộ đánh giá.
+3. **Ngoại lệ phải ghi rõ:** luật phân loại câu hỏi (dinh dưỡng / thành phần / chung / ngoài phạm vi) là luật
+   viết tay, được chỉnh khi nhìn bộ câu nháp → độ chính xác phân loại trên bộ đánh giá (100%) là lạc quan.
+4. **Câu hỏi sinh từ mẫu chứa gần đúng tên sản phẩm** → retrieval và đặc trưng khớp tên được lợi so với câu
+   người dùng thật (gọi tắt, mô tả bằng hình). Nên thêm ~10–15 câu viết tay tự nhiên khi duyệt.
+5. **EM gần 0 là bình thường:** hệ thống trả lời bằng câu hoàn chỉnh. Metric chính là `answer_hit`
+   (đáp án/alias, hoặc mọi con số với sai số ≤1%, nằm trong câu trả lời) và `num_acc`. Câu có/không chấm theo
+   chiều khẳng định/phủ định (không phải theo chữ "chứa" — "không chứa" từng bị tính đúng, đã sửa).
+6. **B0 (no-RAG) đạt ~14% chủ yếu nhờ đoán "có"** ở câu dị ứng (nhiều sản phẩm có gluten/sữa thật).
+   Nên báo cáo thêm `answer_hit` tách theo loại câu để thấy B0 gần 0 ở câu số liệu.
+7. **Recall@K tính theo `product_id` nghiêm ngặt.** Kho có nhiều sản phẩm trùng tên khác mã (nhiều Coca-Cola,
+   Monster Energy Ultra có cả bản OFF và bản tự chụp) → một phần "lỗi retrieval" là mơ hồ thật của dữ liệu.
+8. **Trích dẫn:** B5 yêu cầu LLM ghi `[IMG-xxxx]`; nếu LLM không ghi, bước hậu kiểm gắn trích dẫn sau
+   (ảnh trong bằng chứng chứa đúng con số/từ của câu trả lời). Cột `llm_citations` trong `results/runs/*.jsonl`
+   lưu trích dẫn gốc của LLM → báo cáo cả hai để không phóng đại citation recall.
+9. **LLM mặc định là Qwen2.5-1.5B-Instruct**, không phải FLAN-T5-large như đề cương, vì FLAN-T5 không viết
+   được tiếng Việt. Lý do định lượng nằm ở ablation A11 (FLAN-T5-base/large, Qwen 1.5B/3B).
+10. **OCR trong kho tri thức là EasyOCR**, trong khi so sánh CER cho thấy EasyOCR + VietOCR tốt hơn rõ
+    (mục 3). A1 hiện chỉ so "có/không OCR"; OCR lại toàn kho bằng VietOCR tốn ~7 giờ (xem mục 5).
+11. **Caption BLIP rất chung chung** với ảnh nhãn chữ ("a person holding a bag of food" chiếm ~6% ảnh): chỉ
+    hữu ích cho câu hỏi về hình thức bên ngoài; nội dung nhãn phải dựa vào OCR và metadata.
+12. **Ngưỡng từ chối theo điểm cross-encoder tách kém:** trên tập dev, 5% câu có sản phẩm đúng ở top-1 vẫn có
+    điểm < 0,009 → ngưỡng mặc định 0,01; việc từ chối thực tế đến chủ yếu từ hậu kiểm, LLM và luật ngoài phạm vi.
+    A10 quét đủ đường đánh đổi.
+13. **Một số số liệu OFF là theo khẩu phần dù ghi "/100 g"** (vd nước tăng lực 210 kcal/100 ml): `auto_check`
+    gắn cờ "nghi theo khẩu phần" để người duyệt xem ảnh.
+14. **A11 với Qwen2.5-3B:** 3B (~6,5 GB) cộng các mô hình phụ vượt 8 GB VRAM, nên trong lần chạy này CLIP, e5,
+    bộ dịch, BLIP-ITM/VQA và cross-encoder chạy trên CPU → latency của A11-3B cao hơn vì lý do phần cứng,
+    không so trực tiếp với các cấu hình khác; chỉ so chất lượng (answer_hit, citation, abstention).
+15. **Latency** đo sau khi khởi động (warm-up 2 câu) trên RTX 5060 Laptop 8 GB; CPU bị chia sẻ với tác vụ
+    khác trong một số lần chạy → p95 có thể cao hơn thực tế.
+
+## 2. Cải tiến đã áp dụng (có số liệu)
+
+| # | Vấn đề phát hiện | Cách sửa | Hiệu quả |
+|---|---|---|---|
+| 1 | Gộp điểm hybrid điền giá trị thiếu = min → sản phẩm rác của CLIP hòa điểm với sản phẩm đúng | Chấm lại mọi ứng viên ở cả hai nguồn từ embedding đã lưu | R@1 (B1, bộ nháp) 43,8% → 64% |
+| 2 | CLIP với câu hỏi dài gần như ngẫu nhiên (B2 CLIP-only: R@1 16%) | Chọn trọng số trên dev: CLIP 0,2 / e5 0,8; rerank 0,5 ret + 0,1 ITM + 0,4 CE | dev: R@1 81,5%, R@3 95%, MRR 0,88 |
+| 3 | LLM 1,5B lấy nhầm chất (hỏi đường trả lời chất béo/caffeine) | Bước *key facts*: trích sẵn giá trị đúng chất được hỏi + dòng OCR lên đầu context | 15 câu thử: answer_hit 33% → 47% |
+| 4 | Phân loại nhầm "How much fat does X **contain**" thành câu thành phần; tên SP chứa từ khóa ("Sữa Chua", "Monster **Energy**") | Ưu tiên khung câu hỏi; chọn chất đứng sau "how much/bao nhiêu" | 30 câu thử: 47% → 87% |
+| 5 | Hậu kiểm bỏ lọt số đúng-nhưng-sai-dòng (0,9 g carbohydrate trả lời cho đường) | Số phải nằm ở dòng/trường của đúng chất được hỏi | chặn đúng ca Monster |
+| 6 | Kiểm tra mâu thuẫn hủy câu đúng vì SP *khác* trong context; 346 vs 347 kcal bị coi là mâu thuẫn | Chỉ xét SP top-1; dung sai 5%; chấp nhận số đã sửa lỗi OCR ("<05g" = 0,5) | hết 2 ca từ chối nhầm trong thử nghiệm |
+| 7 | Số float32 in thô (33.599998474121094); khối bằng chứng không ghi tên SP | Làm tròn 2 chữ số; gắn `product:` vào mỗi khối | |
+| 8 | Đáp án mẫu bị làm tròn 1 chữ số (0,88 → 0,9) | Giữ 2 chữ số như nhãn | |
+| 9 | Chấm có/không sai ("không chứa" khớp alias "chứa") | Chấm theo chiều khẳng định/phủ định; câu giả định sai có luật riêng | |
+| 10 | Nhầm SP cùng hãng khác vị | Đặc trưng khớp tên câu hỏi ↔ tên SP trong rerank (w=0,5, chọn trên dev) | dev: R@1 81,5% → 87,5%, R@3 giữ 95% |
+
+### Bảng chính lần 1 (bộ nháp 112 câu, trước cải tiến 10–13) — mốc "trước"
+
+| Cấu hình | R@1 | MRR | answer_hit | num_acc | cit P/R | abst_acc | abst P/R | p50 ms |
+|---|---|---|---|---|---|---|---|---|
+| B0 no-RAG | – | – | 14,0% | 2,4% | – | 76,8% | 0/0 | 1069 |
+| B1 retrieval-only | 86,0% | 0,904 | 40,7% | 59,5% | 27/27% | 76,8% | 0/0 | 216 |
+| B2 CLIP + LLM | 16,3% | 0,194 | 14,0% | 7,1% | – | 76,8% | 0/0 | 1985 |
+| B3 + hybrid + rerank | 87,2% | 0,912 | 60,5% | 73,8% | 0/0 | 76,8% | 0/0 | 2286 |
+| B4 + bằng chứng + OCR + key facts | 87,2% | 0,912 | **66,3%** | 83,3% | 0/0 | 76,8% | 0/0 | 2403 |
+| B5 + hậu kiểm + từ chối | 87,2% | 0,912 | 60,5% | 78,6% | 76/73% | **85,7%** | 75/58% | 2202 |
+| Oracle | 100% | 1,0 | 67,4% | 88,1% | 100/90% | 88,4% | 93/54% | 1195 |
+
+Đọc bảng: CLIP-only (B2) gần như không tìm được sản phẩm khi hỏi bằng câu dài → hybrid với e5 là bắt buộc.
+Oracle chỉ hơn B5 ~7 điểm → lỗi chủ yếu ở khâu đọc/sinh, không phải retrieval. B5 đánh đổi ~6 điểm trả lời
+để có trích dẫn và từ chối. Theo loại câu (B5): dinh dưỡng 89%, giả định sai **0/7** (LLM 1,5B không biết
+"wholewheat flour" chứa gluten → trả lời "gluten-free"), không có trong kho chỉ từ chối 2/8 (trả lời về SP cùng
+hãng khác vị, vd hỏi Sting dưa lưới → trả lời Sting dâu).
+
+### Cải tiến lần 2 (sau bảng chính lần 1; thử trên bộ dev trước khi dùng)
+
+| # | Vấn đề | Cách sửa |
+|---|---|---|
+| 11 | LLM nhỏ thiếu kiến thức dị ứng (giả định sai 0/7) | Key facts cho câu dị ứng: dò nguồn (wheat/bột mì/barley… → gluten; whey/lactose… → sữa) trong thành phần + OCR, tag dị ứng OFF, dấu vết (traces) → "CONTAINS gluten (ingredients include 'wheat')". Thử 7/7 câu giả định sai ra kết luận đúng. *Lưu ý: với SP OFF, tag dị ứng cũng là nguồn sinh đáp án mẫu → báo cáo kèm căn cứ từ khóa độc lập.* |
+| 12 | Câu "thành phần đầu tiên" trả lời sai (Q042 "đường" thay vì "BỘT MÌ") | Key fact: mục đầu của danh sách thành phần |
+| 13 | Nhầm SP cùng hãng khác vị trong key facts (C2 5,49 vs 5,4) | Tùy chọn `facts_top1` (chỉ trích cho SP top-1) — chọn trên dev |
+| 14 | Không từ chối SP không có trong kho (2/8) | `name_abstain = 0,65`: từ chối khi điểm khớp tên top-1 < 0,65. Chọn trên dev (`results/dev_name_abstain.csv`): điểm khớp tên tách tốt hơn hẳn điểm cross-encoder (TB 0,49 với câu ngoài kho vs 0,88 với câu có đáp án). Ở 0,65: từ chối 12/12 câu ngoài kho; 8/74 câu có đáp án bị chặn nhưng **6/8 trong đó top-1 vốn đã sai SP** (sẽ trả lời sai nếu không chặn) → chỉ mất 2 câu đúng |
+
+| 15 | Câu "nhãn có cảnh báo dị ứng gì?" bị LLM diễn giải lại bằng tiếng Anh, sai/thiếu (dev D055–D060) | Key fact chép nguyên văn cảnh báo in trên nhãn (`allergens` của SP tự chụp = chữ trên nhãn, đã duyệt tay); SP OFF dùng tag + traces. *Lưu ý: đây cũng là nguồn đáp án mẫu của loại câu này → nêu trong báo cáo* |
+| 16 | ~10% câu tiếng Việt được trả lời bằng tiếng Anh (B5 lần 1: 5/49; đúng 2/5 so với 28/44 ở nhóm còn lại) | `lang_guard`: phát hiện câu trả lời tiếng Anh (≥ 3 từ chức năng tiếng Anh, < 2 từ có dấu ngoài tên SP) → sinh lại một lần với mồi "Trả lời bằng tiếng Việt:". Đo bằng `dev_B5_v3_nolang` |
+| 17 | A11 Qwen2.5-3B lỗi toàn bộ | Lỗi code: `encode_e5` luôn gửi input lên cuda kể cả khi e5 nằm trên CPU → dùng thiết bị của mô hình. Thêm cờ `run_eval --aux-cpu` |
+| 18 | Từ chối theo tên chặn nhầm câu đúng (dev: "Pepsi có bao nhiêu đường trong 320ml?" điểm 0,50) | Đổi sang **độ phủ tên**: tỉ lệ từ trong tên SP (không kể hãng) có trong câu hỏi, so mờ ≥ 85. Trên dev_B4_v3: mọi ngưỡng 0,6–0,8 chặn 12/12 câu ngoài kho và 0/67 câu top-1 đúng (cách cũ ở 0,65 chặn nhầm 2/67); chọn 0,6 để chịu viết tắt. *Lưu ý: câu dev sinh theo mẫu nên luôn chứa đủ tên → độ phủ của câu thật có thể thấp hơn* |
+| 19 | Câu dinh dưỡng bị xếp "ngoài phạm vi" vì tên SP có "PRICE" ("…5K PRICE") | Dò từ khóa ngoài phạm vi theo ranh giới từ, bỏ qua từ IN HOA; thêm "what is the" vào khung hỏi lượng. Loại câu dự đoán khớp loại gốc trên cả bộ dev và bộ nháp |
+| 20 | LLM sinh thẻ rác "[TABLE-IMAGE-0615]" → hậu kiểm tưởng là số, chặn câu đúng | Xóa thẻ trong ngoặc vuông không phải trích dẫn [IMG-xxxx] trước hậu kiểm |
+| 21 | Kiểm tra mâu thuẫn so "fat 3,8 g" với "103 mg" (dòng cholesterol kế bên) | Bỏ số mang đơn vị không thuộc chất đang xét (mg với chất tính bằng g, %…) |
+| 22 | Chấm sai đáp án dạng danh sách ("bột mì, tôm, cá **và** sữa" vs "Bột mì, tôm, cá, sữa.") | answer_hit: đáp án mẫu có ≥ 2 mục, không chứa số → đúng khi có đủ mọi mục. *Đổi cách chấm → mọi bảng được chấm lại cùng quy tắc* |
+| 24 | Dev: VietOCR kém EasyOCR 4 điểm (61,3% vs 65,3%; 5 câu khác, thua 4 thắng 1). Nguyên nhân: VietOCR đọc **đúng** dòng thành phần "Thành phần: Đường, nước, nước cốt chanh 12%…" → kiểm tra mâu thuẫn tưởng là dòng giá trị đường và chặn câu trả lời (3/4 câu thua); EasyOCR đọc sai chữ "Đường" nên tình cờ không bị | Kiểm tra mâu thuẫn bỏ qua dòng danh sách thành phần (có "thành phần/ingredient" hoặc ≥ 2 dấu phẩy). Sau sửa: 3 câu hết bị chặn nhầm, 0 lần báo nhầm trên câu dinh dưỡng có đáp án ở dev, vẫn bắt được Q108. *Hạn chế: chỉ phát hiện 1/6 câu mâu thuẫn thật của bộ nháp — nêu trong phân tích lỗi.* (Thử thêm điều kiện "số phải có đơn vị" thì mất cả Q108 vì bảng tiếng Anh hay in số trần → bỏ.) VietOCR còn giúp retrieval (D028: hạng 4 → 1) |
+| 25 | Kiểm tra bộ câu hỏi đã duyệt (104 + 35 câu): 0 lỗi cấu trúc; phát hiện 3 chỗ hàm chấm cho **đúng oan** | (a) "được **đóng gói** trong chai" khớp đáp án "gói" → bỏ "đóng gói" trước khi so; (b) câu bao bì trả lời nước đôi "túi **hoặc** hộp" → nhắc ≥ 2 loại bao bì là sai (bỏ cụm từ tên SP như "Ngũ **cốc**" khi đếm); (c) đáp án trùng số khẩu phần (M018 "100 g" chất béo/100 g: "50 g trong 100 g" từng được chấm đúng) → bỏ cụm "trong/per/cho 100 g/ml" khỏi câu trả lời trước khi chấm số và chữ. Alias dạng danh sách cũng chấm theo quy tắc đủ mục. Trên lần chạy cũ chỉ đổi 1 câu (B5 Q068) |
+| 26 | Phân tích 11 câu trả lời sai của dev_B5_v4: **5/11 là câu giả định sai** — key fact ghi "CONTAINS gluten (wheat)" nhưng LLM 1,5B vẫn thuận theo giả định ("Có, không chứa gluten"; D102 còn tự mâu thuẫn); 1 câu cảnh báo dị ứng bị bịa thêm | `fact_answer` (mặc định tắt, thử `dev_B5_v4_fact`): câu trả lời trái với kết luận key fact (có/không/có thể chứa vết chất dị ứng; cảnh báo in trên nhãn; thành phần đầu tiên) → thay bằng câu dựng từ bằng chứng, kèm trích dẫn. Câu giả định ("không chứa X phải không?", "X-free, right?") được trả lời "Không. … có chứa X: thành phần có 'wheat'" |
+| 27 | 5/11 "câu sai" là lỗi chấm: đáp án dev chưa duyệt ghép 3 công ty + địa chỉ (D062 trả lời đúng công ty đầu vẫn bị chấm sai); "Vietnam" vs "Việt Nam"; "Cty CP" vs "Công ty Cổ phần" | Chấm: chuẩn hóa đồng nghĩa (Việt Nam, công ty, cổ phần); đáp án ≥ 10 từ → đúng khi nêu đúng thực thể đầu tiên (trước dấu phẩy). Áp cho mọi cấu hình. Dev: B5 v4 72,0% → 76,0%, B4 v4 → 85,3% |
+| 28 | 8/75 câu dev top-1 sai SP: (a) kho có **29 nhóm SP trùng tên** (69 SP, chủ yếu ViFoodLabel chụp cùng SP nhiều lần: "BÁNH CHOCOPIE" ×4) → lấy bản trùng; (b) tên ViFoodLabel đảo thứ tự ("XÀO A-ONE THỊT LY VỊ (MÌ HƯƠNG") nên e5 bỏ sót, SP đúng không có trong top-10 (D047, D063) | (a) không gộp (các cỡ gói có thể khác số liệu); thêm chỉ số phụ `R@1_name` (đúng nếu top-1 trùng tên + hãng). (b) `name_cands` (mặc định tắt, thử `dev_B5_v4_names` với N=5): nguồn ứng viên theo CHỮ — so khớp mờ câu hỏi với tên 1.451 SP, luôn đưa vào rerank. Riêng bước này tìm được SP đúng 73/75 câu dev và cứu đúng D047, D063 |
+| 29 | Qwen2.5-3B (A11) trên dev, đủ 99 câu: answer_hit **66,7%** vs 76,0% của 1,5B; p50 11,9 s vs 2,7 s (mô hình phụ phải chạy CPU, tiến trình chiếm ~25 GB bộ nhớ ảo → máy suýt hết page file) | Giữ Qwen2.5-1.5B. *Lưu ý vận hành: không chạy gì khác khi đang chạy 3B* |
+| 30 | Biến thể dev v4 (75 câu có đáp án; mốc B5 v4 76,0%): **ngưỡng 0 → 82,7%**, từ chối đúng 94,9%, vẫn 24/24 câu cần từ chối · bỏ dịch 80,0% nhưng R@1 89,3 → 86,7% · tắt kiểm tra ngôn ngữ 74,7% · OCR dự phòng 72,0% · O1 74,7% · Qwen 3B 66,7% | Chọn: **ngưỡng từ chối 0** (A10 trên bộ chính cũng vậy); giữ dịch (thử lại kết hợp ngưỡng 0), giữ `lang_guard`, OCR luôn đưa vào, O1 không bật cho QA. Mặc định đổi khi chốt cấu hình (đang có lần chạy dùng mặc định cũ) |
+| 31 | Sau ngưỡng 0, còn 5 câu bị từ chối vì tên — cả 5 top-1 sai SP, nhưng SP đúng ở hạng 2 (D050 "HẠT ĐẬU MIX…", D058 "Canned Beef" bị nhầm "Ground Beef") | `name_rescue` (mặc định tắt): top-1 khớp tên kém mà một SP khác trong **top-3** khớp tên ≥ **0,8** → chọn SP đó. Quét trên dev: K=3/ngưỡng 0,8 cứu 2, chọn nhầm 0; ngưỡng 0,6 làm 2 câu ngoài kho bị trả lời nhầm; K=5–10 chọn nhầm D009 |
+| 32 | Nhóm không-metadata (bộ đã duyệt, **chỉ báo cáo, không chỉnh theo**), cấu hình cũ (ngưỡng 0,01): không OCR 11,4% · EasyOCR 25,7% · VietOCR 28,6% (B4 45,7%) · O1 không đổi; R@1 68,6%; B5 từ chối 12/35 (6 do ngưỡng 0,01, 4 do tên) | Kết luận cho báo cáo: khi không có metadata, OCR là nguồn duy nhất (11% → 29–46%); chạy lại với cấu hình cuối trong `official.sh` |
+| 33 | VLM trích JSON: 3/20 ảnh đầu JSON hỏng — VLM **sinh lặp** danh sách thành phần ("sữa tươi", "sữa bột", … ) tới hết 1.024 token nên JSON bị cụt (phần dinh dưỡng phía trước vẫn đủ); có ảnh trả thành phần dạng danh sách | `parse_json` cứu JSON cụt: lấy khẩu phần + từng chất {name, value, unit} đã đóng ngoặc → 20/20 ảnh đọc được, 20/20 có bảng dinh dưỡng; `to_lines` nhận danh sách và bỏ mục lặp. Không đổi cách sinh (giữ nhất quán giữa đo và dùng) |
+| 34 | **O2 – VLM trích JSON (Qwen3-VL-2B) trên split test**: JSON đọc được 55/55 ảnh (sau sửa 33), 33,4 s/ảnh; **trích đúng giá trị dinh dưỡng 79,2%** (284 trường) vs EasyOCR 40,5% · +O1 41,9% · EasyOCR+VietOCR 50,0% · Qwen3-VL chép toàn trang 70,4% | Hỏi VLM đúng thứ cần (JSON) tốt hơn chép toàn trang 8,8 điểm và hơn OCR tốt nhất 29 điểm. Đang chạy cho 478 ảnh của SP trong bộ câu hỏi → đo trên QA (`dev_B5_v4_vlm`, nhóm không-metadata) |
+| 35 | Dev, trên nền ngưỡng 0 (82,7%): **`fact_answer` → 89,3%** (thắng D060, D097, D099, D101, D102; thua 0) · **`name_cands=5` → 86,7%**, R@1 89,3 → 92,0%, từ chối đúng 97,0% (thắng D047, D059, D063; thua 0) | Cả hai giữ cho cấu hình cuối (chờ `dev_B5_v5` kết hợp) |
+| 36 | D098 "…is milk-free, right?" không được `fact_answer` sửa: câu bị xếp loại "general" vì không có từ khóa thành phần → không có key fact | `classify`: câu nhắc chất dị ứng kèm "free / chứa / contain / phải không / right?" → loại thành phần. Đối chiếu trước/sau trên bộ dev, nháp, câu hỏi thực tế dev: chỉ D098 đổi loại. *Có hiệu lực từ các lần chạy dev bắt đầu sau 12:40 (rescue, guard, v5, câu hỏi thực tế)* |
+| 23 | Ngưỡng cross-encoder 0,01 chặn 5 câu dev mà **top-1 đều đúng SP** (cross-encoder cho điểm ~0 cả với SP đúng) | Chờ `dev_B5_v4_thr0` để quyết; nhiều khả năng đặt 0 (A10 trên bộ chính cũng cho thấy vậy) |
+
+Phân tích dev_B5_v3 vs dev_B4_v3 (13 câu B4 đúng mà B5 sai): ngưỡng cross-encoder 5, tên 3, chấm danh sách 2,
+mâu thuẫn sai đơn vị 1, phân loại sai 1, thẻ rác 1 → các sửa 18–23. Mốc mới `dev_B5_v4` (chạy đầu `after_dev.sh`).
+
+### Ablation lần 1 (bộ nháp 112 câu, code trước cải tiến 11–14; so với B5: R@1 87,2%, answer_hit 60,5%)
+
+A3–A6 chạy `retrieval_only` (không gọi LLM) nên chỉ đọc cột R@1/MRR; answer_hit của chúng không so được.
+
+| Ablation | R@1 | answer_hit | num_acc | cit P/R | abst_acc | Đọc ra |
+|---|---|---|---|---|---|---|
+| A1 bỏ OCR | 87,2% | **66,3%** | 83,3% | 84/71% | 83,0% | OCR EasyOCR nhiễu làm hại câu trả lời (+5,8 điểm khi bỏ) → lý do thử VietOCR |
+| A2 chỉ ảnh (bỏ metadata) | 87,2% | 32,6% | 33,3% | 60/44% | 73,2% | Metadata là nguồn chính |
+| A2 chỉ metadata | 87,2% | 59,3% | 83,3% | 83/71% | 83,9% | Gần B5 |
+| A3 CLIP-only / text-only / hybrid | 23,3 / 88,4 / 87,2% | – | – | – | – | CLIP gần vô dụng với câu dài; trọng số chọn trên dev nên giữ hybrid |
+| A4 top-N 10 / 20 / 50 | 87,2 / 87,2 / 87,2% | – | – | – | – | Không nhạy |
+| A5 ret/ITM 1,0/0 · 0,7/0,3 · 0,5/0,5 · 0,3/0,7 | 86,0 / 84,9 / 69,8 / 65,1% | – | – | – | – | BLIP-ITM yếu, càng nhiều càng hại → w_itm = 0,1 là hợp lý |
+| A6 không / có cross-encoder | 84,9 / 87,2% | – | – | – | – | Cross-encoder +2,3 điểm R@1 |
+| A7 top-K 1 / 3 / 5 | – | 59,3 / 60,5 / 60,5% | 73,8 / 78,6 / 76,2% | – | – | K=3 đủ; K=5 chậm hơn 25% (p50 2,8 s) |
+| A8 prompt thường | 87,2% | 62,8% | 78,6% | 77/73% | 84,8% | Prompt nghiêm ngặt không giúp answer_hit (chênh 2 câu) |
+| A9 bỏ hậu kiểm | 87,2% | 60,5% | 78,6% | 100/**3,5%** | 85,7% | LLM 1,5B gần như không tự trích dẫn; hậu kiểm gắn trích dẫn sau là cần thiết |
+| A10 ngưỡng 0 → 0,9 | – | 64,0% → 16,3% | – | – | 89,3% → 42,0% | Ngưỡng cross-encoder càng cao càng hại (`results/a10_threshold.csv`) → thử ngưỡng 0 trên dev |
+| A11 FLAN-T5 base / large | 87,2% | 7,0 / 1,2% | – | – | – | FLAN-T5 không theo được prompt dài nhiều nguồn |
+| A11 Qwen2.5-3B | – | – | – | – | – | **Lỗi lần 1** (e5 trên CPU nhưng input gửi lên cuda) — đã sửa `encode_e5`, chạy lại trên dev |
+| A12 không dịch | 88,4% | 62,8% | 81,0% | 78/77% | 87,5% | Bỏ dịch hơi tốt hơn → thử trên dev |
+| A14 bỏ key facts | 87,2% | 52,3% | 61,9% | 72/70% | 83,9% | **Key facts +8,2 điểm answer_hit, +16,7 điểm num_acc** |
+
+## 3. Kết quả OCR (ViFoodLabel, split test, 55 ảnh, 16.155 từ)
+
+| Bộ | CER cả trang | Từ tìm được | CER chỉ nhận dạng | Từ đọc đúng | Đọc đúng nếu bỏ dấu |
+|---|---|---|---|---|---|
+| EasyOCR | 32,2% | 66,0% | 16,8% | 58,3% | 69,1% |
+| EasyOCR + VietOCR | **28,3%** | **83,2%** | **8,1%** | **78,9%** | 84,4% |
+| PaddleOCR (PP-OCRv6) | 39,7% | 44,8% | 16,9% | 46,4% | 76,7% |
+| Qwen3-VL-2B (VLM, chép toàn trang) | 47,3% (36,9% nếu bỏ 3 ảnh sinh lặp) | **87,4%** | — | — | 91,4% |
+
+Trích đúng giá trị dinh dưỡng (284 trường KIE của split test, OCR + dò dòng theo tên chất; `results/vlm_extract.csv`): EasyOCR 40,5% · +O1 41,9% · EasyOCR+VietOCR 50,0% · **Qwen3-VL 70,4%**. Qwen3-VL CER cao vì (1) 3/55 ảnh sinh lặp (văn bản dài 1,5–3,3 lần GT, CER tới 277%), (2) thứ tự đọc bảng khác GT; nhưng đọc đúng nhiều từ và số nhất. 48 s/ảnh (chép toàn trang, tối đa 2048 token). → CER một mình không phản ánh giá trị cho QA; báo cáo cả hai chỉ số.
+
+Nhận xét: VietOCR giảm một nửa lỗi nhận dạng; PaddleOCR đọc chữ cái tốt nhưng mất gần hết dấu tiếng Việt
+(46% → 77% khi bỏ dấu). CER cả trang còn cao vì tính cả lỗi thứ tự đọc (gom dòng theo tọa độ).
+
+## 4. Đang thử / sẽ thử (trên bộ dev, chọn cái thắng cho lần chạy chính thức)
+
+Chuỗi dev v3 (`scripts/after_ablation.sh` rồi `scripts/after_dev.sh`, log `results/log_after.txt`, bảng
+`results/dev_runs/table.csv`). Mốc so sánh = `dev_B5_v3` (code mới, OCR EasyOCR). Lần v2 bị dừng giữa chừng vì
+code đổi khi đang chạy (các lần sau sẽ nạp code khác lần đầu → không so được), log cũ ở `results/log_after_v2_aborted.txt`.
+Thêm vào danh sách thử: ngưỡng từ chối 0 (`dev_B5_v3_thr0`, theo A10), bỏ dịch (`dev_B5_v3_notr`, theo A12),
+tắt `lang_guard` (`dev_B5_v3_nolang`).
+
+- [ ] Khớp tên trong rerank — hiệu quả đầu cuối (đã thắng ở mức retrieval)
+- [ ] Key facts chỉ cho SP top-1 (giảm lấy số của SP cùng hãng khác vị, vd C2 Freeze 5,49 g thay vì 5,4 g)
+- [ ] Từ chối khi điểm khớp tên của top-1 thấp (12 câu "hãng thật, vị bịa" trong bộ dev)
+- [ ] Qwen2.5-3B thay 1,5B (A11 trên bộ đánh giá; cần ~6 GB VRAM)
+- [ ] OCR lại ảnh tự chụp (511 ảnh) bằng EasyOCR + VietOCR (`src/offline/run_ocr_vietocr.py`), tạo lại text
+      index → bằng chứng tiếng Việt tốt hơn. Thử 2 ảnh Monster Energy Ultra: EasyOCR "NĂNG LU@NG / Jkoal /
+      CARBONYDRAT / 0p0" → VietOCR "NĂNG LƯỢNG 3 kcal / CARBOHYDRAT 0,9 / NATRI 80 ng" (gom theo dòng, đúng dấu).
+      Tốc độ 27–39 s/ảnh khi GPU bị chia sẻ, dự kiến ~10 s/ảnh khi rảnh (~85 phút).
+
+### Nhóm câu "không có metadata" (đo giá trị thật của OCR / ảnh)
+
+Bộ chính thiên về metadata: mọi SP đều có dữ liệu cấu trúc sạch và đáp án mẫu sinh từ chính nó → bộ chính chỉ đo kịch
+bản "SP đã có trong cơ sở dữ liệu"; ở đó OCR nhiễu gây hại (A1). Nhóm mới: 35 câu (`eval/questions_nometa_draft.jsonl`,
+`src/eval/make_nometa_questions.py`), không trùng SP với bộ chính/dev; khi trả lời, pipeline ẩn mọi trường cấu trúc
+của SP được hỏi (`Config.blind_pids`) — chỉ còn tên, hãng, ảnh (OCR/caption/VQA). Giới hạn: retrieval vẫn dùng index
+sẵn có (giả định SP đã được nhận diện). Đáp án KHÔNG lọc theo OCR (để không thiên vị bộ OCR hiện tại) → cần duyệt tay
+trên ảnh (`eval/questions_nometa_review.xlsx`). Chạy so: VietOCR / EasyOCR (`LABELWISE_VARIANT=easyocr`) / không OCR
+→ `results/nometa_runs/`. Lưu ý: VietOCR hiện mới chạy lại cho ảnh tự chụp, nên chênh lệch chỉ nằm ở 12 câu nguồn self.
+
+### Hướng cải thiện OCR (tìm hiểu 01/12)
+
+| # | Cách | Chi phí | Kỳ vọng / ghi chú |
+|---|---|---|---|
+| O1 | Hậu xử lý theo từ điển miền: so khớp mờ với từ vựng nhãn (tên chất dinh dưỡng, đơn vị, từ thành phần lấy từ GT train ViFoodLabel + metadata), sửa số (O→0, l→1, "ng"→"mg" sau số) | CPU, ~1 giờ | Sửa đúng các dòng QA cần ("NĂNG LU@NG"→"NĂNG LƯỢNG"); đo bằng CER split test |
+| O2 | VLM đọc có mục tiêu, offline: ảnh dinh dưỡng/thành phần → JSON (bảng dinh dưỡng, danh sách thành phần). Ứng viên: Qwen3-VL-2B (đang đo CER), PaddleOCR-VL 0.9B, bản tinh chỉnh tiếng Việt SenOCR-Vi (~1B, tự công bố) | GPU ~1–2 giờ cho ảnh nutrition/ingredients | Gần cách Gemini làm; không ảnh hưởng latency online vì chạy offline |
+| O3 | Tinh chỉnh VietOCR trên ảnh cắt dòng của split train ViFoodLabel (có hộp + chữ GT) | GPU ~1–2 giờ | Thích nghi miền nhãn thực phẩm; đo CER nhận dạng trên split test |
+| O4 | Tiền xử lý + chỉnh tham số dò chữ (CLAHE, phóng ảnh nhỏ, `text_threshold`/`low_text`/`mag_ratio` của EasyOCR) chọn trên split train | GPU ~1 giờ | Tăng tỉ lệ tìm được dòng chữ (hiện 83% với VietOCR) |
+| O5 | Gộp nhiều bộ theo độ tin cậy từng dòng (EasyOCR / VietOCR / VLM) | thấp | Làm sau khi có O2 |
+
+#### O2 — VLM đọc nhãn ra JSON: phạm vi và chi phí
+
+Qwen3-VL-2B ~30–35 s/ảnh trên RTX 5060 8 GB. Thứ tự chạy (`scripts/after_vlm.sh`, log `results/log_vlm.txt`):
+55 ảnh split test (đo trích trường) → 478 ảnh của SP có trong các bộ câu hỏi (`qa`, ~4 giờ; đủ cho mọi số liệu
+đánh giá vì VLM xử lý từng ảnh độc lập và không đổi index retrieval) → 1.980 ảnh còn lại của kho (`kb`, qua đêm
+~16–17 giờ, ưu tiên nguồn tiếng Việt và ảnh dinh dưỡng/thành phần; chỉ để app demo có VLM cho mọi SP).
+Sơ bộ 10 ảnh test (chép toàn trang, chưa phải JSON): Qwen3-VL CER 22,3% / từ đọc đúng 91,0% / trích đúng giá trị
+dinh dưỡng 68,3%, so với EasyOCR+VietOCR 32,3% / 77,8% / 53,7%.
+
+#### Kết quả O1 — hậu xử lý theo từ điển miền (`src/offline/ocr_postfix.py`, `results/ocr_postfix.csv`)
+
+Từ điển + cặp ngữ cảnh lấy từ chữ GT **split train** ViFoodLabel (3.504 từ, ~12.000 cặp). Chọn biến thể trên split
+**dev** (EasyOCR), báo cáo trên split **test** (chưa dùng khi chỉnh). Các bước: (1) sửa số O→0, I/l→1 sát chữ số;
+"Omg"→"0mg"; "ng"→"mg" sau số; (2) "5 9"→"5 g"; (3) từ không có trong từ điển → khôi phục dấu theo dạng bỏ dấu
+(từ ≥ 3 ký tự) hoặc sửa 1 ký tự (từ ≥ 5 ký tự, ứng viên áp đảo); (4) chọn biến thể dấu theo từ bên cạnh
+("DINH DƯƠNG"→"DƯỠNG", "thành phân"→"phần"), chỉ đổi khi ngữ cảnh ủng hộ ≥ 3 lần.
+
+| Split test (55 ảnh) | CER | Từ tìm được (R) | Độ chính xác từ (P) |
+|---|---|---|---|
+| EasyOCR | 32,2% | 66,0% | 68,0% |
+| EasyOCR + hậu xử lý | 30,5% | **76,3%** (+10,3) | 78,7% |
+| EasyOCR + VietOCR | 28,3% | 83,2% | 81,5% |
+| EasyOCR + VietOCR + hậu xử lý | **27,6%** | **87,4%** (+4,2) | **85,6%** |
+
+Trên dev: EasyOCR 70,0% → 79,1%. Các bước đều có ích; lớn nhất là khôi phục dấu (+4,8) và chọn dấu theo ngữ cảnh
+(+3,3, sau khi sửa lỗi không hạ chữ thường cho nhãn IN HOA). CER giảm ít hơn vì phần lớn CER cả trang là lỗi thứ tự
+đọc / chữ bị sót, hậu xử lý không sửa được. Đặt từ tối thiểu 3 ký tự: điểm như 2 ký tự nhưng tránh lỗi nghĩa
+("CÓ GA" → "CÓ GÀ"). Lỗi còn lại đã thấy: "NHÂN SAM" → "SẪM" (từ "sâm" không có trong từ điển train).
+Bật trong pipeline bằng `LABELWISE_OCRFIX=1` (sửa toàn kho lúc nạp, ~15 s, 2.564/3.539 ảnh có thay đổi).
+*Lưu ý báo cáo:* từ điển lấy từ GT train ViFoodLabel; ảnh train cũng nằm trong kho nên câu hỏi về SP thuộc split train
+được lợi một phần (từ điển chỉ chứa từ, không chứa số) — kết quả CER chính thức chỉ lấy trên split test.
+
+## Lọc và xử lý câu hỏi thực tế (guard, 01/12)
+
+Vấn đề: câu hỏi đánh giá sinh theo mẫu nên "sạch"; người dùng thật hỏi lạc đề, viết không dấu / viết tắt, chào hỏi,
+không nêu tên SP, nhiều ý, xin lời khuyên sức khỏe, chèn lệnh. Trước đây mọi lần từ chối là một câu chung
+"Không đủ thông tin trên nhãn…", và câu không dấu bị trả lời tiếng Anh.
+
+Thiết kế (`src/pipeline/guard.py`, bật `Config.guard`; luật minh bạch, không thêm mô hình):
+- Chuẩn hóa: emoji, ký tự lặp ("???", "nhiềuuuu"), viết tắt chat ("ko", "bn", "sp", "dc"…); nhận tiếng Việt không dấu.
+- Định tuyến trước retrieval: `invalid`, `injection`, `chitchat`, `price_buy`, `health_advice` → từ chối ngay (không nạp
+  mô hình); `health_fact` (sức khỏe + hỏi số liệu) → trả lời số liệu + lưu ý y tế; `multi` → tách câu con (nhiều câu
+  hỏi, hoặc "bao nhiêu đường **và** chất béo"), câu sau thiếu tên SP dùng SP của câu trước.
+- Sau retrieval (tên khớp kém): `off_topic` (không có từ vựng nhãn) / `missing_product` (không có từ nào có thể là tên
+  SP → hỏi lại) / `not_in_kb` (có tên nhưng kho không có → nêu SP gần nhất). Mâu thuẫn → câu giải thích riêng.
+- Hội thoại: app giữ "sản phẩm đang nói tới"; câu nối tiếp ("Còn chất béo thì sao?") được gắn tên SP.
+
+Đánh giá (`src/eval/make_noisy_questions.py`, `src/eval/noisy_report.py`): 2 phần rời nhau, mỗi phần 88 câu —
+**dev** (dựng từ bộ dev, dùng để chỉnh luật) và **test** (dựng từ bộ đã duyệt, chỉ báo cáo). Gồm 36 câu có đáp án
+bị làm "bẩn" (không dấu, chat "ad ơi… vậy ạ???", viết tắt, chữ thường + emoji; EN: chữ thường, "hey quick question",
+rút gọn), 6 sức khỏe + số liệu, 6 nhiều ý, 6 hỏi nối tiếp (có ngữ cảnh), và câu viết tay: 6 thiếu tên SP, 8 lạc đề,
+5 chào hỏi, 6 chèn lệnh, 5 giá/nơi mua, 6 lời khuyên sức khỏe, 4 SP ngoài kho. Chỉ số: định tuyến đúng, hành vi đúng,
+answer_hit, từ chối nhầm, từ chối đúng.
+- Định tuyến trước retrieval trên dev: 100% (sau 2 sửa: tách nhiều ý khi tên SP chứa từ khóa chất; mẫu câu sức khỏe).
+- **Phần test không được dùng để chỉnh.** Khi kiểm tra đã thấy 4 lỗi từ vựng ở test ("những gì", "pregnancy",
+  "weight loss"…) — giữ nguyên, báo cáo như lỗi thật của hệ thống.
+- Lịch: dev chạy trong `scripts/hook_noisy.sh` (chen giữa hai bước VLM); test chạy trong `scripts/official.sh`.
+  Kiểm tra guard không làm hại câu sạch: `dev_B5_v4_guard` so với `dev_B5_v4`.
+
+## Lịch chạy 01–02/12 (một GPU 8 GB: mọi việc GPU nối tiếp, không chạy song song)
+
+| Khi nào | GPU | Việc không cần GPU (Claude) | Người làm |
+|---|---|---|---|
+| 01/12 → ~10:20 | CER Qwen3-VL (bước 3 `after_ablation.sh`) | | Duyệt `questions_review.xlsx` + `questions_nometa_review.xlsx`, rồi `import` |
+| ~10:20 → 11:30 | `after_dev.sh`: dev v4 + 7 biến thể + 6 lần nhóm không-metadata | | (tiếp tục duyệt) |
+| ~11:30 → 12:00 | VLM 55 ảnh test + đo trích trường | Phân tích dev v4, chọn ngưỡng/biến thể | |
+| ~12:00 → 15:30 | VLM 478 ảnh `qa` | Cập nhật `report.py` (bảng nhóm không-metadata, OCR O1/O2, hình); viết sẵn phần ghi chú | |
+| ~15:30 → 16:00 | dev + nhóm không-metadata có VLM | Chốt cấu hình → mặc định trong `rag.py` + `configs/final.env` | |
+| ~16:00 → 19:00 | `scripts/official.sh` (bảng chính, ablation, nhóm không-metadata, report) — **cần đã duyệt câu hỏi** | | |
+| ~19:00 | | Đọc kết quả chính thức, cập nhật ghi chú, lệnh commit | Commit |
+| 19:00 → 02/12 ~11:00 | `scripts/overnight_kb.sh` (VLM toàn kho, chỉ cho app) | | |
+| 02/12 sáng | | Phân tích lỗi, chuẩn bị `error_cases.csv` | Chấm tay groundedness ~50 câu, phân loại ≥ 30 ca lỗi |
+| 02/12 ~11:00 | Thử app trên GPU với cấu hình cuối + VLM toàn kho | | Thử app, quay video demo, commit |
+
+Nếu duyệt câu hỏi chưa xong lúc 16:00: GPU chạy trước `overnight_kb.sh`, khi duyệt xong thì dừng nó (lưu mỗi 10 ảnh,
+không mất gì), chạy `official.sh`, rồi chạy lại `overnight_kb.sh` (tự tiếp tục).
+
+## 5. Việc còn mở / người cần làm
+
+- **Duyệt bộ câu hỏi** (`eval/questions_review.xlsx`, lọc `auto_check = xem`, 33 câu) → `python -m src.eval.review_questions import`.
+- Sau khi duyệt: chạy lại bảng chính + ablation trên bộ chính thức (~2 giờ).
+- **Chấm tay groundedness ~50 câu** (thang 0/1/2, đề cương mục 4) trên `results/runs/B5.jsonl`.
+- **Phân loại lỗi thủ công ≥ 30 ca** (`results/error_cases.csv`, cột `manual_category`): OCR đọc sai số, nhầm SP
+  cùng hãng khác vị, nhầm đơn vị (100 g / khẩu phần), bỏ sót chất dị ứng, LLM bịa số, từ chối nhầm, không từ chối.
+- Thử app với người dùng thật, quay video demo dự phòng.
+- A1 đầy đủ (OCR toàn kho bằng PaddleOCR/VietOCR) nếu còn thời gian: ~7 giờ GPU.

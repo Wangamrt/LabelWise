@@ -8,6 +8,7 @@ tqdm>=4.66
 opencv-python>=4.9
 numpy>=1.26
 Pillow>=10
+openpyxl>=3.1
 
 # Mô hình (torch cài riêng theo GPU, xem README)
 easyocr>=1.7
@@ -15,3 +16,14 @@ transformers>=4.40
 imagehash>=4.3
 pytest>=8
 pillow-heif>=0.16
+
+# Tuần 2–4: OCR so sánh, index, pipeline, app
+vietocr>=0.3.13          # cài với --no-deps (phụ thuộc cũ xung đột numpy 2); cần thêm einops gdown prefetch_generator
+rapidfuzz>=3
+faiss-cpu>=1.8
+pyyaml>=6
+sentencepiece>=0.2       # tokenizer MarianMT (dịch vi->en)
+sacremoses
+accelerate>=1
+tabulate
+gradio>=5

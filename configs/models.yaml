@@ -1,0 +1,42 @@
+# Model registry (đề cương 3.4): tên -> checkpoint, loại, dtype. ModelRegistry.get(name) là cửa duy nhất.
+# dtype: fp16 | bf16 | fp32; device mặc định auto (cuda nếu có, hết VRAM thì chuyển cpu).
+clip:
+  checkpoint: openai/clip-vit-base-patch32
+  kind: clip
+  dtype: fp16
+e5:
+  checkpoint: intfloat/multilingual-e5-base
+  kind: e5
+  dtype: fp16
+blip_itm:
+  checkpoint: Salesforce/blip-itm-base-coco
+  kind: blip_itm
+  dtype: fp16
+blip_vqa:
+  checkpoint: Salesforce/blip-vqa-base
+  kind: blip_vqa
+  dtype: fp16
+cross_encoder:
+  checkpoint: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+  kind: cross_encoder
+  dtype: fp16
+translator:
+  checkpoint: Helsinki-NLP/opus-mt-vi-en
+  kind: seq2seq
+  dtype: fp32
+flan-t5-base:
+  checkpoint: google/flan-t5-base
+  kind: seq2seq
+  dtype: bf16   # T5 tràn số ở fp16
+flan-t5-large:
+  checkpoint: google/flan-t5-large
+  kind: seq2seq
+  dtype: bf16
+qwen2.5-1.5b:
+  checkpoint: Qwen/Qwen2.5-1.5B-Instruct
+  kind: causal
+  dtype: fp16
+qwen2.5-3b:
+  checkpoint: Qwen/Qwen2.5-3B-Instruct
+  kind: causal
+  dtype: fp16
