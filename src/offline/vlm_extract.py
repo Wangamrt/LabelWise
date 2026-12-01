@@ -121,12 +121,27 @@ def targets(name: str) -> pd.DataFrame:
         typ = {"nutrition": 0, "ingredients": 0, "label": 1, "barcode": 2}
         return sel.assign(_s=sel.source.map(src), _t=sel.image_type.map(typ)).sort_values(
             ["_s", "_t", "img_id"]).drop(columns=["_s", "_t"])
+    if name == "dec":  # đủ để QUYẾT ĐỊNH bật VLM + so công bằng: nhóm không-metadata + dev + dev không-metadata
+        pids = set()
+        for f in ("questions_nometa.jsonl", "questions_nometa_extra.jsonl", "questions_dev.jsonl",
+                  "questions_nometa_dev.jsonl"):
+            p = ROOT / "eval" / f
+            if p.exists():
+                pids |= {json.loads(x).get("product_id") for x in p.read_text(encoding="utf-8").splitlines() if x.strip()}
+        return meta[text_imgs & meta.product_id.isin(pids)]
+    if name == "nometa":  # chỉ SP của nhóm không-metadata (để so VLM bật/tắt công bằng trên nhóm này)
+        pids = set()
+        for f in ("questions_nometa.jsonl", "questions_nometa_extra.jsonl"):
+            p = ROOT / "eval" / f
+            if p.exists():
+                pids |= {json.loads(x).get("product_id") for x in p.read_text(encoding="utf-8").splitlines() if x.strip()}
+        return meta[text_imgs & meta.product_id.isin(pids)]
     if name == "qa":  # chỉ SP có trong các bộ câu hỏi (chính / dev / không-metadata): đủ để đo hiệu quả QA
         # thứ tự ưu tiên (dừng giữa chừng vẫn dùng được): nhóm không-metadata -> bộ chính -> dev
         prio: dict[str, int] = {}
         for k, f in enumerate(("questions_nometa_draft.jsonl", "questions_nometa.jsonl", "questions_draft.jsonl",
                                "questions.jsonl", "questions_dev.jsonl", "questions_nometa_dev.jsonl",
-                               "questions_extra.jsonl")):
+                               "questions_extra.jsonl", "questions_extra2.jsonl", "questions_nometa_extra.jsonl")):
             p = ROOT / "eval" / f
             if p.exists():
                 for x in p.read_text(encoding="utf-8").splitlines():

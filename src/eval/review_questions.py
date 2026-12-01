@@ -132,7 +132,7 @@ def do_import() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["export", "import"])
-    ap.add_argument("--set", default="main", choices=["main", "nometa", "extra"],
+    ap.add_argument("--set", default="main", choices=["main", "nometa", "extra", "extra2", "nometa_extra"],
                     help="nometa: nhóm câu không có metadata; extra: đợt câu bổ sung cho bộ chính (file Excel riêng)")
     a = ap.parse_args()
     if a.set != "main":

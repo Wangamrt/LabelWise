@@ -296,16 +296,17 @@ def main() -> None:
     if dev is not None:
         keep = ["dev_B4_v4", "dev_B5_v4", "dev_B5_v4_thr0", "dev_B5_v4_thr0_fact", "dev_B5_v4_thr0_names",
                 "dev_B5_v4_thr0_rescue", "dev_B5_v4_thr0_guard", "dev_B5_v4_thr0_notr", "dev_B5_v4_qwen3b",
-                "dev_B5_v5", "dev_B5_final_novlm", "dev_B5_final_vlm"]
+                "dev_B5_v5", "dev_B5_final_novlm", "dev_B5_final_vlm", "dev_B5_final_vlmfb"]
         t = dev.set_index("config").reindex([k for k in keep if k in set(dev.config)]).reset_index()
         out += ["\n\n## 6. Chọn cấu hình trên bộ DEV (99 câu, không trùng SP với bộ đánh giá)\n",
                 "Mọi lựa chọn (ngưỡng, bước thêm, VLM) đều quyết trên dev; bộ chính chỉ chạy một lần với cấu hình cuối.\n\n",
                 md(t, ["config", "R@1", "answer_hit", "num_acc", "cit_P", "cit_R", "abst_acc", "abst_R", "lat_p50_ms"])]
 
     # --- nhóm không metadata ---
-    nm = other_table("eval/questions_nometa.jsonl", "results/nometa_final")
+    nm = other_table("eval/questions_nometa_all.jsonl" if (ROOT / "eval" / "questions_nometa_all.jsonl").exists()
+                     else "eval/questions_nometa.jsonl", "results/nometa_final")
     if nm is not None:
-        out += ["\n\n## 7. Nhóm câu không có metadata (35 câu, chỉ được đọc ảnh nhãn)\n",
+        out += ["\n\n## 7. Nhóm câu không có metadata (chỉ được đọc ảnh nhãn)\n",
                 "Đo giá trị thật của OCR / VLM khi sản phẩm chưa có dữ liệu cấu trúc. *Lưu ý: nhóm này đã được dùng "
                 "để tìm lỗi code (không chỉnh tham số) nên không còn hoàn toàn \"chưa nhìn thấy\".*\n\n",
                 md(nm, ["config", "R@1", "answer_hit", "num_acc", "cit_R", "abst_acc", "lat_p50_ms"])]

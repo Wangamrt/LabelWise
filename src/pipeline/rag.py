@@ -95,7 +95,7 @@ class Config:
     check_conflict: bool = True
     postcheck: bool = True
     abstain: bool = True             # từ chối theo ngưỡng / ngoài phạm vi / mâu thuẫn / hậu kiểm
-    abstain_threshold: float = 0.01  # xác suất cross-encoder top-1; giữ 95% câu đúng trên tập dev (A10 quét đủ)
+    abstain_threshold: float = 0.0   # cross-encoder top-1 gần 0 cả với SP đúng; dev: 0,01 chặn nhầm 5 câu (A10)
     strict_prompt: bool = True
     llm: str = "qwen2.5-1.5b"
     retrieval_only: bool = False     # B1: trả lời bằng metadata của sản phẩm top-1, không LLM
@@ -112,11 +112,13 @@ def preset(name: str, **kw) -> Config:
         "B0": Config(name="B0", use_retrieval=False, **{**off, "use_caption": False, "use_metadata": False}),
         "B1": Config(name="B1", retrieval_only=True, **off),
         "B2": Config(name="B2", use_text=False, w_clip=1.0, w_text=0.0, strict_prompt=False, **off),
-        "B3": Config(name="B3", strict_prompt=False,
+        "B3": Config(name="B3", strict_prompt=False, name_cands=5,
                      **{**off, "use_itm": True, "use_ce": True, "use_name": True}),
-        "B4": Config(name="B4", strict_prompt=False, check_conflict=False, postcheck=False, abstain=False),
-        "B5": Config(name="B5"),
-        "Oracle": Config(name="Oracle"),
+        "B4": Config(name="B4", strict_prompt=False, check_conflict=False, postcheck=False, abstain=False,
+                     name_cands=5),
+        # cấu hình cuối, chọn trên dev (ghi chú mục 30–37): dev answer_hit 96,0%, từ chối đúng 98,0%
+        "B5": Config(name="B5", name_cands=5, fact_answer=True, name_rescue=True, guard=True),
+        "Oracle": Config(name="Oracle", fact_answer=True, guard=True),
     }
     return replace(presets[name], **kw)
 
@@ -304,15 +306,23 @@ class Pipeline:
             from src.offline.ocr_postfix import fix_text
             self.meta["ocr_text"] = self.meta.ocr_text.map(
                 lambda t: fix_text(t, edit1=True, context=True, g9=True, min_len=3))
-        if os.environ.get("LABELWISE_VLM") == "1":  # O2: dòng "[VLM] ..." (src/offline/vlm_extract) lên đầu ocr_text
+        # O2: dòng "[VLM] ..." (src/offline/vlm_extract). "1" = luôn đặt lên đầu ocr_text; "fallback" = chỉ dùng cho SP
+        # thiếu dữ liệu cấu trúc mà câu hỏi cần (dev: VLM làm giảm 96,0 -> 89,3% khi có metadata, nhưng tăng
+        # 46,8 -> 64,5% khi không có) — xem build_evidence
+        self._vlm_mode = os.environ.get("LABELWISE_VLM", "0")
+        if self._vlm_mode in ("1", "fallback"):
             from src.offline.vlm_extract import OUT as VLM_DIR, parse_json, to_lines
             files = sorted(VLM_DIR.glob("*.parquet"))
+            lines = {}
             if files:
                 v = pd.concat([pd.read_parquet(f) for f in files]).drop_duplicates("img_id", keep="last")
                 lines = {r.img_id: to_lines(parse_json(r.raw)) for r in v.itertuples()}
+            if self._vlm_mode == "1":
                 self.meta["ocr_text"] = [
                     (lines[i] + "\n" + (t if isinstance(t, str) else "")).strip() if lines.get(i) else t
                     for i, t in zip(self.meta.img_id, self.meta.ocr_text)]
+            else:
+                self.meta["vlm_text"] = [lines.get(i, "") for i in self.meta.img_id]
         self._indexes = None
         self._vqa_cache: dict[tuple[str, str], str] = {}
         self._tr_cache: dict[str, str] = {}
@@ -617,7 +627,11 @@ class Pipeline:
                     if cfg.use_caption:
                         e["caption"] = _s(r.caption)
                     if cfg.use_ocr and r.image_type != "front":
-                        e["ocr"] = self.ocr_snippet(r.ocr_text, q, qtype)
+                        text = r.ocr_text
+                        vt = getattr(r, "vlm_text", "") if getattr(self, "_vlm_mode", "0") == "fallback" else ""
+                        if vt and (pid in self._blind or not self.meta_covers(pid, q, qtype)):
+                            text = (vt + "\n" + (text if isinstance(text, str) else "")).strip()
+                        e["ocr"] = self.ocr_snippet(text, q, qtype)
                     if cfg.use_metadata and not meta_done:  # metadata gắn vào ảnh đầu của sản phẩm
                         e["metadata"] = self.metadata_text(pd.Series(r._asdict()), qtype)
                         meta_done = True

@@ -117,7 +117,7 @@ def build() -> gr.Blocks:
             with gr.Column(scale=3):
                 cfg = gr.Dropdown(CONFIGS, value="B5", label="Cấu hình (B0 no-RAG … B5 full grounded RAG)")
                 top_k = gr.Slider(1, 5, value=3, step=1, label="Top-K sản phẩm")
-                thr = gr.Slider(0.0, 0.9, value=0.01, step=0.01, label="Ngưỡng từ chối (độ tin cậy top-1)")
+                thr = gr.Slider(0.0, 0.9, value=0.0, step=0.01, label="Ngưỡng từ chối (độ tin cậy top-1)")
                 llm = gr.Dropdown(LLMS, value=LLMS[0], label="LLM")
                 use_guard = gr.Checkbox(value=True, label="Lọc câu hỏi thực tế (lạc đề, chèn lệnh, giá, sức khỏe, "
                                                           "thiếu tên SP, nhiều ý, không dấu, viết tắt)")
