@@ -109,6 +109,7 @@ hãng khác vị, vd hỏi Sting dưa lưới → trả lời Sting dâu).
 | 34 | **O2 – VLM trích JSON (Qwen3-VL-2B) trên split test**: JSON đọc được 55/55 ảnh (sau sửa 33), 33,4 s/ảnh; **trích đúng giá trị dinh dưỡng 79,2%** (284 trường) vs EasyOCR 40,5% · +O1 41,9% · EasyOCR+VietOCR 50,0% · Qwen3-VL chép toàn trang 70,4% | Hỏi VLM đúng thứ cần (JSON) tốt hơn chép toàn trang 8,8 điểm và hơn OCR tốt nhất 29 điểm. Đang chạy cho 478 ảnh của SP trong bộ câu hỏi → đo trên QA (`dev_B5_v4_vlm`, nhóm không-metadata) |
 | 35 | Dev, trên nền ngưỡng 0 (82,7%): **`fact_answer` → 89,3%** (thắng D060, D097, D099, D101, D102; thua 0) · **`name_cands=5` → 86,7%**, R@1 89,3 → 92,0%, từ chối đúng 97,0% (thắng D047, D059, D063; thua 0) | Cả hai giữ cho cấu hình cuối (chờ `dev_B5_v5` kết hợp) |
 | 36 | D098 "…is milk-free, right?" không được `fact_answer` sửa: câu bị xếp loại "general" vì không có từ khóa thành phần → không có key fact | `classify`: câu nhắc chất dị ứng kèm "free / chứa / contain / phải không / right?" → loại thành phần. Đối chiếu trước/sau trên bộ dev, nháp, câu hỏi thực tế dev: chỉ D098 đổi loại. *Có hiệu lực từ các lần chạy dev bắt đầu sau 12:40 (rescue, guard, v5, câu hỏi thực tế)* |
+| 37 | Dev trên nền ngưỡng 0 (82,7%): bỏ dịch 84,0% nhưng R@1 89,3 → 86,7% (giữ dịch) · `name_rescue` 85,3%, R@1 92,0% · guard riêng 81,3% (−1,4: D026 "…5K **PRICE**" bị xếp "hỏi giá") · **kết hợp v5 (ngưỡng 0 + fact_answer + name_cands=5 + name_rescue + guard): answer_hit 96,0%, R@1 93,3%, num_acc 91,8%, cit P/R 86/87%, từ chối đúng 98,0%, abst_R 100%** (B4: 85,3%). Còn 3 lỗi: D009 (SP trùng tên "Zero cocacola"), D026 (guard), D066 (đáp án dev ghép địa chỉ) | Guard: dò từ khóa giá/sức khỏe bỏ qua từ IN HOA (giống classify). Câu hỏi thực tế dev vẫn định tuyến 100%. **Cấu hình cuối đề xuất = v5** (+ VLM nếu `dev_B5_v4_vlm` thắng). Áp dụng trước lần chạy chính thức: tính năng thuộc bước retrieval (name_cands) cho B3–B5; thuộc bước trả lời/từ chối (fact_answer, name_rescue, guard) chỉ cho B5; ngưỡng 0 làm mặc định |
 | 23 | Ngưỡng cross-encoder 0,01 chặn 5 câu dev mà **top-1 đều đúng SP** (cross-encoder cho điểm ~0 cả với SP đúng) | Chờ `dev_B5_v4_thr0` để quyết; nhiều khả năng đặt 0 (A10 trên bộ chính cũng cho thấy vậy) |
 
 Phân tích dev_B5_v3 vs dev_B4_v3 (13 câu B4 đúng mà B5 sai): ngưỡng cross-encoder 5, tên 3, chấm danh sách 2,
@@ -245,6 +246,16 @@ answer_hit, từ chối nhầm, từ chối đúng.
   "weight loss"…) — giữ nguyên, báo cáo như lỗi thật của hệ thống.
 - Lịch: dev chạy trong `scripts/hook_noisy.sh` (chen giữa hai bước VLM); test chạy trong `scripts/official.sh`.
   Kiểm tra guard không làm hại câu sạch: `dev_B5_v4_guard` so với `dev_B5_v4`.
+
+## Cấu hình cuối (người dùng duyệt 01/12 ~13:10)
+
+`scripts/apply_final_config.py` (áp tự động trong `scripts/evening.sh` sau khi các lần đo VLM xong):
+ngưỡng từ chối 0 cho mọi cấu hình · `name_cands=5` cho B3, B4, B5 · `fact_answer`, `name_rescue`, `guard` cho B5 ·
+Oracle: `fact_answer`, `guard` · B0–B2 giữ nguyên. VLM (`LABELWISE_VLM` trong `configs/final.env`) bật nếu trên DEV
+`dev_B5_v4_vlm` hơn `dev_B5_v4` ≥ 1 câu và từ chối đúng không giảm quá 1 câu (không dùng nhóm không-metadata để quyết).
+Ablation mới trên bộ chính thức: A16 (không fact_answer), A17 (không ứng viên theo tên), A18 (không name_rescue),
+A19 (không guard). Chuỗi tối: đợi VLM → quyết định VLM → áp cấu hình → pytest (lỗi thì dừng) → `official.sh` →
+`overnight_kb.sh`. Log: `results/log_evening.txt`, `results/log_official.txt`, `results/log_kb.txt`.
 
 ## Lịch chạy 01–02/12 (một GPU 8 GB: mọi việc GPU nối tiếp, không chạy song song)
 

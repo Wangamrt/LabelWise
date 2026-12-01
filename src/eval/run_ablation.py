@@ -43,6 +43,11 @@ ABLATIONS = {
     # bổ sung ngoài đề cương: bước trích sẵn giá trị đúng chất được hỏi
     "A14": {"A14_no_key_facts": dict(key_facts=False)},
     "A15": {"A15_no_name_match": dict(use_name=False)},
+    # các bước thêm sau phân tích lỗi trên dev (01/12): tắt từng bước để đo đóng góp trên bộ chính thức
+    "A16": {"A16_no_fact_answer": dict(fact_answer=False)},
+    "A17": {"A17_no_name_cands": dict(name_cands=0)},
+    "A18": {"A18_no_name_rescue": dict(name_rescue=False)},
+    "A19": {"A19_no_guard": dict(guard=False)},
 }
 
 

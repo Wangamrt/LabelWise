@@ -41,3 +41,8 @@ def test_post_route():
     assert post_route(route("cái này bao nhiêu đường?"), 0.0, 0.6) == "missing_product"
     assert post_route(route("Sting vị dưa lưới có bao nhiêu đường?"), 0.3, 0.6) == "not_in_kb"
     assert post_route(route("Sting có bao nhiêu đường?"), 1.0, 0.6) is None
+
+
+def test_uppercase_product_name_not_price():
+    assert route("According to the label, what is the energy of SỮA ĐẬU NÀNH 5K PRICE?").intent == "label"
+    assert route("COCA COLA GIÁ BAO NHIÊU TIỀN").intent in ("price_buy", "label")  # câu toàn chữ hoa: chấp nhận

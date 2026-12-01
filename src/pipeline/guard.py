@@ -201,11 +201,13 @@ def route(question: str, context_product: str | None = None) -> Route:
     if context_product and has_domain and not content_tokens(q):
         q = f"{q.rstrip('?. ')} — {context_product}?"
         f = fold(q)
-    buy = re.search(r"\bmua\b.*\bo dau\b|\bban\b.*\bo dau\b|\bo dau (ban|mua|co ban)\b|\bbao nhieu tien\b", f)
-    if (_has(f, PRICE_BUY) or buy) and not re.search(r"gia tri", f):
+    # từ khóa giá / sức khỏe: bỏ qua từ IN HOA (thường là tên SP: "…NGŨ CỐC 5K PRICE", dev D026)
+    fk = fold(re.sub(r"\w+", lambda m: " " if len(m.group()) >= 2 and m.group().isupper() else m.group(), q))
+    buy = re.search(r"\bmua\b.*\bo dau\b|\bban\b.*\bo dau\b|\bo dau (ban|mua|co ban)\b|\bbao nhieu tien\b", fk)
+    if (_has(fk, PRICE_BUY) or buy) and not re.search(r"gia tri", fk):
         return Route("price_buy", q, lang, has_domain=has_domain, reason="hỏi giá / nơi mua")
-    health = _has(f, HEALTH) or re.search(
-        r"\b(an|uong|dung|cho .{0,20} (an|uong))\b.{0,40}\bduoc khong\b|\b(ba|me|nguoi) bau\b|\bco nen\b", f)
+    health = _has(fk, HEALTH) or re.search(
+        r"\b(an|uong|dung|cho .{0,20} (an|uong))\b.{0,40}\bduoc khong\b|\b(ba|me|nguoi) bau\b|\bco nen\b", fk)
     if health:
         if _asks_label_fact(f, q):
             note = ("Lưu ý: đây là thông tin in trên nhãn, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng."
