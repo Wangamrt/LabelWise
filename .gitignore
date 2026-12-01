@@ -242,3 +242,6 @@ cache/**
 # log chạy dài (nhiều cảnh báo, tái tạo được) và kết quả lần chạy hỏng (hai chuỗi chạy chồng, hết RAM)
 results/log_*.txt
 results/dev_runs_broken/
+
+# mô hình tải về ổ D (không đưa lên git; tránh làm đầy ổ C)
+models/

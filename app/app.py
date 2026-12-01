@@ -17,6 +17,15 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+# cấu hình dữ liệu cuối (configs/final.env, vd LABELWISE_VLM=fallback) — nạp TRƯỚC khi tạo Pipeline
+import os  # noqa: E402
+_ENV = ROOT / "configs" / "final.env"
+if _ENV.exists():
+    for _ln in _ENV.read_text(encoding="utf-8").splitlines():
+        if "=" in _ln and not _ln.strip().startswith("#"):
+            _k, _v = _ln.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip())
+
 from src.pipeline.rag import Pipeline, preset  # noqa: E402
 from src.pipeline.registry import REGISTRY  # noqa: E402
 
@@ -61,7 +70,8 @@ def warmup() -> str:
 
 def ask(question, cfg_name, top_k, threshold, llm, use_guard, history, ctx):
     history = history or []
-    cfg = preset(cfg_name, top_k=int(top_k), abstain_threshold=float(threshold), llm=llm, guard=bool(use_guard))
+    cfg = preset(cfg_name, top_k=int(top_k), abstain_threshold=float(threshold), llm=llm, guard=bool(use_guard),
+                 ctx_only=True)
     # ngữ cảnh hội thoại: sản phẩm của lượt trước, dùng khi câu nối tiếp không nêu tên ("Còn chất béo thì sao?")
     res = pipe().answer(question, cfg, context=ctx if use_guard else None)
     if res.products and not res.abstained:

@@ -320,6 +320,44 @@ def main() -> None:
                 md(pd.read_csv(nz)), "\n\nTheo loại câu (hành vi đúng / định tuyến đúng):\n",
                 pd.read_csv(RES / "noisy_final" / "noisy_by_intent.csv", header=[0, 1], index_col=0).round(2)
                 .to_markdown()]
+    # --- vòng 2 ---
+    r2f = RES / "runs_r2" / "B5_r2.jsonl"
+    e2 = other_table("eval/questions_eval2.jsonl", "results/eval2_runs")
+    if r2f.exists() or e2 is not None:
+        out += ["\n\n## 9. Vòng 2 (làm SAU khi đã thấy kết quả vòng 1 — kết quả chính vẫn là vòng 1)\n",
+                "Cấu hình vòng 2 chọn trên dev/dev2 (không trên bộ chính thức): cuối vòng 1 + VLM dự phòng "
+                "(dòng VLM chỉ dùng cho SP thiếu dữ liệu cấu trúc) + VLM đọc dạng bao bì từ ảnh mặt trước. Đã thử và bỏ "
+                "vì không thắng trên dev: kiểm tra nhất quán số liệu, reranker bge-reranker-v2-m3, mâu thuẫn theo số VLM, "
+                "Qwen3-1.7B. Vì bộ chính thức đã được nhìn kết quả ở vòng 1, phép so **sạch** của vòng 2 là trên "
+                "**eval2** (68 câu mới, duyệt tay, không ai xem kết quả trước).\n"]
+        if r2f.exists() and (RUNS / "B5.jsonl").exists():
+            qm = {q["qid"]: q for q in E._read_questions()}
+
+            def sc(path):
+                d = pd.read_json(path, lines=True)
+                d = d[d.qid.isin(qm)].copy()
+                s2 = pd.DataFrame([E.score_row(r, qm[r["qid"]]) for r in d.to_dict("records")], index=d.index)
+                for c in s2.columns:
+                    d[c] = s2[c]
+                d["ok"] = (d.abstained == d.should_abstain).astype(float)
+                return d
+            v1, v2 = sc(RUNS / "B5.jsonl"), sc(r2f)
+            a1, a2 = v1[~v1.should_abstain], v2[~v2.should_abstain]
+            p1, p2 = paired(a1, a2, "hit"), paired(v1, v2, "ok")
+            rows = [{"cấu hình": "B5 vòng 1", "answer_hit": a1.hit.mean(), "abst_acc": v1.ok.mean()},
+                    {"cấu hình": "B5 vòng 2", "answer_hit": a2.hit.mean(), "abst_acc": v2.ok.mean()}]
+            out += ["\n**Bộ chính 232 câu** (đã được nhìn kết quả ở vòng 1 — số vòng 2 ở đây có thể lạc quan):\n",
+                    md(pd.DataFrame(rows)),
+                    f"\n\nΔ answer_hit = {p1.get('diff', np.nan):+.3f}, CI95 [{p1.get('ci_lo', np.nan):+.3f}, "
+                    f"{p1.get('ci_hi', np.nan):+.3f}]; Δ abst_acc = {p2.get('diff', np.nan):+.3f}. "
+                    "Theo loại câu (vòng 1 → vòng 2):\n\n",
+                    md(pd.DataFrame({"vòng 1": a1.groupby("type").hit.mean(), "vòng 2": a2.groupby("type").hit.mean()})
+                       .reset_index())]
+        if e2 is not None:
+            out += ["\n\n**eval2 – 68 câu MỚI** (phép so sạch):\n",
+                    md(e2, ["config", "n", "R@1", "answer_hit", "num_acc", "cit_P", "cit_R", "abst_acc", "lat_p50_ms"])]
+            bars(e2.config.tolist(), e2.answer_hit.tolist(), "eval2 (câu mới): tỷ lệ trả lời đúng",
+                 FIG / "eval2_answer_hit.png", highlight={"B5_r2"})
     (RES / "summary.md").write_text("\n".join(out), encoding="utf-8")
     print(f"-> {(RES / 'summary.md').relative_to(ROOT)}, {len(list(FIG.glob('*.png')))} biểu đồ")
 

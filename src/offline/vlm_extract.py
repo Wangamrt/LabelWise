@@ -96,15 +96,61 @@ class VLM:
             MODEL, dtype=torch.bfloat16, device_map="cuda").eval()
         self.proc = AutoProcessor.from_pretrained(MODEL, min_pixels=256 * 32 * 32, max_pixels=max_pixels)
 
-    def __call__(self, path: Path) -> str:
+    def __call__(self, path: Path, prompt: str = PROMPT, max_new_tokens: int = 1024) -> str:
         from PIL import Image, ImageOps
         im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-        msgs = [{"role": "user", "content": [{"type": "image", "image": im}, {"type": "text", "text": PROMPT}]}]
+        msgs = [{"role": "user", "content": [{"type": "image", "image": im}, {"type": "text", "text": prompt}]}]
         inputs = self.proc.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
                                                return_dict=True, return_tensors="pt").to("cuda")
         with self.torch.no_grad():
-            out = self.model.generate(**inputs, max_new_tokens=1024, do_sample=False, repetition_penalty=1.05)
+            out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
+                                      repetition_penalty=1.05)
         return self.proc.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
+
+
+PACK_OUT = ROOT / "cache" / "vlm_pack"
+PACK_PROMPT = ("Sản phẩm trong ảnh được đóng gói dạng gì? Chọn đúng MỘT từ trong danh sách: lon, chai, hộp, gói, "
+               "hũ, ly, khay, khác. Chỉ trả lời đúng một từ đó.")
+PACK_MAP = {"lon": "can", "chai": "bottle", "hộp": "box", "hop": "box", "gói": "bag", "goi": "bag", "túi": "bag",
+            "hũ": "jar", "hu": "jar", "ly": "cup", "cốc": "cup", "khay": "tray"}
+PACK_VI = {"can": "lon", "bottle": "chai", "box": "hộp", "bag": "gói/túi", "jar": "hũ", "cup": "ly/cốc", "tray": "khay"}
+
+
+def pack_label(raw: str) -> str | None:
+    """Câu trả lời của VLM -> loại bao bì chuẩn (can/bottle/box/bag/jar/cup/tray) hoặc None."""
+    w = (raw or "").strip().lower().split()
+    return PACK_MAP.get(w[0].strip(".,:;")) if w else None
+
+
+def run_pack(limit: int | None = None, all_fronts: bool = False) -> None:
+    """Đọc dạng bao bì từ ảnh MẶT TRƯỚC của SP có câu hỏi bao bì trong mọi bộ câu hỏi (dev, dev2, bộ chính, eval2)."""
+    meta = pd.read_parquet(ROOT / "data" / "processed" / "metadata.parquet")
+    pids = set()
+    for f in (ROOT / "eval").glob("questions*.jsonl"):
+        if f.name.endswith("_draft.jsonl") and (ROOT / "eval" / f.name.replace("_draft", "")).exists():
+            continue
+        for x in f.read_text(encoding="utf-8").splitlines():
+            if x.strip() and json.loads(x).get("type") == "answerable_visual":
+                pids.add(json.loads(x).get("product_id"))
+    fr = meta[(meta.image_type == "front") & (meta.product_id.isin(pids) | all_fronts)]  # "pack all": mọi ảnh mặt trước (cho app)
+    PACK_OUT.mkdir(parents=True, exist_ok=True)
+    out = PACK_OUT / "pack.parquet"
+    done = pd.read_parquet(out) if out.exists() else pd.DataFrame(columns=["img_id", "raw", "secs"])
+    todo = fr[~fr.img_id.isin(set(done.img_id))].head(limit)
+    print(f"{len(todo)} ảnh mặt trước cần đọc bao bì -> {out.relative_to(ROOT)}", flush=True)
+    if todo.empty:
+        return
+    vlm, rows = VLM(), []
+    for r in todo.itertuples():
+        t = time.time()
+        try:
+            raw = vlm(ROOT / r.image_path, PACK_PROMPT, max_new_tokens=8)
+        except Exception as ex:
+            raw = f"ERROR {ex!r}"[:200]
+        rows.append({"img_id": r.img_id, "raw": raw, "secs": time.time() - t})
+    done = pd.concat([done, pd.DataFrame(rows)], ignore_index=True)
+    done.to_parquet(out, index=False)
+    print(f"xong: {len(done)} ảnh, nhãn: {done.raw.map(pack_label).value_counts(dropna=False).to_dict()}")
 
 
 def targets(name: str) -> pd.DataFrame:
@@ -121,6 +167,13 @@ def targets(name: str) -> pd.DataFrame:
         typ = {"nutrition": 0, "ingredients": 0, "label": 1, "barcode": 2}
         return sel.assign(_s=sel.source.map(src), _t=sel.image_type.map(typ)).sort_values(
             ["_s", "_t", "img_id"]).drop(columns=["_s", "_t"])
+    if name == "round2":  # SP của dev2 / eval2 (vòng 2)
+        pids = set()
+        for f in ("questions_dev2_draft.jsonl", "questions_eval2_draft.jsonl"):
+            p = ROOT / "eval" / f
+            if p.exists():
+                pids |= {json.loads(x).get("product_id") for x in p.read_text(encoding="utf-8").splitlines() if x.strip()}
+        return meta[text_imgs & meta.product_id.isin(pids)]
     if name == "gaps":  # SP thiếu bảng dinh dưỡng hoặc thành phần: nơi duy nhất chế độ VLM dự phòng dùng tới (~111 ảnh)
         p = meta.drop_duplicates("product_id")
         has = lambda c: p[c].fillna("").astype(str).str.strip().ne("") & p[c].astype(str).ne("{}")  # noqa: E731
@@ -270,10 +323,12 @@ def evaluate() -> pd.DataFrame:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["run", "eval"])
+    ap.add_argument("action", choices=["run", "eval", "pack"])
     ap.add_argument("name", nargs="?", default="vfl-test")
     ap.add_argument("--limit", type=int, default=None)
     a = ap.parse_args()
+    if a.action == "pack":
+        return run_pack(a.limit, all_fronts=(a.name == "all"))
     run(a.name, a.limit) if a.action == "run" else evaluate()
 
 
