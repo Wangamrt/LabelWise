@@ -1,0 +1,14 @@
+{
+ "n_questions": 20,
+ "ram_peak_mb": 6278.7,
+ "vram_peak_mb": 5435.3,
+ "sec": 76.4,
+ "models": {
+  "translator": "cuda",
+  "clip": "cuda",
+  "e5": "cuda",
+  "blip_itm": "cuda",
+  "cross_encoder": "cuda",
+  "qwen2.5-1.5b": "cuda"
+ }
+}

@@ -54,7 +54,7 @@ python -m venv .venv-paddle
 | Duyệt câu hỏi bằng Excel | `python -m src.eval.review_questions export` → sửa `eval/questions_review.xlsx` → `... import` → `eval/questions.jsonl` |
 | Bảng kết quả chính | `python -m src.eval.run_eval B0 B1 B2 B3 B4 B5 Oracle` → `results/main_table.csv`, chi tiết từng câu `results/runs/*.jsonl` |
 | Ablation (đổi 1 biến trên B5) | `python -m src.eval.run_eval B5 --set llm=flan-t5-large --tag A11_flan_large` |
-| Bộ ablation A1–A15 + quét ngưỡng A10 | `python -m src.eval.run_ablation` (`--only A3 A7`, `--force`, `--sweep`) |
+| Bộ ablation A1–A19 + quét ngưỡng A10 | `python -m src.eval.run_ablation` (`--only A3 A7`, `--force`, `--sweep`) |
 | Bộ dev (chọn tham số, không chạm bộ đánh giá) | `python -m src.eval.make_dev_questions`; chạy với `--questions eval/questions_dev.jsonl --runs-dir results/dev_runs` |
 | Nhóm câu "không có metadata" | `python -m src.eval.make_nometa_questions`; duyệt: `review_questions export/import --set nometa`; chạy với `--questions eval/questions_nometa.jsonl --runs-dir results/nometa_runs` |
 | LLM lớn (Qwen2.5-3B) trên 8 GB VRAM | thêm `--aux-cpu` (mô hình phụ chạy CPU) |
@@ -68,6 +68,26 @@ Cải thiện OCR (chi tiết và số liệu: `docs/ghi_chu_thuc_nghiem.md`):
 | O1 hậu xử lý theo từ điển miền | `python -m src.offline.ocr_postfix build` / `eval dev` / `eval test` → `results/ocr_postfix.csv`; bật trong pipeline: `LABELWISE_OCRFIX=1` |
 | O2 VLM đọc nhãn ra JSON (offline, GPU) | `python -m src.offline.vlm_extract run vfl-test` / `run qa` / `eval` → `results/vlm_extract.csv`; bật: `LABELWISE_VLM=1` |
 | Chạy với dữ liệu EasyOCR cũ | `LABELWISE_VARIANT=easyocr` (dùng `metadata_easyocr.parquet`, `text_easyocr.*`) |
+
+### Cấu hình cuối, vòng 2 và các bộ đánh giá bổ sung
+
+Cấu hình cuối (chọn trên dev): B5 + VLM dự phòng (`configs/final.env`: `LABELWISE_VLM=fallback`, dòng VLM chỉ dùng
+cho sản phẩm thiếu dữ liệu cấu trúc) + VLM đọc dạng bao bì (`vlm_pack`, bật sẵn trong preset B5). App tự nạp
+`configs/final.env`. Muốn chạy lại đúng vòng 1: `LABELWISE_VLM=0 python -m src.eval.run_eval B5 --set vlm_pack=false`.
+
+| Việc | Lệnh |
+|---|---|
+| VLM đọc nhãn cho SP thiếu dữ liệu (90 ảnh) / đọc bao bì mọi ảnh mặt trước | `python -m src.offline.vlm_extract run gaps` / `python -m src.offline.vlm_extract pack all` |
+| Lọc câu hỏi thực tế (guard) | `src/pipeline/guard.py`, bật bằng cờ `guard` (có sẵn trong B5); bộ 88+88 câu: `python -m src.eval.make_noisy_questions`, báo cáo `python -m src.eval.noisy_report --runs-dir results/noisy_final` |
+| Vòng 2: chọn trên dev/dev2, chạy chính thức | `bash scripts/round2_dev.sh`, `bash scripts/round2_official.sh` (bộ mới `eval/questions_eval2.jsonl`) |
+| So bộ OCR trên dev (biến thể không đụng kho chính) | `bash scripts/ocr_dev.sh`; tạo biến thể: `python -m src.offline.make_ocr_variant <tên> <file OCR> --sources ...`, chạy với `LABELWISE_VARIANT=<tên>` |
+| Đo RAM/VRAM đỉnh | `python -m src.eval.measure_memory` → `results/memory.json` |
+| File chấm tay (groundedness 50 câu, phân loại lỗi) | `python -m src.eval.make_manual_sheets` → điền Excel → `python -m src.eval.make_manual_sheets summarize` → `results/manual_summary.md` |
+
+Bộ câu hỏi: `questions.jsonl` + `questions_extra*.jsonl` (bộ chính 232 câu), `questions_dev.jsonl` (99) và
+`questions_dev2.jsonl` (22) để chọn cấu hình, `questions_eval2.jsonl` (68, phép so sạch của vòng 2),
+`questions_nometa_*.jsonl` (che metadata), `questions_noisy_{dev,test}.jsonl` (câu hỏi thực tế). Ghi chú phương pháp
+và mọi quyết định kèm số liệu: `docs/ghi_chu_thuc_nghiem.md`.
 
 Mô hình khai báo trong `configs/models.yaml`, nạp qua `ModelRegistry` (`src/pipeline/registry.py`); pipeline 9 bước
 trong `src/pipeline/rag.py`, cấu hình B0–B5/Oracle là các bộ cờ của `Config`.

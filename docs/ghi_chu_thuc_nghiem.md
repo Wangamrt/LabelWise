@@ -323,3 +323,17 @@ không mất gì), chạy `official.sh`, rồi chạy lại `overnight_kb.sh` (t
   84,9 → **86,4%** (Δ so với vòng 1 +3,0 điểm, CI95 [+1,0; +5,5]). eval2 không đổi (83,3 → 90,0%). Nhóm
   không-metadata B5 vòng 1 43,5 → 44,9%, vòng 2 giữ 73,9%. Kết luận so sánh giữa các cấu hình không đổi.
   `results/error_cases.csv` còn 44 ca; bảng chấm tay vẫn giữ đủ 48 ca, trong đó có 4 ca "chấm sai".
+- Bảng quét ngưỡng A10 trước đây dùng cột `hit` lưu lúc chạy; nay `run_ablation --sweep` chấm lại bằng bộ chấm hiện
+  tại (ngưỡng 0: 83,4%, khớp với B5).
+
+## Đối chiếu yêu cầu và so OCR trên dev (02/12)
+
+- Đối chiếu đầy đủ với đề bài, tiêu chí chấm và đề cương: `docs/doi_chieu_yeu_cau.md`. Bổ sung các metric đề cương
+  đã hứa mà chưa có: WER (EasyOCR 0,496 · EasyOCR+VietOCR 0,376 · PaddleOCR 0,646), R@10, latency p50/p95 từng bước,
+  kích thước index (CLIP 6,9 MB, text 10,4 MB), RAM/VRAM đỉnh (6,13 / 5,31 GB, `src.eval.measure_memory`), A3 tách
+  vi/en, A13 theo chất lượng ảnh. Tạo `eval/groundedness_rubric.md`, `configs/experiments/*.yaml`; cập nhật README.
+- So OCR trên dev bằng cấu hình cuối (`scripts/ocr_dev.sh`): hiện hành (VietOCR ảnh tự chụp) 96,0% / 62,9%;
+  EasyOCR 93,3% / 61,3%; thêm VietOCR cho OFF-VN 94,7% / 64,5% (dev / dev không-metadata). Giữ kho hiện hành; không
+  áp dụng VietOCR cho OFF-VN (chênh ±1 câu, các câu đổi không thuộc OFF-VN).
+- Latency từng bước: BLIP-ITM rerank 688 ms (p50) là bước chậm nhất sau LLM (1.538 ms) dù trọng số chỉ 0,1; hướng
+  tối ưu: bỏ BLIP-ITM hoặc chỉ chấm top-3.

@@ -53,7 +53,11 @@ ABLATIONS = {
 
 def sweep() -> pd.DataFrame:
     """A10: từ lần chạy ngưỡng 0, mô phỏng từ chối khi conf top-1 < t (các lý do từ chối khác giữ nguyên)."""
+    import src.eval.run_eval as E
     d = pd.read_json(RUNS / "A10_base.jsonl", lines=True)
+    qm = {q["qid"]: q for q in E._read_questions()}
+    d = d[d.qid.isin(qm)].copy()
+    d["hit"] = [E.score_row(r, qm[r["qid"]])["hit"] for r in d.to_dict("records")]  # chấm lại bằng bộ chấm hiện tại
     rows = []
     for t in [0.0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]:
         low = d.conf.fillna(1.0) < t
