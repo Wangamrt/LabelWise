@@ -17,6 +17,13 @@ try {
     Write-Step ("opened " + $docx + " -> " + $pdf)
     $doc.Repaginate()
     Write-Step ("repaginated, " + $doc.ComputeStatistics(2) + " pages")
+    if ($Name -eq "bao_cao_ngan") {
+        # short report: single-spaced TOC so it fits on one page (-20, -21 = built-in styles TOC 1, TOC 2)
+        foreach ($sid in -20, -21) {
+            $pf = $doc.Styles.Item($sid).ParagraphFormat
+            $pf.LineSpacingRule = 0; $pf.SpaceAfter = 2; $pf.SpaceBefore = 0
+        }
+    }
     foreach ($t in $doc.TablesOfContents) { $t.Update() | Out-Null }
     Write-Step ("updated " + $doc.TablesOfContents.Count + " TOC fields")
     $doc.Save()

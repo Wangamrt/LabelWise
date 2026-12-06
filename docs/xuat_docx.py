@@ -304,7 +304,9 @@ def setup(doc):
             from docx.enum.style import WD_STYLE_TYPE
             s = st.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         s.font.name = FONT; s.font.size = Pt(BODY_PT)
-        s.paragraph_format.space_after = Pt(3)
+        s.paragraph_format.space_after = Pt(1 if SHORT else 3)
+        if SHORT:  # mục lục bản rút gọn gọn trong một trang
+            s.paragraph_format.line_spacing = 1.15
         s.paragraph_format.left_indent = Cm(0 if name == "TOC 1" else 0.8)
     st["TOC 1"].font.bold = True
 
@@ -444,6 +446,7 @@ def build():
                 pf = p.paragraph_format
                 pf.first_line_indent = Cm(-0.9); pf.left_indent = Cm(0.9)
                 pf.line_spacing = 1.1; pf.space_after = Pt(3)
+                pf.keep_together = True  # không tách một tài liệu sang hai trang
                 p.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 add_inline(p, b[1], size=12)
             else:
@@ -487,7 +490,8 @@ def build():
             p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.0
             keep_with_next(p)
             if SHORT:  # bản rút gọn: ảnh chụp app cao gần một trang nên thu nhỏ hơn biểu đồ
-                w = 15 if img.name == "kien_truc.png" else 9 if img.name.startswith("app_") else                     13 if img.name == "main_answer_hit.png" else 11
+                w = 15 if img.name == "kien_truc.png" else 9 if img.name == "app_tra_loi_dung.png" else \
+                    8 if img.name.startswith("app_") else 13 if img.name == "main_answer_hit.png" else 11
             else:
                 w = 16 if img.name == "kien_truc.png" else 14.5
             p.add_run().add_picture(str(img), width=Cm(w))
