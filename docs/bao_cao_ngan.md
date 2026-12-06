@@ -124,7 +124,8 @@ Mỗi câu hỏi đi qua chín bước:
    loại, score, caption, VQA, đoạn OCR, metadata, nguồn). Bước key facts trích sẵn giá trị được hỏi, ví dụ
    "đường: 4,4 g / 100 ml".
 7. Dò mâu thuẫn giữa số trong metadata và số đọc được trên dòng "100 g/100 ml" của nhãn; lệch thì từ chối.
-8. Qwen2.5-1.5B-Instruct sinh câu trả lời chỉ từ bằng chứng, bắt buộc trích dẫn.
+8. Qwen2.5-1.5B-Instruct sinh câu trả lời chỉ từ bằng chứng, bắt buộc trích dẫn (context tối đa 3.500 ký tự,
+   giải mã greedy, tối đa 160 token).
 9. Hậu kiểm: ảnh được trích phải có trong bảng bằng chứng, mọi con số phải xuất hiện trong bằng chứng; thiếu trích dẫn
    thì gắn ảnh chứa đúng con số; trả lời trái key fact thì thay bằng câu trả lời theo key fact (`fact_answer`).
 
@@ -300,16 +301,29 @@ thất bại nếu không được chuẩn hóa trước, còn câu chèn lệnh
 
 ### 5.5 Hiệu năng
 
-Latency p50 của B5 là 2,6 giây (p95 4,9 giây). LLM chiếm 1,5 giây, BLIP-ITM 0,7 giây, các bước tìm kiếm, bảng bằng
-chứng, key facts và hậu kiểm mỗi bước dưới 50 ms. VRAM đỉnh 5,3–6,1 GB, RAM 6,1 GB; index FAISS tổng 17 MB. Bỏ BLIP-ITM
-là cách đơn giản nhất để giảm khoảng 0,7 giây mỗi câu mà gần như không ảnh hưởng tìm kiếm.
+Bảng 9. Latency từng bước của B5 trên bộ chính (bước chỉ chạy khi cần).
+
+| Bước                              | Số câu | p50 (ms)  | p95 (ms)  |
+| --------------------------------- | ------ | --------- | --------- |
+| Dịch vi→en                        | 177    | 128       | 230       |
+| Tìm CLIP / e5 / theo tên          | 221    | 7 / 9 / 3 | 8 / 9 / 3 |
+| Rerank BLIP-ITM / cross-encoder   | 221    | 688 / 25  | 1.200 / 30 |
+| Bảng bằng chứng                   | 209    | 18        | 46        |
+| VQA (câu hình thức)               | 47     | 443       | 1.513     |
+| Key facts, dò mâu thuẫn, hậu kiểm | 209    | ≤ 6       | ≤ 9       |
+| LLM                               | 209    | 1.538     | 3.697     |
+| Toàn pipeline                     | 232    | 2.567     | 4.940     |
+
+Câu bị guard chặn hoặc từ chối sớm trả lời gần như tức thì. VRAM đỉnh 5,3–6,1 GB, RAM tiến trình 6,1 GB. Index FAISS
+(IndexFlatIP, tìm chính xác): CLIP 3.539 × 512 chiều 6,9 MB, văn bản 3.539 × 768 chiều 10,4 MB. Bỏ BLIP-ITM là cách
+đơn giản nhất để giảm khoảng 0,7 giây mỗi câu mà gần như không ảnh hưởng tìm kiếm.
 
 ## 6. Phân tích lỗi
 
 Trên bộ chính, B5 có 44 ca sai hoặc từ chối không đúng: 13 ca lỗi đọc và sinh (Oracle cũng sai), 7 ca tìm sai sản
 phẩm, 13 ca từ chối nhầm, 11 ca không từ chối khi cần. 48 ca được xem ảnh và phân loại tay:
 
-Bảng 9. Phân loại thủ công 48 ca lỗi của B5 (bộ chính).
+Bảng 10. Phân loại thủ công 48 ca lỗi của B5 (bộ chính).
 
 | Nhóm lỗi                        | Số ca | Nhóm lỗi                       | Số ca |
 | ------------------------------- | ----- | ------------------------------ | ----- |
@@ -348,12 +362,16 @@ lý do được ghi rõ (tên không khớp, mâu thuẫn, ngoài phạm vi, h�
 lượt được xử lý đúng trong 2–8 giây.
 
 Hình 4 là màn hình khi hệ thống trả lời câu E008 ở Mục 3.2: câu trả lời có trích dẫn IMG-0874, ảnh này mang dấu ★ và
-đứng đầu evidence gallery, bên dưới là bảng bằng chứng. Hình 5 là hai câu bị từ chối trước khi gọi LLM: một câu chèn
-lệnh bị guard chặn, và một câu hỏi về sản phẩm không có trong kho (Oreo trà xanh) bị từ chối vì độ phủ tên chỉ đạt 0,33.
+đứng đầu evidence gallery, bên dưới là bảng bằng chứng. Hình 5 là tab trace của cùng câu: thời gian từng bước, điểm
+của các sản phẩm ứng viên và prompt gửi LLM, đủ để lần ra bước gây lỗi khi một câu trả lời sai. Hình 6 là hai câu bị
+từ chối trước khi gọi LLM: một câu chèn lệnh bị guard chặn, và một câu hỏi về sản phẩm không có trong kho (Oreo trà
+xanh) bị từ chối vì độ phủ tên chỉ đạt 0,33.
 
 ![Hình 4. Màn hình app với câu trả lời đúng cho câu E008: ảnh được trích dẫn (★) đứng đầu evidence gallery, bên dưới là bảng bằng chứng.](../results/figures/app_tra_loi_dung.png)
 
-![Hình 5. Hai câu bị từ chối có lý do: câu chèn lệnh bị guard chặn (trên) và sản phẩm không có trong kho (dưới).](../results/figures/app_tu_choi.png)
+![Hình 5. Tab trace của câu E008: thời gian từng bước, sản phẩm ứng viên và điểm, prompt gửi LLM.](../results/figures/app_trace.png)
+
+![Hình 6. Hai câu bị từ chối có lý do: câu chèn lệnh bị guard chặn (trên) và sản phẩm không có trong kho (dưới).](../results/figures/app_tu_choi.png)
 
 ## 8. Hạn chế và hướng phát triển
 
@@ -364,6 +382,9 @@ Hạn chế:
 - Trích dẫn ở mức ảnh chưa chính xác với câu thông tin chung và hình thức.
 - Câu hỏi sinh từ mẫu thường chứa gần đúng tên sản phẩm, dễ hơn câu hỏi của người dùng thật; eval3 không có ảnh tự chụp.
 - Luật phân loại câu hỏi và guard là luật viết tay.
+- So với đề cương: chưa so thêm bge-m3 và multilingual CLIP cho tìm kiếm văn bản (e5 đã đạt R@1 88,9%); không đặt
+  timeout theo thời gian cho từng bước mà giới hạn độ dài câu hỏi, số token sinh và bắt mọi lỗi thành câu từ chối;
+  chạy trên laptop RTX 5060 8 GB thay cho Colab T4.
 
 Hướng phát triển: dò mâu thuẫn trên bảng dinh dưỡng JSON do VLM đọc thay vì dòng OCR; kiểm tra riêng phần biến thể
 (vị, dung tích) khi khớp tên; OCR lại toàn kho bằng VietOCR hoặc VLM; bỏ BLIP-ITM; đánh giá với người dùng thật.
@@ -377,6 +398,18 @@ học rõ nhất là phải tìm theo sản phẩm rồi mở rộng bằng ch�
 ngôn ngữ nhỏ cần được trích sẵn giá trị cần thiết (bỏ key facts mất 18 điểm). Với sản phẩm không có dữ liệu cấu trúc,
 đọc nhãn bằng VLM ở bước offline nâng tỷ lệ đúng từ 44,9% lên 73,9%. Điểm yếu lớn nhất còn lại là bộ dò mâu thuẫn dựa
 trên OCR, cũng là hướng cải thiện tiếp theo.
+
+Bảng 11 đối chiếu kết quả với năm tiêu chí chấm của học phần.
+
+Bảng 11. Đối chiếu với tiêu chí chấm.
+
+| Tiêu chí                                                  | Đáp ứng bằng                                                                                           | Mục       |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------- |
+| Use case, kiến trúc offline/online, luồng dữ liệu         | bài toán nhãn thực phẩm có phạm vi rõ; hai luồng, online chỉ đọc index và cache; chín bước online      | 1.1, 3.1, 3.2 |
+| Search, caption/VQA, grounded RAG phối hợp đúng           | tìm lai + rerank theo sản phẩm, bảng bằng chứng (OCR, caption, VQA, metadata), trích dẫn, từ chối nhiều tầng; ablation đo đóng góp từng bước | 3.2, 5.3 |
+| Registry, lazy loading, cache, device, xử lý lỗi          | `ModelRegistry`, nạp lười và `unload()`, hết VRAM chuyển CPU, cache offline và LRU cho VQA, lỗi thành câu từ chối có lý do | 3.3 |
+| Baseline, ablation, metric, latency, memory, phân tích lỗi | B0–B5 và Oracle, 10 ablation, CI95, hai bộ đánh giá mới; latency từng bước, VRAM, RAM, index; 48 ca lỗi phân loại tay, groundedness chấm tay | 4–6 |
+| Gradio rõ ràng, ổn định, có trace/citation                | hội thoại nhiều lượt, trích dẫn tô màu, gallery ★, bảng bằng chứng, tab trace, chọn cấu hình; 12 lượt thử đều đúng | 7 |
 
 Giấy phép dữ liệu: ViFoodLabel CC BY-NC 4.0 (chỉ dùng phi thương mại); Open Food Facts ODbL, ảnh CC BY-SA 3.0; ảnh do
 tác giả tự chụp. Lệnh tái tạo nằm trong `README.md`; mọi bảng đầy đủ nằm trong `results/summary.md`.
