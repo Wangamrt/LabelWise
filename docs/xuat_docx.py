@@ -220,7 +220,7 @@ NUMERIC = re.compile(r"^[\d\s,.%/;\[\]()+−\-–≤×sGBms]*$")
 def add_table(doc, cells):
     ncol = max(len(r) for r in cells)
     cells = [r + [""] * (ncol - len(r)) for r in cells]
-    size = 11 if ncol <= 5 else 10
+    size = 10.5 if ncol <= 5 else 10  # bảng trơn: viền đen mảnh, không tô nền, tiêu đề in đậm
     t = doc.add_table(rows=len(cells), cols=ncol)
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -237,7 +237,6 @@ def add_table(doc, cells):
             if i == 0:
                 add_inline(p, c, size=size, bold=True)
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                shade(cell, "DCE6F1")
             else:
                 add_inline(p, c, size=size)
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER if (j > 0 and NUMERIC.match(c)) else WD_ALIGN_PARAGRAPH.LEFT
