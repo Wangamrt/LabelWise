@@ -260,7 +260,7 @@ def add_table(doc, cells):
 def setup(doc):
     sec = doc.sections[0]
     sec.page_height = Cm(29.7); sec.page_width = Cm(21.0)
-    sec.top_margin = Cm(2); sec.bottom_margin = Cm(2)
+    sec.top_margin = Cm(2.5); sec.bottom_margin = Cm(2.5)
     sec.left_margin = Cm(3); sec.right_margin = Cm(2)
 
     st = doc.styles
