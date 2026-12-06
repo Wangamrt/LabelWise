@@ -20,8 +20,11 @@ try {
     if ($Name -eq "bao_cao_ngan") {
         # short report: single-spaced TOC so it fits on one page (-20, -21 = built-in styles TOC 1, TOC 2)
         foreach ($sid in -20, -21) {
-            $pf = $doc.Styles.Item($sid).ParagraphFormat
-            $pf.LineSpacingRule = 0; $pf.SpaceAfter = 2; $pf.SpaceBefore = 0
+            $st = $doc.Styles.Item($sid)
+            $st.Font.Name = "Times New Roman"; $st.Font.Size = 13
+            $st.Font.Bold = [int]($sid -eq -20)
+            $pf = $st.ParagraphFormat
+            $pf.LineSpacingRule = 5; $pf.LineSpacing = 12 * 1.15; $pf.SpaceAfter = 2; $pf.SpaceBefore = 0
         }
     }
     foreach ($t in $doc.TablesOfContents) { $t.Update() | Out-Null }
@@ -31,6 +34,13 @@ try {
     $doc.ExportAsFixedFormat($pdf, 17)   # 17 = PDF
     Write-Step "pdf"
     $doc.Close()
+    if ($Name -eq "bao_cao_ngan") {
+        # the submission copy (docs/221230965_<student name>.pdf) always mirrors the short report
+        foreach ($f in Get-ChildItem -Path $PSScriptRoot -Filter "221230965_*.pdf") {
+            Copy-Item -LiteralPath $pdf -Destination $f.FullName -Force
+            Write-Step ("copied to " + $f.Name)
+        }
+    }
 }
 finally {
     $word.Quit()

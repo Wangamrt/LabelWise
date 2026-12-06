@@ -101,14 +101,16 @@ def keep_with_next(paragraph):
 
 
 # ---------------------------------------------------------------- chữ trong dòng
-INLINE = re.compile(r"(`[^`]+`|\[CẦN BỔ SUNG[^\]]*\])")
+INLINE = re.compile(r"(`[^`]+`|\$[^$]+\$|\[CẦN BỔ SUNG[^\]]*\])")
 
 
 def add_inline(paragraph, text, size=BODY_PT, italic=None, bold=None):
     for part in INLINE.split(text):
         if not part:
             continue
-        if part.startswith("`") and part.endswith("`"):
+        if len(part) > 2 and part.startswith("$") and part.endswith("$"):  # công thức trong dòng
+            paragraph._p.append(omml(part[1:-1]))
+        elif part.startswith("`") and part.endswith("`"):
             run = paragraph.add_run(part[1:-1])
             set_font(run, MONO, size=size - 2, italic=italic, bold=bold)
         elif PLACEHOLDER.fullmatch(part):
@@ -128,6 +130,10 @@ def blocks(lines):
         line = lines[i]
         s = line.strip()
         if not s:
+            i += 1
+            continue
+        if s.startswith("$$") and s.endswith("$$") and len(s) > 4:
+            yield ("math", s[2:-2].strip())
             i += 1
             continue
         if s.startswith("```"):
@@ -156,6 +162,11 @@ def blocks(lines):
             continue
         m = re.match(r"^!\[(.*)\]\((.*)\)$", s)
         if m:
+            m2 = re.match(r"^!\[(.*)\]\((.*)\)$", lines[i + 1].strip()) if i + 1 < n else None
+            if m2:  # hai ảnh viết liền nhau: đặt cạnh nhau trên một hàng
+                yield ("image2", (m.group(1), m.group(2)), (m2.group(1), m2.group(2)))
+                i += 2
+                continue
             yield ("image", m.group(1), m.group(2))
             i += 1
             continue
@@ -190,7 +201,7 @@ def blocks(lines):
             yield ("list", items)
             continue
         body = []
-        while i < n and lines[i].strip() and not re.match(r"^(#{1,3} |\||```|>|!\[|- |\d+\. )", lines[i].strip()):
+        while i < n and lines[i].strip() and not re.match(r"^(#{1,3} |\||```|>|!\[|- |\d+\. |\$\$)", lines[i].strip()):
             body.append(lines[i].strip())
             i += 1
         text = " ".join(body)
@@ -198,6 +209,36 @@ def blocks(lines):
             yield ("caption", text)
         else:
             yield ("para", text)
+
+
+# ---------------------------------------------------------------- công thức
+MML2OMML = Path(r"C:/Program Files/Microsoft Office/root/Office16/MML2OMML.XSL")
+_xslt = None
+
+
+def omml(latex):
+    """Công thức LaTeX -> MathML (latex2mathml) -> phần tử m:oMath của Word (MML2OMML.XSL của Office)."""
+    global _xslt
+    from latex2mathml.converter import convert
+    from lxml import etree
+    from docx.oxml import parse_xml
+    if _xslt is None:
+        _xslt = etree.XSLT(etree.parse(str(MML2OMML)))
+    return parse_xml(etree.tostring(_xslt(etree.fromstring(convert(latex))).getroot()))
+
+
+def add_math(doc, latex):
+    """Công thức riêng một dòng, căn giữa."""
+    from docx.oxml import parse_xml
+    M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf = p.paragraph_format
+    pf.first_line_indent = Cm(0); pf.space_before = Pt(3); pf.space_after = Pt(6); pf.line_spacing = 1.0
+    para = parse_xml(f'<m:oMathPara xmlns:m="{M}"><m:oMathParaPr><m:jc m:val="center"/></m:oMathParaPr></m:oMathPara>')
+    para.append(omml(latex))
+    p._p.append(para)
+    return p
 
 
 # ---------------------------------------------------------------- bảng
@@ -217,7 +258,7 @@ def col_widths(cells):
 NUMERIC = re.compile(r"^[\d\s,.%/;\[\]()+−\-–≤×sGBms]*$")
 
 
-def add_table(doc, cells):
+def add_table(doc, cells, caption=None):
     ncol = max(len(r) for r in cells)
     cells = [r + [""] * (ncol - len(r)) for r in cells]
     size = 10.5 if ncol <= 5 else 10  # bảng trơn: viền đen mảnh, không tô nền, tiêu đề in đậm
@@ -244,12 +285,15 @@ def add_table(doc, cells):
             repeat_header(row)
         trpr = row._tr.get_or_add_trPr()
         cs = OxmlElement("w:cantSplit"); cs.set(qn("w:val"), "true"); trpr.append(cs)
-        if KEEP_TABLES and len(cells) <= 16 and i < len(cells) - 1:
+        if KEEP_TABLES and len(cells) <= 16 and (i < len(cells) - 1 or caption):
             for cell in row.cells:
                 for cp in cell.paragraphs:
                     cp.paragraph_format.keep_with_next = True
     for j, col in enumerate(t.columns):
         col.width = Cm(widths[j])
+    if caption:  # tên bảng đặt dưới bảng
+        cp = add_caption(doc, caption)
+        cp.paragraph_format.space_before = Pt(4)
     # khoảng cách sau bảng
     sp = doc.add_paragraph()
     sp.paragraph_format.space_after = Pt(0)
@@ -338,20 +382,6 @@ def cover(doc, title, subtitle, info_line):
         return m.group(1).strip() if m else f"[CẦN BỔ SUNG: {label.lower()}]"
     d = re.search(r"Ngày nộp: \d{1,2}/\d{1,2}/(\d{4})", info_line)
 
-    line("TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI", 15.5, bold=False)
-    line("KHOA CÔNG NGHỆ THÔNG TIN", 15.5)
-    line("-----------***-----------", 15.5)
-    blank(12)
-    p = line("", 12)
-    p.add_run().add_picture(str(DOCS / "assets" / "logo_utc.png"), width=Cm(4.6))
-    blank(12)
-    line("BÁO CÁO BÀI TẬP LỚN", 27.5, after=6)
-    line("MÔN: CHUYÊN ĐỀ CÔNG NGHỆ THÔNG TIN", 18)
-    blank(14)
-    name, _, rest = title.partition(":")
-    line(f"ĐỀ TÀI: {name.strip().upper()} – {rest.strip().upper()}", 18)
-    blank(14, 3)
-
     def info(label, value):
         p = doc.add_paragraph()
         pf = p.paragraph_format
@@ -359,12 +389,32 @@ def cover(doc, title, subtitle, info_line):
         pf.tab_stops.add_tab_stop(Cm(7.5))
         add_inline(p, f"{label}	: {value}", size=14, bold=True)
 
-    info("Giảng viên hướng dẫn", field("Giảng viên hướng dẫn"))
-    info("Sinh viên thực hiện", field("Sinh viên"))
-    info("Mã sinh viên", field("Mã sinh viên"))
-    info("Lớp", field("Lớp"))
-    blank(12, 9)
-    line(f"Hà Nội - {d.group(1) if d else '2026'}", 12)
+    def page():
+        line("TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI", 15.5, bold=False)
+        line("KHOA CÔNG NGHỆ THÔNG TIN", 15.5)
+        line("-----------***-----------", 15.5)
+        blank(12)
+        p = line("", 12)
+        p.add_run().add_picture(str(DOCS / "assets" / "logo_utc.png"), width=Cm(4.6))
+        blank(12)
+        line("BÁO CÁO BÀI TẬP LỚN", 27.5, after=6)
+        line("MÔN: CHUYÊN ĐỀ CÔNG NGHỆ THÔNG TIN", 18)
+        blank(14)
+        name, _, rest = title.partition(":")
+        line(f"ĐỀ TÀI: {name.strip().upper()} – {rest.strip().upper()}", 18)
+        blank(14, 3)
+
+        info("Giảng viên hướng dẫn", field("Giảng viên hướng dẫn"))
+        info("Sinh viên thực hiện", field("Sinh viên"))
+        info("Mã sinh viên", field("Mã sinh viên"))
+        info("Lớp", field("Lớp"))
+        blank(12, 9)
+        line(f"Hà Nội - {d.group(1) if d else '2026'}", 12)
+
+    page()
+    # bìa phụ: giống bìa chính nhưng không có viền (viền chỉ hiện ở trang đầu)
+    doc.paragraphs[-1].add_run().add_break(WD_BREAK.PAGE)
+    page()
 
     # viền trang bìa (chỉ trang đầu), giống mẫu
     sect = doc.sections[0]._sectPr
@@ -399,7 +449,7 @@ def front_lists(doc):
               "Mở bằng Word rồi bấm Ctrl+A, F9 để cập nhật danh mục hình.", size=12, italic=True)
 
 
-def add_caption(doc, text):
+def add_caption(doc, text):  # doc: Document hoặc ô bảng
     m = re.match(r"^(Bảng|Hình) (\d+)\. (.*)$", text)
     kind, num, rest = m.groups()
     p = doc.add_paragraph(style="Caption")
@@ -421,8 +471,10 @@ def build():
     cover(doc, title, subtitle, lines[4].strip())
     front_lists(doc)
 
+    pending = None
     for b in blocks(body):
         kind = b[0]
+        assert pending is None or kind == "table", f"tên bảng không có bảng đi kèm: {pending}"
         if kind == "heading":
             level, text = b[1], b[2]
             style = {2: "Heading 1", 3: "Heading 2"}.get(level, "Heading 3")
@@ -445,16 +497,19 @@ def build():
             if re.match(r"^\[\d+\] ", b[1]):  # mục tài liệu tham khảo: thụt treo, chữ 12, dòng sát hơn
                 pf = p.paragraph_format
                 pf.first_line_indent = Cm(-0.9); pf.left_indent = Cm(0.9)
-                pf.line_spacing = 1.1; pf.space_after = Pt(3)
+                pf.line_spacing = 1.0 if SHORT else 1.1; pf.space_after = Pt(2 if SHORT else 3)
                 pf.keep_together = True  # không tách một tài liệu sang hai trang
                 p.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 add_inline(p, b[1], size=12)
             else:
                 add_inline(p, b[1])
         elif kind == "caption":
-            p = add_caption(doc, b[1])
             if b[1].startswith("Bảng"):
-                keep_with_next(p)
+                pending = b[1]  # chờ bảng ngay sau đó
+            else:
+                add_caption(doc, b[1])
+        elif kind == "math":
+            add_math(doc, b[1])
         elif kind == "list":
             for marker, text in b[1]:
                 p = doc.add_paragraph()
@@ -467,7 +522,8 @@ def build():
                 r = p.add_run(("–" if marker == "-" else marker) + "\t"); set_font(r, size=BODY_PT)
                 add_inline(p, text)
         elif kind == "table":
-            add_table(doc, b[1])
+            add_table(doc, b[1], pending)
+            pending = None
         elif kind == "code":
             for k, ln in enumerate(b[2]):
                 p = doc.add_paragraph()
@@ -482,6 +538,19 @@ def build():
             pf = p.paragraph_format
             pf.left_indent = Cm(1.5); pf.right_indent = Cm(1.0)
             add_inline(p, b[1], italic=True)
+        elif kind == "image2":
+            t = doc.add_table(rows=1, cols=2)  # bảng không viền
+            t.alignment = WD_TABLE_ALIGNMENT.CENTER
+            for cell, (alt, path) in zip(t.rows[0].cells, b[1:]):
+                cell.width = Cm(TEXT_WIDTH_CM / 2)
+                p = cell.paragraphs[0]
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.first_line_indent = Cm(0); p.paragraph_format.line_spacing = 1.0
+                p.paragraph_format.space_after = Pt(0)
+                p.add_run().add_picture(str((DOCS / path).resolve()), width=Cm(7.0 if SHORT else TEXT_WIDTH_CM / 2 - 0.4))
+                add_caption(cell, alt)
+            trpr = t.rows[0]._tr.get_or_add_trPr()
+            cs = OxmlElement("w:cantSplit"); cs.set(qn("w:val"), "true"); trpr.append(cs)
         elif kind == "image":
             alt, path = b[1], b[2]
             img = (DOCS / path).resolve()
@@ -491,7 +560,7 @@ def build():
             keep_with_next(p)
             if SHORT:  # bản rút gọn: ảnh chụp app cao gần một trang nên thu nhỏ hơn biểu đồ
                 w = 15 if img.name == "kien_truc.png" else 9 if img.name == "app_tra_loi_dung.png" else \
-                    8 if img.name.startswith("app_") else 13 if img.name == "main_answer_hit.png" else 11
+                    8 if img.name.startswith("app_") else 13 if img.name == "main_answer_hit.png" else 9.5 if img.name == "loi_vi_du.png" else 11
             else:
                 w = 16 if img.name == "kien_truc.png" else 14.5
             p.add_run().add_picture(str(img), width=Cm(w))

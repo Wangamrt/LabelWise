@@ -11,13 +11,12 @@ bằng ảnh nhãn, thực hiện trong học phần Chuyên đề Công nghệ 
 tài xuất phát từ một nhu cầu thực tế: người bị dị ứng hoặc đang kiểm soát lượng đường, muối cần tra cứu nhãn nhanh,
 nhưng không thể chấp nhận một câu trả lời bịa.
 
-Đề tài được thực hiện dưới sự hướng dẫn của TS. Bùi Ngọc Dũng; xin chân thành cảm ơn thầy đã hướng dẫn và góp ý
+Đề tài được thực hiện dưới sự hướng dẫn của TS. Bùi Ngọc Dũng. Xin chân thành cảm ơn thầy đã hướng dẫn và góp ý
 trong suốt quá trình thực hiện học phần.
 
 Báo cáo tập trung vào thiết kế hệ thống, các phép so sánh có đối chứng và những hạn chế rút ra từ số liệu thực
-nghiệm. Mọi số liệu được đo trên laptop RTX 5060 8 GB; mã nguồn, bộ câu hỏi và kết quả từng lần chạy được nộp kèm báo
-cáo, lệnh tái tạo ghi trong `README.md`. Do thời gian và kiến thức còn hạn chế, báo cáo khó tránh khỏi thiếu sót,
-rất mong nhận được góp ý của thầy.
+nghiệm. Do thời gian và kiến thức còn hạn chế, báo cáo khó tránh khỏi thiếu sót.
+Rất mong nhận được góp ý của thầy.
 
 ## Danh mục từ viết tắt
 
@@ -36,7 +35,7 @@ rất mong nhận được góp ý của thầy.
 | CER, WER      | Character / Word Error Rate: tỷ lệ lỗi ký tự / từ của OCR                        |
 | CI95          | Khoảng tin cậy 95%                                                               |
 | p50, p95      | Trung vị và phân vị 95 của độ trễ                                                |
-| B0–B5, Oracle | Sáu hệ thống so sánh, từ LLM không dùng RAG tới hệ thống đầy đủ; Oracle là B5 được đưa thẳng sản phẩm đúng (cận trên) |
+| B0–B5, Oracle | Bảy cấu hình so sánh: B0–B5 từ LLM không dùng RAG tới hệ thống đầy đủ, và cận trên Oracle (B5 được đưa thẳng sản phẩm đúng)) |
 | A1–A19        | Các thí nghiệm ablation (bỏ hoặc thay một thành phần)                            |
 | dev, eval     | Tập dùng để chọn cấu hình / tập chỉ dùng để báo cáo kết quả                      |
 
@@ -80,7 +79,7 @@ nơi bán, tồn kho, tư vấn y tế hoặc dinh dưỡng cá nhân.
 
 ### 1.2 Đóng góp
 
-- Một pipeline Multimodal RAG đầy đủ chạy trên GPU 8 GB, tìm theo sản phẩm rồi mở rộng bằng chứng, vì CLIP không phân
+- Một pipeline Multimodal RAG đầy đủ, tìm theo sản phẩm rồi mở rộng bằng chứng, vì CLIP không phân
   biệt được các bảng dinh dưỡng trông giống nhau.
 - Cơ chế từ chối nhiều tầng: lọc câu hỏi thực tế (guard), kiểm tra độ phủ tên sản phẩm, dò mâu thuẫn giữa metadata và
   chữ đọc được trên nhãn, hậu kiểm số liệu và trích dẫn.
@@ -121,7 +120,7 @@ thẳng bảng dinh dưỡng ra JSON.
 ### 2.4 Sinh câu trả lời
 
 Qwen2.5-1.5B-Instruct [7] là mô hình ngôn ngữ nhỏ đã được huấn luyện làm theo chỉ dẫn, viết được
-tiếng Việt và đủ nhẹ để chạy cùng các mô hình khác trên GPU 8 GB. FLAN-T5 [16], mô hình dự kiến trong đề cương, được
+tiếng Việt và đủ nhẹ để chạy cùng các mô hình khác trên một GPU. FLAN-T5 [16], mô hình dự kiến trong đề cương, được
 giữ làm phép so (A11). opus-mt [9] dịch câu hỏi tiếng Việt sang tiếng Anh cho CLIP.
 
 ## 3. Thiết kế và xây dựng hệ thống
@@ -149,7 +148,7 @@ Ban Nha, Đức và các ngôn ngữ khác. Kho lớn hơn mức 1.250–1.800 �
 
 Cách thu thập:
 
-- Đề tài lọc Open Food Facts [13] từ file Parquet trên Hugging Face bằng DuckDB thay vì gọi API (giới hạn 10 lượt/phút).
+- Open Food Facts [13] được lọc từ file Parquet trên Hugging Face bằng DuckDB thay vì gọi API (giới hạn 10 lượt/phút).
   Tiêu chí lọc: có đủ ba ảnh (mặt trước, thành phần, dinh dưỡng), có tên sản phẩm, có thành phần dạng văn bản, có ít
   nhất năng lượng và đường trên 100 g. Số liệu metadata chỉ được dùng làm đáp án khi khớp với chữ đọc được trên nhãn.
 - ViFoodLabel [12] tải từ Mendeley Data, dùng cả ảnh và nhãn thực thể.
@@ -231,7 +230,7 @@ Kết quả được lưu trong `data/processed/metadata.parquet` và `cache/` (
 3. Tìm kiếm lai. CLIP và e5 mỗi bên lấy Top-20 ảnh, điểm chuẩn hóa min-max rồi gộp theo `product_id` với trọng số
    0,2 và 0,8. Thêm năm ứng viên có tên khớp nhất với câu hỏi theo so khớp mờ.
 4. Rerank 10–12 sản phẩm đầu: điểm cuối = 0,5 × điểm tìm kiếm + 0,1 × BLIP-ITM (câu hỏi, ảnh mặt trước) + 0,4 ×
-   cross-encoder mmarco-mMiniLMv2 (câu hỏi, văn bản sản phẩm), cộng điểm khớp tên. Đề tài chọn các trọng số trên tập
+   cross-encoder mmarco-mMiniLMv2 (câu hỏi, văn bản sản phẩm), cộng điểm khớp tên. Các trọng số được chọn trên tập
    dev 200 câu.
 5. Kiểm tra độ phủ tên: nếu tên sản phẩm top-1 khớp với câu hỏi dưới 0,6 thì hoặc chọn một sản phẩm trong top-3 có độ
    khớp từ 0,8 (`name_rescue`), hoặc từ chối vì có thể sản phẩm không có trong kho. Đây là cơ chế "từ chối khi score
@@ -297,10 +296,10 @@ quả trên dev (Mục 4.12).
 
 ### 3.7 Kỹ thuật hệ thống
 
-- Model registry. File `configs/models.yaml` khai báo tên, checkpoint, loại, dtype cho từng mô hình; lớp
-  `ModelRegistry.get(name)` (`src/pipeline/registry.py`) là cửa duy nhất để lấy mô hình.
+- Model registry. Một file cấu hình khai báo tên, checkpoint, loại, dtype cho từng mô hình;
+  `ModelRegistry.get(name)` là cửa duy nhất để lấy mô hình.
 - Lazy loading. Mô hình chỉ nạp khi được gọi lần đầu; `unload()` giải phóng VRAM khi đổi cấu hình hoặc đổi LLM. Nhờ
-  vậy toàn bộ pipeline chạy trong 8 GB VRAM.
+  vậy các mô hình chỉ dùng offline không chiếm VRAM khi chạy app.
 - Device. Tự chọn cuda hoặc cpu, fp16 trên GPU (bf16 cho T5 vì tràn số ở fp16); nếu hết VRAM khi nạp thì tự chuyển
   sang CPU và ghi lại sự kiện. Các mô hình chỉ dùng offline (caption, OCR, VLM) không được nạp khi chạy app.
 - Cache. Embedding, caption, OCR, kết quả VLM tính sẵn ở offline; kết quả VQA được cache theo khóa (ảnh, câu hỏi) với
@@ -314,7 +313,7 @@ quả trên dev (Mục 4.12).
 
 ### 3.8 Ứng dụng Gradio
 
-Ứng dụng viết bằng Gradio [17], chạy bằng `python -m app.app` (http://127.0.0.1:7860). Màn hình gồm:
+Ứng dụng viết bằng Gradio [17]. Màn hình gồm:
 
 - Vùng hỏi đáp: hội thoại nhiều lượt bằng tiếng Việt hoặc tiếng Anh; mã ảnh được trích dẫn hiện thành nhãn màu
   ngay trong câu trả lời, dưới câu là cấu hình đã chạy, thời gian và số ảnh được trích; khi từ
@@ -355,11 +354,11 @@ Chương này mô tả cách đánh giá, kết quả của các hệ thống, c
 
 ### 4.1 Giao thức
 
-- Đề tài quyết định mọi lựa chọn (trọng số, ngưỡng, các bước thêm, VLM, bộ OCR) trên bộ dev; bộ chính chỉ chạy một lần với
+- Mọi lựa chọn (trọng số, ngưỡng, các bước thêm, VLM, bộ OCR) được quyết định trên bộ dev; bộ chính chỉ chạy một lần với
   cấu hình cuối.
 - Báo cáo hai vòng. Vòng 1 là kết quả chính. Vòng 2 được thực hiện sau khi đã thấy kết quả vòng 1, nên phép so sạch
   của vòng 2 là trên bộ eval2 68 câu mới, duyệt tay trước khi ai xem kết quả.
-- Sau khi chốt cấu hình cuối, đề tài làm thêm bộ eval3 83 câu từ sản phẩm chưa xuất hiện trong bộ câu hỏi nào, cùng cách
+- Sau khi chốt cấu hình cuối, bộ eval3 được làm thêm với 83 câu từ sản phẩm chưa xuất hiện trong bộ câu hỏi nào, cùng cách
   sinh câu với eval2. Bộ này được duyệt tay xong mới chạy, chạy đúng một lần, và kết quả được báo cáo nguyên trạng.
 - Phần cứng: laptop RTX 5060 8 GB. Latency đo sau khi khởi động hai câu.
 - Hai ngoại lệ cần nêu: luật phân loại câu hỏi được viết tay khi nhìn bộ câu nháp; bộ không-metadata từng được dùng
@@ -432,7 +431,7 @@ Bảng 7. Trích đúng giá trị dinh dưỡng (284 trường có gán nhãn, 
 | Qwen3-VL chép toàn trang + dò dòng                   | 70,4% |
 | Qwen3-VL đọc thẳng ra JSON                           | 79,2% |
 
-Hỏi VLM đúng thứ cần (bảng dinh dưỡng dạng JSON) tốt hơn OCR tốt nhất 29 điểm. Đây là lý do của vòng 2. Hậu xử lý
+Hỏi VLM đúng thứ cần (bảng dinh dưỡng dạng JSON) tốt hơn OCR tốt nhất 29,2 điểm phần trăm. Đây là lý do của vòng 2. Hậu xử lý
 O1 (sửa chữ theo từ điển miền lấy từ split train) tăng tỷ lệ từ đọc đúng của EasyOCR từ 66% lên 76% nhưng gần như
 không đổi kết quả trích trường, và không thắng trên dev hỏi đáp nên không được bật.
 
@@ -598,7 +597,7 @@ Guard gần như không đổi kết quả trên bộ chính (A19) nhưng là th
 
 ### 4.11 Vòng 2: VLM đọc nhãn
 
-Đề tài thực hiện vòng 2 sau khi đã thấy kết quả vòng 1. Các thay đổi được chọn trên dev và dev2 (22 câu bao bì và mâu
+Vòng 2 được thực hiện sau khi đã thấy kết quả vòng 1. Các thay đổi được chọn trên dev và dev2 (22 câu bao bì và mâu
 thuẫn): dùng dòng VLM cho sản phẩm thiếu trường dữ liệu mà câu hỏi cần (VLM dự phòng), và VLM đọc dạng bao bì từ ảnh
 mặt trước. Bật VLM cho mọi sản phẩm làm dev giảm từ 96,0% xuống 89,3% vì VLM đôi khi đọc sai trong khi metadata đã
 đúng; chế độ dự phòng giữ 96,0% trên dev và lấy được toàn bộ phần lợi ở nhóm không-metadata. Bốn hướng khác đã thử và
@@ -695,7 +694,7 @@ mâu thuẫn tập trung ở ảnh tự chụp (9/10).
 
 #### 4.15.2 Phân loại thủ công
 
-Đề tài xem ảnh và phân loại tay 48 ca (gồm 4 ca mà sau đó bộ chấm được sửa):
+48 ca được xem ảnh và phân loại thủ công (gồm 4 ca mà sau đó bộ chấm được sửa):
 
 Bảng 18. Phân loại thủ công 48 ca lỗi của B5.
 
@@ -717,7 +716,7 @@ Nhận xét:
   số giữa các dòng, bắt chữ "đường" trong dòng thành phần hoặc địa chỉ, không hiểu khoảng giá trị "58–70" hay "1,5 –
   5,5 g". Ngược lại, 7 ca không từ chối khi cần là do OCR làm mất dòng cần so, đọc "100g" thành "1009", hoặc nhãn
   tiếng Tây Ban Nha ("azúcares") nằm ngoài từ khóa của bộ dò.
-- Sau khi chạy xong, đề tài đã sửa một lỗi của bộ dò thuộc nhóm "ghép lẫn số giữa các dòng". Bảng dinh dưỡng in theo cột
+- Sau khi chạy xong, một lỗi của bộ dò đã được sửa, thuộc nhóm "ghép lẫn số giữa các dòng". Bảng dinh dưỡng in theo cột
   (một dòng ghi tên nhiều chất, dòng dưới ghi số theo cùng thứ tự) bị bộ dò đọc như dòng thường, nên lấy nhầm số của
   chất khác. Ví dụ Monster Energy Ultra (Q024): dòng "ĐƯỜNG TỔNG SỐ" không có số, bộ dò lấy số "33" của dòng chất béo
   bên dưới và từ chối dù nhãn ghi 0 g. Bản sửa ghép tên chất với số theo cột, dừng gom dòng khi gặp tên chất khác, và
@@ -783,7 +782,7 @@ sản phẩm trong kho.
 
 ### Kết quả đạt được
 
-LabelWise là một hệ thống Multimodal RAG có dẫn chứng chạy trên một GPU 8 GB. Hệ thống cuối trả lời đúng 88,7% câu
+LabelWise là một hệ thống Multimodal RAG có dẫn chứng. Hệ thống cuối trả lời đúng 88,7% câu
 hỏi về nhãn thực phẩm (CI95 82,2–93,0%) trên hai bộ đánh giá mới chưa dùng để chọn cấu hình (90,0% và 87,7%), với
 trích dẫn tới đúng ảnh nhãn. Ở vòng 1,
 trên bộ chính 232 câu, hệ thống trả lời đúng 83,4% và từ chối đúng 89,7% quyết định, vượt xa LLM không dùng RAG
@@ -795,7 +794,7 @@ chính nó chặn nhầm 10 câu và chưa bắt được câu mâu thuẫn th�
 
 ### Đối chiếu với tiêu chí chấm
 
-Bảng dưới đây đối chiếu kết quả với năm tiêu chí chấm của học phần.
+Bảng dưới đây đối chiếu kết quả với năm tiêu chí kỹ thuật trong thang chấm của học phần.
 
 Bảng 21. Đối chiếu với tiêu chí chấm.
 
