@@ -1,0 +1,424 @@
+# LabelWise: Trợ lý đọc nhãn thực phẩm có dẫn chứng bằng Multimodal RAG
+
+Bài tập lớn Chuyên đề CNTT, Project 3 (Multimodal RAG có dẫn chứng)
+
+Sinh viên: Trịnh Mạnh Quang. Mã sinh viên: 221230965. Lớp: N04. Giảng viên hướng dẫn: TS. Bùi Ngọc Dũng. Ngày nộp: 06/12/2026.
+
+## Tóm tắt
+
+LabelWise trả lời câu hỏi tiếng Việt và tiếng Anh về nhãn thực phẩm đóng gói chỉ dựa trên ảnh nhãn tìm được, gắn
+trích dẫn `[IMG-xxxx]` tới đúng ảnh làm bằng chứng, và từ chối khi bằng chứng thiếu hoặc mâu thuẫn. Hệ thống tìm theo
+sản phẩm bằng tìm kiếm lai CLIP và multilingual-e5, rerank bằng cross-encoder, BLIP-ITM và khớp tên, gom OCR, caption,
+VQA và metadata vào một bảng bằng chứng, rồi dùng Qwen2.5-1.5B-Instruct sinh câu trả lời và hậu kiểm số liệu, trích
+dẫn. Kho tri thức có 3.539 ảnh của 1.451 sản phẩm từ bốn nguồn. Hệ thống cuối (có thêm Qwen3-VL-2B đọc nhãn ở bước
+offline) trả lời đúng 88,7% câu có đáp án (CI95 82,2–93,0%) trên hai bộ đánh giá mới gộp lại (133 câu có đáp án),
+được duyệt tay trước khi chạy và không dùng để chọn cấu hình. Trên bộ chính 232 câu, phiên bản đầu (vòng 1) trả lời
+đúng 83,4%, so với 42,2% của retrieval-only và 17,1% của LLM không dùng RAG; từ chối đúng 89,7%; trích dẫn đạt
+precision 0,84, recall 0,81; groundedness chấm tay 1,46/2.
+
+## 1. Giới thiệu
+
+### 1.1 Bài toán và đóng góp
+
+Nhãn thực phẩm chứa thành phần, chất gây dị ứng, giá trị dinh dưỡng, nhưng chữ nhỏ, in trên bao bì cong hoặc bóng, và
+hàng nhập khẩu có thể chỉ có nhãn tiếng nước ngoài. Ở bài toán này câu trả lời bịa gây hại thật: nói sai rằng một loại
+bánh không chứa sữa có thể ảnh hưởng tới người dị ứng. Vì vậy hai yêu cầu trung tâm là grounding (mọi khẳng định phải
+có trong ảnh nhãn được trích dẫn) và từ chối khi không đủ bằng chứng.
+
+Phạm vi: thực phẩm đóng gói, câu hỏi tiếng Việt và tiếng Anh, chỉ trả lời thông tin in trên nhãn (ví dụ "Bánh quy này
+có chứa đậu phộng không?", "Mỗi 100 ml bao nhiêu calo?", câu nối tiếp "Còn năng lượng thì sao?"). Ngoài phạm vi: giá,
+nơi bán, tư vấn y tế hoặc dinh dưỡng cá nhân.
+
+Đóng góp chính:
+
+- Pipeline Multimodal RAG đầy đủ chạy trên GPU 8 GB, tìm theo sản phẩm rồi mở rộng bằng chứng.
+- Cơ chế từ chối nhiều tầng: guard cho câu hỏi thực tế, kiểm tra độ phủ tên sản phẩm, dò mâu thuẫn giữa metadata và
+  chữ trên nhãn, hậu kiểm số liệu và trích dẫn.
+- Bộ dữ liệu 3.539 ảnh (511 ảnh do tác giả tự chụp) và các bộ câu hỏi duyệt tay.
+- Đánh giá sáu hệ thống B0–B5 cùng cận trên Oracle, 19 ablation, khoảng tin cậy, đo latency, phân tích lỗi và chấm tay
+  groundedness.
+
+### 1.2 Cơ sở lý thuyết
+
+Retrieval-Augmented Generation. Mô hình ngôn ngữ trả lời chỉ từ tham số của nó rất dễ bịa thông tin
+(hallucination) [15]. RAG [1] tách việc trả lời thành hai bước: tìm tài liệu liên quan trong kho, rồi đưa tài liệu đó
+vào ngữ cảnh để mô hình sinh câu trả lời, nhờ vậy câu trả lời kiểm chứng được bằng nguồn. Trong Multimodal RAG, kho là
+ảnh: bước tìm kiếm phải so được câu hỏi văn bản với ảnh, và bước sinh cần phần thông tin đọc ra từ ảnh. Với hệ thống có
+dẫn chứng, ngoài việc trả lời đúng còn phải đo trích dẫn có trỏ đúng nguồn không [14] và hệ thống có biết từ chối khi
+không chắc chắn không (selective QA [20]).
+
+Tìm kiếm và xếp hạng lại. CLIP [2] học một không gian vector chung cho ảnh và văn bản bằng học tương phản trên 400 triệu
+cặp ảnh–chú thích, nên tìm được ảnh từ câu hỏi bằng độ tương đồng cosine. Tuy vậy CLIP nén cả ảnh vào một vector nên
+yếu với ảnh gần như toàn chữ như nhãn dinh dưỡng. multilingual-e5 [4] là mô hình embedding văn bản đa ngôn ngữ, dùng để
+tìm trên văn bản đại diện của ảnh (tên, metadata, chữ OCR). FAISS [3] lưu và tìm kiếm các vector này. Xếp hạng lại
+(rerank) chấm lại một số ít ứng viên bằng mô hình nặng hơn: cross-encoder [6] đọc đồng thời câu hỏi và văn bản nên
+chính xác hơn so sánh hai vector độc lập, còn BLIP-ITM [5] chấm mức khớp giữa câu hỏi và ảnh.
+
+Trích bằng chứng từ ảnh. BLIP [5] sinh caption mô tả ảnh và trả lời câu hỏi ngắn trên ảnh (VQA). OCR đọc chữ trên nhãn
+qua hai bước là tìm vùng chữ và nhận dạng chữ; EasyOCR [10] làm cả hai bước, VietOCR [11] chuyên nhận dạng tiếng Việt
+có dấu. Mô hình thị giác–ngôn ngữ (VLM) như Qwen3-VL [8] nhận ảnh và làm theo yêu cầu bằng ngôn ngữ, nên có thể đọc
+thẳng bảng dinh dưỡng ra JSON.
+
+Sinh câu trả lời. Qwen2.5-1.5B-Instruct [7] là mô hình ngôn ngữ nhỏ đã được huấn luyện làm theo chỉ dẫn, viết được
+tiếng Việt và đủ nhẹ để chạy cùng các mô hình khác trên GPU 8 GB. FLAN-T5 [16], mô hình dự kiến trong đề cương, được
+giữ làm phép so (A11). opus-mt [9] dịch câu hỏi tiếng Việt sang tiếng Anh cho CLIP.
+
+## 2. Dữ liệu
+
+Bảng 1. Các nguồn dữ liệu của kho tri thức.
+
+| Nguồn                    | Ảnh   | Sản phẩm | Đặc điểm                                           | Giấy phép      |
+| ------------------------ | ----- | -------- | -------------------------------------------------- | -------------- |
+| Open Food Facts quốc tế  | 2.100 | 700      | nhãn tiếng Anh và nhiều ngôn ngữ, có metadata      | ODbL, CC BY-SA |
+| Open Food Facts Việt Nam | 378   | 126      | sản phẩm bán ở Việt Nam                            | ODbL, CC BY-SA |
+| ViFoodLabel [12]         | 550   | 550      | nhãn tiếng Việt có gán thực thể; chuẩn để đo OCR   | CC BY-NC 4.0   |
+| Tự chụp                  | 511   | 76       | ảnh điện thoại thật                                | tự chụp        |
+| Tổng                     | 3.539 | 1.451    |                                                    |                |
+
+Tổng 1.451 là số sản phẩm khác nhau: Snack Swing vị bò bít tết có mặt ở cả OFF Việt Nam và bộ ảnh tự chụp nên chỉ
+được tính một lần.
+
+Open Food Facts [13] được lọc bằng DuckDB trên bản Parquet (đủ ba ảnh mặt trước, thành phần, dinh dưỡng; có số liệu dinh
+dưỡng). Ảnh tự chụp được nhóm theo ảnh mã vạch chụp đầu mỗi sản phẩm, kiểm tra độ nét, độ sáng, rồi trích thông tin và
+duyệt tay. Mỗi ảnh có `img_id` dùng cho trích dẫn, `product_id`, loại ảnh, metadata, caption, chữ OCR và nhãn chất
+lượng (2.681 tốt, 757 trung bình, 101 kém).
+
+Bảng 2. Các bộ câu hỏi (sinh nháp từ mẫu rồi duyệt tay toàn bộ, có xem ảnh bằng chứng).
+
+| Bộ              | Số câu           | Dùng để                                                      |
+| --------------- | ---------------- | ------------------------------------------------------------ |
+| Dev             | 200 + 99 + 22    | chọn trọng số tìm kiếm, chọn cấu hình                        |
+| Bộ chính        | 232              | kết quả chính (vòng 1)                                       |
+| eval2, eval3    | 68, 83           | hai bộ mới, sản phẩm chưa dùng ở bộ nào, đánh giá hệ thống cuối |
+| Không-metadata  | 69               | sản phẩm bị che dữ liệu cấu trúc, chỉ được đọc ảnh           |
+| Câu hỏi thực tế | 88               | không dấu, viết tắt, lạc đề, chèn lệnh, hỏi giá, nhiều ý     |
+
+Bộ chính có 199 câu có đáp án (dinh dưỡng 70, thành phần và dị ứng 50, thông tin chung 34, hình thức 14, giả định sai
+20, cùng hãng khác vị 11) và 33 câu nên từ chối (ngoài phạm vi 12, sản phẩm không có trong kho 14, metadata mâu thuẫn
+với nhãn 7). Dev và các bộ đánh giá không chung sản phẩm.
+
+## 3. Phương pháp
+
+### 3.1 Kiến trúc và luồng offline
+
+Hệ thống tách hai luồng (Hình 1). Luồng offline tính sẵn một lần: OCR (EasyOCR; VietOCR đọc dòng cho ảnh tự chụp),
+caption BLIP, embedding CLIP ViT-B/32 cho ảnh và multilingual-e5-base cho văn bản đại diện mỗi ảnh, hai index FAISS,
+và ở vòng 2 là Qwen3-VL-2B đọc bảng dinh dưỡng, thành phần ra JSON cho sản phẩm thiếu dữ liệu và đọc dạng bao bì từ
+ảnh mặt trước. Luồng online chỉ đọc index và cache.
+
+![Hình 1. Kiến trúc tổng quan của LabelWise.](../results/figures/kien_truc.png)
+
+### 3.2 Luồng online
+
+Mỗi câu hỏi đi qua chín bước:
+
+1. Guard chuẩn hóa câu hỏi (viết tắt, không dấu, emoji) và định tuyến ý định; câu chèn lệnh, hỏi giá, xin tư vấn sức
+   khỏe được trả lời ngay mà không gọi mô hình; câu nhiều ý được tách.
+2. Phân loại câu hỏi và dịch sang tiếng Anh cho CLIP (opus-mt-vi-en).
+3. Tìm kiếm lai: CLIP và e5 mỗi bên lấy Top-20 ảnh, gộp theo `product_id` (trọng số 0,2 và 0,8), thêm ứng viên khớp
+   tên.
+4. Rerank: 0,5 × điểm tìm kiếm + 0,1 × BLIP-ITM + 0,4 × cross-encoder mmarco-mMiniLMv2, cộng điểm khớp tên; trọng số
+   chọn trên dev.
+5. Kiểm tra độ phủ tên: tên top-1 khớp dưới 0,6 thì chọn sản phẩm khác trong top-3 nếu khớp tốt, hoặc từ chối.
+6. Mở rộng bằng chứng sang ảnh thành phần, dinh dưỡng, mặt trước của ba sản phẩm đầu; dựng bảng bằng chứng (ID ảnh,
+   loại, score, caption, VQA, đoạn OCR, metadata, nguồn). Bước key facts trích sẵn giá trị được hỏi, ví dụ
+   "đường: 4,4 g / 100 ml".
+7. Dò mâu thuẫn giữa số trong metadata và số đọc được trên dòng "100 g/100 ml" của nhãn; lệch thì từ chối.
+8. Qwen2.5-1.5B-Instruct sinh câu trả lời chỉ từ bằng chứng, bắt buộc trích dẫn.
+9. Hậu kiểm: ảnh được trích phải có trong bảng bằng chứng, mọi con số phải xuất hiện trong bằng chứng; thiếu trích dẫn
+   thì gắn ảnh chứa đúng con số; trả lời trái key fact thì thay bằng câu trả lời theo key fact (`fact_answer`).
+
+Ví dụ câu E008 "How much energy does Dried Fresh Mango (Lavifood) contain per 100 g?": sản phẩm đúng có điểm 1,50 so
+với 0,38 của sản phẩm thứ hai; key facts trích "energy 349 kcal per 100 g"; mô hình trả lời "Dried Fresh Mango
+(Lavifood) contains 349 kcal per 100 grams.", hậu kiểm thấy số 349 trong bằng chứng và gắn trích dẫn IMG-0874. Tổng
+thời gian 2,35 giây, trong đó LLM 1,78 giây.
+
+### 3.3 Kỹ thuật hệ thống
+
+Toàn bộ pipeline dùng mười một mô hình; các mô hình chạy khi trả lời phải vừa trong một GPU 8 GB, nên việc quản lý mô
+hình được thiết kế riêng.
+
+Bảng 3. Các mô hình trong model registry (`configs/models.yaml`).
+
+| Vai trò          | Checkpoint                                  | Độ chính xác | Khi nào chạy           |
+| ---------------- | ------------------------------------------- | ------- | ---------------------- |
+| Tìm ảnh          | openai/clip-vit-base-patch32                | fp16    | offline + mỗi câu      |
+| Tìm văn bản      | intfloat/multilingual-e5-base               | fp16    | offline + mỗi câu      |
+| Rerank văn bản   | cross-encoder/mmarco-mMiniLMv2-L12-H384-v1  | fp16    | mỗi câu                |
+| Rerank ảnh       | Salesforce/blip-itm-base-coco               | fp16    | mỗi câu                |
+| VQA              | Salesforce/blip-vqa-base                    | fp16    | chỉ câu hỏi hình thức  |
+| Dịch             | Helsinki-NLP/opus-mt-vi-en                  | fp32    | câu tiếng Việt         |
+| Sinh câu trả lời | Qwen/Qwen2.5-1.5B-Instruct                  | fp16    | mỗi câu (trừ câu bị chặn sớm) |
+| Caption, OCR     | BLIP captioning, EasyOCR, VietOCR           | fp16    | chỉ offline            |
+| Đọc nhãn         | Qwen3-VL-2B-Instruct                        | fp16    | chỉ offline (vòng 2)   |
+
+- Model registry: mỗi mô hình được khai báo một lần (tên, checkpoint, loại, độ chính xác) trong `configs/models.yaml`;
+  `ModelRegistry.get(name)` (`src/pipeline/registry.py`) là cửa duy nhất để lấy mô hình, nên đổi mô hình chỉ cần sửa
+  file cấu hình.
+- Lazy loading: mô hình chỉ được nạp ở lần gọi đầu tiên; `unload()` giải phóng VRAM khi đổi cấu hình hoặc đổi LLM. Các
+  mô hình chỉ dùng offline (caption, OCR, VLM) không bao giờ được nạp khi chạy app.
+- Device: tự chọn cuda hoặc cpu; fp16 trên GPU (bf16 cho FLAN-T5 vì T5 tràn số ở fp16). Nếu nạp mô hình bị hết VRAM thì
+  tự chuyển mô hình đó sang CPU và ghi lại sự kiện, thay vì dừng chương trình.
+- Cache: embedding, caption, OCR và kết quả VLM tính sẵn ở offline; kết quả VQA cache theo cặp (ảnh, câu hỏi) tối đa
+  2.000 mục; bản dịch cache theo câu. Nhờ vậy mỗi câu hỏi chỉ phải chạy các bước phụ thuộc vào câu hỏi.
+- Xử lý lỗi: câu hỏi rỗng hoặc dài quá 500 ký tự bị từ chối kèm lý do; thiếu index thì báo rõ lệnh cần chạy để tạo lại;
+  mọi lỗi phát sinh trong pipeline được bắt và trả về câu từ chối có lý do, không làm sập app; mỗi bước ghi vào trace
+  kèm thời gian để tìm lỗi.
+- Bộ nhớ đo được khi chạy 20 câu với mọi mô hình trên GPU: VRAM đỉnh 5,3 GB, RAM tiến trình 6,1 GB.
+- Cấu hình thí nghiệm: mỗi hệ thống B0–B5 và Oracle là một bộ cờ của lớp `Config`; tính năng mới được thêm dưới dạng cờ
+  mặc định tắt và chỉ bật khi thắng trên dev.
+
+Đề cương dự kiến FLAN-T5-large làm mô hình sinh câu trả lời, nhưng nó không viết được tiếng Việt (31,7% so với 83,4%
+của Qwen2.5-1.5B, Mục 5.3) nên được thay bằng Qwen2.5-1.5B.
+
+## 4. Thiết lập thực nghiệm
+
+- Mọi lựa chọn được quyết trên dev; bộ chính chạy một lần với cấu hình cuối của vòng 1.
+- Vòng 2 (thêm VLM) làm sau khi đã thấy kết quả vòng 1, nên được đánh giá trên hai bộ mới eval2 và eval3. Mỗi bộ được
+  duyệt tay xong mới chạy, chạy đúng một lần, kết quả báo cáo nguyên trạng.
+- Metric chính `answer_hit`: đúng khi đáp án, tên gọi khác của nó hoặc con số (sai số tới 1%) nằm trong câu trả lời;
+  câu có/không chấm theo chiều khẳng định. Ngoài ra: Recall@k và MRR theo sản phẩm, citation precision/recall, độ
+  chính xác từ chối, groundedness chấm tay 0/1/2 trên 50 câu, CER/WER cho OCR, latency và VRAM. Khoảng tin cậy 95%
+  bằng bootstrap [18] 2.000 lần, hoặc Wilson [19] với tỷ lệ.
+- Phần cứng: laptop RTX 5060 8 GB.
+
+Bảng 4. Các hệ thống so sánh.
+
+| ID     | Hệ thống                                                                |
+| ------ | ----------------------------------------------------------------------- |
+| B0     | No-RAG: LLM tự trả lời                                                  |
+| B1     | Retrieval-only: trả về metadata của sản phẩm top-1                      |
+| B2     | CLIP Top-K + caption, metadata → LLM                                    |
+| B3     | B2 + tìm kiếm lai + rerank                                              |
+| B4     | B3 + mở rộng bằng chứng + OCR + VQA + key facts                         |
+| B5     | B4 + dò mâu thuẫn + hậu kiểm + từ chối + guard (hệ thống đầy đủ)        |
+| Oracle | B5 nhưng đưa thẳng sản phẩm đúng (cận trên)                             |
+
+## 5. Kết quả
+
+### 5.1 Kết quả chính
+
+Bảng 5. Bộ chính 232 câu, vòng 1. Trả lời đúng tính trên 199 câu có đáp án.
+
+| Hệ thống             | R@1   | Trả lời đúng [CI95] | Từ chối đúng | Cit P / R   | Latency p50 |
+| -------------------- | ----- | ------------------- | ------------ | ----------- | ----------- |
+| B0 no-RAG            | –     | 17,1% [12,1; 22,6]  | 85,8%        | –           | 0,7 s       |
+| B1 retrieval-only    | 79,9% | 42,2% [35,2; 49,2]  | 85,8%        | 0,28 / 0,28 | 0,15 s      |
+| B2 CLIP + caption    | 18,1% | 27,6% [21,6; 34,2]  | 85,8%        | 0,11 / 0,01 | 2,0 s       |
+| B3 + lai, rerank     | 89,9% | 72,4% [65,8; 78,4]  | 85,8%        | 0 / 0       | 2,3 s       |
+| B4 + bằng chứng, OCR | 89,9% | 79,9% [73,9; 85,4]  | 85,8%        | 1,0 / 0,01  | 2,7 s       |
+| B5 đầy đủ            | 91,5% | 83,4% [78,4; 88,4]  | 89,7%        | 0,84 / 0,81 | 2,6 s       |
+| Oracle               | 100%  | 90,5% [85,9; 94,5]  | 94,4%        | 1,0 / 0,93  | 1,3 s       |
+
+- B0 đạt 17,1% chủ yếu nhờ đoán "có" ở câu hỏi dị ứng (nhiều sản phẩm có gluten hoặc sữa thật); với câu hỏi số liệu
+  nó gần như luôn sai, vì mô hình không thể biết con số in trên một nhãn cụ thể.
+- B1 tìm đúng sản phẩm 79,9% nhưng chỉ trả lời đúng 42,2%, vì nó trả nguyên metadata mà không chọn ra giá trị câu hỏi
+  cần, và không có gì để đọc khi metadata thiếu trường đó.
+- CLIP một mình không phân biệt được nhãn toàn chữ (B2 R@1 18,1%); bước lớn nhất là tìm kiếm lai và rerank (27,6% lên
+  72,4%).
+- B5 hơn B4 3,5 điểm, chưa có ý nghĩa thống kê, nhưng khác rõ về hành vi: B0–B4 không bao giờ từ chối, B5 từ chối đúng
+  22/33 câu nên từ chối và có trích dẫn (recall 0,81 so với 0,01).
+- B5 kém Oracle 7,1 điểm, là phần lỗi do tìm sai sản phẩm. Oracle vẫn sai 9,5% vì lỗi nằm ở bước đọc nhãn và sinh
+  câu trả lời (OCR đọc sai số, mô hình diễn giải sai), không phải ở tìm kiếm.
+- Theo nguồn, ảnh OFF quốc tế đạt 98,0%, ViFoodLabel 87,7%, OFF Việt Nam 76,5%, ảnh tự chụp 68,0% (22% bị từ chối do bộ
+  dò mâu thuẫn báo nhầm). Tiếng Anh 85,7%, tiếng Việt 81,2%. Câu nên từ chối: ngoài phạm vi 12/12, không có trong kho
+  10/14, metadata mâu thuẫn 0/7.
+
+Hình 2 biểu diễn cột trả lời đúng của Bảng 5: mỗi bước thêm từ B2 đến B5 đều tăng tỷ lệ đúng, và B5 cách Oracle
+7,1 điểm.
+
+![Hình 2. Tỷ lệ trả lời đúng của B0–B5 và Oracle trên bộ chính.](../results/figures/main_answer_hit.png)
+
+### 5.2 Kết quả trên hai bộ đánh giá mới
+
+Vòng 2 thêm hai thay đổi, chọn trên dev: dùng dữ liệu VLM đọc nhãn cho sản phẩm thiếu trường mà câu hỏi cần (VLM dự
+phòng), và VLM đọc dạng bao bì từ ảnh mặt trước. Bật VLM cho mọi sản phẩm làm dev giảm từ 96,0% xuống 89,3% vì VLM đôi
+khi đọc sai khi metadata đã đúng, nên chỉ dùng ở chế độ dự phòng.
+
+Bảng 6. Trả lời đúng trên hai bộ mới (câu có đáp án; CI95 theo Wilson).
+
+| Cấu hình                  | eval2 (60 câu) | eval3 (73 câu) | Gộp (133 câu)      | Từ chối đúng |
+| ------------------------- | -------------- | -------------- | ------------------ | ------------ |
+| B1                        | 50,0%          | 41,1%          | 45,1% [36,9; 53,6] | 88,1%        |
+| B5 vòng 1                 | 83,3%          | 86,3%          | 85,0% [77,9; 90,0] | 89,4%        |
+| B5 vòng 2 (hệ thống cuối) | 90,0%          | 87,7%          | 88,7% [82,2; 93,0] | 89,4%        |
+| Oracle vòng 2             | 96,7%          | 91,8%          | 94,0% [88,6; 96,9] | 91,4%        |
+
+Trên eval3, R@1 của B5 là 90,4% và trích dẫn đạt precision 0,80, recall 0,88. Vòng 2 hơn vòng 1 6,7 điểm trên eval2
+nhưng chỉ 1,4 điểm trên eval3, vì eval3 không có ảnh tự chụp, nơi VLM giúp nhiều nhất. Trên bộ chính, vòng 2 đạt 86,4%
+(+3,0 điểm, CI95 [+1,0; +5,5]), nhưng con số này có thể lạc quan vì bộ chính đã được nhìn kết quả ở vòng 1. Khoảng
+cách giữa B5 và B1 trên hai bộ mới (hơn 40 điểm) gần bằng trên bộ chính, cho thấy hệ thống không bị khớp riêng với bộ
+câu hỏi dùng lúc phát triển.
+
+### 5.3 Ablation
+
+Bảng 7. Ablation trên nền B5 vòng 1 (Δ so với B5 trên cùng các câu; "có" = CI95 không chứa 0).
+
+| ID  | Thay đổi                          | Trả lời đúng | Δ, có ý nghĩa              |
+| --- | --------------------------------- | ------------ | -------------------------- |
+| A1  | bỏ OCR                            | 82,9%        | −0,5, không                |
+| A2  | chỉ dùng ảnh (bỏ metadata)        | 61,8%        | −21,6, có                  |
+| A7  | K = 1 sản phẩm trong context      | 80,9%        | −2,5, không                |
+| A8  | prompt thường                     | 81,4%        | −2,0, không                |
+| A9  | bỏ hậu kiểm                       | 83,4%        | 0; cit recall 0,81 → 0,23  |
+| A11 | thay Qwen2.5-1.5B bằng FLAN-T5-large | 31,7%        | −51,8, có                  |
+| A14 | bỏ key facts                      | 65,3%        | −18,1, có                  |
+| A16 | bỏ `fact_answer`                  | 74,4%        | −9,0, có                   |
+| A18 | bỏ `name_rescue`                  | 81,4%        | −2,0, có                   |
+| A19 | bỏ guard                          | 82,9%        | −0,5, không                |
+
+- Chỉ dùng ảnh (A2) mất 21,6 điểm trong khi bỏ OCR (A1) chỉ mất 0,5 điểm: trên bộ chính, metadata có cấu trúc sạch hơn
+  chữ OCR và đã chứa phần lớn đáp án, nên OCR chủ yếu có giá trị khi thiếu metadata (Mục 5.4).
+- Key facts và `fact_answer` đóng góp nhiều nhất: chúng bù cho điểm yếu của mô hình 1,5B là lấy nhầm dòng số liệu và
+  thuận theo giả định sai trong câu hỏi.
+- Về tìm kiếm, e5 trên văn bản là thành phần chính (R@1 88,9% so với 81,9% của CLIP-only); tăng trọng số BLIP-ITM làm
+  R@1 giảm đều nên nó chỉ giữ trọng số 0,1. Dịch câu tiếng Việt không giúp tìm kiếm (A12).
+- Ngưỡng từ chối theo xác suất cross-encoder (A10) làm giảm cả trả lời đúng lẫn từ chối đúng (ngưỡng 0,1: 65,8% và
+  74,1%), vì cross-encoder cho điểm gần 0 cả với sản phẩm đúng; ngưỡng đặt bằng 0, việc từ chối dựa vào độ phủ tên, dò mâu
+  thuẫn và hậu kiểm.
+- Hậu kiểm không đổi tỷ lệ đúng nhưng là điều kiện để có trích dẫn.
+
+### 5.4 OCR, sản phẩm không metadata và câu hỏi thực tế
+
+Bảng 8. OCR trên 55 ảnh split test ViFoodLabel và trích đúng giá trị dinh dưỡng (284 trường).
+
+| Cách đọc                      | CER   | Từ đọc đúng | Trích đúng trường | Giây/ảnh |
+| ----------------------------- | ----- | ----------- | ----------------- | -------- |
+| EasyOCR                       | 0,321 | 66,0%       | 40,5%             | 3,5      |
+| EasyOCR + VietOCR             | 0,283 | 83,2%       | 50,0%             | 8,9      |
+| PaddleOCR [21]                | 0,397 | 44,8%       |                   | 9,4      |
+| Qwen3-VL-2B                   | 0,473 | 87,4%       | 79,2%             | 48,2     |
+
+VietOCR giảm một nửa lỗi nhận dạng so với EasyOCR; PaddleOCR mất gần hết dấu tiếng Việt. Qwen3-VL có CER cao vì thứ tự
+đọc bảng khác bản chuẩn, nhưng khi được yêu cầu đọc thẳng bảng dinh dưỡng ra JSON nó trích đúng hơn OCR tốt nhất 29
+điểm. Đây là lý do của vòng 2.
+
+Trên 69 câu mà hệ thống bị che mọi trường có cấu trúc của sản phẩm, B5 vòng 1 chỉ đạt 44,9% (bỏ OCR còn 24,6%); VLM dự
+phòng nâng lên 73,9%. Trên 88 câu hỏi thực tế, guard nâng tỷ lệ xử lý đúng từ 70,5% lên 88,6%, chặn 100% câu chèn lệnh
+(không guard: 33%) và giảm từ chối nhầm từ 25,0% xuống 8,3%. Lý do là câu viết tắt, không dấu làm khớp tên sản phẩm
+thất bại nếu không được chuẩn hóa trước, còn câu chèn lệnh hoặc hỏi giá cần được chặn trước khi tới mô hình ngôn ngữ.
+
+### 5.5 Hiệu năng
+
+Latency p50 của B5 là 2,6 giây (p95 4,9 giây). LLM chiếm 1,5 giây, BLIP-ITM 0,7 giây, các bước tìm kiếm, bảng bằng
+chứng, key facts và hậu kiểm mỗi bước dưới 50 ms. VRAM đỉnh 5,3–6,1 GB, RAM 6,1 GB; index FAISS tổng 17 MB. Bỏ BLIP-ITM
+là cách đơn giản nhất để giảm khoảng 0,7 giây mỗi câu mà gần như không ảnh hưởng tìm kiếm.
+
+## 6. Phân tích lỗi
+
+Trên bộ chính, B5 có 44 ca sai hoặc từ chối không đúng: 13 ca lỗi đọc và sinh (Oracle cũng sai), 7 ca tìm sai sản
+phẩm, 13 ca từ chối nhầm, 11 ca không từ chối khi cần. 48 ca được xem ảnh và phân loại tay:
+
+Bảng 9. Phân loại thủ công 48 ca lỗi của B5 (bộ chính).
+
+| Nhóm lỗi                        | Số ca | Nhóm lỗi                       | Số ca |
+| ------------------------------- | ----- | ------------------------------ | ----- |
+| Từ chối nhầm                    | 13    | Lỗi dữ liệu metadata gốc       | 5     |
+| LLM bịa hoặc diễn giải sai      | 9     | Đáp án mẫu sai hoặc chấm sai   | 4     |
+| Không từ chối khi cần           | 7     | OCR đọc sai số                 | 2     |
+| Nhầm sản phẩm cùng hãng khác vị | 6     | Khác (tách câu, bỏ sót dị ứng) | 2     |
+
+- Bộ dò mâu thuẫn là nguồn lỗi lớn nhất theo cả hai chiều. 10/13 ca từ chối nhầm là báo mâu thuẫn giả, chủ yếu ở ảnh
+  tự chụp: OCR ghép lẫn số giữa các dòng, bắt chữ "đường" trong dòng thành phần, không hiểu khoảng "58–70". Ngược lại,
+  các ca không từ chối khi cần là do OCR mất dòng cần so hoặc nhãn tiếng Tây Ban Nha nằm ngoài từ khóa.
+- Nhầm sản phẩm cùng hãng: hỏi Sting dưa lưới trong khi kho chỉ có Sting dâu, tên trong câu hỏi chứa trọn tên sản phẩm
+  có trong kho nên độ phủ tên vẫn đạt 1,0.
+- 5/9 ca LLM sai là nhận sai dạng bao bì từ caption; vòng 2 khắc phục phần lớn nhờ VLM đọc bao bì (câu hình thức tăng
+  từ 57,1% lên 92,9%).
+Hình 3 là ảnh nhãn của một số ca lỗi vừa nêu.
+
+![Hình 3. Ảnh nhãn của một số ca lỗi tiêu biểu trên bộ chính (báo mâu thuẫn nhầm, OCR đọc sai số, nhầm sản phẩm cùng hãng).](../results/figures/loi_vi_du.png)
+
+- Trên eval3, hệ thống cuối sai 9 câu: 4 câu thành phần đọc sai, 2 câu hỏi nhà sản xuất bị guard chặn nhầm, 1 câu báo
+  mâu thuẫn nhầm, và 2 câu gần đúng bị bộ chấm chặt tính sai ("6,9 g" so với "7 g"; OCR đọc "Taokaenol"). Cách chấm được
+  giữ nguyên.
+
+Groundedness chấm tay trên 50 câu trả lời của B5 đạt 1,46/2 (62% đạt 2 điểm). Câu thành phần và dị ứng đạt 1,88, câu
+thông tin chung 1,11 và câu hình thức 0,62: câu trả lời đúng nhưng trích ảnh mặt trước trong khi thông tin nằm ở mặt
+sau, hoặc thông tin lấy từ metadata mà không in trên ảnh được trích.
+
+## 7. Ứng dụng Gradio
+
+Ứng dụng viết bằng Gradio [17], chạy bằng `python -m app.app`. Màn hình gồm khung hội thoại nhiều lượt (câu nối tiếp dùng đúng sản phẩm của câu trước),
+evidence gallery với ảnh được trích đánh dấu ★, bảng bằng chứng, panel trace ghi thời gian từng bước, điểm của các sản
+phẩm ứng viên và prompt gửi LLM, cùng điều khiển chọn cấu hình B0–B5, Top-K, ngưỡng, LLM và bật/tắt guard. Khi từ chối,
+lý do được ghi rõ (tên không khớp, mâu thuẫn, ngoài phạm vi, hậu kiểm thất bại). Thử 12 lượt hội thoại trên GPU, mọi
+lượt được xử lý đúng trong 2–8 giây.
+
+Hình 4 là màn hình khi hệ thống trả lời câu E008 ở Mục 3.2: câu trả lời có trích dẫn IMG-0874, ảnh này mang dấu ★ và
+đứng đầu evidence gallery, bên dưới là bảng bằng chứng. Hình 5 là hai câu bị từ chối trước khi gọi LLM: một câu chèn
+lệnh bị guard chặn, và một câu hỏi về sản phẩm không có trong kho (Oreo trà xanh) bị từ chối vì độ phủ tên chỉ đạt 0,50.
+
+![Hình 4. Màn hình app với câu trả lời đúng cho câu E008: ảnh được trích dẫn (★) đứng đầu evidence gallery, bên dưới là bảng bằng chứng.](../results/figures/app_tra_loi_dung.png)
+
+![Hình 5. Hai câu bị từ chối có lý do: câu chèn lệnh bị guard chặn (trên) và sản phẩm không có trong kho (dưới).](../results/figures/app_tu_choi.png)
+
+## 8. Hạn chế và hướng phát triển
+
+Hạn chế:
+
+- Bộ dò mâu thuẫn dựa trên dò dòng OCR nên vừa báo nhầm vừa bỏ sót (0/7 câu mâu thuẫn thật trên bộ chính).
+- Sản phẩm không có trong kho nhưng tên chứa trọn tên một sản phẩm có trong kho bị trả lời theo sản phẩm đó.
+- Trích dẫn ở mức ảnh chưa chính xác với câu thông tin chung và hình thức.
+- Câu hỏi sinh từ mẫu thường chứa gần đúng tên sản phẩm, dễ hơn câu hỏi của người dùng thật; eval3 không có ảnh tự chụp.
+- Luật phân loại câu hỏi và guard là luật viết tay.
+
+Hướng phát triển: dò mâu thuẫn trên bảng dinh dưỡng JSON do VLM đọc thay vì dòng OCR; kiểm tra riêng phần biến thể
+(vị, dung tích) khi khớp tên; OCR lại toàn kho bằng VietOCR hoặc VLM; bỏ BLIP-ITM; đánh giá với người dùng thật.
+
+## 9. Kết luận
+
+LabelWise là một hệ thống Multimodal RAG có dẫn chứng chạy trên một GPU 8 GB. Hệ thống cuối trả lời đúng 88,7% câu hỏi
+về nhãn thực phẩm (CI95 82,2–93,0%) trên hai bộ đánh giá mới chưa dùng để chọn cấu hình, với trích dẫn tới đúng ảnh
+nhãn. Trên bộ chính, hệ thống vượt xa LLM không dùng RAG (83,4% so với 17,1%) và tìm kiếm đơn thuần (42,2%). Hai bài
+học rõ nhất là phải tìm theo sản phẩm rồi mở rộng bằng chứng, vì CLIP một mình chỉ tìm đúng 18% sản phẩm, và mô hình
+ngôn ngữ nhỏ cần được trích sẵn giá trị cần thiết (bỏ key facts mất 18 điểm). Với sản phẩm không có dữ liệu cấu trúc,
+đọc nhãn bằng VLM ở bước offline nâng tỷ lệ đúng từ 44,9% lên 73,9%. Điểm yếu lớn nhất còn lại là bộ dò mâu thuẫn dựa
+trên OCR, cũng là hướng cải thiện tiếp theo.
+
+Giấy phép dữ liệu: ViFoodLabel CC BY-NC 4.0 (chỉ dùng phi thương mại); Open Food Facts ODbL, ảnh CC BY-SA 3.0; ảnh do
+tác giả tự chụp. Lệnh tái tạo nằm trong `README.md`; mọi bảng đầy đủ nằm trong `results/summary.md`.
+
+## Tài liệu tham khảo
+
+[1] P. Lewis et al., "Retrieval-augmented generation for knowledge-intensive NLP tasks," NeurIPS, vol. 33, pp. 9459–9474, 2020.
+
+[2] A. Radford et al., "Learning transferable visual models from natural language supervision," ICML, PMLR 139, pp. 8748–8763, 2021.
+
+[3] J. Johnson, M. Douze, H. Jégou, "Billion-scale similarity search with GPUs," IEEE Transactions on Big Data, vol. 7, no. 3, pp. 535–547, 2021.
+
+[4] L. Wang et al., "Multilingual E5 text embeddings: A technical report," arXiv:2402.05672, 2024.
+
+[5] J. Li, D. Li, C. Xiong, S. Hoi, "BLIP: Bootstrapping language-image pre-training for unified vision-language understanding and generation," ICML, pp. 12888–12900, 2022.
+
+[6] W. Wang et al., "MiniLMv2: Multi-head self-attention relation distillation for compressing pretrained transformers," Findings of ACL-IJCNLP, 2021; L. Bonifacio et al., "mMARCO: A multilingual version of the MS MARCO passage ranking dataset," arXiv:2108.13897, 2021.
+
+[7] Qwen Team, "Qwen2.5 technical report," arXiv:2412.15115, 2024.
+
+[8] Qwen Team, "Qwen3-VL," https://github.com/QwenLM/Qwen3-VL, 2025.
+
+[9] J. Tiedemann, S. Thottingal, "OPUS-MT – Building open translation services for the World," EAMT, pp. 479–480, 2020.
+
+[10] JaidedAI, "EasyOCR," https://github.com/JaidedAI/EasyOCR.
+
+[11] Phạm Bá Cường Quốc, "VietOCR," https://github.com/pbcquoc/vietocr.
+
+[12] Huynh Thi Cam Dung et al., "ViFoodLabel," Mendeley Data, doi:10.17632/v97x4ys84h.1.
+
+[13] Open Food Facts, https://world.openfoodfacts.org; bản Parquet openfoodfacts/product-database trên Hugging Face.
+
+[14] T. Gao, H. Yen, J. Yu, D. Chen, "Enabling large language models to generate text with citations," EMNLP, pp. 6465–6488, 2023.
+
+[15] Z. Ji et al., "Survey of hallucination in natural language generation," ACM Computing Surveys, vol. 55, no. 12, 2023.
+
+[16] H. W. Chung et al., "Scaling instruction-finetuned language models," Journal of Machine Learning Research, vol. 25, no. 70, pp. 1–53, 2024.
+
+[17] A. Abid et al., "Gradio: Hassle-free sharing and testing of ML models in the wild," arXiv:1906.02569, 2019.
+
+[18] B. Efron, R. J. Tibshirani, An Introduction to the Bootstrap, Chapman & Hall, 1993.
+
+[19] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," Journal of the American Statistical Association, vol. 22, no. 158, pp. 209–212, 1927.
+
+[20] A. Kamath, R. Jia, P. Liang, "Selective question answering under domain shift," ACL, pp. 5684–5696, 2020.
+
+[21] PaddlePaddle, "PaddleOCR," https://github.com/PaddlePaddle/PaddleOCR.
