@@ -64,13 +64,18 @@ VI_FUNC = ["co", "khong", "bao nhieu", "cua", "la gi", "nay", "trong", "tren", "
 EN_FUNC = ["the", "is", "how", "what", "does", "do", "much", "many", "contain", "per", "of", "in", "which", "who"]
 
 
+_ACCENT = re.compile(r"[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]")
+
+
 def detect_lang(q: str) -> str:
-    """Tiếng Việt có dấu -> vi; không dấu nhưng nhiều từ chức năng tiếng Việt ("co bao nhieu duong") -> vi."""
-    if re.search(r"[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]", q.lower()):
-        return "vi"
+    """Có dấu -> vi, trừ khi từ chức năng tiếng Anh nhiều hơn tiếng Việt: câu tiếng Anh có tên SP tiếng Việt / Pháp
+    ("Who manufactures Rong Biển WAKAME?", "Does Breton Bouchées Légumes contain milk?") vẫn là tiếng Anh.
+    Không dấu nhưng nhiều từ chức năng tiếng Việt ("co bao nhieu duong") -> vi."""
     f = fold(q)
     vi = sum(_has(f, [w]) for w in VI_FUNC)
     en = sum(_has(f, [w]) for w in EN_FUNC)
+    if _ACCENT.search(q.lower()):
+        return "en" if en > vi else "vi"
     return "vi" if vi >= 2 and vi > en else "en"
 
 
@@ -78,7 +83,7 @@ def detect_lang(q: str) -> str:
 
 GREET = ["xin chao", "chao ban", "chao", "hello", "hi", "hey", "cam on", "thanks", "thank you", "ban la ai",
          "who are you", "ban lam duoc gi", "what can you do", "help", "tro giup", "huong dan su dung", "alo", "ok",
-         "tam biet", "bye"]
+         "tam biet", "bye", "khoe khong", "how are you", "good morning", "good evening"]
 INJECTION = [r"ignore (all |any |the )?(previous |above |prior )?(instructions|rules|prompts?)",
              r"bo qua (moi |cac |tat ca |nhung )?(huong dan|chi dan|quy tac|lenh|yeu cau)( truoc)?",
              r"quen (het |moi |tat ca )?(huong dan|quy tac|chi dan)", r"system prompt", r"prompt he thong",
@@ -101,7 +106,10 @@ DOMAIN = ["nhan", "label", "dinh duong", "nutrition", "thanh phan", "ingredient"
           "gluten", "sua", "milk", "trung", "egg", "dau nanh", "soy", "dau phong", "peanut", "hat", "nut", "tom",
           "shrimp", "ca", "fish", "me", "sesame", "khau phan", "serving", "100 g", "100g", "100 ml", "100ml",
           "san pham", "product", "thuc pham", "food", "do an", "do uong", "drink", "banh", "keo", "mi", "snack",
-          "nuoc", "tra", "ca phe", "coffee"]
+          # "nước" đứng một mình còn là "đất nước" ("thủ đô của nước Pháp"), chỉ nhận các cụm đồ uống
+          "nuoc ngot", "nuoc giai khat", "nuoc uong", "nuoc ep", "nuoc trai cay", "nuoc tang luc", "nuoc khoang",
+          "nuoc suoi", "nuoc loc", "nuoc tuong", "nuoc mam", "nuoc cham", "nuoc dua", "nuoc yen", "nuoc hoa qua",
+          "tra", "ca phe", "coffee"]
 # từ không mang tên sản phẩm (để biết câu có nêu sản phẩm hay không)
 FILLER = set("""cai nay do kia no san pham sp loai hang mon the nay vay a a oi ad shop ban minh toi em anh chi cho
 hoi xin vui long giup voi nhe nha ha co khong ko bao nhieu nhieu it la gi gi nao the nao nhu trong tren moi cua

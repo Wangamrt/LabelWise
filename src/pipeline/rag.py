@@ -546,8 +546,12 @@ class Pipeline:
                     self._labels = (pids, [_fold(self.product_label(x)) for x in pids])
                 hits = process.extract(_fold(q), self._labels[1], scorer=fuzz.token_set_ratio, limit=cfg.name_cands)
                 named = [self._labels[0][h[2]] for h in hits if h[1] >= 60]
+                full = [p for p in self.names_in_query(q) if p not in named]  # tên riêng nằm trọn trong câu hỏi
+                named += full
                 cands += named
                 info["top"] = [{"product_id": self._labels[0][h[2]], "name": round(h[1] / 100, 2)} for h in hits[:5]]
+                if full:
+                    info["name_in_query"] = full
         prod = pd.DataFrame({"product_id": list(dict.fromkeys(cands))})
         prod["namecand"] = prod.product_id.isin(named)
         score = np.zeros(len(prod))
@@ -572,7 +576,8 @@ class Pipeline:
                 from rapidfuzz import fuzz
                 with Timer(trace, "rerank_name_match") as info:
                     fq = _fold(q)
-                    prod["name"] = [fuzz.token_set_ratio(fq, _fold(self.product_label(p))) / 100
+                    full = set(self.names_in_query(q, limit=10))
+                    prod["name"] = [1.0 if str(p) in full else fuzz.token_set_ratio(fq, _fold(self.product_label(p))) / 100
                                     for p in prod.product_id]
                     info["top"] = prod["name"].round(2).head(5).tolist()
                 final = final + cfg.w_name * prod["name"].to_numpy()  # điểm tuyệt đối 0..1, không min-max
@@ -1047,6 +1052,46 @@ class Pipeline:
                               if f.exists() else {})
         return self._vlm_pack
 
+    def _name_tokens(self) -> tuple[dict[str, set[str]], dict[str, int]]:
+        """product_id -> tập từ (bỏ dấu, >= 2 ký tự) của TÊN SP (không kèm hãng); và số SP có mỗi từ trong tên."""
+        if getattr(self, "_ntok", None) is None:
+            ntok: dict[str, set[str]] = {}
+            for pid in dict.fromkeys(self.meta.product_id):
+                name = _s(self.product_rows(pid).iloc[0].product_name)
+                ntok[str(pid)] = {t for t in re.findall(r"\w+", _fold(name)) if len(t) > 1}
+            df: dict[str, int] = {}
+            for toks in ntok.values():
+                for t in toks:
+                    df[t] = df.get(t, 0) + 1
+            self._ntok, self._ndf = ntok, df
+        return self._ntok, self._ndf
+
+    def names_in_query(self, q: str, limit: int = 3) -> list[str]:
+        """SP mà TOÀN BỘ tên riêng (không kèm hãng) nằm trong câu hỏi và tên có ít nhất một từ hiếm (<= 3 SP).
+        Tên ngắn kèm hãng ("Cosy (KINH DO)") bị khớp mờ chấm thấp khi câu hỏi không nêu hãng (web W078)."""
+        ntok, df = self._name_tokens()
+        qt = {t for t in re.findall(r"\w+", _fold(q)) if len(t) > 1}
+        hits = [(min(df[t] for t in toks), pid) for pid, toks in ntok.items()
+                if toks and toks <= qt and min(df[t] for t in toks) <= 3]
+        return [pid for _, pid in sorted(hits)[:limit]]
+
+    def name_unique(self, q: str, pid: str) -> bool:
+        """Câu hỏi nêu tên ngắn hơn tên trong kho ("Bánh trứng Tipo" so với "Bánh trứng caramel & sữa chua chanh
+        leo Tipo", web W033): mọi từ mang tên trong câu hỏi đều có trong tên SP, có ít nhất 2 từ khớp, và chỉ đúng
+        một SP trong kho có đủ các từ khớp đó. Biến thể không có trong kho ("Oreo trà xanh") còn từ thừa -> False."""
+        from src.pipeline import guard as G
+        ntok, _ = self._name_tokens()
+        toks = ntok.get(str(pid), set())
+        if not toks:
+            return False
+        qt = {t for t in re.findall(r"\w+", _fold(q)) if len(t) > 1}
+        if any(t not in toks for t in G.content_tokens(q)):
+            return False
+        matched = qt & toks
+        if len(matched) < 2:
+            return False
+        return sum(matched <= other for other in ntok.values()) == 1
+
     def name_coverage(self, q: str, pid: str) -> float:
         """Tỉ lệ từ trong tên SP (bỏ dấu, >= 2 ký tự) xuất hiện trong câu hỏi, so mờ >= 85 cho lỗi gõ."""
         from rapidfuzz import fuzz
@@ -1239,6 +1284,9 @@ class Pipeline:
                     top = set_products(prod)
                     trace.append({"step": "name_rescue", "ms": 0.0, "from_rank": b + 1, "coverage": round(covs[b], 2)})
                     cov = covs[b]
+            if cov < cfg.name_abstain and self.name_unique(q, str(top.product_id.iloc[0])):
+                trace.append({"step": "name_unique", "ms": 0.0, "coverage": round(cov, 2)})
+                cov = cfg.name_abstain
             if cov < cfg.name_abstain:
                 res.answer, res.abstained = abstain_text, True
                 res.reason = (f"tên sản phẩm không khớp (độ phủ tên {cov:.2f} < {cfg.name_abstain}): "
