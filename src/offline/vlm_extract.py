@@ -167,9 +167,11 @@ def targets(name: str) -> pd.DataFrame:
         typ = {"nutrition": 0, "ingredients": 0, "label": 1, "barcode": 2}
         return sel.assign(_s=sel.source.map(src), _t=sel.image_type.map(typ)).sort_values(
             ["_s", "_t", "img_id"]).drop(columns=["_s", "_t"])
-    if name == "round2":  # SP của dev2 / eval2 (vòng 2)
+    if name in ("round2", "eval3"):  # SP của dev2 / eval2 (vòng 2) hoặc eval3 (bộ mới sau khi chốt cấu hình)
         pids = set()
-        for f in ("questions_dev2_draft.jsonl", "questions_eval2_draft.jsonl"):
+        files = ("questions_eval3_draft.jsonl",) if name == "eval3" else ("questions_dev2_draft.jsonl",
+                                                                           "questions_eval2_draft.jsonl")
+        for f in files:
             p = ROOT / "eval" / f
             if p.exists():
                 pids |= {json.loads(x).get("product_id") for x in p.read_text(encoding="utf-8").splitlines() if x.strip()}
