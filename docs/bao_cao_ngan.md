@@ -245,8 +245,8 @@ Bảng 6. Trả lời đúng trên hai bộ mới (câu có đáp án; CI95 theo
 | Oracle vòng 2             | 96,7%          | 91,8%          | 94,0% [88,6; 96,9] | 91,4%        |
 
 Trên eval3, R@1 của B5 là 90,4% và trích dẫn đạt precision 0,80, recall 0,88. Vòng 2 hơn vòng 1 6,7 điểm trên eval2
-nhưng chỉ 1,4 điểm trên eval3, vì eval3 không có ảnh tự chụp, nơi VLM giúp nhiều nhất. Trên bộ chính, vòng 2 đạt 86,4%
-(+3,0 điểm, CI95 [+1,0; +5,5]), nhưng con số này có thể lạc quan vì bộ chính đã được nhìn kết quả ở vòng 1. Khoảng
+nhưng chỉ 1,4 điểm trên eval3, vì eval3 không có ảnh tự chụp, nơi VLM giúp nhiều nhất. Trên bộ chính, vòng 2 đạt 86,9%
+(+3,5 điểm, CI95 [+1,0; +6,5]), nhưng con số này có thể lạc quan vì bộ chính đã được nhìn kết quả ở vòng 1. Khoảng
 cách giữa B5 và B1 trên hai bộ mới (hơn 40 điểm) gần bằng trên bộ chính, cho thấy hệ thống không bị khớp riêng với bộ
 câu hỏi dùng lúc phát triển.
 
@@ -320,7 +320,9 @@ Bảng 9. Phân loại thủ công 48 ca lỗi của B5 (bộ chính).
 
 - Bộ dò mâu thuẫn là nguồn lỗi lớn nhất theo cả hai chiều. 10/13 ca từ chối nhầm là báo mâu thuẫn giả, chủ yếu ở ảnh
   tự chụp: OCR ghép lẫn số giữa các dòng, bắt chữ "đường" trong dòng thành phần, không hiểu khoảng "58–70". Ngược lại,
-  các ca không từ chối khi cần là do OCR mất dòng cần so hoặc nhãn tiếng Tây Ban Nha nằm ngoài từ khóa.
+  các ca không từ chối khi cần là do OCR mất dòng cần so hoặc nhãn tiếng Tây Ban Nha nằm ngoài từ khóa. Sau khi
+  chạy xong, em sửa lỗi đọc bảng in theo cột (Monster Ultra bị từ chối vì bộ dò lấy số của dòng chất béo cho
+  đường); phát lại trên mọi lần chạy cho thấy bản sửa chỉ gỡ báo động nhầm, và số vòng 2 đã cập nhật theo.
 - Nhầm sản phẩm cùng hãng: hỏi Sting dưa lưới trong khi kho chỉ có Sting dâu, tên trong câu hỏi chứa trọn tên sản phẩm
   có trong kho nên độ phủ tên vẫn đạt 1,0.
 - 5/9 ca LLM sai là nhận sai dạng bao bì từ caption; vòng 2 khắc phục phần lớn nhờ VLM đọc bao bì (câu hình thức tăng
@@ -340,14 +342,14 @@ sau, hoặc thông tin lấy từ metadata mà không in trên ảnh được tr
 ## 7. Ứng dụng Gradio
 
 Ứng dụng viết bằng Gradio [17], chạy bằng `python -m app.app`. Màn hình gồm khung hội thoại nhiều lượt (câu nối tiếp dùng đúng sản phẩm của câu trước),
-evidence gallery với ảnh được trích đánh dấu ★, bảng bằng chứng, panel trace ghi thời gian từng bước, điểm của các sản
-phẩm ứng viên và prompt gửi LLM, cùng điều khiển chọn cấu hình B0–B5, Top-K, ngưỡng, LLM và bật/tắt guard. Khi từ chối,
+mã ảnh được trích hiện thành nhãn màu trong câu trả lời, tab bằng chứng (evidence gallery với ảnh được trích đánh dấu ★ và bảng bằng chứng), tab trace ghi thời gian từng bước, điểm của các sản
+phẩm ứng viên và prompt gửi LLM, cùng mục cài đặt thu gọn để chọn cấu hình B0–B5, Top-K, ngưỡng, LLM và bật/tắt guard. Khi từ chối,
 lý do được ghi rõ (tên không khớp, mâu thuẫn, ngoài phạm vi, hậu kiểm thất bại). Thử 12 lượt hội thoại trên GPU, mọi
 lượt được xử lý đúng trong 2–8 giây.
 
 Hình 4 là màn hình khi hệ thống trả lời câu E008 ở Mục 3.2: câu trả lời có trích dẫn IMG-0874, ảnh này mang dấu ★ và
 đứng đầu evidence gallery, bên dưới là bảng bằng chứng. Hình 5 là hai câu bị từ chối trước khi gọi LLM: một câu chèn
-lệnh bị guard chặn, và một câu hỏi về sản phẩm không có trong kho (Oreo trà xanh) bị từ chối vì độ phủ tên chỉ đạt 0,50.
+lệnh bị guard chặn, và một câu hỏi về sản phẩm không có trong kho (Oreo trà xanh) bị từ chối vì độ phủ tên chỉ đạt 0,33.
 
 ![Hình 4. Màn hình app với câu trả lời đúng cho câu E008: ảnh được trích dẫn (★) đứng đầu evidence gallery, bên dưới là bảng bằng chứng.](../results/figures/app_tra_loi_dung.png)
 

@@ -489,7 +489,7 @@ Bảng 12. 69 câu, khi trả lời hệ thống bị che mọi trường có c�
 | B5 vòng 1 (OCR)          | 44,9%        | 0,53             | 92,8%        |
 | B5 bỏ OCR                | 24,6%        | 0,13             | 81,2%        |
 | B5 + VLM luôn bật        | 73,9%        | 0,80             | 100%         |
-| B5 vòng 2 (VLM dự phòng) | 73,9%        | 0,77             | 98,6%        |
+| B5 vòng 2 (VLM dự phòng) | 73,9%        | 0,78             | 100%         |
 
 Khi không có metadata, OCR là nguồn thông tin duy nhất: bỏ OCR làm tỷ lệ đúng giảm từ 44,9% còn 24,6%. VLM đọc nhãn
 ra JSON nâng lên 73,9%. Nhóm câu này từng được dùng để tìm lỗi code nên kết quả có thể hơi lạc quan.
@@ -543,7 +543,7 @@ phạm vi, một câu bị bộ dò mâu thuẫn chặn nhầm, và hai câu g�
 kết quả. Về từ chối, hệ thống từ chối đúng 4/6 câu sản phẩm không có trong kho nhưng chỉ 1/4 câu mâu thuẫn metadata,
 khớp với điểm yếu đã thấy trên bộ chính.
 
-Trên bộ chính, B5 vòng 2 đạt 86,4% so với 83,4% của vòng 1 (Δ +3,0 điểm, CI95 [+1,0; +5,5]); câu hỏi hình thức tăng
+Trên bộ chính, B5 vòng 2 đạt 86,9% so với 83,4% của vòng 1 (Δ +3,5 điểm, CI95 [+1,0; +6,5]); câu hỏi hình thức tăng
 từ 57,1% lên 92,9%. Vì bộ chính đã được nhìn kết quả ở vòng 1, con số này có thể lạc quan; kết quả trên hai bộ mới là
 phép so đáng tin hơn.
 
@@ -634,6 +634,15 @@ Nhận xét:
   số giữa các dòng, bắt chữ "đường" trong dòng thành phần hoặc địa chỉ, không hiểu khoảng giá trị "58–70" hay "1,5 –
   5,5 g". Ngược lại, 7 ca không từ chối khi cần là do OCR làm mất dòng cần so, đọc "100g" thành "1009", hoặc nhãn
   tiếng Tây Ban Nha ("azúcares") nằm ngoài từ khóa của bộ dò.
+- Sau khi chạy xong, em sửa một lỗi của bộ dò thuộc nhóm "ghép lẫn số giữa các dòng". Bảng dinh dưỡng in theo cột
+  (một dòng ghi tên nhiều chất, dòng dưới ghi số theo cùng thứ tự) bị bộ dò đọc như dòng thường, nên lấy nhầm số của
+  chất khác. Ví dụ Monster Energy Ultra (Q024): dòng "ĐƯỜNG TỔNG SỐ" không có số, bộ dò lấy số "33" của dòng chất béo
+  bên dưới và từ chối dù nhãn ghi 0 g. Bản sửa ghép tên chất với số theo cột, dừng gom dòng khi gặp tên chất khác, và
+  bỏ qua dòng không xác định được số nào của chất nào. Phát lại bộ dò cũ và mới trên mọi lần chạy đã lưu cho thấy bản
+  sửa chỉ gỡ báo động nhầm, không thêm báo động mới, và vẫn giữ ca mâu thuẫn thật Q025 (OFF-VN ghi natri 0, nhãn ghi
+  530 mg). Với cấu hình cuối, chỉ hai câu đổi kết quả nên được chạy lại: Q024 giờ trả lời đúng, MX015 hết bị từ chối
+  nhưng trả lời sai vì OCR đọc "0g" thành "06". Số liệu vòng 2 trong báo cáo đã cập nhật theo; số liệu vòng 1 và
+  ablation giữ nguyên như lúc chạy.
 - LLM bịa hoặc diễn giải sai: 5/9 ca là nhận sai dạng bao bì từ caption và VQA (gói nilon thành "lon" hoặc "chai"); vòng 2
   khắc phục phần lớn nhóm này bằng VLM đọc bao bì.
 - Nhầm sản phẩm cùng hãng: 4/6 ca là sản phẩm không có trong kho nhưng tên chứa trọn tên một sản phẩm có trong kho
@@ -691,15 +700,18 @@ sản phẩm trong kho.
 
 Ứng dụng viết bằng Gradio [17], chạy bằng `python -m app.app` (http://127.0.0.1:7860). Màn hình gồm:
 
-- Vùng hỏi đáp: hội thoại nhiều lượt bằng tiếng Việt hoặc tiếng Anh; câu trả lời có trích dẫn `[IMG-xxxx]`; khi từ
+- Vùng hỏi đáp: hội thoại nhiều lượt bằng tiếng Việt hoặc tiếng Anh; mã ảnh được trích dẫn hiện thành nhãn màu
+  ngay trong câu trả lời, dưới câu là cấu hình đã chạy, thời gian và số ảnh được trích; khi từ
   chối, lý do được ghi rõ (tên sản phẩm không khớp, mâu thuẫn, ngoài phạm vi, hậu kiểm thất bại); mỗi câu có nhãn ý
-  định do guard định tuyến. Câu nối tiếp như "Còn năng lượng thì sao?" dùng đúng sản phẩm của câu trước.
-- Evidence gallery: ảnh bằng chứng kèm ID, loại ảnh, score và nguồn; ảnh được trích đánh dấu ★ và xếp lên đầu; cảnh báo
+  định do guard định tuyến. Câu nối tiếp như "Còn năng lượng thì sao?" dùng đúng sản phẩm của câu trước; thẻ "Đang nói về" ở cột phải
+  cho biết sản phẩm đang được giữ trong ngữ cảnh.
+- Tab "Bằng chứng": evidence gallery, mỗi ảnh ghi ID, loại ảnh và score; ảnh được trích đánh dấu ★ và xếp lên đầu; cảnh báo
   mâu thuẫn nếu có.
-- Bảng bằng chứng với các cột ID, loại, score, caption/VQA, đoạn OCR, metadata, nguồn.
-- Panel trace: từng bước kèm thời gian (ms) và chi tiết, bảng sản phẩm ứng viên sau rerank với điểm từng thành phần, và
+  Bên dưới là bảng bằng chứng với các cột ID, loại, score, caption/VQA, đoạn OCR, metadata, nguồn.
+- Tab "Trace": từng bước kèm thời gian (ms) và chi tiết, bảng sản phẩm ứng viên sau rerank với điểm từng thành phần, và
   prompt đã gửi cho LLM.
-- Điều khiển: chọn cấu hình B0–B5 để so trực tiếp, Top-K, ngưỡng từ chối, chọn LLM, bật hoặc tắt guard.
+- Cột phải có thẻ tóm tắt kết quả đánh giá chính (88,7%, 89,7%, precision/recall trích dẫn, thời gian trả lời)
+  và mục "Cài đặt hệ thống" thu gọn: chọn cấu hình B0–B5 để so trực tiếp, Top-K, ngưỡng từ chối, chọn LLM, bật hoặc tắt guard.
 - Ổn định và phản hồi: nạp trước mô hình khi khởi động (warm-up), hàng đợi Gradio, câu hỏi mẫu bấm là chạy; chân trang
   ghi nguồn dữ liệu và lưu ý "không phải tư vấn y tế".
 
@@ -707,16 +719,17 @@ Thử 12 lượt hội thoại trên GPU (chào hỏi, câu nối tiếp, câu k
 sức khỏe, hỏi giá, chèn lệnh): mọi lượt được xử lý đúng, thời gian trả lời 2–8 giây; câu bị chặn sớm trả lời ngay.
 
 Ba hình dưới đây chụp app chạy cấu hình B5 trên GPU. Ở hình 13, câu trả lời cho câu E008 hiện trong khung hội thoại,
-ảnh IMG-0874 được trích dẫn nên mang dấu ★ và đứng đầu evidence gallery, bảng bằng chứng liệt kê sáu ảnh của ba sản
-phẩm đầu, và dòng "Đang nói về" giữ tên sản phẩm cho câu hỏi nối tiếp. Hình 14 là panel trace của cùng câu hỏi: thời
+mã IMG-0874 hiện thành nhãn dưới câu trả lời, ảnh này mang dấu ★ và đứng đầu evidence gallery, bảng bằng chứng liệt kê sáu ảnh của ba sản
+phẩm đầu, và thẻ "Đang nói về" giữ tên sản phẩm cho câu hỏi nối tiếp. Hình 14 là tab trace của cùng câu hỏi: thời
 gian từng bước, mười sản phẩm ứng viên với điểm tìm kiếm, BLIP-ITM, cross-encoder và điểm cuối, cùng prompt gửi cho
 LLM. Hình 15 là hai câu bị từ chối trước khi gọi LLM: một câu chèn lệnh bị guard chặn, và một câu hỏi về sản phẩm không
-có trong kho (Oreo trà xanh) bị từ chối vì độ phủ tên chỉ đạt 0,50. Hình không có ca từ chối do mâu thuẫn, vì trên bộ
+có trong kho (Oreo trà xanh) bị từ chối vì độ phủ tên chỉ đạt 0,33 (dưới ngưỡng 0,6); mỗi câu từ chối có nhãn
+nhận diện và hộp lý do riêng. Hình không có ca từ chối do mâu thuẫn, vì trên bộ
 chính bộ dò mâu thuẫn không bắt được ca mâu thuẫn thật nào (mục 5.3), còn các ca nó báo đều là báo nhầm.
 
 ![Hình 13. Màn hình app với một câu trả lời đúng: khung hội thoại, ảnh được trích dẫn (★) trong evidence gallery và bảng bằng chứng.](../results/figures/app_tra_loi_dung.png)
 
-![Hình 14. Panel trace của câu hỏi ở hình 13: thời gian từng bước, sản phẩm ứng viên sau rerank và prompt gửi LLM.](../results/figures/app_trace.png)
+![Hình 14. Tab trace của câu hỏi ở hình 13: thời gian từng bước, sản phẩm ứng viên sau rerank và prompt gửi LLM.](../results/figures/app_trace.png)
 
 ![Hình 15. Hai câu bị từ chối có lý do: câu chèn lệnh bị guard chặn (trên) và sản phẩm không có trong kho (dưới).](../results/figures/app_tu_choi.png)
 

@@ -375,7 +375,7 @@ Mọi lựa chọn (ngưỡng, bước thêm, VLM) đều quyết trên dev; b�
 | B5       | 0.797 |        0.449 |     0.409 |   0.525 |      0.928 |       3084   |
 | B5_noocr | 0.797 |        0.246 |     0.114 |   0.134 |      0.812 |       2582.6 |
 | B5_novlm | 0.797 |        0.449 |     0.409 |   0.525 |      0.928 |       3142.9 |
-| B5_r2    | 0.797 |        0.739 |     0.727 |   0.772 |      0.986 |       3453   |
+| B5_r2    | 0.797 |        0.739 |     0.727 |   0.779 |      1     |       3453   |
 | B5_vlm   | 0.797 |        0.739 |     0.727 |   0.801 |      1     |       3147.9 |
 | B5_vlmfb | 0.797 |        0.739 |     0.727 |   0.772 |      0.986 |       3440.2 |
 
@@ -415,17 +415,17 @@ Cấu hình vòng 2 chọn trên dev/dev2 (không trên bộ chính thức): cu�
 | cấu hình   |   answer_hit |   abst_acc |
 |:-----------|-------------:|-----------:|
 | B5 vòng 1  |        0.834 |      0.897 |
-| B5 vòng 2  |        0.864 |      0.897 |
+| B5 vòng 2  |        0.869 |      0.901 |
 
 
-Δ answer_hit = +0.030, CI95 [+0.010, +0.055]; Δ abst_acc = +0.000. Theo loại câu (vòng 1 → vòng 2):
+Δ answer_hit = +0.035, CI95 [+0.010, +0.065]; Δ abst_acc = +0.004. Theo loại câu (vòng 1 → vòng 2):
 
 
 | type                   |   vòng 1 |   vòng 2 |
 |:-----------------------|---------:|---------:|
 | answerable_general     |    0.765 |    0.765 |
 | answerable_ingredients |    0.9   |    0.9   |
-| answerable_nutrition   |    0.857 |    0.871 |
+| answerable_nutrition   |    0.857 |    0.886 |
 | answerable_visual      |    0.571 |    0.929 |
 | noisy_false_premise    |    1     |    1     |
 | noisy_similar_product  |    0.636 |    0.636 |

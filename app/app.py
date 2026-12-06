@@ -6,9 +6,11 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 import gradio as gr
@@ -35,20 +37,120 @@ EXAMPLES = [
     "Coca-Cola có bao nhiêu năng lượng trên 100 ml?",
     "Mì Hảo Hảo hương vị Sườn heo tỏi phi có chứa gluten không?",
     "How much sugar is in Monster Energy Ultra per 100 ml?",
-    "Hộp sữa này giá bao nhiêu?",
     "Ai sản xuất kẹo dẻo Boom vị nho?",
     "coca cola co bao nhieu duong",
     "Còn chất béo thì sao?",
-    "Coca-Cola có bao nhiêu đường và năng lượng trên 100 ml?",
+    "Hộp sữa này giá bao nhiêu?",
     "Tôi bị tiểu đường có nên uống Coca-Cola không?",
-    "Cái này có chứa sữa không?",
 ]
 INTENT_VI = {"chitchat": "chào hỏi", "injection": "chèn lệnh / đổi vai", "off_topic": "lạc đề",
              "price_buy": "hỏi giá / nơi mua", "health_advice": "xin lời khuyên sức khỏe",
              "health_fact": "sức khỏe + số liệu nhãn", "missing_product": "thiếu tên sản phẩm",
              "not_in_kb": "sản phẩm không có trong kho", "multi": "nhiều ý", "invalid": "không hợp lệ"}
 FOOTER = ("Dữ liệu: Open Food Facts (ODbL, ảnh CC BY-SA), ViFoodLabel (CC BY-NC 4.0, Huynh Thi Cam Dung et al.), "
-          "ảnh tự chụp của nhóm. Hệ thống chỉ cung cấp thông tin in trên nhãn, **không phải tư vấn y tế**.")
+          "ảnh do tác giả tự chụp. Hệ thống chỉ cung cấp thông tin in trên nhãn, <b>không phải tư vấn y tế</b>.")
+CITE = re.compile(r"\[?(IMG-\d{4})\]?")
+
+# ---------------------------------------------------------------- giao diện: theme + CSS
+THEME = gr.themes.Soft(
+    primary_hue=gr.themes.colors.emerald,
+    secondary_hue=gr.themes.colors.orange,
+    neutral_hue=gr.themes.colors.slate,
+    font=[gr.themes.GoogleFont("Be Vietnam Pro"), "Segoe UI", "system-ui", "sans-serif"],
+    font_mono=[gr.themes.GoogleFont("JetBrains Mono"), "Consolas", "monospace"],
+    radius_size=gr.themes.sizes.radius_lg,
+).set(
+    body_background_fill="#F3FAF7",
+    block_border_color="#DCEFE7",
+    block_shadow="none",
+    button_primary_background_fill="#059669",
+    button_primary_background_fill_hover="#047857",
+    button_primary_text_color="#FFFFFF",
+)
+
+CSS = """
+.gradio-container { max-width: 1320px !important; margin: 0 auto !important; }
+footer { display: none !important; }
+#lw-header { display: flex; align-items: center; gap: 16px; padding: 18px 22px; margin-bottom: 4px;
+  background: #FFFFFF; border: 1px solid #DCEFE7; border-radius: 16px; }
+#lw-header .logo { width: 44px; height: 44px; flex: none; border-radius: 12px; background: #059669;
+  display: flex; align-items: center; justify-content: center; }
+#lw-header .title { flex: 1; min-width: 0; }
+#lw-header h1 { margin: 0; font-size: 1.45rem; font-weight: 700; color: #0F172A; letter-spacing: -0.01em; }
+#lw-header p { margin: 2px 0 0; color: #475569; font-size: 0.92rem; }
+#lw-header .badges { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+  max-width: 46%; }
+.lw-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+  white-space: nowrap; }
+.lw-badge.gray { background: #F1F5F9; color: #334155; border-color: #E2E8F0; }
+.lw-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+
+#lw-chat { border-radius: 16px !important; }
+.lw-cite { display: inline-block; margin: 0 2px; padding: 0 8px; border-radius: 999px; font-size: 0.8em;
+  font-weight: 600; line-height: 1.7; background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+  font-family: "JetBrains Mono", Consolas, monospace; white-space: nowrap; }
+.lw-intent { display: inline-block; margin-bottom: 6px; padding: 1px 9px; border-radius: 999px; font-size: 0.78em;
+  font-weight: 600; background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+.lw-refuse { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #FFF7ED;
+  border-left: 3px solid #EA580C; color: #7C2D12; font-size: 0.9em; }
+.lw-conflict { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #FEF2F2;
+  border-left: 3px solid #DC2626; color: #7F1D1D; font-size: 0.9em; }
+.lw-meta { margin-top: 8px; color: #64748B; font-size: 0.78em; }
+
+#lw-input textarea { font-size: 1rem !important; }
+#lw-send { min-width: 110px; }
+
+.lw-card { background: #FFFFFF; border: 1px solid #DCEFE7; border-radius: 16px; padding: 16px 18px; }
+.lw-card h3 { margin: 0 0 10px; font-size: 0.8rem; font-weight: 700; color: #64748B; text-transform: uppercase;
+  letter-spacing: 0.06em; }
+.lw-ctx-name { font-size: 1.02rem; font-weight: 600; color: #0F172A; }
+.lw-ctx-empty { color: #94A3B8; font-style: italic; }
+.lw-ctx-hint { margin-top: 4px; color: #64748B; font-size: 0.82rem; }
+.lw-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lw-stat { background: #F8FCFA; border: 1px solid #E6F4EE; border-radius: 12px; padding: 10px 12px; }
+.lw-stat b { display: block; font-size: 1.25rem; color: #047857; font-weight: 700; }
+.lw-stat span { font-size: 0.76rem; color: #64748B; line-height: 1.3; display: block; }
+
+#lw-tabs { border-radius: 16px; }
+.lw-acc { background: #FFFFFF !important; border: 1px solid #DCEFE7 !important; border-radius: 16px !important; }
+.lw-footer { margin-top: 6px; padding: 10px 4px; color: #64748B; font-size: 0.82rem; text-align: center; }
+@media (max-width: 900px) { #lw-header .badges { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+"""
+
+# giao diện được thiết kế cho nền sáng: bỏ chế độ tối tự động của Gradio
+JS_LIGHT = "() => { document.body.classList.remove('dark'); }"
+
+LOGO = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>'
+        '<circle cx="7" cy="7" r="1.5"/><path d="M11 13l2 2 4-4"/></svg>')
+HEADER = f"""
+<div id="lw-header">
+  <div class="logo">{LOGO}</div>
+  <div class="title">
+    <h1>LabelWise</h1>
+    <p>Trợ lý đọc nhãn thực phẩm có dẫn chứng</p>
+  </div>
+  <div class="badges">
+    <span class="lw-badge"><span class="lw-dot"></span>Multimodal RAG</span>
+    <span class="lw-badge gray">Qwen2.5-1.5B + Qwen3-VL-2B</span>
+    <span class="lw-badge gray">3.539 ảnh · 1.451 sản phẩm</span>
+  </div>
+</div>
+"""
+STATS = """
+<div class="lw-card">
+  <h3>Kết quả đánh giá</h3>
+  <div class="lw-stats">
+    <div class="lw-stat"><b>88,7%</b><span>trả lời đúng trên hai bộ đánh giá mới</span></div>
+    <div class="lw-stat"><b>89,7%</b><span>quyết định từ chối đúng (bộ chính)</span></div>
+    <div class="lw-stat"><b>0,84 / 0,81</b><span>precision / recall trích dẫn</span></div>
+    <div class="lw-stat"><b>~2,6 s</b><span>thời gian trả lời trung vị (GPU)</span></div>
+  </div>
+</div>
+"""
 
 PIPE: Pipeline | None = None
 
@@ -68,30 +170,64 @@ def warmup() -> str:
     return f"Đã nạp sẵn {len(REGISTRY.loaded)} mô hình."
 
 
+def chip(img_id: str) -> str:
+    return f'<span class="lw-cite">{img_id}</span>'
+
+
+def render_answer(res, cfg_name: str, secs: float) -> str:
+    """Câu trả lời dạng HTML: nhãn ý định, trích dẫn thành chip, khung từ chối / mâu thuẫn, dòng thời gian."""
+    parts = []
+    if res.intent != "label":
+        parts.append(f'<span class="lw-intent">Nhận diện: {html.escape(INTENT_VI.get(res.intent, res.intent))}</span>')
+    body = html.escape(res.answer).replace("\n", "<br>")
+    body = CITE.sub(lambda m: chip(m.group(1)), body)
+    parts.append(f"<div>{body}</div>")
+    missing = [c for c in res.citations if c not in res.answer]
+    if missing and not res.abstained:
+        parts.append('<div class="lw-meta">Nguồn: ' + " ".join(chip(c) for c in missing) + "</div>")
+    if res.abstained and res.reason:
+        reason = re.sub(r"^\[[a-z_]+\]\s*", "", res.reason)  # bỏ mã nội bộ như "[injection]"
+        if res.conflicts and "mâu thuẫn" in reason:  # chi tiết đã nằm trong hộp mâu thuẫn bên dưới, không lặp lại
+            reason = "nhãn và dữ liệu sản phẩm mâu thuẫn nhau"
+        parts.append(f'<div class="lw-refuse"><b>Từ chối trả lời.</b> Lý do: {html.escape(reason)}</div>')
+    if res.conflicts:
+        parts.append('<div class="lw-conflict"><b>Mâu thuẫn giữa nhãn và dữ liệu:</b> '
+                     + html.escape("; ".join(res.conflicts)) + "</div>")
+    n = len(res.citations)
+    parts.append(f'<div class="lw-meta">{cfg_name} · {f"{secs:.1f}".replace(".", ",")} s · {n} ảnh được trích dẫn</div>')
+    return "".join(parts)
+
+
+def ctx_html(ctx) -> str:
+    name = (f'<div class="lw-ctx-name">{html.escape(ctx)}</div>' if ctx
+            else '<div class="lw-ctx-empty">Chưa có sản phẩm nào</div>')
+    return ('<div class="lw-card"><h3>Đang nói về</h3>' + name
+            + '<div class="lw-ctx-hint">Câu hỏi nối tiếp như "Còn chất béo thì sao?" sẽ dùng sản phẩm này.</div></div>')
+
+
 def ask(question, cfg_name, top_k, threshold, llm, use_guard, history, ctx):
     history = history or []
+    question = (question or "").strip()
+    if not question:
+        return (history, gr.skip(), gr.skip(), gr.skip(), gr.skip(), gr.skip(), "", ctx, ctx_html(ctx))
     cfg = preset(cfg_name, top_k=int(top_k), abstain_threshold=float(threshold), llm=llm, guard=bool(use_guard),
                  ctx_only=True)
     # ngữ cảnh hội thoại: sản phẩm của lượt trước, dùng khi câu nối tiếp không nêu tên ("Còn chất béo thì sao?")
+    t0 = time.perf_counter()
     res = pipe().answer(question, cfg, context=ctx if use_guard else None)
+    secs = time.perf_counter() - t0
     if res.products and not res.abstained:
         ctx = res.products[0].get("product_name") or ctx
 
-    answer = res.answer
-    if res.intent != "label":
-        answer = f"_🔎 Nhận diện: {INTENT_VI.get(res.intent, res.intent)}_\n\n" + answer
-    if res.abstained and res.reason:
-        answer += f"\n\n_Lý do từ chối: {res.reason}_"
-    if res.conflicts:
-        answer += "\n\n⚠️ Mâu thuẫn: " + "; ".join(res.conflicts)
-    history = history + [{"role": "user", "content": question}, {"role": "assistant", "content": answer}]
+    # sanitize_html=False để hiện chip trích dẫn: mọi văn bản người dùng và mô hình đều được escape trước
+    history = history + [{"role": "user", "content": html.escape(question)},
+                         {"role": "assistant", "content": render_answer(res, cfg_name, secs)}]
 
     cited = set(res.citations)
     gallery = []
     for e in res.evidence:
         mark = "★ " if e["img_id"] in cited else ""
-        cap = f"{mark}[{e['img_id']}] {e['image_type']} · score {e['score']} · {e['source']}"
-        gallery.append((str(ROOT / e["image_path"]), cap))
+        gallery.append((str(ROOT / e["image_path"]), f"{mark}{e['img_id']} · {e['image_type']} · {e['score']}"))
     gallery.sort(key=lambda g: not g[1].startswith("★"))
 
     ev = pd.DataFrame([{
@@ -104,50 +240,55 @@ def ask(question, cfg_name, top_k, threshold, llm, use_guard, history, ctx):
                                                ensure_ascii=False, default=str)[:300]} for s in res.trace])
     prods = pd.DataFrame(res.products)[[c for c in ("product_id", "product_name", "source", "ret", "itm", "ce", "final")
                                         if res.products and c in res.products[0]]] if res.products else pd.DataFrame()
-    return history, gallery, ev, tr, prods, res.prompt or "(không gọi LLM)", "", ctx, ctx_text(ctx)
-
-
-def ctx_text(ctx) -> str:
-    return f"Đang nói về: **{ctx}** (câu hỏi nối tiếp sẽ dùng sản phẩm này)" if ctx else "Đang nói về: _(chưa có)_"
+    return (history, gr.update(value=gallery, visible=bool(gallery)), ev, tr, prods, res.prompt or "(không gọi LLM)",
+            "", ctx, ctx_html(ctx))
 
 
 def build() -> gr.Blocks:
     with gr.Blocks(title="LabelWise – Trợ lý đọc nhãn thực phẩm") as demo:
-        gr.Markdown("## LabelWise – Trợ lý đọc nhãn thực phẩm có dẫn chứng\n"
-                    "Hỏi về dinh dưỡng, thành phần, dị ứng hoặc thông tin in trên nhãn (tiếng Việt hoặc tiếng Anh). "
-                    "Mỗi câu trả lời trích dẫn ảnh nhãn `[IMG-xxxx]`.")
-        with gr.Row():
-            with gr.Column(scale=5):
-                chat = gr.Chatbot(height=380, label="Hỏi đáp")
-                q = gr.Textbox(placeholder="Ví dụ: Coca-Cola có bao nhiêu đường trên 100 ml?", label="Câu hỏi")
-                with gr.Row():
-                    send = gr.Button("Hỏi", variant="primary")
-                    clear = gr.Button("Xóa")
-                gr.Examples(EXAMPLES, inputs=q)
-            with gr.Column(scale=3):
-                cfg = gr.Dropdown(CONFIGS, value="B5", label="Cấu hình (B0 no-RAG … B5 full grounded RAG)")
-                top_k = gr.Slider(1, 5, value=3, step=1, label="Top-K sản phẩm")
-                thr = gr.Slider(0.0, 0.9, value=0.0, step=0.01, label="Ngưỡng từ chối (độ tin cậy top-1)")
-                llm = gr.Dropdown(LLMS, value=LLMS[0], label="LLM")
-                use_guard = gr.Checkbox(value=True, label="Lọc câu hỏi thực tế (lạc đề, chèn lệnh, giá, sức khỏe, "
-                                                          "thiếu tên SP, nhiều ý, không dấu, viết tắt)")
-                ctx_md = gr.Markdown(ctx_text(None))
-                status = gr.Markdown("")
-        gr.Markdown("### Bằng chứng (★ = được trích dẫn)")
-        gallery = gr.Gallery(columns=6, height=260, label="Evidence gallery")
-        ev = gr.Dataframe(label="Evidence table", wrap=True)
-        with gr.Accordion("Trace: từng bước, thời gian, Top-N", open=False):
-            tr = gr.Dataframe(label="Trace")
-            prods = gr.Dataframe(label="Sản phẩm ứng viên sau rerank")
-            prompt = gr.Textbox(label="Prompt gửi LLM", lines=8)
-        gr.Markdown(FOOTER)
+        gr.HTML(HEADER)
+        with gr.Row(equal_height=False):
+            with gr.Column(scale=7):
+                chat = gr.Chatbot(height=460, label="Hỏi đáp", elem_id="lw-chat", sanitize_html=False,
+                                  placeholder="<b>Hỏi về dinh dưỡng, thành phần, dị ứng hoặc thông tin in trên nhãn.</b>"
+                                              "<br>Mỗi câu trả lời đều trích dẫn ảnh nhãn làm bằng chứng.")
+                with gr.Row(equal_height=True):
+                    q = gr.Textbox(placeholder="Ví dụ: Coca-Cola có bao nhiêu đường trên 100 ml?", show_label=False,
+                                   container=False, scale=6, elem_id="lw-input", lines=1, max_lines=4, autofocus=True)
+                    send = gr.Button("Hỏi", variant="primary", scale=1, elem_id="lw-send")
+                    clear = gr.Button("Xóa", variant="secondary", scale=1)
+                gr.Examples(EXAMPLES, inputs=q, label="Câu hỏi mẫu", examples_per_page=8)
+            with gr.Column(scale=3, min_width=300):
+                ctx_md = gr.HTML(ctx_html(None))
+                gr.HTML(STATS)
+                with gr.Accordion("Cài đặt hệ thống", open=False, elem_classes="lw-acc"):
+                    cfg = gr.Dropdown(CONFIGS, value="B5", label="Cấu hình",
+                                      info="B0 không dùng RAG … B5 hệ thống đầy đủ")
+                    top_k = gr.Slider(1, 5, value=3, step=1, label="Số sản phẩm đưa vào ngữ cảnh (Top-K)")
+                    thr = gr.Slider(0.0, 0.9, value=0.0, step=0.01, label="Ngưỡng từ chối",
+                                    info="Độ tin cậy tối thiểu của sản phẩm top-1")
+                    llm = gr.Dropdown(LLMS, value=LLMS[0], label="Mô hình sinh câu trả lời")
+                    use_guard = gr.Checkbox(value=True, label="Lọc câu hỏi thực tế",
+                                            info="Lạc đề, chèn lệnh, hỏi giá, sức khỏe, thiếu tên, không dấu")
+        with gr.Tabs(elem_id="lw-tabs"):
+            with gr.Tab("Bằng chứng"):
+                gr.Markdown("Ảnh có dấu ★ là ảnh được trích dẫn trong câu trả lời.")
+                gallery = gr.Gallery(columns=6, height=250, show_label=False, object_fit="cover", preview=False,
+                                     visible=False)
+                ev = gr.Dataframe(label="Bảng bằng chứng", wrap=True)
+            with gr.Tab("Trace: từng bước, thời gian, Top-N"):
+                tr = gr.Dataframe(label="Các bước xử lý (ms)")
+                prods = gr.Dataframe(label="Sản phẩm ứng viên sau rerank")
+                prompt = gr.Textbox(label="Prompt gửi LLM", lines=8)
+        gr.HTML(f'<div class="lw-footer">{FOOTER}</div>')
 
         ctx = gr.State(None)  # sản phẩm đang nói tới trong hội thoại
         outs = [chat, gallery, ev, tr, prods, prompt, q, ctx, ctx_md]
         ins = [q, cfg, top_k, thr, llm, use_guard, chat, ctx]
         send.click(ask, ins, outs)
         q.submit(ask, ins, outs)
-        clear.click(lambda: ([], [], None, None, None, "", "", None, ctx_text(None)), None, outs)
+        clear.click(lambda: ([], gr.update(value=[], visible=False), None, None, None, "", "", None, ctx_html(None)),
+                    None, outs)
     return demo
 
 
@@ -158,7 +299,8 @@ def main() -> None:
     a = ap.parse_args()
     if not a.no_warmup:
         print(warmup(), flush=True)
-    build().queue(max_size=16).launch(server_port=a.port, allowed_paths=[str(ROOT / "data" / "raw")])
+    build().queue(max_size=16).launch(server_port=a.port, allowed_paths=[str(ROOT / "data" / "raw")],
+                                      theme=THEME, css=CSS, js=JS_LIGHT)
 
 
 if __name__ == "__main__":

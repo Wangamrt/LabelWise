@@ -72,5 +72,26 @@ def find_sources(key: str, text: str) -> list[str]:
     return _has(fold(text), ALLERGENS[key][1])
 
 
+# tên hiển thị tiếng Việt (có dấu) của từ khóa đã khớp; từ cùng nghĩa gộp lại (vd "bot mi" + "wheat" -> "bột mì")
+VI_WORD = {"bot mi": "bột mì", "lua mi": "bột mì", "wheat": "bột mì", "wholewheat": "bột mì nguyên cám",
+           "barley": "lúa mạch", "lua mach": "lúa mạch", "oat": "yến mạch", "oats": "yến mạch", "yen mach": "yến mạch",
+           "malt": "mạch nha", "mach nha": "mạch nha", "rye": "lúa mạch đen",
+           "milk": "sữa", "sua": "sữa", "milk powder": "sữa bột", "whey": "whey (váng sữa)", "cream": "kem sữa",
+           "butter": "bơ sữa", "cheese": "phô mai", "pho mai": "phô mai",
+           "soy": "đậu nành", "soya": "đậu nành", "soja": "đậu nành", "dau nanh": "đậu nành",
+           "tuong dau nanh": "tương đậu nành", "peanut": "đậu phộng", "peanuts": "đậu phộng",
+           "dau phong": "đậu phộng", "egg": "trứng", "eggs": "trứng", "trung": "trứng",
+           "fish": "cá", "nuoc mam": "nước mắm", "fish sauce": "nước mắm", "ca com": "cá cơm",
+           "shrimp": "tôm", "prawn": "tôm", "tom": "tôm", "crab": "cua", "cua": "cua",
+           "sesame": "mè (vừng)", "vung": "mè (vừng)", "me trang": "mè (vừng)",
+           "almond": "hạnh nhân", "hanh nhan": "hạnh nhân", "cashew": "hạt điều", "hat dieu": "hạt điều",
+           "walnut": "óc chó", "oc cho": "óc chó", "hazelnut": "hạt phỉ", "macadamia": "mắc ca", "mac ca": "mắc ca"}
+
+
+def words_vi(words: list[str]) -> str:
+    """Danh sách từ khóa khớp -> chuỗi tiếng Việt có dấu, bỏ trùng nghĩa: ['bot mi', 'wheat'] -> 'bột mì'."""
+    return ", ".join(dict.fromkeys(VI_WORD.get(w, w) for w in words))
+
+
 def off_tag(key: str) -> str:
     return ALLERGENS[key][2]

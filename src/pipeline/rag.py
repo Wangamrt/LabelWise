@@ -244,6 +244,31 @@ def has_kw(text: str, kws: list[str]) -> bool:
     return any(re.search(rf"\b{re.escape(k)}", f) for k in kws)
 
 
+def _other_kw_pos(line: str, key: str) -> int | None:
+    """Vị trí (trên chuỗi gốc) của tên chất đầu tiên KHÁC `key` trong dòng, hoặc None. Bỏ dấu từng ký tự để giữ
+    nguyên độ dài, nên vị trí trên chuỗi bỏ dấu dùng được cho chuỗi gốc."""
+    f = "".join((_fold(c) or " ")[:1] for c in line)
+    f = re.sub(r"dinh duong", " " * 10, f)
+    pos = [m.start() for k, kws, _ in NUTRIENTS if k != key and not (key == "saturated_fat" and k == "fat")
+           for kw in kws for m in [re.search(rf"\b{re.escape(kw)}", f)] if m]
+    return min(pos) if pos else None
+
+
+_HDR_KW = sorted([(kw, k) for k, kws, _ in NUTRIENTS for kw in kws]
+                 + [("chat beo bao hoa", "saturated_fat"), ("saturates", "saturated_fat"),
+                    ("saturated fat", "saturated_fat"), ("bot duong", "carbohydrates")],
+                 key=lambda t: -len(t[0]))
+_HDR_RE = re.compile(r"\b(" + "|".join(re.escape(kw) for kw, _ in _HDR_KW) + ")")
+_HDR_MAP = dict(_HDR_KW)
+
+
+def _header_keys(line: str) -> list[str]:
+    """Các chất được nêu tên trong dòng, theo thứ tự xuất hiện: "CHẤT BÉO CHẤT BÉO BÃO HÒA NATRI" ->
+    [fat, saturated_fat, sodium] ("chất béo bão hòa" là một tên, không phải "béo" + "bão hòa")."""
+    f = re.sub(r"dinh duong", " " * 10, _fold(line))
+    return [_HDR_MAP[m.group(1)] for m in _HDR_RE.finditer(f)]
+
+
 CUES = ["how much", "how many", "bao nhieu", "what is the", "what's the", "luong"]
 
 
@@ -701,8 +726,34 @@ class Pipeline:
                     fl = _fold(ln)
                     if re.search(r"thanh phan|ingredient", fl) or ln.count(",") >= 2:
                         continue
-                    window = " ".join(lines[i:i + 3])
-                    nums = numbers_in_text(window)  # gồm cả cách đọc đã sửa lỗi OCR ("<05g" -> 0.5)
+                    keys = _header_keys(ln)
+                    if len(keys) >= 2 and nut[0] in keys and \
+                            len([x for x in numbers_in_text(ln) if x.kind == "exact"]) < len(keys):
+                        # bảng in theo cột: dòng tên nhiều chất, số nằm ở dòng dưới theo cùng thứ tự
+                        # ("CHẤT BÉO CHẤT BÉO BÃO HÒA NATRI" / "37g 17g 530mg" -> natri = 530mg). Không có dòng số
+                        # đủ cột thì không biết số nào của chất nào -> không so (Monster Ultra: "... BÃO HÒA 33")
+                        col = None
+                        for nx in lines[i + 1:i + 3]:
+                            ex = [x for x in numbers_in_text(nx) if x.kind == "exact"]
+                            if len(ex) == len(keys):
+                                col = ex[keys.index(nut[0])]
+                                window = f"{ln} / {nx}"
+                                nums = [x for x in numbers_in_text(nx) if x.raw == col.raw]
+                                break
+                        if col is None:
+                            break
+                    else:
+                        # gom thêm tối đa 2 dòng sau (số hay rớt xuống dòng dưới) nhưng dừng ở tên chất khác, để
+                        # không lấy số của chất béo cho đường ("Energy 812kJ," / "193kcal Fat 3.3g" -> giữ "193kcal")
+                        win = [ln]
+                        for nx in lines[i + 1:i + 3]:
+                            cut = _other_kw_pos(nx, nut[0])
+                            if cut is not None:
+                                win.append(nx[:cut])
+                                break
+                            win.append(nx)
+                        window = " ".join(win)
+                        nums = numbers_in_text(window)  # gồm cả cách đọc đã sửa lỗi OCR ("<05g" -> 0.5)
                     # bỏ số mang đơn vị không phải của chất này ("Fat 3,8 g ... Cholesterol 103 mg" -> bỏ 103 mg)
                     want = {"energy": {"kcal", "cal", "kj"}, "sodium": {"mg", "g"}}.get(nut[0], {"g", "mg"})
                     bad = {"mg", "g", "kcal", "cal", "kj", "%", "ml", "l", "kg", "mcg"} - want
@@ -939,7 +990,8 @@ class Pipeline:
             return None
         al = st["al"]
         alv = self.AL_VI.get(al, al) if vi else al
-        words = ", ".join(f"'{w}'" for w in st["words"])
+        from src.pipeline.allergens import words_vi
+        words = words_vi(st["words"]) if vi else ", ".join(f"'{w}'" for w in st["words"])
         # câu hỏi khẳng định là KHÔNG chứa ("không chứa gluten phải không?", "is it gluten-free, right?")
         premise_neg = bool(re.search(r"phai khong|dung khong|right\??\s*$|correct\??\s*$|\bisn.?t it\b", fq)) and \
             bool(re.search(r"khong (chua|co)|free|does ?n.?o?t contain|without", fq))

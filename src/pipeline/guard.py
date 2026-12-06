@@ -286,4 +286,8 @@ def message(intent: str, lang: str, **kw) -> str:
         near = kw.get("near")
         t = t.replace("{near}", (f" (gần nhất là \"{near}\", nhưng không khớp tên)" if lang == "vi"
                                  else f" (closest is \"{near}\", but the name doesn't match)") if near else "")
-    return t.replace("{detail}", kw.get("detail", ""))
+    detail = kw.get("detail", "")
+    if lang != "vi":  # chi tiết mâu thuẫn do bộ dò ghi bằng tiếng Việt
+        detail = detail.replace("nhưng VLM đọc trên nhãn", "but the VLM read").replace(
+            "nhưng nhãn đọc được", "but the label reads")
+    return t.replace("{detail}", detail)
