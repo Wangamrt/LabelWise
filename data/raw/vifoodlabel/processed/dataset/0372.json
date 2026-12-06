@@ -1,0 +1,56 @@
+{
+  "id": "0372",
+  "image": "0372.jpeg",
+  "meta": {
+    "token_count": 274,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY DỊCH VỤ VÀ TNHH THƯƠNG MẠI PHÁT SẢN XUẤT TRÍ VIỆT",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "kim quất (12%)",
+      "muối;", 
+      "ớt",
+      "mơ rừng (6%)",
+      "nước"
+    ],
+    "additives": [
+      "chất điều VỊ (INS 621)",
+      "chất điều chỉnh độ acid (INS 330)",
+      "chất ổn định (ins 1422 INS 415)",
+      "(hương kim quất)",
+      "chất chống oxy hoá tự nhiên (INS 307b)"
+    ],
+    "warnings": [
+      "Bảo quản kín nơi khô ráo tránh ánh nắng trực tiếp mát"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "228 Kcal",
+      "Chất đạm": "3,69 g",
+      "Carbohydrat": "52,1 g",
+      "Đường tổng số": "47.4 g",
+      "Chất béo": "0.32 g",
+      "Natri": "4060 mg"
+    }
+  }
+}

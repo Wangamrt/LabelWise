@@ -1,0 +1,59 @@
+{
+  "id": "0169",
+  "image": "0169.jpeg",
+  "meta": {
+    "token_count": 239,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 9,
+      "NUTRITION_NAME": 13,
+      "NUTRITION_VALUE": 13
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước/ water,",
+      "(nước,",
+      "bột sữa)/",
+      "(water",
+      "milk powders) (18%)",
+      "đường/ sugar,",
+      "nước ép trái cây/ fruit juice (4%)",
+      "thạch dừa Nata De Coco/ Nata De Coco (3,5%),"
+    ],
+    "additives": [
+      "chất ổn định/ stabilizers (1442, 440, 452(i))",
+      "chất điều chỉnh độ axít/ acidity regulators (270, 330),",
+      "hương liệu dâu giống tự nhiên/ nature-identical strawberry flavor",
+      "chất tạo ngọt tự nhiên/ naturally derived sweetener (960a),",
+      "vitamin (B3, B1, B6) "
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "83 (6%) kcal",
+      "Chất béo/ Fat": "0.9 (2%) g",
+      "Chất": "0,5 g",
+      "Carbohydrat Carbohydrates": "17,6 (9%) g",
+      "Đường tổng số Total sugars": "16.2 g",
+      "Chất đạm/ Protein": "0.9 (4%) g",
+      "Natri/ Sodium": "54 mg",
+      "Canxi/ Calcium": "36 (6%) mg",
+      "Vitamin B1": "144 (21%) mcg",
+      "Vitamin B2": "90 (11%) mcg",
+      "Vitamin B3": "1,8 (23%) mg",
+      "Vitamin B6": "126 (25%) mcg"
+    }
+  }
+}

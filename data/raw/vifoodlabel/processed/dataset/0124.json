@@ -1,0 +1,41 @@
+{
+  "id": "0124",
+  "image": "0124.jpeg",
+  "meta": {
+    "token_count": 206,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 2,
+      "WARNING": 9
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Gạo (96%);",
+      "bột bắp ngọt (1,2%)"
+    ],
+    "additives": [
+      "trehalose",
+      "vitamin A (beta",
+      "Aquamin F -caroten)",
+      "calci từ tảo biển"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Hũ đã mở dùng hết trong 7 ngày.",
+      "Không dùng sản phẩm khi hết hạn.",
+    ],
+    "nutrition_value": {}
+  }
+}

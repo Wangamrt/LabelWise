@@ -1,0 +1,71 @@
+{
+  "id": "0413",
+  "image": "0413.jpeg",
+  "meta": {
+    "token_count": 559,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 8,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 14,
+      "NUTRITION_VALUE": 15,
+      "ORIGIN": 2,
+      "WARNING": 9
+    },
+    "num_relations": 13,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "200 g/ 7.05 oz",
+    "manufacturer": "CÔNG TY TNHH Khu B2-1, THỰC PHẨM TÂM MINH Thành Công Nghiệp Lô A, Đường N5B, TAM phố Hồ Chí Lê Minh Xuân 3, Xã Bình Lợi, MINH Minh, Việt Nam. Le Ho Minh Chi Xuan B2-1, FOODS Lot COMPANY LIMITED Minh 3 Industrial A, N5B Road, City, Vietnam. Park, Binh Loi Commune,",
+    "origin": "VIỆT NAM VIETNAM",
+    "mfg_date": "03/02/2026",
+    "expiry_date": "02/02/2027",
+    "ingredients": [
+      "Củ ngưu báng (20%),",
+      "muối,",
+      "nấm đông cô,",
+      "cà rốt,",
+      "miso,",
+      "mầm",
+      "lúa mì,",
+      "chiết xuất nấm men,",
+      "đường vàng.",
+      "Burdock root (20%),",
+      "salt,",
+      "shiitake mushrooms,",
+      "carrots,",
+      "miso,",
+      "wheat germ,",
+      "yeast extract,",
+      "golden sugar."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng khi sản phẩm hết hạn sử dụng.",
+      "Không sử dụng đối với người có khả năng mẫn cảm hoặc dị ứng với các thành phần trong sản phẩm."
+    ],
+    "nutrition_value": {
+      "Calories": "11.3 Kcal",
+      "Chất béo/ Total Fat": "0.08 g",
+      "Béo bão hòa/ Saturated Fat": "0.02 g 0.1%",
+      "Béo chuyển hóa/ Trans Fat": "0 g 0%",
+      "Natri/ Sodium": "907 mg 39.4%",
+      "Carbohydrate tổng/ Total Carbohydrate": "1.9 g 0.7%",
+      "Chất xơ/ Dietary Fiber": "0.3 g 1.1%",
+      "Đường tổng/ Total sugars": "1.5g g",
+      "Chất đạm/ Protein": "0.73 g",
+      "Kali/ Potassium": "38 mg 0.21% 0.81%",
+      "Canxi Calcium": "2.68 mg 0.95%",
+      "Magie/ Magnesium": "4 mg 0.5%",
+      "Sắt/Iron": "0.09"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "0598",
+  "image": "0598.jpeg",
+  "meta": {
+    "token_count": 562,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 22,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 13,
+      "NUTRITION_VALUE": 13,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 9
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "POCKET TOAST BÁNH Mì NƯỚNG BẮP PHÔ MAI",
+    "net_weight": "",
+    "manufacturer": "CHI NHÁNH TẠI LONG AN- CÔNG TY TNHH QUỐC TẾ COBI/ BRANCH IN HINLONG AN- COBI INTERNATIONAL COMPANY LIMITED",
+    "origin": "VIỆT NAM / VIETNAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bộtmì mì 30%,",
+      "đường,",
+      "bắp ngọt nguyên hạt 10%,",
+      "sốt mayonnaise,",
+      "phômai mai sợi mozzarella 10%,",
+      "bột phô mai 5%,",
+      "men khô,",
+      "creamer đặc có đường,",
+      "muối,",
+      "(tinh bột,",
+      "đường,",
+      "Wheat flour 30 %,",
+      "sugar,",
+      "whole kemel sweet com 10 %",
+      "mayonnaise,",
+      "mozzarella shredded cheese 10 %,",
+      "cheese powder 5 %,",
+      "dry yeast,",
+      "sweetened condensed creamer,",
+      "salt,",
+      "(starch,",
+      "sugar,"
+    ],
+    "additives": [
+      "chất nhũ hóa (INS 472e),",
+      "chất chống oxy hóa (INS 300),",
+      "chất xử lý bột (INS 1100(i))).",
+      "emulsifier (INS472e),",
+      "antioxidant (INS300),",
+      "flour treatment agent (INS1100)))."
+    ],
+    "warnings": [
+      "Thông tin gây dị ứng:",
+      "Bột mì (chứa gluten),",
+      "các sản phẩm từ sữa.",
+      "Không",
+      "sử dụng sản phẩm khi hết hạn sử dụng",
+      "Allergen information:",
+      "Wheat flour (contain gluten),",
+      "milk products.",
+      "Do not use the product after the expiry date."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "254 kcal;",
+      "Chất đạm:": "9,96 g;",
+      "Carbohydrat:": "35,9 g;",
+      "Đường": "7,38 g;",
+      "Chất béo:": "7,82 g;",
+      "Natri:": "539 mg.",
+      "Energy:": "254 kcal;",
+      "Protein:": "9,96 g;",
+      "Carbohydrate:": "35,9 g;",
+      "Total sugar:": "7,38",
+      "Fat:": "7,82 g;",
+      "Sodium:": "539mg."
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "0206",
+  "image": "0206.jpeg",
+  "meta": {
+    "token_count": 328,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "ỐNG KẸO HÚT SỮA ĐỔI VỊ HƯƠNG DÂU SÔ CÔ LA NO BRAND",
+    "net_weight": "78 g",
+    "manufacturer": "FELFOLDI EDESSEGGYARTO KFT",
+    "origin": "Hungary",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "si rô glucose,",
+      "đường dextrose",
+      "bột ca cao 1,64162%"
+    ],
+    "additives": [
+      "hương liệu tự nhiên 0,1188% (hương dâu tây),",
+      "chất tạo ngọt nhân tạo (INS 955),",
+      "hương liệu tự nhiên 0,02422% (hương sô cô la),",
+      "chất tạo màu nhân tạo: phẩm màu (INS 120)"
+    ],
+    "warnings": [
+      "Bảo quản nơi thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng",
+      "Sản phẩm này không chứa sữa và ăn cùng với sữa",
+      "Lưu Ý: Ống hút có thể chọc vào mắt hoặc cổ, do đó, trẻ em cần sự trông chừng của người lớn. Tốt nhất nên dùng ngay trong vòng 5 phút sau khi bóc. Sản phẩm bên trong có thể tan chảy và làm tắc ống. Nếu nhai phần đầu ống hút có thể làm hư hại răng do đó cần phải lưu ý. Phần mép túi rất sắc, cần lưu ý"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "310 kcal",
+      "Natri:": "10 mg",
+      "carbohydrat:": "76",
+      "đường tổng số:": "72",
+      "chất béo:": "0,4 g",
+      "chất béo bão hòa:": "0,1 g",
+      "chất đạm:": "0 g"
+    }
+  }
+}

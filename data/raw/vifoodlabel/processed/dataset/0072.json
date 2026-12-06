@@ -1,0 +1,66 @@
+{
+  "id": "0072",
+  "image": "0072.jpeg",
+  "meta": {
+    "token_count": 250,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "PONNIE XÚC XÍCH DINH DƯỠNG THỊT HEO",
+    "net_weight": "",
+    "manufacturer": "Công ty Cổ phần Masan Jindu",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt (thịt heo (263 g/kg), thịt gà),",
+      "nước,",
+      "đạm đậu nành,",
+      "đường,",
+      "muối,",
+      "bột tỏi,",
+      "đạm từ heo,",
+      "nước cốt bò,",
+      "bột lòng đỏ",
+      "trứng,",
+      "chiết xuất nấm men,",
+      "tiêu,",
+      "bột cần tây 0,9 g/kg",
+      "hạt nêm,"
+    ],
+    "additives": [
+      "chất ổn định (1414, 451(i)),",
+      "chất điều vị (621, 635),",
+      "hương liệu giống tự nhiên,",
+      "chất chống oxy hóa (316),",
+      "phẩm màu tổng hợp (127)."
+    ],
+    "warnings": [
+      "Sản phẩm chứa các nguyên liệu có nguồn gốc từ đậu nành, trứng cần, tây, thủy sản. mốc,",
+      "Không sử dụng sản phẩm khi bao bì bị rách, hở, phồng, hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Chất đạm/ Protein:": "10,8 g",
+      "Carbohydrat/ Carbohydrate:": "11,6g",
+      "Năng lượng/ Energy:": "201 kcal",
+      "Đường tổng số/ Total sugars:": "1,9g",
+      "Natri/ Sodium:": "625,8mg",
+      "Chất béo/ Total fat:": "12,4 g"
+    }
+  }
+}

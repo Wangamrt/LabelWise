@@ -1,0 +1,76 @@
+{
+  "id": "0600",
+  "image": "0600.jpeg",
+  "meta": {
+    "token_count": 401,
+    "entity_counts": {
+      "INGREDIENT": 31,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Pizza Manna",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH SẢN XUẤT - THƯƠNG MẠI - DỊCH VỤ HIỀN THẢO CHI NHÁNH CÔNG TY TNHH SẢN XUẤT - THƯƠNG MẠI - DỊCH VỤ HIÊN THẢO",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đế pizza 45.2% (",
+      "Bột mì 59.3%,",
+      "nước,",
+      "trứng gà,",
+      "đường,",
+      "bơ thực vật -",
+      "BOS,",
+      "dầu thực vật,",
+      "muối,",
+      "men khô",
+      "(Saccharomyces",
+      "cerevisiae)),",
+      "trứng gà 11.6%,",
+      "phô mai - Pizza topping",
+      "10.6%,",
+      "pate gan heo 5%,",
+      "xúc xích 5%,",
+      "nước,",
+      "bắp cải tím,",
+      "bông cải xanh,",
+      "cà rốt,",
+      "hành tây,",
+      "dầu thực vật,",
+      "bột bắp,",
+      "phô mai kem,",
+      "bột mì,",
+      "giấm gạo lên men,",
+      "đường,",
+      "muối,",
+      "lá kinh giới",
+      "- oregano."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm khi có dấu hiệu hư hỏng hoặc hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "227 Kcal",
+      "Chất đạm": "11.3 g",
+      "Carbohydrat": "20.5 g",
+      "Đường tổng số": "3.8 g",
+      "Chất béo": "11.1 g",
+      "Chất béo bão hòa": "3.4 g",
+      "Natri": "324 mg"
+    }
+  }
+}

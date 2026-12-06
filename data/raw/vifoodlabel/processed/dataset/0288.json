@@ -1,0 +1,57 @@
+{
+  "id": "0288",
+  "image": "0288.jpeg",
+  "meta": {
+    "token_count": 177,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 12,
+      "MFG_DATE": 1,
+      "WARNING": 4
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "08 04 25",
+    "expiry_date": "07 10 26",
+    "ingredients": [
+      "Đường,",
+      "bột sữa dừa Bến Tre (35%),",
+      "bột ca cao (25%),",
+      "bột sữa béo,",
+      "muối,",
+      "cacao mass,",
+      "Sugar,",
+      "Ben Tre coconut milk powder (35%),",
+      "cocoa powder (25%),",
+      "whole milk,",
+      "salt,",
+      "cocoa mass"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (INS 331(iii)),",
+      "chất nhũ hóa (INS 322(i)),",
+      "hương sô-cô-la tổng hợp,",
+      "hương vani tự nhiên,",
+      "acidity regulators (INS 331(iii)),",
+      "emulsifier (INS 322(i)),",
+      "synthetic chocolate flavor,",
+      "natural flavoring vanilla."
+    ],
+    "warnings": [
+      "Sản phẩm chứa nguyên liệu có nguồn gốc từ sữa, đậu nành",
+      "Contain milk, soya lecithin"
+    ],
+    "nutrition_value": {}
+  }
+}

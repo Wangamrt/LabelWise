@@ -1,0 +1,50 @@
+{
+  "id": "0071",
+  "image": "0071.jpeg",
+  "meta": {
+    "token_count": 174,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Nestlé Việt Nam",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "sữa - milk 36%",
+      "(nước,",
+      "sữa bột,",
+      "bột whey từ sữa,",
+      "chất béo sữa),",
+      "PROTOMALT® 3,3% (chiết xuất từ mầm lúa mạch - extract from malted barley),",
+      "đường 3,3%,",
+      "dầu thực vật,",
+      "bột cacao,",
+      "sirô glucose,",
+      "các khoáng chất (dicalci phosphat magnesi carbonat, sắt pyrophosphat),",
+      "vitamin (B3, D, B6, B2),"
+    ],
+    "additives": [
+      "chất nhũ hóa lecithin - chiết xuất từ đậu nành (soya lecithin),",
+      "chất ổn định 407a,",
+      "chất tạo ngọt tổng hợp (acesulfam kali, sucralose)",
+      "hương liệu tổng hợp."
+    ],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

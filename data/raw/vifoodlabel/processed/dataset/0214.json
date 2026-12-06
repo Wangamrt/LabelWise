@@ -1,0 +1,38 @@
+{
+  "id": "0214",
+  "image": "0214.jpeg",
+  "meta": {
+    "token_count": 89,
+    "entity_counts": {
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN VIỆT NAM KỸ NGHỆ SÚC SẢN",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "338 kcal",
+      "Chất béo": "9,74 g",
+      "Chất đạm": "53,1 g",
+      "Carbohydrat": "9,56 g",
+      "Đường tổng SỐ": "9,03 g",
+      "Natri": "3229 mg"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "0235",
+  "image": "0235.jpeg",
+  "meta": {
+    "token_count": 317,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 2,
+      "WARNING": 3
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước,",
+      "nước ép táo cô đặc,",
+      "nước ép lựu cô đặc)",
+      "collagen thủy phân,",
+      "(water,",
+      "apple juice concentrate,",
+      "pomegranate juice concentrate)",
+      "hydrolyzed collagen,"
+    ],
+    "additives": [
+      "hương liệu giống tự nhiên và tự nhiên dùng cho thực phẩm",
+      "chiết xuất cà rốt tím",
+      "vitamin C/",
+      "nature identical and natural flavours,",
+      "black carrot concentrate;",
+      "vitamin C."
+    ],
+    "warnings": [
+      "Dùng cho người từ 15 tuổi trở lên muốn bổ sung collagen",
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Sau khi mở, đậy kín và bảo quản lạnh (6°C -8°C) dùng hết trong ngày"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "36 kcal",
+      "CARBOHYDRAT/ CARBOHYDRATE": "9 g",
+      "ĐƯỜNG TỔNG SỐ TOTAL SUGARS": "7 g",
+      "ĐƯỜNG Bổ SUNG THÊM/ SUGARS ADDED": "0 g",
+      "CHẤT ĐẠM/ PROTEIN": "<0,5 g",
+      "CHẤT BÉO/ TOTAL FAT": "<0,5 g",
+      "NATRI/ SODIUM": "1,7 mg",
+      "VITAMIN C": "19 mg",
+      "COLLAGEN": "182 mg"
+    }
+  }
+}

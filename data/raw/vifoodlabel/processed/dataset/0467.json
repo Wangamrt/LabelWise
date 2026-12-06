@@ -1,0 +1,26 @@
+{
+  "id": "0467",
+  "image": "0467.jpeg",
+  "meta": {
+    "token_count": 480,
+    "entity_counts": {},
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "0402",
+  "image": "0402.jpeg",
+  "meta": {
+    "token_count": 308,
+    "entity_counts": {
+      "ADDITIVE": 16,
+      "INGREDIENT": 25,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 10,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH CRACKER AFC DINH DƯỠNG VỊ GÀ SẢ TẮC",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "(dầu cọ),",
+      "đường,",
+      "chất XƠ yến mạch (3,7%),",
+      "gluten (yến mạch));",
+      "mạch nha",
+      "whey bột",
+      "gia vị gà sả tắc",
+      "muối,",
+      "calci carbonat",
+      "bột phô mai",
+      "men",
+      "Wheat flour",
+      "(palm)",
+      "sugar,",
+      "oat fiber (3,7%)",
+      "gluten",
+      "(oat))",
+      "maltose syrup.",
+      "whey powder",
+      "calamansi lemongrass chicken seasoning",
+      "salt",
+      "calcium carbonate",
+      "cheese powder",
+      "yeast"
+    ],
+    "additives": [
+      "chất tạo xốp (503(ii) 500(ii), 450(i);",
+      "chất điều vị (621; 631, 627)",
+      "chất điều chỉnh độ acid (330 270)",
+      "chất xử lý bột (223) 1101(i))",
+      "chất tạo màu tổng hợp (160a(i)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: sữa lúa mì đậu nành",
+      "Contains: milk, wheat, soy"
+    ],
+    "nutrition_value": {
+      "Energy Năng lượng:": "487 kcal",
+      "Protein Chất đạm;": "6,5g 13%",
+      "Carbohydrate/ Carbohydrat:": "58g 18%",
+      "Total Sugars/ Đường tổng số": "10.4g",
+      "Dietary fibre/ Xơ thực phẩm": "6,6g",
+      "Total Fat/ Chất béo;": "25,4g 45%",
+      "Saturated Fat/ Chất béo bão hòa;": "11,3g 57%",
+      "Sodium/ Natri": "376 mg 19%",
+      "Calcium/ Canxi;": "240 mg 34%"
+    }
+  }
+}

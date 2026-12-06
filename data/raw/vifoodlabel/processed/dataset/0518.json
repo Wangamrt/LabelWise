@@ -1,0 +1,63 @@
+{
+  "id": "0518",
+  "image": "0518.jpeg",
+  "meta": {
+    "token_count": 362,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 5,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "CHÂN GÀ RÚT XƯƠNG Vị Sốt Thái",
+    "net_weight": "60 g",
+    "manufacturer": "VỤ 3H VIỆT TNAME CÔNG TY CỔ PHẦN THƯƠNG MẠI DỊCH Công ty TNHH Thực Phẩm COOKHOUSE VIỆT NAM",
+    "origin": "Việt Nam",
+    "mfg_date": "12/03/2026",
+    "expiry_date": "6 tháng kể từ ngày sản xuất.",
+    "ingredients": [
+      "Chân gà rút xương",
+      "nước,",
+      "muối,",
+      "ớt,",
+      "đường,",
+      "(hồi,",
+      "trần",
+      "bì,",
+      "sả,",
+      "nghệ),"
+    ],
+    "additives": [
+      "chất điều vị (INS621, INS635),",
+      "chất điều chỉnh độ acid (INS260),",
+      "chất bảo quản (INS234)."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm quá hạn hoặc sản phẩm có dấu hiệu hư hỏng."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "128 kcal",
+      "Chất đạm (Protein)": "15 6% g 30%",
+      "Carbohydrate": "2,23 g 1%",
+      "Đường tổng số (Total Sugars)": "2,15 g",
+      "Chất béo (Fat)": "6,54 -",
+      "Chất béo bão hòa": "- g -",
+      "Natri (Sodium)": "655,1"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "0525",
+  "image": "0525.jpeg",
+  "meta": {
+    "token_count": 253,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "GIÒ LỤA",
+    "net_weight": "250 g",
+    "manufacturer": "Công ty TNHH Chế Biến Thực Phẩm Ứng Dụng Công Nghệ Cao TH",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt heo (84%),",
+      "nước,",
+      "nước mắm,",
+      "đường,",
+      "bột giấm,",
+      "muối."
+    ],
+    "additives": [
+      "chất làm dày (1412, 407, 425, 508),",
+      "chất ổn định (450(iii), 451(i), 450(i), 331(iii)),",
+      "chất điều vị (621),"
+    ],
+    "warnings": [
+      "Không sử dụng khi sản phẩm có dấu hiệu hư hỏng mất chân không,",
+      "hết hạn sử dụng hoặc khi bị dj ứng với các thành phần của sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "259,8",
+      "Chất đạm": "15,3 g",
+      "Carbohydrat": "1,5 g",
+      "Đường tổng số": "0,6 g",
+      "Chất béo": "21,4 g",
+      "Natri": "620 mg"
+    }
+  }
+}

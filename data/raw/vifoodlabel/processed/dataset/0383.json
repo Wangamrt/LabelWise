@@ -1,0 +1,65 @@
+{
+  "id": "0383",
+  "image": "0383.jpeg",
+  "meta": {
+    "token_count": 171,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 14,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Tôm (50%),",
+      "nước;",
+      "đường,",
+      "muối,",
+      "ớt",
+      "riềng,",
+      "tỏi,",
+      "Shrimp;",
+      "water",
+      "sugar;",
+      "salt;",
+      "chilli,",
+      "galingale,",
+      "garlic;"
+    ],
+    "additives": [
+      "chất điều vị (INS 621),",
+      "chất bảo quản (INS 200, INS 211);",
+      "chất chống oxy hóa (INS 223)",
+      "sodium glutamate (INS 621).",
+      "preservative (INS) 200 INS211);",
+      "antioxidant (INS 223)."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "bảo quản dưới 18℃ và chỉ sử dụng trong vòng 03 tháng sau khi mở nắp.",
+      "Không dùng sản phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng": "131 Kcal",
+      "Chất đạm lượng (Energy)": "7,53 g",
+      "Carbonydrat (Protein) (Carbohydrate)": "23,4g",
+      "Đường": "23,2g",
+      "Chất béo tổng (Total số (Total Sugar)": "0,77g",
+      "Natri Sodium Fat)": "2540"
+    }
+  }
+}

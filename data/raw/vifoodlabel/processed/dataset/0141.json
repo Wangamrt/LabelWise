@@ -1,0 +1,29 @@
+{
+  "id": "0141",
+  "image": "0141.jpeg",
+  "meta": {
+    "token_count": 182,
+    "entity_counts": {
+      "NUTRITION_NAME": 39,
+      "NUTRITION_VALUE": 38
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "0485",
+  "image": "0485.jpeg",
+  "meta": {
+    "token_count": 405,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "05. 05. 2026",
+    "manufacturer": "CÔNG TY TNHH DAESANG VIỆT NAM TẠI HẢI DƯƠNG",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Gạo (85%),",
+      "muối,",
+      "nước.",
+      "Đường,",
+      "đường ngô (HFCS),",
+      "hành,",
+      "tỏi,",
+      "phô mai (4,5%),",
+      "cồn thực phẩm,",
+      "vừng,",
+      "ớt,",
+      "muối,",
+      "hành lá,",
+      "hương phô mai tổng hợp,",
+      "maltodextrin,",
+      "bột vi khuẩn lactic lên",
+      "Bột mì (95%),",
+      "trứng tươi (3,5%),",
+      "muối i-ốt,",
+      "bột nghệ, men,",
+      "chiết xuất Yucca,"
+    ],
+    "additives": [
+      "chất điều vị (INS621,",
+      "chất làm dày (INS1422, INS415),",
+      "điều chỉnh độ acid (INS330),",
+      "chất tạo màu tự nhiên INS631, INS627), ",
+      "(INS160c(i)),",
+      "chất tạo màu tự nhiên (INS160a(ii)).",
+      "chất ổn định (INS405),"
+    ],
+    "warnings": [
+      "Không sử dụng cho người dị ứng với bất kì thành phần nào của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "189,6 ~ 284,4",
+      "Carbohydrat": "42,2 ~ 63.4",
+      "Chất đạm": "3,6 ~ 5,4",
+      "Chất béo": "<2",
+      "Natri": "<2000",
+      "Đường tổng số": "8,8 ~ 13,2 mg g"
+    }
+  }
+}

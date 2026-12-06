@@ -1,0 +1,66 @@
+{
+  "id": "0133",
+  "image": "0133.jpeg",
+  "meta": {
+    "token_count": 316,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 5,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 15,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Sữa bò hữu cơ socola ít béo Koita",
+    "net_weight": "200ml/hộp",
+    "manufacturer": "Centrale del Latte d'Italia S.p.A Via Filadelfia 220, Torino, Italy CÔNG TY CỔ PHẦN BGROUP Tầng 5, Số 1, Ngõ 7 Nguyên Hồng Phường Thành Công, Quận Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "origin": "Ý",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa bò hữu cơ ít béo (90%),",
+      "đường nâu hữu cơ (6,8%),",
+      "ca cao hữu cơ (3%),",
+      "tối thiểu 8.5% sữa khô tách béo"
+    ],
+    "additives": [
+      "hương liệu socola tự nhiên,",
+      "vitamin A,",
+      "vitamin D3.",
+      "1,55% chất béo sữa,"
+    ],
+    "warnings": [
+      "Có chứa sữa và các thanh phần sản phẩm (có bao gồm lactose). Không thích hợp cho trẻ sơ sinh trừ khi có chỉ định của bác sỹ.",
+      "Sản phẩm đạt chứng nhận hữu cơ EU. Mã chứng nhận IT-BIO-009",
+      "Có thể bảo quản ở nhiệt độ phòng. Sau khi mở, bảo",
+      "quản tủ lạnh (nhiệt độ dưới 4?C) và sử dụng trong vòng 3-4 ngày"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "81 calories (4%),",
+      "tổng": "2,1g (3%),",
+      "chất béo bão hòa": "1,4g (7%),",
+      "chất béo chuyển hóa": "<0,1g,",
+      "cholesterol": "6,5mg (2%),",
+      "natri": "40mg (2%),",
+      "carbohydrate": "12g (5%),",
+      "chất xơ": "0,8g (3%),",
+      "tổng đường": "11g",
+      "đường thêm vào": "6,8g",
+      "chất đạm": "3,5g (7%),",
+      "canxi": "102mg (10%),",
+      "vitamin A": "60?g (8%),",
+      "vitamin D3": "0,88?g (6%)."
+    }
+  }
+}

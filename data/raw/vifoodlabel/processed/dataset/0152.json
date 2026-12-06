@@ -1,0 +1,60 @@
+{
+  "id": "0152",
+  "image": "0152.jpeg",
+  "meta": {
+    "token_count": 361,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 6,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 9
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "TH CÔNG TY cổ PHẦN Nghệ ISỮA An. Xóm Bình Nghĩa, Xã Nghĩa Đàn, Tỉnh COMPANY STOCK TH MILK JOINT",
+    "origin": "Vietnam. Việt Nam",
+    "mfg_date": "040326 03:15",
+    "expiry_date": "291026 A23",
+    "ingredients": [
+      "Sữa hoàn toàn từ sữa bò tươi (97%)", 
+      "đường (2,8%),",
+      "Fresh cow milk (97%),",
+      "sucrose (2.8%),"
+    ],
+    "additives": [
+      "chất ổn định (471, 407, 412).",
+      "stabilizers (471, 407, 412)."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Store in a cool and dry place.",
+      "Sử dụng ngay sau khi mở.",
+      "Consume immediately after opening.",
+      "Sàn phẩm có chứa sữa I Contains milk",
+      "(*) Sản phẩm giảm 26,3% lượng đường bổ sung so với Sữa tươi tiệt trùng có đường",
+      "(**) Hàm lượng dinh dưỡng không thấp hơn 80% giá trị ghi trên nhãn."
+    ],
+    "nutrition_value": {
+      "Năng lượng / Energy": "72,7 kcal",
+      "Chất đạm / Protein": "2,9 g",
+      "Carbohydrat/ Carbohydrate": "7,4 g",
+      "Đường tổng số / Total Sugars": "7,3 g",
+      "Chất béo / Total Fat": "3,5 g",
+      "Natri 1 Sodium": "35 mg",
+      "Calci / Calcium": "100 mg"
+    }
+  }
+}

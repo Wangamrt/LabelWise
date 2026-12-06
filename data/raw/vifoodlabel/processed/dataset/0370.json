@@ -1,0 +1,70 @@
+{
+  "id": "0370",
+  "image": "0370.jpeg",
+  "meta": {
+    "token_count": 237,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 24,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 3,
+      "WARNING": 9
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "NAM Vietnam VIỆT",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột bánh bao 75%",
+      "(bột mì,",
+      "đường,",
+      "đầu nành tinh luyện,",
+      "muối ăn,",
+      "sữa,",
+      "men),",
+      "trứng vịt muối (9.20%),",
+      "bơ (5.44%),",
+      "đường,",
+      "bột custard.",
+      "Pau flour 75%",
+      "oil,",
+      "salt,",
+      "milk,",
+      "(wheat flour,",
+      "sugar,",
+      "refined soybean",
+      "yeast),",
+      "salted",
+      "sugar,",
+      "custard duck egg (9.20%),",
+      "butter (5.44%),",
+      "powder."
+    ],
+    "additives": [
+      "màu thực phẩm tổng hợp INS 160(i),",
+      "synthetic food coloring INS 160(i),"
+    ],
+    "warnings": [
+      "Không phù hợp cho người bị dị ứng với các thành phần của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "334",
+      "Chất đạm (Protein)": "75g",
+      "Carbohydrat Sugars)": "44.0g",
+      "Đường tổng số (Totals)": "14.7 g",
+      "Chất béo (Total Fat)": "14.2 g",
+      "Natri (Sodium)": "116 mg"
+    }
+  }
+}

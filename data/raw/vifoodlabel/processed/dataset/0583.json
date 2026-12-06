@@ -1,0 +1,54 @@
+{
+  "id": "0583",
+  "image": "0583.jpeg",
+  "meta": {
+    "token_count": 409,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 2,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Khô Lương RUOC THI",
+    "net_weight": "",
+    "manufacturer": "VIỆT NAM CÔNG TY cổ PHẦN HEADWAY",
+    "origin": "",
+    "mfg_date": "23/12/2025",
+    "expiry_date": "22/12/2026",
+    "ingredients": [
+      "Bột mì,",
+      "đường kính trắng,",
+      "dầu thịt (0.5%),",
+      "muối ăn,",
+      "chất oliu,",
+      "ruốc 503(ii),",
+      "INS 500(ii));",
+      "hương tạo xốp (INS (Hương sữa) liệu tổng hợp"
+    ],
+    "additives": [],
+    "warnings": [
+      "Sản phẩm có chứa sữa, lúa mì.",
+      "Được sản xuất trên dây chuyền các loại bánh/nguyên liệu có chứa đậu phộng, hạt mè."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "425 kcal 21%",
+      "Chất đạm (Protein)": "21.9 g 44%",
+      "Carbohydrate": "60.7 g 19%",
+      "tổng (Total Sugars) tiếng số": "27.9 g",
+      "Chất béo (Fat)": "10.5 g 19%",
+      "Natri (Sodium)": "263 mg 13%"
+    }
+  }
+}

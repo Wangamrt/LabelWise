@@ -1,0 +1,58 @@
+{
+  "id": "0128",
+  "image": "0128.jpeg",
+  "meta": {
+    "token_count": 220,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 12,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công Ty CP Sữa Việt Nam Vietnam Dairy Products JSC",
+    "origin": "Việt Nam Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa từ 100% sữa tươi (93%) Fresh milk (93%),",
+      "đường,",
+      "bột cacao (0,6%),"
+    ],
+    "additives": [
+      "chất ổn định (471, 460(i), 407 466),",
+      "hương liệu tổng hợp dùng cho thực phẩm,",
+      "vitamin (A D3)",
+      "khoáng chất/ mineral (natri selenit/ sodiums selenite)"
+    ],
+    "warnings": [
+      "Có chứa sữa/ Contains milk",
+      "Bảo quản nơi khô ráo và thoáng mát"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "83,3 kcal",
+      "CHẤT ĐẠM/ PROTEIN": "2,9 g",
+      "CHẤT BÉO/ TOTAL FAT": "3,3 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "10,5 g",
+      "ĐƯỜNG TỔNG SỐ/ TOTAL SUGARS": "10,3 g",
+      "CALCI/ CALCIUM": "110 mg",
+      "PHOSPHO/ PHOSPHORUS": "80 mg",
+      "SELEN/ SELENIUM": "7.5 ug",
+      "NATRI/": "40 mg",
+      "VITAMIN A": "200 IU",
+      "VITAMIN D3": "60 IU"
+    }
+  }
+}

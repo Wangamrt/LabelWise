@@ -1,0 +1,87 @@
+{
+  "id": "0057",
+  "image": "0057.jpeg",
+  "meta": {
+    "token_count": 361,
+    "entity_counts": {
+      "ADDITIVE": 29,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 20,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 4,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "HẠT DINH DƯỠNG MIX TRÁI CÂY SẤY CAM NGUYÊN",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Thực phẩm Cam Nguyên,",
+    "origin": "Trung Quốc",
+    "mfg_date": "2026 04/ 01/",
+    "expiry_date": "11/ 2026 03/",
+    "ingredients": [
+      "Đậu Hà Lan (21%),",
+      "nho khô (20%),",
+      "đậu phộng (14%)",
+      "dầu cọ,",
+      "đậu tằm (11%),",
+      "hạt điều (8%),",
+      "bột gạo nếp,",
+      "đường cát trắng,",
+      "tinh bột,",
+      "muối ăn,",
+      "bột mì,",
+      "bột nêm,",
+      "muối ăn,",
+      "đường cát trắng,",
+      "muối ăn,",
+      "bột gạo,"
+    ],
+    "additives": [
+      "gia vị nấm men,",
+      "chất tạo xốp (INS 500(i), INS 503(i)),",
+      "gia vị trứng cua,",
+      "maltodextrin,",
+      "hương liệu thực phẩm,",
+      "phẩm màu tổng hợp (INS 101(i)),",
+      "maltodextrin,",
+      "nước dùng gà cô đặc,",
+      "gia vị bột gà,",
+      "chiết xuất nấm men,",
+      "bột gà,",
+      "protein thực vật thủy phân,",
+      "hương liệu thực phẩm,",
+      "chất điều vị (INS 621, INS 635),",
+      "gia vị vị than nướng,",
+      "hương liệu thực phẩm,",
+      "bột nước tương,",
+      "gia vị protein thực vật thủy phân axit,",
+      "gia vị,",
+      "chất chống đông vón (INS 551),",
+      "phẩm màu,",
+      "phẩm màu nhân tạo (INS 160c(ii)),",
+      "chất tạo ngọt nhân tạo (INS 951)."
+    ],
+    "warnings": [
+      "Sản phẩm này có chứa các loại hạt, đậu tằm, đậu phộng, lúa mì, đậu nành, động vật giáp xác và các sản phẩm từ chúng, động vật thân mềm, cá và trứng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "536 kcal",
+      "Chất đạm": "12,1 g",
+      "Cacbohydrat": "42,9 g",
+      "Đường tổng số": "22,5 g",
+      "Chất béo": "35,1 g",
+      "Natri": "630 mg"
+    }
+  }
+}

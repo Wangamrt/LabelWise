@@ -1,0 +1,66 @@
+{
+  "id": "0529",
+  "image": "0529.jpeg",
+  "meta": {
+    "token_count": 325,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 5,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "other",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Mứt Sệt Chanh Dây",
+    "net_weight": "",
+    "manufacturer": "GOLDEN FARM CO., LTD. CÔNG TY TNHH CÁNH ĐỒNG VÀNG Chi nhánh Công ty TNHH Cánh Đồng Vàng",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trái Chanh Dây (22%),",
+      "đường mía,",
+      "nước,",
+      "muối,",
+      "hương liệu chanh dây tổng hợp,",
+      "Passion Fruit (22%),",
+      "cane sugar,",
+      "water,",
+      "salt,",
+      "passion fruit flavor,"
+    ],
+    "additives": [
+      "chất ổn định (415, 466, 1422),",
+      "chất điều chỉnh độ acid (330),",
+      "chất bảo quản (202),",
+      "màu thực phẩm tổng hợp (160a(i)).",
+      "stabilizers (415, 466, 1422),",
+      "acidity regulator (330),",
+      "preservative (202),",
+      "food color (160a(i)."
+    ],
+    "warnings": [
+      "Sản phẩm có thành phần trái cây tươi,",
+      "màu sắc có thể thay đổi là hiện tượng bình thường.",
+      "Không sử dụng sản phẩm khi hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Total Fat / Tổng chất béo": "0.03",
+      "Cholesterol": "0",
+      "Sodium / Natri": "5 0 %",
+      "Carbohydrate / /Carbohydrate": "12.8 4 %",
+      "Total Sugars / Tổng đường": "12.3",
+      "Protein / Chất đạm": "0.06 0 %"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "0043",
+  "image": "0043.jpeg",
+  "meta": {
+    "token_count": 158,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "INGREDIENT": 19,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 17,
+      "NUTRITION_VALUE": 16,
+      "WARNING": 2
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "1 1bag (21g)",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "SUGAR,",
+      "VEGETABLE OIL",
+      "(PALM,",
+      "SUNFLOWER,",
+      "HYDROGENATED CANOLA,",
+      "PALM KERNEL),",
+      "WHEAT FLOUR,",
+      "CHOCOLATE,",
+      "SHEA,",
+      "HYDROGENATED PALM,",
+      "HYDROGENATED PALM KERNEL,",
+      "NONFAT MILK,",
+      "CREAM,",
+      "MILK,",
+      "LACTOSE,",
+      "SWEETENED CONDENSED MILK,",
+      "COCOA BUTTER,",
+      "MALT EXTRACT,",
+      "SALT,",
+      "YEAST,"
+    ],
+    "additives": [
+      "POLYGLYCEROL ESTERS OF ACIDS,",
+      "EMULSIFIERS",
+      "(SOY LECITHIN,",
+      "POLYGLYCEROL ESTERS OF INTERESTERIFIED RICINOLEIC ACIDS,",
+      "SUCROSE ESTERS OF FATTY ACIDS,",
+      "HIGH FRUCTOSE GLUCOSE SYRUP (CORN, POTATO, SWEET POTATO.",
+      "LEAVENING (SODIUM BICARBONATE)",
+      "NATURAL AND ARTIFICIAL FLAVORS."
+    ],
+    "warnings": [
+      "CONTAINS COCONUT, MILK, SHEANUT, SOY, WHEAT MAY CONTAIN ALMOND, EGG."
+    ],
+    "nutrition_value": {
+      "Total Fat": "7g 9%",
+      "Sat. Fat": "4g 20%",
+      "Trans Fat": "0g",
+      "Cholest.": "0mg 0%",
+      "Sodium": "45mg 2%",
+      "Vit. D": "0mcg 0% •",
+      "Calcium": "30mg 2% •",
+      "Iron": "0.6mg 4% •",
+      "Potas.": "90mg 2%",
+      "Includes": "7g Added Sugars 14%",
+      "Protein": "2g",
+      "Calories": "110"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "0115",
+  "image": "0115.jpeg",
+  "meta": {
+    "token_count": 149,
+    "entity_counts": {
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6
+    },
+    "num_relations": 6,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "136 kcal 7%",
+      "Chất đạm": "0,40 g 1%",
+      "Carbohydrat": "24,3 g 7%",
+      "Đường tổng số": "16,9 g",
+      "Chất béo": "3,87 g 7%",
+      "Natri": "57,2 mg 3%"
+    }
+  }
+}

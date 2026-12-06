@@ -1,0 +1,57 @@
+{
+  "id": "0425",
+  "image": "0425.jpeg",
+  "meta": {
+    "token_count": 187,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Trail Mix Kỷ tử - Sachi Trail Mix Goji Sachi",
+    "net_weight": "150 g",
+    "manufacturer": "CÔNG TY TNHH KASH FINE FOOD",
+    "origin": "Việt Nam",
+    "mfg_date": "08/04/2026",
+    "expiry_date": "08/04/2027",
+    "ingredients": [
+      "(Mắc ca,",
+      "hạnh nhân,",
+      "óc chó,",
+      "hạt điều,",
+      "bí xanh,",
+      "hướng dương),",
+      "sachi (9,7%),",
+      "kỷ tử (8,3%)",
+      "nho sultana"
+    ],
+    "additives": [],
+    "warnings": [
+      "Sản phẩm có chứa hạt và có thể chứa đạm lúa mì.",
+      "Không dùng sản phẩm đã hết hạn sử dụng, hoặc có dấu hiệu hư hỏng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "523 kcal,",
+      "Chất đạm": "22,9g",
+      "Carbohydrate": "20,3 g",
+      "Đường tổng": "4,23 g",
+      "Chất béo": "38,9g",
+      "Natri": "49,1 mg"
+    }
+  }
+}

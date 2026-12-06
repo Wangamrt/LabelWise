@@ -1,0 +1,59 @@
+{
+  "id": "0012",
+  "image": "0012.jpeg",
+  "meta": {
+    "token_count": 363,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "THẠCH TARAMI MIX VỊ (thực phẩm bổ sung)",
+    "net_weight": "160 g",
+    "manufacturer": "Công ty cổ phần Tarami.",
+    "origin": "Nhật Bản",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "xi-rô ngô fructose cao (sản xuất trong nước)",
+      "Trái cây (quýt, đào vàng, dứa, đào trắng) (29%),",
+      "đường,",
+      "thạch aga,",
+      "nước ép táo (4%),",
+      "rượu tây,",
+      "vitamin C,"
+    ],
+    "additives": [
+      "chất tạo gel ((carrageenan (INS407), gôm gellan(INS418)),",
+      "chất điều chỉnh độ acid (acid citric (INS330), trinatri citrat (INS331(iii)), acid malic (DL-) (INS296))",
+      "hương liệu (quýt, đào vàng, dứa, đào trắng) tự nhiên",
+      "chất làm rắn chắc (calci lactat (INS327))"
+    ],
+    "warnings": [
+      "Có trường hợp vẫn còn sót lại 1 phần, vỏ, thịt của trái cây.",
+      "Không dùng quá 02 trong một ngày cho trẻ tè 4 đến 9 tuổi."
+    ],
+    "nutrition_value": {
+      "năng lượng": "98kcal;",
+      "chất đạm": "0.2g;",
+      "chất béo": "0g;",
+      "Carbohydrat": "24.6g;",
+      "muối": "0.1g,",
+      "vitamin C": "83- 307mg"
+    }
+  }
+}

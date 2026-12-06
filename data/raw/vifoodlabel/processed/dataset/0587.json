@@ -1,0 +1,63 @@
+{
+  "id": "0587",
+  "image": "0587.jpeg",
+  "meta": {
+    "token_count": 455,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 10,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "WARNING": 10
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "(R) CÔNG TY CỔ PHẦN NEW RICE (T) CÔNG TY Cổ PHẦN ONE-ONE MIỀN TRUNG (N) CÔNG TY CỔ PHẦN THỰC PHẨM ONE-ONE MIỀN NAM",
+    "origin": "VIỆT NAM Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Gạo 58.8%,",
+      "dầu thực vật,",
+      "đường,",
+      "muối tinh,",
+      "gelatin,",
+      "Rice 58.8%,",
+      "vegetable oil,",
+      "sugar,",
+      "salt,",
+      "gelatin,"
+    ],
+    "additives": [
+      "chất làm (1420),",
+      "chất điều vị (621),",
+      "chất chống hoá (319),",
+      "chất điều chỉnh độ acid (330).",
+      "thickener (1420),",
+      "flavor enhancer (621),",
+      "antioxidant (319)",
+      "acidity regulators (330)."
+    ],
+    "warnings": [
+      "Gói hút ẩm đóng kèm trong túi không ăn được, để xa tầm tay trẻ em."
+    ],
+    "nutrition_value": {
+      "Chất đạm/ Protein": "2.5g 5.0 %",
+      "Carbohydrat/ Carbohydrate": "37.3g 11.5 %",
+      "Đường tổng số Total Sugars": "7.3g",
+      "Chất béo/ Total Fat": "8.7g 15.5 %",
+      "Natri/ Sodium": "217mg 10.9 %",
+      "Cholesterole": "0mg"
+    }
+  }
+}

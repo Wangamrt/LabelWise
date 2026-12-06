@@ -1,0 +1,50 @@
+{
+  "id": "0096",
+  "image": "0096.jpeg",
+  "meta": {
+    "token_count": 272,
+    "entity_counts": {
+      "INGREDIENT": 8,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công A TNHHFeddy",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Da cá (80%),",
+      "gia vị trứng muối (18%),",
+      "bột ớt (0,4%),",
+      "bột mì",
+      "dầu olein",
+      "dầu đậu nành tinh luyện,",
+      "bơ thực vật"
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩmm hểt hạn hư hỏng hoặc khi dị ứng với bất kì thành phần nào của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "155kcal",
+      "Chất đạm": "10,3g",
+      "Carbohydrat": "6,1g",
+      "Đường tổng số": "1,0g",
+      "Chất béo": "9,9g",
+      "Chất béo bão hòa": "3,4g",
+      "Natri": "330mg"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "0200",
+  "image": "0200.jpeg",
+  "meta": {
+    "token_count": 308,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BÁNH CHOCOPIE GIÒN NO BRAND",
+    "net_weight": "200 g",
+    "manufacturer": "URC SNACK FOODS (MALAYSIA) SDN BHD",
+    "origin": "Malaysia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "bột mì,",
+      "dầu cọ hydro hóa",
+      "bột ca cao 8,94%,",
+      "tinh bột [tinh bột ngô (có thể bao gồm ngô biến đổi gen), tinh bột sắn],",
+      "muối tinh chế",
+      "bột cà phê,",
+      "sữa bột nguyên kem,",
+      "ca cao khối 0,03%"
+    ],
+    "additives": [
+      "[chất tạo xốp (INS 503(ii), INS 500(ii) INS 450(i))]",
+      "chất nhũ hóa (INS 322(i) từ đậu nành",
+      "chất tạo màu nhân tạo: phẩm màu (INS 150d),",
+      "hương liệu tổng hợp",
+      "chất xử lý bột (INS 1101(i)"
+    ],
+    "warnings": [
+      "Có chứa lúa mì, đậu nành, sữa",
+      "Bảo quản nơi thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng",
+      "Sản phẩm này được sản xuất trên thiết bị sản xuất cùng với các sản phẩm sử dụng đậu phộng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "1040 kcal,",
+      "Natri;": "480 mg,",
+      "carbohydrat": "131 g.",
+      "đường tổng số:": "70 g.",
+      "chất béo:": "52 g",
+      "chất béo bão hòa:": "41 g",
+      "chất đạm:": "12 g"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "0027",
+  "image": "0027.jpeg",
+  "meta": {
+    "token_count": 202,
+    "entity_counts": {
+      "ADDITIVE": 15,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "blue",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "KẸO GUM KHÔNG ĐƯỜNG LOTTE XYLITOL HƯƠNG FRESH MINT",
+    "net_weight": "55,1 g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [
+      "Chất tạo ngọt tự nhiên Xylitol 39%,",
+      "Maltitol;",
+      "Cốt gôm;",
+      "Hương liệu bạc hà giống tự nhiên;",
+      "Chất làm dày (INS 414);",
+      "Chất làm rắn chắc (Dicalci hydro phosphat),",
+      "Chất làm bóng (INS 903, INS 901, INS 904);",
+      "Chat tạo ngọt tổng hợp (INS 951);",
+      "Màu thực phẩm tổng hợp (INS 133)"
+    ],
+    "warnings": [
+      "Sản phẩm có lecithin đậu nành.",
+      "● Nhai kẹo gum Xylitol không thay thế cho việc chải răng.",
+      "● Xylitol chiếm hơn 50% thành phần chất tạo ngọt"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "360,2 kcal",
+      "Carbohydrat": "86,5 g",
+      "Đường tổng số": "0,0",
+      "Chất xơ": "1,4 g g",
+      "Natri": "11,6 mg"
+    }
+  }
+}

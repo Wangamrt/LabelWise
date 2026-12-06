@@ -1,0 +1,80 @@
+{
+  "id": "0260",
+  "image": "0260.jpeg",
+  "meta": {
+    "token_count": 251,
+    "entity_counts": {
+      "ADDITIVE": 19,
+      "INGREDIENT": 16,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH BÔNG LAN SOLITE PHIÊN BẢN MICKEY",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trứng,",
+      "bột mì,",
+      "đường,",
+      "(dầu nành,",
+      "dầu hạt nho,",
+      "dầu cọ),",
+      "mạch nha,",
+      "sữa bột nguyên chất",
+      "muối",
+      "vegetable oils (soya, grapeseed palm),",
+      "Eggs,",
+      "wheat flour,",
+      "sugar,",
+      "maltose syrup,",
+      "whole milk powder,",
+      "salt,"
+    ],
+    "additives": [
+      "chất làm ẩm (422, 420(ii), 420(i)),",
+      "chất nhũ hóa (477, 471, 475, 1520, 322(i), 491, 470(i)),",
+      "chất tạo xốp (500(ii), 450(i)),",
+      "chất điều chỉnh độ acid (575, 330),",
+      "chất bảo quản (202),",
+      "chất ổn định (415),",
+      "hương liệu tổng hợp (bơ, trứng, vani),",
+      "chất tạo màu tổng hợp (160a(i)),",
+      "chất chống oxi hóa (304).",
+      "humectants (422, 420(ii), 420(i))",
+      "emulsifiers (477, 471, 475, 1520, 322(i), 491, 470(i)),",
+      "raising agents (500(ii), 450(i)),",
+      "acidity regulators (575, 330),",
+      "preservative (202),",
+      "stabilizer (415),",
+      "artificial flavors (butter, egg, vanilla),",
+      "artificial color (160a(i))",
+      "antioxidant (304)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa lúa mì, trứng, sữa đậu nành.",
+      "Contain: wheat, egg, milk, soy"
+    ],
+    "nutrition_value": {
+      "Energy/ Năng lượng": "391 kcal 20%",
+      "Protein Chất đạm:": "7,1g 14%",
+      "Carbohydrate Carbohydrat": "53,0 g 16%",
+      "Total Sugars/ Đường tổng số:": "22,9g",
+      "Total Fat/ Chất béo:": "16,8g 30%",
+      "Saturated Fat/ Chất béo bão hòa": "4,0g 20%",
+      "Sodium/ Natri:": "265 mg 13%"
+    }
+  }
+}

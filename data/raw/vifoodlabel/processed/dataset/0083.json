@@ -1,0 +1,60 @@
+{
+  "id": "0083",
+  "image": "0083.jpeg",
+  "meta": {
+    "token_count": 216,
+    "entity_counts": {
+      "ADDITIVE": 16,
+      "INGREDIENT": 9,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THỰC PHẨM BỔ SUNG- BÁNH MARINE BOY VỊ TÔM NƯỚNG MÔI ĐỎ",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "LÚA MÌ,",
+      "BỘT BẮP,",
+      "ĐƯỜNG",
+      "SHORTENING THỰC VẬT,",
+      "GIA VỊ TÔM NƯỚNG 4,4%",
+      "TINH BỘT BẮP,",
+      "MUỐI I-ỐT,",
+      "CALCI CARBONAT 0,7%,"
+    ],
+    "additives": [
+      "CHẤT ỔN ĐỊNH (1420),",
+      "(CHẤT ĐIỀU VỊ (621, 951, 631, 627, 364(ii)),",
+      "HƯƠNG LIỆU TỰ NHIÊN (TÔM),,",
+      "CHẤT CHỐNG ĐÔNG VÓN (551),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330),",
+      "CHẤT TẠO MÀU TỰ NHIÊN (150C),",
+      "CHẤT CHỐNG OXY HÓA (307b 307c)),",
+      "DẦU THỰC VẬT,",
+      "CHẤT NHŨ HÓA (322(i),",
+      "HƯƠNG LIỆU RAU CỦ (HƯƠNG LIỆU (TỰ NHIÊN, GIỐNG TỰ NHIÊN TỔNG HỢP),",
+      "CHẤT ĐIỀU VỊ (621, 631, 627, 620),",
+      "CHẤT ỔN ĐỊNH (414),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330, 341(iii))),",
+      "CHẤT TẠO XỐP (500(ii)),",
+      "HƯƠNG LIỆU (TỰ NHIÊN, GIỐNG TỰ NHIÊN)",
+      "CHẤT CHỐNG OXY HÓA (307B)."
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ CHỨA CÁC THÀNH PHẦN DỊ ỨNG: LÚA MÌ, ĐẬU NÀNH, TÔM, SỮA VÀ CÓ THỂ CHỨA CÁ, SULFITE TRỨNG."
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "0225",
+  "image": "0225.jpeg",
+  "meta": {
+    "token_count": 60,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 9
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(dầu ngô,",
+      "dầu Ô Liu)",
+      "rong biển Hàn Quốc (22%)",
+      "chà bông cá hồi (20%)",
+      "maltodextrin",
+      "đường",
+      "bột tỏi,",
+      "muối hồng,"
+    ],
+    "additives": [
+      "chiết xuất tôm,",
+      "chất điều vị (INS621)",
+      "hương liệu tự nhiên (hương hương thảo)."
+    ],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

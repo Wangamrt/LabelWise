@@ -1,0 +1,68 @@
+{
+  "id": "0165",
+  "image": "0165.jpeg",
+  "meta": {
+    "token_count": 195,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 11,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 10,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THỨC UỐNG TỪ SỮA CHUA LÊN MEN TỰ NHIÊN HƯƠNG NHO CÓ THẠCH",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước,",
+      "sữa bò tươi,",
+      "sữa bột",
+      "chất béo sữa",
+      "men Streptococcus và Lactobacillus)",
+      "nước",
+      "đường",
+      "(thạch dừa",
+      "đường",
+      "xiro fructose",
+      "chất xơ hòa tan"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (INS 330),",
+      "chất ổn định (INS 466 INS 418)",
+      "(hương nho)",
+      "(chiết xuất từ lá cỏ ngọt)",
+      "chất điều chỉnh độ acid (INS 270)",
+      "phẩm màu tự nhiên (INS 120",
+      "chiết xuất từ trái dành dành,",
+      "vitamin (B1 B3 B6)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa, thạch dừa",
+      "Miếng thạch dừa nhỏ, cẩn thận tránh gây hóc, đặc biệt ở trẻ em"
+    ],
+    "nutrition_value": {
+      "Năng đạm lượng": "68,9",
+      "Natri": "35",
+      "Vitamin B1": "100",
+      "Vitamin B3": "1000",
+      "Vitamin": "140",
+      "Chất xơ B6 hòa": "0,22",
+      "Chất": "1,1",
+      "Chất béo": "0.5",
+      "Carbohydrat": "15",
+      "Đường tổng Số": "14,7"
+    }
+  }
+}

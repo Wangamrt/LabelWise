@@ -1,0 +1,57 @@
+{
+  "id": "0520",
+  "image": "0520.jpeg",
+  "meta": {
+    "token_count": 272,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 5,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BỘT LÀM KEM VIÊN Ice cream Scoop Mix",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI DỊCH VỤ ĐẠI SONG VIỆT.",
+    "origin": "Việt Nam",
+    "mfg_date": "16/04/2026",
+    "expiry_date": "16/04/2027",
+    "ingredients": [
+      "Đường,",
+      "sữa bột nguyên kem,",
+      "bột kem không sữa,"
+    ],
+    "additives": [
+      "bột chiết xuất dâu (5%),",
+      "chất ổn định: carrageenan (407),",
+      "hương liệu (dâu) giống tự nhiên,",
+      "chiết xuất gạo men đỏ."
+    ],
+    "warnings": [
+      "Bảo quản nơi thoáng mát và khô ráo.",
+      "Không để gần Các sản phẩm dễ bay mùi.",
+      "Không sử dụng cho người dị ứng với các thành phần trên."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "485 Kcal",
+      "Chất đạm": "4,36 g",
+      "Carbohydrat": "68,7 g",
+      "Đường tổng số": "43,7 g",
+      "Chất": "20,9 g",
+      "Natri": "151 mg"
+    }
+  }
+}

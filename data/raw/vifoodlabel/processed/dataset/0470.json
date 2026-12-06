@@ -1,0 +1,67 @@
+{
+  "id": "0470",
+  "image": "0470.jpeg",
+  "meta": {
+    "token_count": 342,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 14,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 5
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Malaysia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Vẩy khoai tây (48%),",
+      "dầu thực vật (cọ),",
+      "bột gia vị phô mai,",
+      "tinh bột khoai tây",
+      "tinh bột bắp,",
+      "đường,",
+      "muối,",
+      "Potato flakes (48%),",
+      "vegetable oil (palm),",
+      "cheese seasoning,",
+      "potato starch,",
+      "corn starch,",
+      "sugar,",
+      "salt."
+    ],
+    "additives": [
+      "chất làm dày (1412),",
+      "chất nhũ hóa (471),",
+      "thickener (1412),",
+      "emulsifier (471),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa.",
+      "Sản phẩm có thể chứa đậu nành, mè, lúa mì, cá, giáp xác.",
+      "Contains: Milk.",
+      "May contain: Soy, sesame seed, wheat, fish, crustacean,",
+      "ORIENTAL FOOD INDUSTRIES SDN.BHD"
+    ],
+    "nutrition_value": {
+      "Energy/ Năng lượng:": "502",
+      "Protein/ Chất đạm:": "5,5g",
+      "Carbohydrate/ Carbohydrat:": "58,5g",
+      "Total Sugars/ Đường tổng số:": "5,6g",
+      "Total Fat/ Chất béo:": "27,3g",
+      "Saturated Fat/ Chất béo bão hòa:": "13,3g",
+      "Sodium/ Natri:": "419"
+    }
+  }
+}

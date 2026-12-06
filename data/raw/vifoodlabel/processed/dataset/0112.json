@@ -1,0 +1,79 @@
+{
+  "id": "0112",
+  "image": "0112.jpeg",
+  "meta": {
+    "token_count": 380,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 33,
+      "NUTRITION_VALUE": 32,
+      "PRODUCT_NAME": 1
+    },
+    "num_relations": 32,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Ovaltine",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "chiết xuất ngũ cốc và lúa mạch 26%",
+      "bột whey",
+      "bột sữa nguyên kem 6,5%",
+      "bột ca cao 5%",
+      "dầu cọ",
+      "vitamin và khoáng chất (Calcium Carbonat Dicalci Phosphat Magnesi Carbonat Vitamin c (Acid L-ascorbic) Sat (III) Pyrophosphat Kẽm Sulfat Vitamin E (DL-alpha-to copheryl Acetat) Vitamin B3 (Niacin) Mangan Sulfat Vitamin A (Retinyl Acetat) Vitamin B5 (Acid Pantothenic) Vitamin B6 (Pyridoxin Hydroclorid) Vitamin B1 (Thiamin Mononitrat) Vitamin B2 (Riboflavin) Vitamin D (Cholecalciferol) Acid Folic Vitamin B12(Cyanocobalamin)",
+      "Chứa ngũ cốc có chứa gluten và các sản phẩm từ sữa"
+    ],
+    "additives": [
+      "maltodextrin",
+      "chất chống đông vón (INS 551)",
+      "chất điều chỉnh acid (INS 500(ii))",
+      "hương liệu sô cô la và sữa đặc giống tự và muối"
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng / Energy (kcal)": "96 401",
+      "Chất đạm/Protein (g)": "1.1 4.7",
+      "Carbohydrat/ Carbohydrates (g)": "19 80",
+      "Đường/ Total Sugars (g)": "13 53",
+      "Chất xơ / Dietarys Fiber (g)": "0.6 2.3",
+      "Chất béo / Total Fat (g)": "1.6 6.5",
+      "Hàm lượng axit béo bão hòa/ Saturated fatty acids (g)": "0.7 3.0",
+      "Hàm lượng axit béo chuyển hóa dạng trans/ trans fatty acids (g)": "0 0",
+      "Hàm lượng axit béo không bão hòa đơn/ Monounsaturated fatty acids (g)": "0.24 1.43",
+      "Omega-9 axit béo / Omega-9 fatty acids (g)": "0.33 1.36",
+      "Hàm lượng axit béo không bão hòa đa/ Polyunsaturated fatty acids (g)": "0.07 0.28",
+      "Omega-6 axit béo/ Omega-6 fatty acids (g)": "0.06 0.25",
+      "Cholesterol (mg)": "2.0 8.5",
+      "Canxi/ Calcium (mg)": "242 1008",
+      "Phốt pho / Phosphorus (mg)": "144 600",
+      "Magie /Magnesium (mg)": "30 123",
+      "Sắt/ Iron (mg)": "3.86 16.10",
+      "Kali/ Potassium (mg)": "152 632",
+      "Mangan /Manganese (mg)": "0.67 2.80",
+      "Natri/": "42 173",
+      "Axit folic/ Folic Acid (mcg)": "49 205",
+      "Vitamin B12 (mcg)": "0.39 1.64",
+      "Vitamin A (mcg)": "147 613",
+      "Vitamin B1 (mg)": "0.31 1.30",
+      "Vitamin B2 (mg)": "0.47 1.95",
+      "Vitamin B6 (mg)": "0.37 1.53",
+      "Vitamin acc (mg)": "15.60 65.00",
+      "Vitamin D (mcg)": "0.25 11.03",
+      "Vitamin E (mg TE)": "2.40 10.00",
+      "Axit pantothenic (mg)": "1.29 5.36",
+      "Niacin (mg)": "2.45 10.22",
+      "Kẽm/ Zinc (mg)": "1.92 8.00"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "0147",
+  "image": "0147.jpeg",
+  "meta": {
+    "token_count": 257,
+    "entity_counts": {
+      "ADDITIVE": 35,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty CP Sữa Việt Nam. JSC. Product of Vietnam Dairy Product Minh. 10 Tân Trào, Phường Tân Mỹ, TP Hồ Chí",
+    "origin": "Việt Nam./ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa (92,2%)",
+      "(sữa tươi,",
+      "nước;",
+      "sữa bột,",
+      "chất béo sữa),",
+      "đường", 
+      "lactoza,",
+      "dầu thực vật,",
+      "đạm whey giàu alpha-lactalbumin",
+      "dầu cá giàu DHA,"
+    ],
+    "additives": [
+      "chất XƠ hòa tan oligofructose (FOS),",
+      "maltodextrin,",
+      "bột béo MCT,",
+      "(tricalci phosphat,",
+      "natri citrat,",
+      "magnesi citrat,",
+      "sắt pyrophosphat,",
+      "kẽm gluconat,",
+      "mangan sulfat",
+      "đồng glucomat,",
+      "kali iodid,",
+      "natri selenit),",
+      "chất nhũ hóa (471, 460(i), 407, 466),",
+      "bột sữa non (colostrum) (1 g/l),",
+      "(natri ascorbat,",
+      "E",
+      "niacin,",
+      "calci D-pantothenat,",
+      "B6,",
+      "B1,",
+      "A,",
+      "B2",
+      "acid folic,",
+      "K1,",
+      "K2,",
+      "biotin,",
+      "D3,",
+      "B12),",
+      "oligosaccharid (2'-Fucosyllactose (2'-FL)),",
+      "cholin clorid,",
+      "hương liệu tổng hợp dùng cho thực phẩm,",
+      "taurin,",
+      "chất chống oxy hóa (hỗn hợp tocopherol concentrate,",
+      "ascorbyl palmitat),",
+      "hỗn hợp nucleotid."
+    ],
+    "warnings": [
+      "Có chứa sữa, đậu nàn và dầu cá./ Contains milk, soy and fish oil.",
+      "Bảo quản nơi khô ráo và thoáng mát."
+    ],
+    "nutrition_value": {}
+  }
+}

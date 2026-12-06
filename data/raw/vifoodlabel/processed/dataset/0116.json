@@ -1,0 +1,59 @@
+{
+  "id": "0116",
+  "image": "0116.jpeg",
+  "meta": {
+    "token_count": 257,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công Ty CP Sữa Việt Nam. Vietnam Dairy Products JSC.",
+    "origin": "Việt Nam/ Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước ép táo lựu (99,7%),
+      "(nước,",
+      "nước ép táo cô đặc (10,2%),",
+      "nước ép lựu cô đặc (7,6%)),",
+      "Apple and pomegran- ate juice (99.7%)",
+      "(water,",
+      "apple juice concentrate (10.2%),",
+      "pomegranate juice concentrate (7.6%)),"
+    ],
+    "additives": [
+      "chiết xuất cà rốt tím,",
+      "hương liệu giống tự nhiên dùng cho thực phẩm/",
+      "black carrot concentrate,",
+      "nature identical flavour"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát",
+      "Sau khi mở; đậy kín và bảo quản lạnh (6 °C - 8 °C), dùng hết trong 3 ngày"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "48 kcal",
+      "CARBOHYDRAT/ CARBOHYDRATES": "12 g",
+      "ĐƯỜNG TỔNG SỐ TOTAL SUGARS": "7 g",
+      "ĐƯỜNG Bổ SUNG THÊM/ SUGARS ADDED": "0 g",
+      "CHẤT ĐẠM/ PROTEIN": "<0,5 g",
+      "CHẤT BÉO/ TOTAL FAT": "<0,5 g",
+      "NATRI/ SODIUM": "1,1 mg"
+    }
+  }
+}

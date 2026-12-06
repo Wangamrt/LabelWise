@@ -1,0 +1,57 @@
+{
+  "id": "0544",
+  "image": "0544.jpeg",
+  "meta": {
+    "token_count": 494,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 1
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Bột Rau Câu Dẻo jelly Powder",
+    "net_weight": "",
+    "manufacturer": "CHI NHÁNH CÔNG TY TNHH THƯƠNG MẠI VÀ SẢN XUẤT THỰC PHẨM TÂN VIỆT Á",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "glucose,",
+      "muối sấy];"
+    ],
+    "additives": [
+      "[Chất làm dày: Carrageenan (chiết xuất từ rau câu) (INS 407),",
+      "bột konjac (từ khoai nưa) (INS 425),",
+      "gôm xanthan (INS 415),",
+      "chất ổn định: (kali clorid (INS 508),",
+      "trikali citrate (INS 332(ii))),",
+      "[(Chất làm dày: Konjac powder (INS 425) (42%),",
+      "carrageenan (INS 407) (36%),",
+      "potassium chloride (INS 508)",
+      "(15.6%)),",
+      "chất điều chỉnh độ acid (sodium citrate (INS 331(ii)) (6.4%))]."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm đã hết hạn."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "kcal/100 g 14,8 - 27,6",
+      "Protein (N*6,25)": "g/100 g 0,5 - 0,92",
+      "Carbohydrat": "g/100 g 3,22 - 5,98",
+      "Đường tổng": "g/100 g 2,48 - 4,62",
+      "Natri (Na)": "mg/100 g 713 - 1323"
+    }
+  }
+}

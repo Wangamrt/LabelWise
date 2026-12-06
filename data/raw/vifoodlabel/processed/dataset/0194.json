@@ -1,0 +1,65 @@
+{
+  "id": "0194",
+  "image": "0194.jpeg",
+  "meta": {
+    "token_count": 300,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "GREEN TEA WAFERROT BÁNH ỐNG VỊ TRÀ XANH NO BRAND",
+    "net_weight": "115 g",
+    "manufacturer": "PT DUA KELINCI FOOD INDUSTRY",
+    "origin": "Indonesia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường",
+      "dầu thực vật [dầu cọ, chất chống oxy hóa (INS 307C, INS 307b)]",
+      "bột sữa,",
+      "bột whey,",
+      "đường maltodextrin",
+      "tinh bột ngô (có thể bao gồm ngô biến đổi gen),",
+      "đường glucose,",
+      "bột trà xanh 1%",
+      "chất xơ lúa mì,",
+      "muối tinh chế,"
+    ],
+    "additives": [
+      "chất nhũ hóa (INS 322(i) từ đậu nành, INS 492, INS 473)",
+      "hương liệu nhân tạo,",
+      "chất nhũ hóa (INS 477),",
+      "chất tạo màu nhân tạo 3 loại: phẩm màu (INS 150a, INS 102, INS 133)"
+    ],
+    "warnings": [
+      "Có chứa lúa mì, sữa, đậu nành",
+      "Bảo quản nơi khô ráo tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "555 kcal,",
+      "Natri:": "190 mg,",
+      "carbohydrat:": "83 g",
+      "đường tổng số": "40 g.",
+      "chất béo": "23 g",
+      "chất béo bão hòa:": "13 g",
+      "chất đạm:": "4 g"
+    }
+  }
+}

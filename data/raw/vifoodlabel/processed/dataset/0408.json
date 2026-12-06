@@ -1,0 +1,64 @@
+{
+  "id": "0408",
+  "image": "0408.jpeg",
+  "meta": {
+    "token_count": 439,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 12,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 3,
+      "WARNING": 13
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "STRIKING POPPING CANDY KẸO NỔ STRIKING HƯƠNG COLA STRIKING Popping Candy-Cola Flavour",
+    "net_weight": "15g g 1,5 g x 10 gói",
+    "manufacturer": "Zhongshan Hongmao Liuhe Food Co., Ltd. 26 đường Changsheng, Khu công nghiệp thứ 2, Quận Nam Zhongshan, Quảng Đông, Trung Quốc NHẬP CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ XUẤT 27 KHẨU HIẾU LAM. Tầng 1, A002 The Splendor, Minh, Nguyễn Văn Dung, Phường An Nhơn, TP Hồ Chí Việt Nam. Town Industrial Dragon Limited Unit A, 17/F, Chiap King Kong, Building, 114 King Fuk Street, San Po Kowloon, Hong Kong",
+    "origin": "CHINA Trung Quốc",
+    "mfg_date": "",
+    "expiry_date": "01-02-2028 02-02-2026",
+    "ingredients": [
+      "Đường (59%),",
+      "xi rô ngô (20%),",
+      "lactose (dẫn xuất từ sữa) (18%),",
+      "Sugar,",
+      "Corn Syrup,",
+      "Lactose (Milk),"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid: Acid malic (DL-) (INS 296),",
+      "hương liệu Cola nhân tạo,",
+      "phẩm màu tổng hợp: Caramen nhóm IV (caramen amoni sulfit) (INS 150d),",
+      "chất tạo khí Carbonic: Carbon dioxyd (INS 290).",
+      "Malic Acid,",
+      "Artificial Flavor,",
+      "Color (Caramel),",
+      "Carbon Dioxide"
+    ],
+    "warnings": [
+      "Sản phẩm này có chứa chế phẩm từ sữa.",
+      "This product contains milk ingredient.",
+      "Bảo quản nơi khô"
+    ],
+    "nutrition_value": {
+      "Energy": "395 Kcal 6 Kcal",
+      "Protein": "0 g 0 g",
+      "Fat đạm": "0 g 0 g",
+      "Carbohydrate": "98,7 g 1,5 g",
+      "Total Đường tổng Sugars số": "79,1 g 1,2 g",
+      "Sodium": "0 mg 0 mg"
+    }
+  }
+}

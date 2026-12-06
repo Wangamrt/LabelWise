@@ -1,0 +1,47 @@
+{
+  "id": "0480",
+  "image": "0480.jpeg",
+  "meta": {
+    "token_count": 233,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN DƯỢC DR.NANE VN",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước RO,",
+      "hạt chia ngâm nở (500 mg/185 ml),",
+      "yến tươi tự nhiên ngâm nở (30%),",
+      "đường phèn,"
+    ],
+    "additives": [
+      "chất làm dày INS(401, 418, 407, 466, 415),",
+      "chất ổn định (INS 331 (iii)),",
+      "hương liệu tổng hợp dùng cho thực phẩm."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "33 kcal/100 ml",
+      "Carb": "8.19 g/100 ml",
+      "Chất đạm": "117 mg/100 ml",
+      "Nam (Na)": "13.2 mg/100 ml",
+      "Đường tổng": "6.57 g/100 ml"
+    }
+  }
+}

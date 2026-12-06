@@ -1,0 +1,83 @@
+{
+  "id": "0274",
+  "image": "0274.jpeg",
+  "meta": {
+    "token_count": 261,
+    "entity_counts": {
+      "ADDITIVE": 20,
+      "INGREDIENT": 18,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 3,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "DÂU BÁNH SOCOLA PIE OREO VỊ OREO CHOCOLATE PIE STRAWBERRY FLAVOR",
+    "net_weight": "168 g 168g g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "đường,",
+      "mạch nha,",
+      "bột mì,",
+      "(dầu cọ),",
+      "trứng gà,",
+      "bột cacao (6,3%),",
+      "dextroza,",
+      "gelatin,",
+      "muối,",
+      "Sugar,",
+      "maltose syrup,",
+      "wheat flour,",
+      "(palm),",
+      "egg.",
+      "cocoa powder (6,3%),",
+      "dextrose,",
+      "gelatin,",
+      "salt,"
+    ],
+    "additives": [
+      "chất làm ẩm (422, 420(ii), 420(i)),",
+      "chất nhũ hóa (475, 322(i), 471, 492, 1520, 491, 470(i))",
+      "chất tạo xốp (450(i), 500(ii)),",
+      "chất ổn định (1442, 415),",
+      "hương liệu tổng hợp,",
+      "chất điều chỉnh độ acid (330),",
+      "chất bảo quản (202),",
+      "chất tạo màu tổng hợp (120),",
+      "chất điều vị (1104).",
+      "humectants (422, 420(ii), 420(i))",
+      "emulsifiers (475, 322(i), 471, 492, 1520, 491, 470(ii))",
+      "raising agents (450(i), 500(ii)",
+      "stabilizers (1442, 415)",
+      "artificial flavors",
+      "acidity regulator (330)",
+      "preservative (202)",
+      "artificial color (120),",
+      "flavor enhancer (1104)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: lúa mì, trứng, sữa, đậu nành",
+      "Contains: wheat, egg, milk, soy"
+    ],
+    "nutrition_value": {
+      "Energy/ Năng lượng:": "426 kcal 21%",
+      "Protein/ Chất đạm:": "57g 11%",
+      "Carbohydrate/ Carbohydrat": "56,7g 17%",
+      "Total Sugars/ Đường tổng SỐ": "39,3g",
+      "Total Fat Chất béo;": "19,7g 35%",
+      "Saturated Fat Chất béo bão hòa:": "15g 75%",
+      "Sodium/ Natri": "261 mg 13%"
+    }
+  }
+}

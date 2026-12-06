@@ -1,0 +1,58 @@
+{
+  "id": "0599",
+  "image": "0599.jpeg",
+  "meta": {
+    "token_count": 281,
+    "entity_counts": {
+      "INGREDIENT": 16,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH MÌ QUE PATE THỊT - VỊ TRUYỀN THỐNG",
+    "net_weight": "250 g (50 g x 5 bánh)",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM DARY",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì (41.4%),",
+      "nước (23.7%),",
+      "dầu thực vật (11.7%),",
+      "thịt heo (6%),",
+      "sữa tươi (4.5%),",
+      "gan heo (3%),",
+      "đường,",
+      "trứng gà,",
+      "bánh mì vụn,",
+      "tỏi,",
+      "hành tím,",
+      "bơ thực vật,",
+      "muối,",
+      "men (Saccharomyces cerevisiae),",
+      "bột nêm knorr,",
+      "tiêu."
+    ],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "265.2 - 358.8 (Kcal/100g)",
+      "Carbohydrate": "46.9 - 63.5 (%)",
+      "Chất béo": "4.6 - 6.2 (%)",
+      "Chất đạm": "9.0 - 12.2 (%)",
+      "Độ ẩm": "≤31.2 (%)",
+      "Tro tổng": "≤2.0 (%)"
+    }
+  }
+}

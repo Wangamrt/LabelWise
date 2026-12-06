@@ -1,0 +1,55 @@
+{
+  "id": "0319",
+  "image": "0319.jpeg",
+  "meta": {
+    "token_count": 207,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "100 g",
+    "manufacturer": "Công ty cổ phần Hoàng Giang",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột đậu xanh (35%)",
+      "(đường kính trắng",
+      "đường gluco)",
+      "dầu thực vật"
+    ],
+    "additives": [
+      "hương liệu khoai môn tổng hợp",
+      "hương liệu vani tổng hợp",
+      "phẩm màu tổng hợp Allura red AC (INS 129),",
+      "phẩm màu tổng hợp Brilliant blue FCF (INS 133)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm khi hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "484.6",
+      "Chất đạm/ Protein": "11,61 g",
+      "Carbonhydrat": "60,68 g",
+      "Chất béo/ Fat": "20,91 g",
+      "Natri/ Sodium": "4,05 mg",
+      "Đường tổng/ Total sugars": "27,98 g"
+    }
+  }
+}

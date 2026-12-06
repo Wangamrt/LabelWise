@@ -1,0 +1,76 @@
+{
+  "id": "0187",
+  "image": "0187.jpeg",
+  "meta": {
+    "token_count": 229,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 14,
+      "NUTRITION_VALUE": 14,
+      "WARNING": 4
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty Cổ phần Sữa Quốc tế Lof",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước,",
+      "sữa bò tươi,",
+      "bột sữa,",
+      "chất béo sữa),",
+      "nước,",
+      "đường kính,",
+      "thạch dừa (5%),",
+      "chất béo thực vật,",
+      "mạch nha,",
+      "bột cacao,"
+    ],
+    "additives": [
+      "chiết xuất từ lúa mạch (7 g/l)",
+      "chất ổn định (INS 418, INS 466)",
+      "(hương sôcôla)",
+      "(chiết xuất từ cỏ ngọt,",
+      "chất điều chỉnh độ acid (INS 339 (ii)",
+      "choline,",
+      "(K2-MK7,
+      "A,",
+      "D3,",
+      "B1,",
+      "B3",
+      "B6", 
+      "tricalci phosphat"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa, gluten, thạch dừa.",
+      "Miếng thạch dừa nhỏ, cẩn thận tránh gây hóc, đặc biệt ở trẻ em"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "14",
+      "Chất đạm": "2,4",
+      "Chất béo": "3,2",
+      "Carbohydrat": "27,2",
+      "Đường tổng số": "21,3",
+      "Canxi": "122,4",
+      "Natri": "59,5",
+      "Vitamin B1": "234,6",
+      "Vitamin B3": "2,21",
+      "Vitamin B6": "273,7",
+      "Choline": "54,4",
+      "Vitamin A": "323",
+      "Vitamin D3": "37,4",
+      "Vitamin K2": "8.84"
+    }
+  }
+}

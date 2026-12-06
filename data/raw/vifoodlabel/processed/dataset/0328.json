@@ -1,0 +1,64 @@
+{
+  "id": "0328",
+  "image": "0328.jpeg",
+  "meta": {
+    "token_count": 300,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 16,
+      "MANUFACTURER": 6,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 3,
+      "WARNING": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SỮA TH Xóm Bình Nghĩa, Xã Nghĩa Bình, Đàn, Tỉnh Nghệ An. Huyện Nghĩa TH MILK JOINT STOCK COMPANY",
+    "origin": "Việt Nam Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa hoàn toàn từ sữa bò tươi (77%),",
+      "cream từ sữa tươi (12%),",
+      "đường,",
+      "đạm sữa,",
+      "tinh bột,",
+      "gelatin,",
+      "men Streptococcus thermophilus",
+      "Lactobacillus bulgarious,",
+      "Fresh cow milk (77%)",
+      "cream (12%),",
+      "sucrose,",
+      "milk protein concentrate,",
+      "starch,",
+      "gelatine,",
+      "Streptococcus thermophilus",
+      "Lactobacillus bulgaricus."
+    ],
+    "additives": [
+      "chất ổn định (471),",
+      "stabilizer (471),"
+    ],
+    "warnings": [
+      "Sản dụng ngay sau khi mở / Consume immediately after opening. phẩm có chứa sữa/ Contains milk."
+    ],
+    "nutrition_value": {
+      "Năng lượng / Energy": "122,2 kcall",
+      "Chất đạm / Protein": "4 g",
+      "Carbohydrat / Carbohydrate": "10,8 g",
+      "Đường tổng số / Total Sugars": "9,7 g",
+      "Chất béo Total Fat": "7g g",
+      "Natri / Sodium": "46 mg",
+      "Calci / Calcium": "108 mg"
+    }
+  }
+}

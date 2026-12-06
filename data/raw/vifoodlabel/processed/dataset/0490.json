@@ -1,0 +1,59 @@
+{
+  "id": "0490",
+  "image": "0490.jpeg",
+  "meta": {
+    "token_count": 346,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "DARK CHOCOLATE WITH CHILI SÔ CÔ LA ỚT",
+    "net_weight": "80 g",
+    "manufacturer": "CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ QUÊ NHÀ Địa điểm kinh doanh công ty TNHH thế giới nguyên liệu thực phẩm",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "18/05/2026",
+    "ingredients": [
+      "Đường,",
+      "dầu thực vật (từ trái ca cao),",
+      "bột ca cao (23%),",
+      "ớt (7%),",
+      "hương liệu vani tự nhiên.",
+      "Sugar,",
+      "vegetable oil (from cocoa),",
+      "cocoa powder (23%),",
+      "chilli (7%),",
+      "natural flavor (vanilla)."
+    ],
+    "additives": [
+      "chất nhũ hóa (E322),",
+      "emulsifier (E322),"
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm khi hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng / Energy": "529 kcal,",
+      "Carbohydrate": "47.4 g,",
+      "Béo": "35,9 g,",
+      "Chất đạm/ Protein": "4,09 g,",
+      "Đường tổng / Total sugars": "33,9 g.",
+      "Natri/ Sodium": "6,82 g"
+    }
+  }
+}

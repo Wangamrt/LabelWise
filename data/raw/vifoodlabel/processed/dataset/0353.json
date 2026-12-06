@@ -1,0 +1,85 @@
+{
+  "id": "0353",
+  "image": "0353.jpeg",
+  "meta": {
+    "token_count": 303,
+    "entity_counts": {
+      "ADDITIVE": 22,
+      "INGREDIENT": 20,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường",
+      "trứng (15,5%).",
+      "dầu thực vật,",
+      "nước",
+      "glucose syrup",
+      "bột ca cao (2%)",
+      "bột sữa gầy,",
+      "muối I-ốt;",
+      "Đường",
+      "chất béo thực vật không hydro hóa,",
+      "bột ca cao (10,2%)",
+      "bột sữa gầy",
+      "bột whey,",
+      "Glucose syrup,",
+      "nước,",
+      "đường",
+      "bột sữa gầy,",
+      "dầu thực",
+      "vật"
+    ],
+    "additives": [
+      "chất làm ẩm (420ii) 422)",
+      "chất tạo xốp (450i, 500ii),",
+      "chất nhũ hóa (471)",
+      "(hương sôcôla",
+      "hương vanilla);",
+      "chất bảo quản (202, 200)",
+      "chất ổn định (415)",
+      "chất nhũ hóa (322i) 476)",
+      "(hương) vanillin)",
+      "chất bảo quản (200)",
+      "chất làm ẩm (420ii)",
+      "chất làm dày (1442 440)",
+      "phẩm màu tổng hợp (171) 102)",
+      "chất nhũ hóa (322i)",
+      "chất bảo quản (202)",
+      "(hương) kem trứng",
+      "hương vanillin),",
+      "chất điều",
+      "chỉnh độ acid (330)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa lúa mì,",
+      "Bảo quản nơi khô ráo trứng sữa, và đậu nành. Được sản xuất trên thoáng mát tránh ánh nắng trực tiếp",
+      "dây chuyền cũng sản xuất sản phẩm có chứa đậu phộng và hạt cây"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "127 kcal 6%",
+      "Chất đạm": "1,7 g 3%",
+      "Carbohydrat": "15,7 g 5%",
+      "Đường tổng số": "10,6 g",
+      "Chất béo": "6.4 g 11%",
+      "Natri": "89 mg 4%"
+    }
+  }
+}

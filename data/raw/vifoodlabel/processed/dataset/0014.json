@@ -1,0 +1,72 @@
+{
+  "id": "0014",
+  "image": "0014.jpeg",
+  "meta": {
+    "token_count": 402,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "EXPIRY_DATE": 3,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 3,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 16,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "KẸO NỔ STRIKING HƯƠNG DƯA HẤU STRIKING Popping Candy • Watermelon Flavour",
+    "net_weight": "30g",
+    "manufacturer": "Zhongshan Hongmao Liuhe Food Co., Ltd.",
+    "origin": "Trung Quốc",
+    "mfg_date": "14- 06- 2025",
+    "expiry_date": "13- 06- 2027",
+    "ingredients": [
+      "Đường (59%),",
+      "Xi rô ngô (20%),",
+      "Lactose (dẫn xuất từ sữa) (18%),",
+      "Sugar,",
+      "Corn Syrup,",
+      "Lactose (milk),"
+    ],
+    "additives": [
+      "Chất điều chỉnh độ acid acid malic (DL-) (INS 296),",
+      "Hương liệu dưa hấu nhân tạo,",
+      "Phẩm màu tổng hợp Allura red AC (INS 129),",
+      "Chất tạo khí Carbonic: Carbon dioxyd (INS 290).",
+      "Malic Acid,",
+      "Artificial Flavor,",
+      "Carbon Dioxide,",
+      "Color (Red 40)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa chế phẩm từ sữa.",
+      "This product contains milk ingredient."
+    ],
+    "nutrition_value": {
+      "Calories": "6",
+      "Total Fat": "0g 0 %",
+      "Saturated Fat": "0g 0 %",
+      "Trans Fat": "0g 0 %",
+      "Cholesterol": "0mg",
+      "Sodium": "0mg 0 %",
+      "Total": "1g 0 % 0 %",
+      "Dietary Carbohydrate Fiber": "0g",
+      "Total Sugars": "1g",
+      "Protein": "0g",
+      "Vitamin D": "0mcg 0 %",
+      "Caicium": "0mg 0 %",
+      "Iron": "0mg 0 %",
+      "Potassium": "0mg"
+    }
+  }
+}

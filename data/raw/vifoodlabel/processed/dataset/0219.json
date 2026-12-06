@@ -1,0 +1,55 @@
+{
+  "id": "0219",
+  "image": "0219.jpeg",
+  "meta": {
+    "token_count": 245,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 9
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Cháo tươi thịt bò & cà rốt",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "gạo (7,5%),",
+      "thịt bò (4%),",
+      "cà rốt (3%),",
+      "dầu nành,",
+      "gạo ST25 (1,5%),",
+      "muối i-ốt,",
+      "tiêu."
+    ],
+    "additives": [
+      "chất làm dày (1442) 1422)",
+      "đạm thực vật thủy phân,"
+    ],
+    "warnings": [
+      "Không dùng cho người bị dị ứng với các thành phần của sản phẩm. Không dùng sản phẩm khi đã hết hạn sử dụng hoặc gói phồng to bất thường. Không đặt trực tiếp gói cháo vào lò vi sóng",
+      "Để ở nhiệt độ phòng nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Sau khi mở bao bì nên sử dụng hết 1 lần, nếu còn lại cần bảo quản lạnh và sử dụng trong ngày.",
+    ],
+    "nutrition_value": {
+      "Năng lượng": "58 kcal",
+      "Chất béo": "1,8 g",
+      "Carbohydrate": "9 g",
+      "Natri": "154 mg",
+      "Đường tổng": "1,7 g"
+    }
+  }
+}

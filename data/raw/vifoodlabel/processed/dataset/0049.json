@@ -1,0 +1,37 @@
+{
+  "id": "0049",
+  "image": "0049.jpeg",
+  "meta": {
+    "token_count": 69,
+    "entity_counts": {
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Calories / Năng lượng": "212 Kcal",
+      "Total Fat / Tổng chất béo": "17.5 g 31%",
+      "Cholesterol / Cholesterol": "0 mg",
+      "Sodium / Natri": "96 mg 5%",
+      "Carbohydrate / Carbohydrat": "6 g 2%",
+      "Total Sugars / Tổng đường": "3.7 g",
+      "Protein / Chất đạm": "7.5 g 15%"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "0429",
+  "image": "0429.jpeg",
+  "meta": {
+    "token_count": 285,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "70 g",
+    "manufacturer": "CÔNG TY TNHH HẢI NAM",
+    "origin": "Việt Nam",
+    "mfg_date": "20/01/2026",
+    "expiry_date": "20/01/2027",
+    "ingredients": [
+      "Cá bống (95 %)",
+      "(đường.",
+      "muối) (5 %)"
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp.",
+      "Không sử dụng đối với người có khả năng mẫn cảm hoặc dị ứng với các thành phần trong sản phẩm.",
+      "không dùng sản phẩm hết hạn sử dụng hoac có màu sắc, mùi vị bất thường.",
+      "Gói hút ẩm/ gói hút oxy trong sản phẩm không được ăn để xa tầm tay trẻ em"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "301 kcal",
+      "Chất đạm": "36,9 g",
+      "Carbohydrate": "34,9 g",
+      "Chất": "1,5 g",
+      "Natri": "1969 mg",
+      "Đường tổng số": "30,8 g"
+    }
+  }
+}

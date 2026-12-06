@@ -1,0 +1,73 @@
+{
+  "id": "0411",
+  "image": "0411.jpeg",
+  "meta": {
+    "token_count": 381,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 12
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SÔ CÔ LA TRẮNG TIRAMISU HẠT HẠNH NHÂN White Tiramisu Chocolate Coated Almonds",
+    "net_weight": "48 g",
+    "manufacturer": "CÔNG TY TNHH ĐẠI HIỀN TÂM",
+    "origin": "Việt Nam",
+    "mfg_date": ":28/02/26",
+    "expiry_date": ":28/02/27",
+    "ingredients": [
+      "(dầu",
+      "Sô CÔ la trắng (72",
+      "đường,",
+      "bột sữa (16 %)",
+      "bột",
+      "nhân CỌ đã hydro hóa) (0.8 %)",
+      "cà phê,",
+      "ca cao (2 %)",
+      "phô mai",
+      "mascarpone",
+      "hạt hạnh nhân (28 %)"
+    ],
+    "additives": [
+      "chất nhũ hóa (322(i))",
+      "chất điều chỉnh độ acid (330)",
+      "chất chống oxy hóa (307b)",
+      "chất bảo quản (202)",
+      "chất điều vị (1104)",
+      "hương liệu tổng hợp",
+      "phẩm màu tổng hợp (124)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa lecithin từ đậu nành, hạt hạnh nhân",
+      "Không sử dụng với người có khả năng mẫn cảm hoặc dị ứng với các thành phần trong sản phẩm",
+      "Không sử dụng khi sản phẩm hết hạn sử dụng",
+      "Không dùng sản phẩm đã bị rách bao bì, sản phẩm có màu, mùi lạ bất thường",
+      "Trẻ em khi sử dụng phải có sự hướng dẫn và giám sát của người lớn",
+      "Bảo quản trong điều kiện thoáng mát (nhiệt độ 10 ℃ -28 ℃ tránh thay đổi nhiệt độ đột ngột tránh ánh sáng mặt trời chiếu trực tiếp vào sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "603 kcal",
+      "Chất đạm": "8.67 g",
+      "Carbohydrate": "35.12 g",
+      "Chất béo": "47.5g",
+      "Đường tổng số": "26 g",
+      "Chất béo bão hòa": "31.4 g",
+      "Natri": "46.8 mg"
+    }
+  }
+}

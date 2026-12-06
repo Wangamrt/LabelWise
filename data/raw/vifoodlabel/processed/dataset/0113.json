@@ -1,0 +1,45 @@
+{
+  "id": "0113",
+  "image": "0113.jpeg",
+  "meta": {
+    "token_count": 196,
+    "entity_counts": {
+      "INGREDIENT": 9,
+      "WARNING": 5
+    },
+    "num_relations": 0,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "PROTOMALT 32 % chiết xuất từ lúa mạch - extract from malt barley)",
+      "đường",
+      "sữa bột tách kem 15 % (skimmed milk powder)",
+      "cacao",
+      "dầu thực vật",
+      "bột whey (từ sữa - from milk)",
+      "các khoáng chất (dicalci phosphat dinatric phosphat, sắt pyrophosphat),",
+      "các vitamin (C B3 B6 B2 D B12)",
+      "muối i-ốt"
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản sản phẩm nơi khô ráo và thoáng mát",
+      "Tránh ánh nắng trực tiếp",
+      "Luôn đây kín sau mỗi ln sử dụng",
+      "Nên sử dung trong vòng 1 tháng kể từ ngày mờ gói",
+      "Không sử dụng cho người dị ứng với các thành phần của sản phẩm"
+    ],
+    "nutrition_value": {}
+  }
+}

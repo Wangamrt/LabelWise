@@ -1,0 +1,65 @@
+{
+  "id": "0006",
+  "image": "0006.jpeg",
+  "meta": {
+    "token_count": 261,
+    "entity_counts": {
+      "INGREDIENT": 14,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 15,
+      "WARNING": 4
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "other",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đậu phộng (55%),",
+      "bột tinh mì,",
+      "nước cốt dừa nguyên chất (7%),",
+      "đường tinh luyện,",
+      "muối,",
+      "dầu dừa tinh luyện,",
+      "hương dừa tổng hợp.",
+      "Peanuts (55%),",
+      "wheat flour,",
+      "salt,",
+      "natural coconut milk (7%),",
+      "refined sugar",
+      "refined coconut oil",
+      "arttficlal coconut flavour."
+    ],
+    "additives": [],
+    "warnings": [
+      "Sản phẩm có chứa đậu phộng, bột mì (có thể chưa gluten).",
+      "For allergens, containing peanuts, including cereals, containing gluten."
+    ],
+    "nutrition_value": {
+      "Calories/ Năng lượng": "140 kcal",
+      "Total fat/ Chất béo": "6 g 8%",
+      "Saturated Fat/ Chất béo bão hòa": "2.5 g 13%",
+      "Trans Fat/ Chất béo chuyển hóa": "0 g",
+      "Cholesterol/ Hàm lượng Cholesterol": "0 mg 0%",
+      "Sodium/ Natri": "95 mg 4%",
+      "Total Carbohydrate Carbohydrat": "16 g 6%",
+      "Dietary Fiber/ Chất xơ": "1 g 4%",
+      "Total Sugars/ Đường tổng số": "4g",
+      "Added Sugar/ Đường bổ sung": "2 g 4%",
+      "Protein/ Chất đạm": "5 g 10%",
+      "Vitamin D": "0 mcg 0%",
+      "Calcium/ Canxi": "0 mg 0%",
+      "Iron/ Sắt": "1.1 mg 6%",
+      "Potassium/ Kali": "120 mg 2%"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "0442",
+  "image": "0442.jpeg",
+  "meta": {
+    "token_count": 289,
+    "entity_counts": {
+      "INGREDIENT": 3,
+      "MANUFACTURER": 5,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "WARNING": 8
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "70 g",
+    "manufacturer": "LIÊN HIỆP HỢP TÁC XÃ THƯƠNG MẠI TP. HỒ CHÍ MINH (SAIGON CO.OP) CÔNG TY TNHH THƯƠNG MẠI SẢN XUẤT HẢI NAM 55 Phạm Ngọc Thạch, Phường Võ Thị Sáu; Quận 3, Thành phố Hồ Chí Minh, Việt Nam. CÔNG TY TNHH HẢI NAM Số 27 Nguyễn Thông, phường Phú Hài, Thành phố Phan Thiết, Tỉnh Bình Thuận, Việt Nam.",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Cá bống (95 %),",
+      "(đường,",
+      "muối) (5 %)."
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp.",
+      "Không sử dụng đối với người có khả năng mẫn cảm hoặc dị ứng với các thanh phần trong sản phẩm.",
+      "Không dùng sản phẩm có màu sắc, mùi vị bất thường, sản phẩm hết hạn sử dụng.",
+      "Gói hút ẩm/ gói hút oxy trong sản phẩm không được ăn, để xa tầm tay trẻ em."
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "0111",
+  "image": "0111.jpeg",
+  "meta": {
+    "token_count": 147,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 5,
+      "MFG_DATE": 1,
+      "WARNING": 4
+    },
+    "num_relations": 0,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "29.01.2026/6029TA14D",
+    "expiry_date": "29.01.2027",
+    "ingredients": [
+      "ĐƯỜNG",
+      "quả việt quất (2%),",
+      "hoa Atiso đỏ (hoa) hibiscus) (2%)",
+      "trà tinh chiết (1.4%)",
+      "muối i-ốt"
+    ],
+    "additives": [
+      "chất điều chinh độ acid 330",
+      "hương liệu tổng hợp (phúc bồn tử) chanh) (có chứa lecithin đậu nành) lúa mì - soy lecithin wheat)",
+      "chất tạo ngọt tổng hợp acesulfam kali"
+    ],
+    "warnings": [
+      "Bảo quản sản phẩm nơi khô ráo và thoáng mát, tránh ánh nắng trực tiếp",
+      "Nên uống ngay sau khi pha chế",
+      "Không sử dụng cho người dị ứng với các thành phần của sản phẩm"
+    ],
+    "nutrition_value": {}
+  }
+}

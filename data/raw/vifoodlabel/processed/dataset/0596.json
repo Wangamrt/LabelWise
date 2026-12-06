@@ -1,0 +1,66 @@
+{
+  "id": "0596",
+  "image": "0596.jpeg",
+  "meta": {
+    "token_count": 511,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 7,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 10
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Kim chi CẢI THẢO CẮT LÁT",
+    "net_weight": "",
+    "manufacturer": "CJ FOODS VIỆT NAM - CÔNG TY TNHH CHI NHÁNH HIỆP PHƯỚC - VIỆT TNAM TNHH CJ FOODS CÔNG TY CHI NHÁNH LONG AN",
+    "origin": "Việt nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(cải thảo,",
+      "nước",
+      "nước, mắm,",
+      "muối),",
+      "hẹ,",
+      "củ",
+      "cải",
+      "trắng,",
+      "tỏi,",
+      "bột ớt,",
+      "nguyên liệu",
+      "ruốc muối,",
+      "hành baro,",
+      "vi khuẩn",
+      "hành tây, lên men,",
+      "gừng,",
+      "thực phẩm Betabate-100,"
+    ],
+    "additives": [
+      "chất điều vị",
+      "chất làm dày (415),",
+      "chất tạo ngọt tổng hợp (950)."
+    ],
+    "warnings": [
+      "Có chứa cá, tôm, đậu nành."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "21,0 kcal",
+      "Chất đạm": "2,6 g",
+      "Carbohydrat": "1,7 g",
+      "Đường tổng số": "1,7 g",
+      "Chất béo": "0,4 g",
+      "Natri": "807 mg"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "0421",
+  "image": "0421.jpeg",
+  "meta": {
+    "token_count": 388,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "200 g",
+    "manufacturer": "Công ty TNHH Chế biến Thực phẩm Đồng Nai",
+    "origin": "Việt Nam",
+    "mfg_date": "06/01/2026",
+    "expiry_date": "06/07/2026",
+    "ingredients": [
+      "Thịt heo",
+      "thịt gà",
+      "vỏ bọc collagen",
+      "đường",
+      "đạm đậu nành",
+      "rượu Mai Quế Lộ (2,5 %",
+      "rượu nếp",
+      "muối",
+      "tiêu",
+      "dầu cọ olein tinh luyện"
+    ],
+    "additives": [
+      "đạm chiết xuất từ heo nước",
+      "chất điều chỉnh độ acid (262(i) 325 260)",
+      "chất điều vị (621)",
+      "chất nhũ hóa (450(iii) 451(i)) 452(i) 450(i)",
+      "hương liệu (giống tự nhiên tự nhiên)",
+      "phẩm màu tự nhiên (monascus red)",
+      "chất chống oxy hóa (307b)",
+      "chiết xuất tự nhiên từ đại hồi",
+      "phẩm màu tổng hợp (129)",
+      "Chất bảo quản (250)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm hết hạn hư hỏng hoặc khi dị ứng với bất kì thành phần nào của sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "499 kcal",
+      "Chất đạm": "20,8 g",
+      "Carbohydrat": "22.6g",
+      "Đường tổng số": "22.6g",
+      "Chất béo": "36,1 g",
+      "Natri": "1011 mg"
+    }
+  }
+}

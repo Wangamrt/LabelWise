@@ -222,19 +222,14 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# LabelWise: dữ liệu và cache không đưa lên git (khác giấy phép, dung lượng lớn)
-data/raw/**
-data/processed/**
-cache/**
-!data/raw/**/
-!data/processed/**/
-!cache/**/
-!**/.gitkeep
-!data/raw/self/README.md
-!data/raw/self/capture_log.csv
-!data/raw/off/REVISION
-!data/raw/self/manifest.csv
-!data/raw/self/products_self.csv
+# LabelWise: dữ liệu, ảnh và cache được đưa lên git để clone về là chạy được ngay.
+# Chỉ bỏ các file vượt giới hạn 100 MB/file của GitHub hoặc trùng lặp:
+# - food.parquet (7,2 GB): tải lại đúng bản theo data/raw/off/REVISION (python -m src.data.download_off)
+# - label_studio_exported_data.json (151 MB): git giữ bản nén .json.gz, ocr_cer.py đọc được cả hai
+# - self/inbox (1,6 GB): ảnh gốc từ điện thoại, đã được sắp xếp và đổi tên vào self/images
+data/raw/off/food.parquet
+data/raw/vifoodlabel/label_studio/label_studio_exported_data.json
+data/raw/self/inbox/
 
 # môi trường riêng cho PaddleOCR (xung đột numpy/opencv với môi trường chính)
 .venv-paddle/

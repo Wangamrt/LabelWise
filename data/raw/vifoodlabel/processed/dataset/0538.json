@@ -1,0 +1,51 @@
+{
+  "id": "0538",
+  "image": "0538.jpeg",
+  "meta": {
+    "token_count": 248,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "QUẢ ĐÀO SẤY ANH DRIED CHERRIES",
+    "net_weight": "200 g",
+    "manufacturer": "CÔNG TY TNHH THÁI HOÀNG ĐĂNG",
+    "origin": "Thái Lan",
+    "mfg_date": "05/11/25",
+    "expiry_date": "05/05/27",
+    "ingredients": [
+      "Trái anh đào tươi (78%),",
+      "Đường,"
+    ],
+    "additives": [
+      "Chất điều chỉnh độ Acid (330)"
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm khi hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng / Energy": "303 kcal,",
+      "Carbohydrate": "75,4 g,",
+      "Béo tổng/Total fat,": "<0,3 g,",
+      "Chất đạm/Protein": "0,41 g,",
+      "Đường tổng/Total sugars": "63,2 g,",
+      "Natri/Sodium": "319 g"
+    }
+  }
+}

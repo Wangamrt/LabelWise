@@ -1,0 +1,70 @@
+{
+  "id": "0543",
+  "image": "0543.jpeg",
+  "meta": {
+    "token_count": 282,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 18,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Ông Thọ",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường (48%),",
+      "sữa (441%)",
+      "(nước,",
+      "sữa bột,",
+      "chất béo sữa,",
+      "whey bột,",
+      "sữa tươi),",
+      "dầu thực vật (7,7%),",
+      "lactozal/",
+      "Sugar (48%),",
+      "milk (44.1%)",
+      "(water),",
+      "milk powder,",
+      "milk fat,",
+      "whey powder,",
+      "fresh milk),",
+      "vegetable oil (7.7%),",
+      "lactose."
+    ],
+    "additives": [
+      "chất nhũ hóa (322(i)),",
+      "emulsifier (322(i)),"
+    ],
+    "warnings": [
+      "Có chứa sữa,",
+      "lecithin đậu nành/",
+      "Contains milk,",
+      "soy lecithin.",
+      "Không dùng cho người dị ứng với các thành phần của sản phẩm✓",
+      "Do not use for people who are allergic to the ingredients of the product."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "338 kcal",
+      "Chất": "5,0 g",
+      "Chất béo/ Total Fat": "10,3 g",
+      "Carbohydrat/ Carbohydrate": "56,4g",
+      "Đường tổng số/ Total Sugars": "56,4 g",
+      "Natri/Sodium": "47 mg",
+      "Calci/Calcium": "180 mg"
+    }
+  }
+}

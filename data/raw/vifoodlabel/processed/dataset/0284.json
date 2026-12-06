@@ -1,0 +1,68 @@
+{
+  "id": "0284",
+  "image": "0284.jpeg",
+  "meta": {
+    "token_count": 171,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 14,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 8,
+      "WARNING": 3
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nạc bò (58%),",
+      "nạc heo,",
+      "thịt gà,",
+      "nước,",
+      "đạm sữa,",
+      "đạm đậu nành,",
+      "bột nguyên trứng,",
+      "đường,",
+      "muối,",
+      "chất xơ từ lúa mì,",
+      "chất xơ hòa tan,",
+      "bột tỏi,",
+      "tiêu,",
+      "gừng,"
+    ],
+    "additives": [
+      "chất ổn định (142, 1412, 407),",
+      "chất điều vị (621, 627, 631),",
+      "chất điều chỉnh độ acid (260 ,2621),",
+      "chất nhũ hóa (461),",
+      "chất làm ẩm (450i, 450ii, 450iii, 451i),",
+      "chất giữ màu (250),",
+      "phẩm màu tổng hợp (127).",
+      "DHA,"
+    ],
+    "warnings": [
+      "Nơi thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm có dấu hiệu hư hỏng, bất thường. Không sử dụng cho người dị ứng hoặc mẫn cảm với những thành phần có trong sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "166 kcal",
+      "Chất béo": "7,79g",
+      "Chất đạm": "10,7g",
+      "Carbohydrat": "13,2g",
+      "Đường tổng số": "2,23g",
+      "Natri": "796mg",
+      "DHA": "18mg",
+      "Chất": "1,14g"
+    }
+  }
+}

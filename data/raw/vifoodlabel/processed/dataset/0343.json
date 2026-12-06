@@ -1,0 +1,93 @@
+{
+  "id": "0343",
+  "image": "0343.jpeg",
+  "meta": {
+    "token_count": 337,
+    "entity_counts": {
+      "ADDITIVE": 19,
+      "INGREDIENT": 27,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "blue",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Mì LY CUP NOODLES",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "dầu cọ",
+      "tinh bột khoai mì,",
+      "muối;",
+      "nước tương,",
+      "Bột kem",
+      "muối i ốt",
+      "bắp cải sấy",
+      "trứng sấy",
+      "cà rốt sấy",
+      "(tỏi;",
+      "gừng",
+      "tiêu",
+      "hành",
+      "ớt)",
+      "mực sấy (5.51 g/kg)",
+      "hành lá sấy",
+      "đường",
+      "đạm thực Vật thủy phân (đậu nành)",
+      "bột nước tương",
+      "bột tôm 2.57 g/kg)",
+      "bột mực (1,95 g/kg)",
+      "dầu cọ",
+      "bột hải sản",
+      "(0.12 g/kg)",
+      "bột gia vị hương vị hải sản",
+      "gừng sợi đỏ"
+    ],
+    "additives": [
+      "chất điều vị (621, 627 631)",
+      "dịch chiết xuất từ gà",
+      "chất điều chỉnh độ acid (501(i); 452(i) 500(i) 339(i) 330 451(i) 450(iii) 300)",
+      "chất Ổn định (412 1400 1450)",
+      "chất tạo màu tự nhiên (160a(ii))",
+      "chất chống oxy hóa (307b) 304)",
+      "chất điều vị (621 627 631 364(ii))",
+      "bột chiết xuất thịt (heo) gà)",
+      "chất ổn định (1400) 420(ii) 340(ii))",
+      "chiết xuất nấm men",
+      "chất làm dày (412)",
+      "chất nhũ hóa (471)",
+      "chất chống đông vón (551)",
+      "chất tạo xốp (503(ii) 500(ii))",
+      "chất điều chỉnh độ acid [330 260 452(i)",
+      "(hương tỏi)",
+      "chất tạo màu tự nhiên (160b(ii) 120)",
+      "chất tạo màu tổng hợp (160a(i)",
+      "chất chống oxy hóa (307b)"
+    ],
+    "warnings": [
+      "Sản phẩm này có chứa bột mì mực đậu nành trứng, tôm sữa cá mè bạch tuộc cua",
+      "Bảo quản nơi khô ráo thoáng mát và tránh ánh nắng mặt trời",
+      "Tránh để gần hóa chất Và sản phẩm có mùi mạnh"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "303 Kcal",
+      "Chất đạm": "6,5 g",
+      "Carbohydrate": "39,1 g",
+      "Chất béo": "12.9 g",
+      "Chất béo bão hòa": "6,6g",
+      "Đường tổng SỐ": "3,3g",
+      "Natri": "1508 mg"
+    }
+  }
+}

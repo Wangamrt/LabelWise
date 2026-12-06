@@ -1,0 +1,60 @@
+{
+  "id": "0001",
+  "image": "0001.jpeg",
+  "meta": {
+    "token_count": 287,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "KẸO DẺO BOOM VỊ NHO",
+    "net_weight": "52,5g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM",
+    "mfg_date": "31.12.25A1 13:16",
+    "expiry_date": "",
+    "ingredients": [
+      "ĐƯỜNG",
+      "MẠCH NHA",
+      "MALTOSE,",
+      "GELATIN",
+      "HƯƠNG LIỆU TỔNG HỢP (NHO),",
+      "NƯỚC ÉP CÀ RỐT ĐEN CÔ ĐẶC",
+      "NƯỚC ÉP NHO CÔ ĐẶC (5,0%),"
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1200, 1442, 440),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330, 334, 296),",
+      "CHẤT LÀM BÓNG (903, 901)."
+    ],
+    "warnings": [
+      "TRẺ EM CẦN CÓ SỰ GIÁM SÁT CỦA NGƯỜI LỚN KHI ĂN",
+      "ẢO QUẢN SẢN PHẨM Ở NƠI KHÔ RÁO HOÁNG MÁT NHIỆT ĐỘ DƯỚI 35*C VÀ TRÁNH ÁNH NẮNG TRỰC TIẾP."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "90 kcal",
+      "Tổng Carbonhydrate": "20 g 7%",
+      "Đường tổng": "17 g",
+      "Đường thêm vào": "17 g 34%",
+      "Tổng chất béo": "0 g 0%",
+      "Natri": "0 mg 0%",
+      "Chất đạm": "2g"
+    }
+  }
+}

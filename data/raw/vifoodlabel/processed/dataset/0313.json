@@ -1,0 +1,67 @@
+{
+  "id": "0313",
+  "image": "0313.jpeg",
+  "meta": {
+    "token_count": 252,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 11,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "10g",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "đường,",
+      "ớt (25 %",
+      "cà chua,",
+      "tỏi",
+      "Water,",
+      "sugar",
+      "chili (25 %)",
+      "iodized salt (NaCI, KIO3)",
+      "tomato,",
+      "garlic,"
+    ],
+    "additives": [
+      "chất ổn định (1422)",
+      "chất bảo quản (211)",
+      "chất điều vị (621).",
+      "chất điều chỉnh độ acid (260)",
+      "phẩm màu tổng hợp (110)",
+      "stabilizer (1422)",
+      "preservative (211)",
+      "flavor enhancer (621).",
+      "acidity regulator (260).",
+      "synthetic color (110)"
+    ],
+    "warnings": [
+      "Người dị ứng với các thành phần trên cần lưu ý khi sử dụng.",
+      "Bảo quản nơi khô ráo; thoáng mát"
+    ],
+    "nutrition_value": {
+      "Năng": "97,5 kcal",
+      "Chất lượng (Energy)": "0,94 g",
+      "Carbohydrat (Carbohydrate)": "22,8 g",
+      "Chất béo (Total Fat)": "0,286 g",
+      "Natri (Sodium)": "1811 mg",
+      "Đường tổng số (Total sugars)": "18,5 g"
+    }
+  }
+}

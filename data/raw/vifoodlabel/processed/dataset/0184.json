@@ -1,0 +1,62 @@
+{
+  "id": "0184",
+  "image": "0184.jpeg",
+  "meta": {
+    "token_count": 153,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 7,
+      "NUTRITION_NAME": 12,
+      "NUTRITION_VALUE": 12,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "THỨC UỐNG SỮA LÚA MẠCH HƯƠNG SOCOLA",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước",
+      "sữa bột gầy)",
+      "nước",
+      "bột kem thực Vật",
+      "đường",
+      "bột cacao,",
+      "muối,"
+    ],
+    "additives": [
+      "chiết xuất từ lúa mạch (10g /L)",
+      "chất ổn định (INS 460(i), INS 418, INS 466)",
+      "hương liệu tổng hợp (hương socola) và tự nhiên (chiết xuất từ lá cỏ ngọt) tacalci phosphat,",
+      "chất tạo ngọt tự nhiên B6 steviol glycoside từ stevia,",
+      "vitamin (B1 B3 D3 K2-MK7)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa và gluten"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "67,2",
+      "Chất đạm": "1,0",
+      "Chất béo": "2,0",
+      "Carbohydrat": "11,3",
+      "Đường tổng số": "7,0",
+      "Canxi": "58,5",
+      "Vitamin D3": "25,6",
+      "Vitamin K2": "4.8",
+      "Vitamin B1": "132",
+      "Vitamin B3": "1,3",
+      "Vitamin B6": "154",
+      "Natri": "38"
+    }
+  }
+}

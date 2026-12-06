@@ -1,0 +1,44 @@
+{
+  "id": "0384",
+  "image": "0384.jpeg",
+  "meta": {
+    "token_count": 226,
+    "entity_counts": {
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Một thành viên Công nghiệp Masan",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp.",
+      "Nên pha chế ngay sau khi mở bao bì.",
+      "Tránh để gần hóa chất và sản phẩm có mùi mạnh"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "289,8 kcal",
+      "Chất đạm/ Protein": "6,9 g",
+      "Carbohydrat/ Carbohydrate": "38,1g",
+      "Đường tổng SỐ Total Sugars": "4,3g",
+      "Chất béo Total Fat": "12,2g",
+      "Chất béo bão hòa/ Saturated Fat": "5,6 g",
+      "Natri/ Sodium": "1725 mg"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "0527",
+  "image": "0527.jpeg",
+  "meta": {
+    "token_count": 199,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 2,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột kombucha (7%),",
+      "chiết xuất trà đen (2.5%),"
+    ],
+    "additives": [
+      "chất tạo ngọt tổng hợp Acesulfam kali (INS 950) và sucralose (INS 955),",
+      "chất điều chỉnh độ acid Trisodium scitrate (INS 331(iii)),",
+      "vitamin C (INS) 300),",
+      "hương liệu đào tổng hợp."
+    ],
+    "warnings": [
+      "Không dùng cho những người có dị ứng với các thành phần của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "346",
+      "Chất đạm (Protein)": "1.74 g 3%",
+      "Carbohydrate": "82.3 g 25%",
+      "Đường tổng số": "11.4 g",
+      "Chất béo (Fat)": "1.03 g 2%",
+      "Natri (Sodium)": "2257 mg 113%"
+    }
+  }
+}

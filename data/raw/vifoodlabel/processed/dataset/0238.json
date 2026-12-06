@@ -1,0 +1,57 @@
+{
+  "id": "0238",
+  "image": "0238.jpeg",
+  "meta": {
+    "token_count": 156,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 4,
+      "NUTRITION_NAME": 18,
+      "NUTRITION_VALUE": 15
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước dừa (98.39%),",
+      "Đường,",
+      "Coconut water (98.39%),",
+      "Sugar,"
+    ],
+    "additives": [
+      "Hương dừa tự nhiên,",
+      "Chất chống oxy hoá (300)",
+      "Natural coconut flavor,",
+      "Antioxidant (300)."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Potassium": "560mg 10%",
+      "Iron": "0mg 0%",
+      "Calcium": "40mg 4%",
+      "Vitamin D": "0mcg 0%",
+      "Protein": "0g",
+      "đường bổ sung": "10%",
+      "Đường Sugars": "12g",
+      "Chất xơ /Dietary fiber": "0g 0%",
+      "Carbohydrate": "17g 6%",
+      "Sodium": "130mg 6%",
+      "Cholesterol": "0mg 0%",
+      "Chất béo dạng trans": "0g",
+      "Chất béo bão hòa": "0g 0%",
+      "Béo Tổng /Total fat": "0g 0%",
+      "Năng Lượng Calories": "70"
+    }
+  }
+}

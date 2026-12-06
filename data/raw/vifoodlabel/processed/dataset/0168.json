@@ -1,0 +1,59 @@
+{
+  "id": "0168",
+  "image": "0168.jpeg",
+  "meta": {
+    "token_count": 201,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 10,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước",
+      "sữa bò tươi",
+      "bột sữa",
+      "chất béo sữa",
+      "men Streptococcus và Lactobacillus)",
+      "nước",
+      "đường tinh luyện",
+      "mạch nha",
+      "chất xơ hòa tan",
+      "Lactobacillus plantarum L-137 (23,4 mg/l)"
+    ],
+    "additives": [
+      "chất ổn định (INS 466 INS 440)",
+      "(hương cam)",
+      "phẩm màu tự nhiên (INS 160a(ii))"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa"
+    ],
+    "nutrition_value": {
+      "Năng lượng (kcal)": "74",
+      "Chất đạm": "1,3",
+      "Chất béo": "0,6",
+      "Carbohydrat": "15,8",
+      "Chất xơ hòa tan": "0,18",
+      "Đường tổng SỐ": "13,6",
+      "Natri": "56"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "image": "0002.jpeg",
+  "meta": {
+    "token_count": 215,
+    "entity_counts": {
+      "INGREDIENT": 2,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 2,
+      "WARNING": 3
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SỮA SỮA TH MILK JOINT STOCK COMPANY",
+    "origin": "Việt Nam Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa hoàn toàn từ sữa bò tươi (100%).",
+      "Fresh cow milk (100%)."
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quàn nơi khô ráo và thoáng mát",
+      "Store in a cool and Aup place.",
+      "Sản phẩm có chứa sữa / Contains milk."
+    ],
+    "nutrition_value": {
+      "Năng lượng / Energy": "60,1 kcal",
+      "Chất béo/ Fat": "3,3 g",
+      "Chất đạm / Protein": "3 g",
+      "Hydrat cacbon/ Carbohydrate": "4,6 g",
+      "Calci/ Calcium": "104 mg"
+    }
+  }
+}

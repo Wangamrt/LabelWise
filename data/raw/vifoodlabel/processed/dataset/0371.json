@@ -1,0 +1,62 @@
+{
+  "id": "0371",
+  "image": "0371.jpeg",
+  "meta": {
+    "token_count": 364,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 9,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "cà PHÊ SỮA HÒA TAN KẾT HỢP RANG XAY VINACAFÉ SPECIAL",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột kem thực vật",
+      "đường",
+      "cà phê hòa tan 12 %",
+      "maltodextrin",
+      "bột kem sữa 5 %",
+      "bột cà phê rang",
+      "xay) 0.4 %",
+      "muối,",
+      "bột ca cao"
+    ],
+    "additives": [
+      "chất tạo màu (150a) tự nhiên",
+      "hương liệu (tổng hợp tự nhiên giống tự nhiên)",
+      "chất làm dày (466)",
+      "chất điều chỉnh độ acid (500(ii))",
+      "chất tạo ngọt (950) tổng hợp"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa thành phần bột cà phê rang xay từ hạt cà phê đạt chuẩn Fine Robusta",
+      "Sản phẩm chứa nguyên liệu có nguồn gốc từ sữa đậu nành và ngũ cốc chứa gluten",
+      "Bảo quản nơi khô ráo thoáng mát; tránh ánh nắng trực tiếp,",
+      "Tránh để gần hóa chất và sản phẩm có mùi mạnh"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "106,3 kcal",
+      "Chất đạm/ Protein": "1,0 g",
+      "Carbohydrat/ Carbohydrate": "16,8g",
+      "Chất béo/ Total Fat": "3,9g",
+      "Đường tổng số Total Sugars": "10,0 g",
+      "Natri/ Sodium": "74.9 mg"
+    }
+  }
+}

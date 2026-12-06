@@ -1,0 +1,54 @@
+{
+  "id": "0295",
+  "image": "0295.jpeg",
+  "meta": {
+    "token_count": 172,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Cà Tương Tomato Ketchup",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY cổ PHẦN THỰC PHẨM CHOLIMEX",
+    "origin": "Việt Nam",
+    "mfg_date": "02.10.25",
+    "expiry_date": "02.10.26",
+    "ingredients": [
+      "Cà chua (70 %),",
+      "đường,",
+      "muối iod (NACl, KI03),",
+      "nước,",
+      "củ hành,"
+    ],
+    "additives": [
+      "chất ổn định (1422),",
+      "chất điều vị (621),",
+      "chất điều chỉnh độ acid (260),",
+      "chất bảo quản (211),",
+      "phẩm màu tổng hợp (129)."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "101 kcal",
+      "Chất đạm (Protein)": "1,19",
+      "Carbohydrat (Carbohydrate)": "23,9 g",
+      "Chất béo (Total Fat)": "0,09 g",
+      "Natri (Sodium)": "1285 mg"
+    }
+  }
+}

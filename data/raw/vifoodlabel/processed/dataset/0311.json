@@ -1,0 +1,73 @@
+{
+  "id": "0311",
+  "image": "0311.jpeg",
+  "meta": {
+    "token_count": 380,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 18,
+      "MANUFACTURER": 5,
+      "MFG_DATE": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 3,
+      "WARNING": 16
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Xốt Spaghetti Rose ??? ??? Rose Spaghetti Sauce ???",
+    "net_weight": "g",
+    "manufacturer": "OTOKI Lô G-3-CN, TP. Bến Cát, Đường T. NA1, TY TNHH OTOKI VIET NAM Bình Dương, KCN Mỹ Phước 2, P. Mỹ Phước, Việt Nam.",
+    "origin": "Việt Nam",
+    "mfg_date": "02. 12. 2025 09: 09",
+    "expiry_date": "02. 12. 2026",
+    "ingredients": [
+      "Cà achua cắt hạt lựu (26%),",
+      "nước;",
+      "cà chua cô",
+      "đặc (16%),",
+      "hành tây,",
+      "đường,",
+      "dầu nành,",
+      "bột kem không sữa,",
+      "bột kem sữa,",
+      "nước mắm,",
+      "muối i-ốt,",
+      "tỏi,",
+      "bột sữa,",
+      "đạm whey,",
+      "ớt chuông,",
+      "hùng quế,",
+      "nguyệt quế,",
+      "kinh giới."
+    ],
+    "additives": [
+      "chất làm dày (1422),",
+      "chất điều vị (621, 627, 631),",
+      "chiết xuất ớt,",
+      "hương kem sữa tổng hợp,",
+      "chất bảo quản (211, 202),"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.",
+      "không dùng cho người bị dị ứng với các thành phần của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": ">= 99",
+      "chất \"đạm": ">= 2,6",
+      "carbohydrate": ">= 15,5 g,",
+      "đường": ">= 13,4 g.",
+      "natri": ">= 1 mg,",
+      "chất béo": ">= 2,9"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0553",
+  "image": "0553.jpeg",
+  "meta": {
+    "token_count": 245,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "DA HEO MẮM HÀNH",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH KODOCHI CHI NHÁNH CÔNG TY TNHH KODOCHI",
+    "origin": "Việt Nam.",
+    "mfg_date": "NSX:27/01/2026",
+    "expiry_date": "HSD:27/05/2026",
+    "ingredients": [
+      "Da heo (83%),",
+      "nước mắm (7%),",,
+      "dầu thực vật (2%)",
+      "hạt nêm (2%),",
+      "đường",
+      "hành lá (1%).",
+      "ớt (1%),",
+      "dầu điều (0,5%)."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm khi có dấu hiệu hư hỏng.",
+      "Không sử dụng cho người dị ứng với các thành phần của sản phẩm.",
+      "Không sử dụng sản phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "482.4 Kcal",
+      "Chất đạm (Protein)": "32.4 g",
+      "Carbohydrate (Carbohydrate)": "9.52 g",
+      "Đường tổng số (Total Sugars)": "8.48 g",
+      "Chất béo bão hòa (Saturated fat)": "11.12",
+      "Natri (Sodium)": "696 mg"
+    }
+  }
+}

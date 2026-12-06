@@ -1,0 +1,61 @@
+{
+  "id": "0208",
+  "image": "0208.jpeg",
+  "meta": {
+    "token_count": 279,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 9
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "Trà KOMBUCHA CÓ GA VỊ CHANH NO BRAND",
+    "net_weight": "420 ml",
+    "manufacturer": "TARGET CORPORATION LIMITED",
+    "origin": "Đài Loan",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước tinh khiết",
+      "(nước tinh khiết",
+      "đường",
+      "trà đen,",
+      "cao lương",
+      "nuôi cấy cộng sinh của vi khuẩn và nấm men Scoby)",
+      "nước chanh 1,65%",
+      "đường"
+    ],
+    "additives": [
+      "chất tạo khí carbonic (INS 290),",
+      "chất tạo ngọt nhân tạo (INS 955),",
+      "chiết xuất cỏ ngọt"
+    ],
+    "warnings": [
+      "Tránh ánh nắng trực tiếp và bảo quản nơi thoáng mát. Bảo quản lạnh sau khi mở bao bì. Sử dụng càng sớm càng tốt.",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng",
+      "Sản phẩm này được sản xuất tại cùng cơ sở sản xuất với các sản phẩm sử dụng đào."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "16 Kcal;",
+      "Natri": "30 mg",
+      "carbohydrat": "4 g",
+      "đường tổng số:": "4 g.",
+      "chất béo:": "0 g",
+      "chất béo bão hòa:": "0 g",
+      "chất đạm": "0 g"
+    }
+  }
+}

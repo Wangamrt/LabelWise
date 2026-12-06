@@ -1,0 +1,53 @@
+{
+  "id": "0008",
+  "image": "0008.jpeg",
+  "meta": {
+    "token_count": 430,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN TẬP ĐOÀN GIA BẢO GIA BAO CORPORATION JOINT STOCK COMPANY",
+    "origin": "VIỆT NAM - VIETNAM",
+    "mfg_date": "10/12/2025",
+    "expiry_date": "10/12/2026",
+    "ingredients": [
+      "Hạt điều 99,27%,",
+      "muối 0,73%.",
+      "Cashew nuts 99.27%",
+      "salt 0.73%.",
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm hết hạn hoặc có dấu hiệu hư hỏng,",
+      "Người dị ứng với các thành phần của sản phẩm.",
+      "Do not use expired products or products showing signs of damage.",
+      "People who are allergic to ingredients in the product."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "530 kcal 27%",
+      "Chất đạm (Protein)": "18,5 g 37%",
+      "Carbohydrate": "38,9 g 12%",
+      "Đường tổng số": "số g số",
+      "Chất béo (Fat)": "33,4 g 60%",
+      "Chất béo bão hòa": "số g số",
+      "Natri (Sodium)": "71,9 mg 4%"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "0445",
+  "image": "0445.jpeg",
+  "meta": {
+    "token_count": 263,
+    "entity_counts": {
+      "INGREDIENT": 5,
+      "MANUFACTURER": 8,
+      "NET_WEIGHT": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "CÁ TRÍCH NGÂM DẦU",
+    "net_weight": "125 g 90 g",
+    "manufacturer": "SEA CROWN CÔNG TY TNHH CÔNG NGHIỆP THỰC PHẨM PATAYA (VIỆT NAM). Lô đất số 44, Khu Công Nghiệp Trà Nóc 1, P. Thới An Đông, TP. Cần Thơ, Việt Nam. CÔNG TY TNHH NAUTILUS FOOD (VIỆT NAM). PFG HALAL VIETNAM 3E/10 Phổ Quang, P. Tân Sơn Hòa, TP. Hồ Chí Minh, Việt Nam. PATAYA FOOD GROUP HALAL",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Cá trích (72%),",
+      "dầu đậu nành (16%);",
+      "nước muối (12%)",
+      "(nước,",
+      "muối)."
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản ở nơi khô ráo, thoáng mát. Sau khi mở nắp sản phẩm được bảo",
+      "quản trong hộp kín, ở ngăn mát tủ lạnh và dùng trong vòng 24 giờ.",
+      "Không dùng sản phẩm hết hạn sử dụng. Sản phẩm có chứa cá."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "145 kcal",
+      "Chất đạm/ Protein": "19,9 g",
+      "Carbohydrat/ Carbohydrate": "0,9",
+      "Đường tổng số/Total Sugars": "og g",
+      "Chất béo/ Total Fat": "9,2 g",
+      "Natri/ Sodium": "224 mg"
+    }
+  }
+}

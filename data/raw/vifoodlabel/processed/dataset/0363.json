@@ -1,0 +1,58 @@
+{
+  "id": "0363",
+  "image": "0363.jpeg",
+  "meta": {
+    "token_count": 292,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 14,
+      "NUTRITION_VALUE": 17,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "blue",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "CHIÊN GIÒN THANH CUA",
+    "net_weight": "30g",
+    "manufacturer": "Công Ty TNHH MTV SẢN Xuất XUẤT NHẬP KHẨU PHI LONG",
+    "origin": "",
+    "mfg_date": "09 01 2026",
+    "expiry_date": "08 01 2027",
+    "ingredients": [
+      "dầu 1%",
+      "Thanh cua đông lạnh 97%",
+      "lá cà ri 2% cọ"
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản nơi khô thoáng, tránh ánh nắng trực tiếp",
+      "Sản phẩm không dùng cho người dị ứng với các thành phần sau Cá, lúa mì đậu tương, trứng"
+    ],
+    "nutrition_value": {
+      "Potassium": "0mg 0%",
+      "Iron": "0.4mg 2%",
+      "Calcium": "0mg 0%",
+      "Vitamin D": "0mcg 0%",
+      "Protein": "4g",
+      "Added Sugars": "0g",
+      "Total Sugars": "2g",
+      "Dietary Fiber": "0g 0%",
+      "Total Carbohydrate": "15g 6%",
+      "Sodium": "430mg 19%",
+      "Cholesterol": "5mg 2%",
+      "Trans Fat": "0g 21%",
+      "Saturated Fat": "4g 13%",
+      "Total Fat": "10g"
+    }
+  }
+}

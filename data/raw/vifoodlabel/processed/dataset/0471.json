@@ -1,0 +1,58 @@
+{
+  "id": "0471",
+  "image": "0471.jpeg",
+  "meta": {
+    "token_count": 283,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Khô Bò 3 Trong 1",
+    "net_weight": "200 g",
+    "manufacturer": "CÔNG TY TNHH THƯƠNG MẠI SẢN XUẤT THỰC PHẨM HẢI CHÂU",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "02/11/26",
+    "ingredients": [
+      "95% Thịt bò nhập khẩu từ Úc",
+      "(đường)",
+      "muối",
+      "ớt",
+      "tỏi,",
+      "sả",
+      "cà ri",
+      "ngũ vị hương)"
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát và tránh ánh nắng mặt trời",
+      "Không sử dụng cho người dị ứng hoặc mẫn cảm với các thành phần trên",
+      "Không sử dụng sản phẩm khi đã hết hạn sử dụng",
+      "Trong sản phẩm có gói hút ẩm không ăn được"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "37.0 kcal",
+      "Chất đạm": "33.4g",
+      "Carbohydrat": "53.4g",
+      "Đường tổng số": "41.4g",
+      "Chất béo": "2.51g",
+      "Chất béo bão hòa": "1.22g",
+      "Natri": "1308 mg"
+    }
+  }
+}

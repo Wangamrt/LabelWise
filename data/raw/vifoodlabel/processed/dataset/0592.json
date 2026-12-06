@@ -1,0 +1,69 @@
+{
+  "id": "0592",
+  "image": "0592.jpeg",
+  "meta": {
+    "token_count": 288,
+    "entity_counts": {
+      "ADDITIVE": 15,
+      "INGREDIENT": 15,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "KẸO DẺO THIÊN THẠCH VỊ XOÀI POPIT",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "THÀNH PHẦN:",
+      "Đường,",
+      "mạch nha IMO,",
+      "maltodextrin,",
+      "dextrose,",
+      "đường lactose,",
+      "tinh bột biến tính alpha,",
+      "nước ép táo,",
+      "bột muối ớt",
+      "nước cốt xoài (0,7 %),",
+      "mạch nha,",
+      "dầu thực vật (cọ),",
+      "muối"
+    ],
+    "additives": [
+      "chất làm dày (407, 415, 401),",
+      "chất làm ẩm [420(ii)],",
+      "chất điều chỉnh độ acid [330, 296, 331(iii), 903), 425(i), 327, 332(ii), 337],",
+      "chất làm bóng (414, chất",
+      "chất ổn định (508, 412),",
+      "(có chứa liệu điều tổng vị (621)),",
+      "hương hợp [171, hợp (xoài), 102, 124, 133, 110, 160a(i)],",
+      "phẩm màu tổng hợp",
+      "chất bảo quản (202),",
+      "chất tạo gel vón chống oxy hóa (300),",
+      "chất chống đông"
+    ],
+    "warnings": [
+      "Thành phần có chứa lactose VÀ 5",
+      "th3 chứa lecithin (có nguồn gốc từ đậu nành)."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "90,8 kcal 5%",
+      "Chất đạm (Protein)": "0 g 0%",
+      "Carbohydrate": "22,5 g 7%",
+      "Đường tổng SỐ (Total 1Sugars)": "16,0 g",
+      "Chất béo (Fat)": "0 g 0%",
+      "Natri (Sodium)": "62,5 mg 3%"
+    }
+  }
+}

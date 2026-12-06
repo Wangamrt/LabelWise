@@ -1,0 +1,66 @@
+{
+  "id": "0512",
+  "image": "0512.jpeg",
+  "meta": {
+    "token_count": 327,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "TRỨNG BÁNH CUSTAS KEM",
+    "net_weight": "47 g g)",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "TRỨNG (22,3%),",
+      "BỘT MÌ,",
+      "ĐƯỜNG,",
+      "DẦU THỰC VẬT,",
+      "MẠCH NHA MALTOSE,",
+      "MẠCH NHA ISOMALTO OLIGO,",
+      "BỘT SỮA NGUYÊN KEM,",
+      "CỒN THỰC PHẨM,",
+      "BỘT LÒNG ĐỎ TRỨNG (1%),",
+      "MALTODEXTRIN,",
+      "MUỐI,",
+      "MUỐI I-ỐT,"
+    ],
+    "additives": [
+      "CHẤT BÉO THỰC VẬT,",
+      "CHẤT LÀM ẨM (420(ii), 1520, 422),",
+      "CHẤT NHŨ HÓA (477, 471, 322(i), 475, 491, 470(i)),",
+      "CHẤT ỔN ĐỊNH (170(i), 415),",
+      "CHẤT TẠO XỐP (575, 500(ii)),",
+      "HƯƠNG LIỆU TỔNG HỢP (VANI, SỮA TRỨNG),",
+      "CHẤT TẠO MÀU TỔNG HỢP (160a(i))."
+    ],
+    "warnings": [
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI CÁC THÀNH PHẦN SAU: TRỨNG, LÚA MÌ, SỮA, ĐẬU NÀNH VÀ CÓ THỂ CHỨA CÁ."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "102 kcal",
+      "Chất béo": "5,7 g",
+      "Natri": "36 mg",
+      "Carbohydrate": "11,3 g",
+      "Đường tổng số": "6,1 g",
+      "Chất đạm": "1,4 g"
+    }
+  }
+}

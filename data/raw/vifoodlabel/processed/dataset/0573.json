@@ -1,0 +1,55 @@
+{
+  "id": "0573",
+  "image": "0573.jpeg",
+  "meta": {
+    "token_count": 363,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "TRÂN CHÂU TƯƠI CARAMEL OPPABUBBLE",
+    "net_weight": "",
+    "manufacturer": "Công ty cổ phần sản xuất thương mại và dịch vụ Phúc Thịnh",
+    "origin": "Viết Nam",
+    "mfg_date": "",
+    "expiry_date": "9 tháng kể từ ngày sản xuất",
+    "ingredients": [
+      "Tinh bột sắn,",
+      "nước,"
+    ],
+    "additives": [
+      "màu caramel tổng hợp (INS 150d),",
+      "chất bảo quản: Kali sorbat (INS 202), Natri benzoate (INS 211),",
+      "chất tạo ngọt tổng hợp: Acesulfam kali (INS 950),",
+      "Aspartam (INS 951),",
+      "hương đường đen tổng hợp"
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm khi hết hạn sử dụng hoặc có dấu hiệu hư hỏng Sản phẩm này có thể gây hóc, vui lòng nhai kỹ khi ăn.",
+      "Không sử dụng cho trẻ nhỏ và người già không có khả năng nhai"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "233 kcal",
+      "Chất đạm": "0.34 g",
+      "Carbohydrat": "57.82 g",
+      "Đường Tổng": "0 g",
+      "Béo tổng": "0 g",
+      "Natri": "117 mg"
+    }
+  }
+}

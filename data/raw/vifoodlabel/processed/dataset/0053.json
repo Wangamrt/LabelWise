@@ -1,0 +1,62 @@
+{
+  "id": "0053",
+  "image": "0053.jpeg",
+  "meta": {
+    "token_count": 142,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 15,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 2,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Sữa KHÔNG",
+    "net_weight": "400 g (4 hộp X 100 g)",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa (99%)",
+      "(sữa tươi chuẩn hóa,",
+      "nước,",
+      "sữa bột",
+      "chất béo sữa,",
+      "whey bột)/",
+      "Milk (99%)",
+      "(standardized fresh milk,",
+      "water,",
+      "milk powder,",
+      "milk fat",
+      "whey powder),",
+      "gelatin thực phẩm,"
+    ],
+    "additives": [
+      "chất ổn định (1422, 471),",
+      "lactaza,",
+      "men Streptococcus thermophilus",
+      "Lactobacillus bulgaricus."
+    ],
+    "warnings": [
+      "Có chứa sữa/ Contains milk."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "59,8 kcal",
+      "CHẤT ĐẠM/ PROTEIN": "3,7 g",
+      "CHẤT BÉO/ TOTAL FAT": "3,0 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "4,5 g",
+      "CALCI/ CALCIUM": "110 mg",
+      "NATRI/ SODIUM": "49 mg"
+    }
+  }
+}

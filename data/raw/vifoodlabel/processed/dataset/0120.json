@@ -1,0 +1,80 @@
+{
+  "id": "0120",
+  "image": "0120.jpeg",
+  "meta": {
+    "token_count": 251,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 16,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 13,
+      "NUTRITION_VALUE": 13,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 13,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "LIMBO WHITE COFFEE",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Indonesia",
+    "mfg_date": "06/12/2025 06L101",
+    "expiry_date": "06/12/2026",
+    "ingredients": [
+      "Wheat Flour,",
+      "Sugar,",
+      "Vegetable Fat (contains Antioxidant Tocopherols (E307c)),",
+      "Whey Powder",
+      "Corn Starch,",
+      "Coffee Powder",
+      "Salt",
+      "Cocoa Powder.",
+      "Tepung Gandum",
+      "Gula,",
+      "Lemak Sayuran (mengandungi Antipengoksida (INS 307c))",
+      "Serbuk Whey,",
+      "Tepung Jagung",
+      "Serbuk Kopi",
+      "Garam,",
+      "Serbuk Koko"
+    ],
+    "additives": [
+      "Maltodextrin,",
+      "Emulsifier Soya Lecithin (E322)",
+      "Colouring (Caramel IV (E150d), Caramel (E150a)),",
+      "Synthetic Flavour (White Coffee, Vanilla),",
+      "Maltodekstrin",
+      "Pengemuls (INS 322(i))",
+      "Pewarna (INS 150d, INS 150a),",
+      "Perisa Makanan (Kopi Putih, Vanila),"
+    ],
+    "warnings": [
+      "contains wheat, soy and milk.",
+      "Manufactured on equipments that also process products that contain egg and peanuts",
+      "mengandungi gandum, susu, dan soya.",
+      "Dibuat menggunakan peralatan yang juga memproses produk yang mengandungi telur dan kacang tanah."
+    ],
+    "nutrition_value": {
+      "Total Energy": "70 kcal",
+      "Total Fat": "3 g 5%",
+      "Saturated Fat": "1.5g 7%",
+      "Protein": "0g 0%",
+      "Total Carbohydrate": "10 g 3%",
+      "Sugar": "5g",
+      "Salt (Sodium)": "20 mg 1%",
+      "Tenaga Energy": "148 kcall 495 kcal",
+      "Jumiah Lemak /Total Fat": "6.6g 21.9g",
+      "Karbohidrat /Carbohydrates": "21.5g 71.7g",
+      "Jumiah Gula /Total Sugars": "10.5g 35.0 g",
+      "Natrium /Sodium": "43 mg 144 mg"
+    }
+  }
+}

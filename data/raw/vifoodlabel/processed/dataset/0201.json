@@ -1,0 +1,65 @@
+{
+  "id": "0201",
+  "image": "0201.jpeg",
+  "meta": {
+    "token_count": 298,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THANH NGŨ CỐC NO BRAND",
+    "net_weight": "120 g",
+    "manufacturer": "CR Food Co, Ltd",
+    "origin": "Hàn quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Hạnh nhân 23%,",
+      "sữa việt quất khô (việt quất, đường nước ép việt quất cô đặc, dầu hướng dương)",
+      "hạt điều rang 10%,",
+      "ngũ cốc bắp 10% [bắp 9%, đường muối, mật ong, đường oligosaccharide],",
+      "đậu phộng rang 9,7%",
+      "mật gạo,",
+      "mạch nha,",
+      "nho khô,",
+      "đường oligosaccharide,",
+      "kem sữa,",
+      "đường",
+      "táo cô đặc,",
+      "bơ đã chế biến"
+    ],
+    "additives": [
+      "chất làm dày INS414"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa dầu thực vật, đậu phộng, sữa",
+      "Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp",
+      "Sản phẩm này được sản xuất theo dây chuyền với các sản phẩm có sử dụng từ quả đào cà chua, axit lưu huỳnh quả óc chó, hạt thông",
+      "Sản phẩm có chứa sữa đậu phộng đậu nành, hạnh nhân"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "145 kcal,",
+      "natri:": "30 mg.",
+      "carbohydrat:": "17 g",
+      "đường tổng số:": "7 g",
+      "chất béo:": "7 g",
+      "chất béo bão hòa": "1,2 g",
+      "chất đạm:": "3 g"
+    }
+  }
+}

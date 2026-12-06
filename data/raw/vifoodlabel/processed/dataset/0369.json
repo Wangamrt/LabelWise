@@ -1,0 +1,48 @@
+{
+  "id": "0369",
+  "image": "0369.jpeg",
+  "meta": {
+    "token_count": 232,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 3,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "đường,",
+      "muối i-ốt"
+    ],
+    "additives": [
+      "chất ổn định 1442 caramen điều vị 621",
+      "chất tạo màu tổng hợp (hương hợp hào nhóm III hàu (hào)",
+      "chất điều vị (631 627)",
+      "chất điều chỉnh nguyên chất 0.6 g oyster extract 202",
+      "chất điều chỉnh độ acid 330",
+      "chất bảo quản"
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "4,7 kcal 0,24",
+      "Carbohydrat": "1,14g 0,35",
+      "Đường tổng số": "0,88 g",
+      "Chất đạm": "0,06g 0,12",
+      "Natri": "210 mg 10,5"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "0068",
+  "image": "0068.jpeg",
+  "meta": {
+    "token_count": 192,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 11,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "WARNING": 2
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột Mì,", 
+      "Dầu Ăn",
+      "Tinh Bột Sắn,",
+      "Tinh Bột Bắp,",
+      "Gia Vị Cà Chua,",
+      "Khoai Tây Miếng,",
+      "Bột Cà Chua (3%),",
+      "Đường,",
+      "Muối I-ốt,",
+      "Bột",
+      "Nước Tương,"
+    ],
+    "additives": [
+      "Chất Chống Oxy Hóa (320, 321)),",
+      "Chất Điều Vị (621),",
+      "Chất Nhũ Hóa (471),",
+      "Màu Thực Phẩm Tự Nhiên (164),",
+      "Màu Thực Phẩm Tổng Hợp (129)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa Lúa Mì, Đậu Nành. thiết bị",
+      "Được sản xuất trên cùng chế biến và/ hoặc trên dây chuyền gây các sản phẩm có thành phần dị ứng như: Hải Sản, Sữa, Trứng, Yến Mạch và Đậu Phộng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "140 Kcal",
+      "Chất béo": "5 g 9%",
+      "Chất béo bão hòa": "2 g 10%",
+      "Natri": "215 mg 11%",
+      "Carbohydrat": "20 g 6%",
+      "Chất xơ ít hơn": "1 g",
+      "Đường tổng số": "2 g",
+      "Chất đạm": "3 g 6%"
+    }
+  }
+}

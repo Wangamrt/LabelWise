@@ -1,0 +1,79 @@
+{
+  "id": "0156",
+  "image": "0156.jpeg",
+  "meta": {
+    "token_count": 299,
+    "entity_counts": {
+      "ADDITIVE": 13,
+      "INGREDIENT": 12,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 10
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "đường,",
+      "xirô glucoza,",
+      "sữa bột (20g/l),",
+      "nước táo ép cô đặc (7,4g/l),",
+      "nước dâu ép cô đặc (5,3g/l),",
+      "Water,",
+      "sugar,",
+      "glucose syrup,",
+      "milk powder (20g/l),",
+      "apple juice concentrate (7.4g/l),",
+      "strawberry juice concentrate (5.3g/l),"
+    ],
+    "additives": [
+      "chất ổn định (440, 466),",
+      "calci lactat,",
+      "chất béo sữa,",
+      "chất điều chỉnh độ acid",
+      "(270, 330),",
+      "hương dâu giống tự nhiên dùng cho thực phẩm,",
+      "vitamin (B6, A, D3, B12)./",
+      "stabilizers (440, 466),",
+      "calcium lactate,",
+      "milk fat,",
+      "acidity regulators (270, 330),",
+      "nature identitcal strawberry flavour,",
+      "vitamins (B6, A, D3, B12)."
+    ],
+    "warnings": [
+      "Có chứa sữa./ Contains milk.",
+      "Không dùng cho trẻ dười 2 tuổi./ Do not use for children under 2 years old.",
+      "Bảo quản nơi khô ráo và thoáng mát./ Store in a cool and dry place.",
+      "(*) Hàm lượng các vitamin và khoáng chất không thấp hơn 80% giá trị ghi trên nhãn.",
+      "Dùng hết sau khi mở./ Consume once.  ",
+      "Thành phần của sản phẩm có thể bị lắng, nhưng chất lượng sản phẩm không thay đổi./ Product compositions may be sedimented but product quality is not affected.",
+      "Hình ??? phẩm chỉ mang tính chất minh họa."
+    ],
+    "nutrition_value": {
+      "Năng lượng/Energy": "77,4 kcal",
+      "Chất đạm/ Protein": "0,7 g",
+      "Chất béo/ Total Fat": "0,29 g",
+      "Carbohydrat/ Carbohydrate": "18 g",
+      "Đường tổng số/ Total Sugars": "14,7 g",
+      "Calci/Calcium": "66 mg",
+      "Natri/Sodium": "24,2mg mg",
+      "Vitamin A": "220 IU",
+      "Vitamin D3": "66 IU",
+      "Vitamin B6": "154",
+      "Vitamin B12": "0,24 ?g"
+    }
+  }
+}

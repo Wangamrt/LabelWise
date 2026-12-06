@@ -1,0 +1,75 @@
+{
+  "id": "0531",
+  "image": "0531.jpeg",
+  "meta": {
+    "token_count": 358,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 27,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 9
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "blue",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BÁNH GẠO NƯỚNG AN VỊ NẤM HƯƠNG OM NƯỚC TƯƠNG",
+    "net_weight": "140 g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "GẠO JAPONICA 36,3%,",
+      "DẦU THỰC VẬT,",
+      "MẠCH NHA MALTOSE;",
+      "CHÀ BÔNG NẤM HƯƠNG 8,4%,",
+      "ĐƯỜNG,",
+      "BƠ THỰC VẬT,",
+      "TINH BỘT KHOAI Tây,",
+      "(ĐƯỜNG,",
+      "MUỐI,",
+      "MALTODEXTRIN",
+      "TỎI BỘT,",
+      "NƯỚC TƯƠNG 0,7%",
+      "MUỐI I- ỐT,",
+      "TẢO BIỂN,",
+      "HÀNH TÂY,",
+      "(NẤM TRUFFLE).",
+      "HƯƠNG LIỆU NHÂN TẠO",
+      "(TERIYAKI)."
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1420,",
+      "CHẤT ĐIỀU VỊ (621, 631, 627, 364(ii)),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330),",
+      "CHẤT CHỐNG ĐÔNG VÓN (551),",
+      "CHẤT TẠO NGỌT NHÂN TẠO (951, 955)),",
+      "CHẤT ĐIỀU VỊ (621),",
+      "CHỨA CHẤT ĐIỀU VỊ (621, 627, 631, 620),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330)),"
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ CHỨA CÁC THÀNH PHẦN DỊ ỨNG SAU: LÚA MÌ; ĐẬU NÀNH, MÈ TRỨNG VÀ CÓ THỂ CHỨA SỮA, TÔM, CÁ",
+      "DÙNG NGAY SAU KHI MỞ GÓI,",
+      "SẢN PHẨM TIẾP XÚC LÂU VỚI KHÔNG KHÍ sẽ ẢNH HƯỞNG ĐẾN ĐỘ GIÒN"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "485 kcal",
+      "Chất đạm": "4,7 g",
+      "Carbohydrat": "66,5 g",
+      "Đường tổng SỐ": "12,6 g",
+      "Chất béo": "21,4 g",
+      "Natri": "712 mg"
+    }
+  }
+}

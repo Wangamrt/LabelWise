@@ -1,0 +1,53 @@
+{
+  "id": "0468",
+  "image": "0468.jpeg",
+  "meta": {
+    "token_count": 164,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "300 g",
+    "manufacturer": "Hộ Kinh Doanh Cẩm Huê 8",
+    "origin": "Việt Nam",
+    "mfg_date": "18/05/26",
+    "expiry_date": "18/09/26",
+    "ingredients": [
+      "Bột mì,",
+      "đường",
+      "trứng"
+    ],
+    "additives": [
+      "hương liệu vani tổng hợp"
+    ],
+    "warnings": [
+      "Để nơi khô ráo thoáng mát, tránh ánh nắng mặt trời",
+      "Không sử dụng khi sản phẩm hết hạn dùng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "367 kcal",
+      "Chất đạm": "4,84g",
+      "Carbohydrat": "81,1g 25% 10%",
+      "Đường tổng": "50,3g",
+      "Chất": "2,62g 5%",
+      "Natri béo": "17,4 mg 1%"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "0410",
+  "image": "0410.jpeg",
+  "meta": {
+    "token_count": 426,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 19,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "MÌ TÔM CHUA CAY Đặc Biệt",
+    "net_weight": "",
+    "manufacturer": "UNIBEN CÔNG ITY CỔ PHẦN UNIBEN Singapore II-A, Số 32 VSIP II-A đường số 30, Khu công nghiệp Việt Nam Việt Nam. Phường Vĩnh Tân, Thành phố Hồ Chí Minh,",
+    "origin": "Việt",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì (66%),",
+      "dầu thực vật,",
+      "tinh bột khoai mì,",
+      "muối,",
+      "đường,",
+      "Nước,",
+      "muối,",
+      "bột tôm (80 g/kg),",
+      "dầu thực vật,",
+      "đường,",
+      "bột kem thực vật,",
+      "bột ớt (1,0 %),",
+      "chiet xuất nấm men,",
+      "hỗn hợp gà hầm (4,0 g/kg),",
+      "bột cà chua,",
+      "Cà rốt sấy,",
+      "bắp hạt sấy,",
+      "đạm đậu nành,",
+      "hành lá sấy."
+    ],
+    "additives": [
+      "chất điều vị (621, 631, 627),",
+      "chất làm dày (405, 412, 466),",
+      "chất ổn định (451(i), 500(ii), 501(i)),",
+      "chất chống oxy hóa (321),",
+      "phẩm màu tự nhiên (100(i)).",
+      "chất điều vị (621, 627, 631, 364(ii), 640),",
+      "chất điều chỉnh độ acid (330),",
+      "hương liệu giống tự nhiên (hương hải sản, hương rau, hương chanh),",
+      "chất ổn định (1442, 415),",
+      "phẩm màu tự nhiên (160c(i)),",
+      "phẩm màu tổng hợp (150d),",
+      "chất tạo tổng hợp (951),",
+      "chất bảo quản (211, 202). ngọt"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa các nguyên liệu có nguồn gốc từ lúa mì, giáp xác, đậu nành, sữa.",
+      "Bảo quân nơi khô ráo, thoáng mát, tránh hóa chất. tiếp xúc trực tiếp với ánh nắng mặt trời, mùi mạnh hoặc các loại Nên chế biến ngay sau khi mở bao bì.",
+      "Không sử dụng sản phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Chất đạm:": "9,7 g",
+      "Năng lượng:": "388 kcal",
+      "Đường tổng số:": "3,4 g",
+      "Chất béo bão hòa:": "5,5 g",
+      "Carbohydrat:": "62,0 g",
+      "Chất béo:": "11,0 g",
+      "Natri:": "2270 mg"
+    }
+  }
+}

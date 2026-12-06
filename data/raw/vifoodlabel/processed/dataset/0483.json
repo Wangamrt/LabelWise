@@ -1,0 +1,60 @@
+{
+  "id": "0483",
+  "image": "0483.jpeg",
+  "meta": {
+    "token_count": 439,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 15,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Bánh Tráng KHÔNG NHÚNG NƯỚC",
+    "net_weight": "105 g.",
+    "manufacturer": "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI TÀI LỘC PHÚC",
+    "origin": "",
+    "mfg_date": "22\\05\\2026-01",
+    "expiry_date": "22\\05\\2027",
+    "ingredients": [
+      "Tinh bột khoai mì 80%,",
+      "bột gạo",
+      "10%,",
+      "nước 7%,",
+      "bột năng 2%,",
+      "muối i-ốt 1%."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm khi có hiện tượng hỏng, mốc hoặc hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Tổng chất béo /Total Fat": "0g 0%",
+      "Chất béo bão hòa/ Saturated Fat": "0g 0%",
+      "Chất béo chuyển hóa /Trans Fat": "0g",
+      "Cholesterol": "0mg 0%",
+      "Natri/ Sodium": "35mg 1%",
+      "Tổng": "13g",
+      "Chất Carbohydrat xơ /Dietary /Total Fiber Carbohydrate": "0g 5% 0%",
+      "Đường tổng số / Total Sugars": "0g",
+      "Chất đạm /Protein": "0g",
+      "Muối/Salt / Salt": "0.056g",
+      "Vitamin D": "0mcg 0%",
+      "Calci /Calcium": "0mg 0%",
+      "Sắt /Iron": "0.4mg 2%",
+      "Kali /Potassium": "0mg 0%"
+    }
+  }
+}

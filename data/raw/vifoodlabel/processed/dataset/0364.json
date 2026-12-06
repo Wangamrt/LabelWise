@@ -1,0 +1,56 @@
+{
+  "id": "0364",
+  "image": "0364.jpeg",
+  "meta": {
+    "token_count": 354,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 18
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "HAI NAM CO.,q LTD AGRICULTURAL AND SEAFOOD PRODUCT COMPANY CÔNG",
+    "origin": "Việt Nam",
+    "mfg_date": "07/02/2026",
+    "expiry_date": "07/02/2027",
+    "ingredients": [
+      "Tép 95 %;",
+      "(đường, muối, ớt) 4.48",
+      "Baby shrimp 95 %;",
+      "(sugar, salt, chilli) 4.48 %;"
+    ],
+    "additives": [
+      "chất điều vị (INS 621) 0.5 %;",
+      "màu tổng hợp (INS 124) 0.02 %",
+      "flavours",
+      "enchancers (621) 0.5 %;",
+      "colours (124) 0.02 %"
+    ],
+    "warnings": [
+      "Không sử dụng nếu dị ứng với các thành phần của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "317kcal kcal",
+      "Chất đạm (Protein)": "49.7 g",
+      "Carbohydrat (Carbohydrate)": "24.2 g",
+      "Đường tổng số (Total Sugars)": "20.7",
+      "Chất théo (Sodium) (Fat)": "2.35 g g",
+      "Natri": "3538"
+    }
+  }
+}

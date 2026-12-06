@@ -1,0 +1,60 @@
+{
+  "id": "0545",
+  "image": "0545.jpeg",
+  "meta": {
+    "token_count": 264,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 6,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH NƯỚC KHIẾT NÚI TIÊN TINH NUI TIEN PURE WATER COMPANY LIMITED",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "đường,",
+      "trà xanh (1,87g/l),",
+      "ổi puree (1 g/l),",
+      "trà đen (0,9 g/l),",
+      "hương liệu tự nhiên,",
+      "muối.",
+      "Water,",
+      "sucrose,",
+      "green tea (1.87g/l),",
+      "guava puree (1g/l),",
+      "black tea (0.9g/l),",
+      "natural flavoring,",
+      "salt"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (330, 331(iii)),",
+      "acidity regulators (330, 331(iii)),"
+    ],
+    "warnings": [
+    ],
+    "nutrition_value": {
+      "Năng lượng /Energy": "34,4 kcal",
+      "Chất đạm / Protein": "0 g",
+      "Carbohydrat/ Carbohydrate": "8,6 g",
+      "Đường tổng số/ Total Sugars": "8,6 g",
+      "Chất béo / Total Fat": "0 g",
+      "Natri/ Sodium": "10 mg"
+    }
+  }
+}

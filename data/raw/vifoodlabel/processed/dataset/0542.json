@@ -1,0 +1,77 @@
+{
+  "id": "0542",
+  "image": "0542.jpeg",
+  "meta": {
+    "token_count": 457,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 23,
+      "MANUFACTURER": 6,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH NAM PHƯƠNG V.N",
+    "origin": "Việt Nam",
+    "mfg_date": "11.05.26 / 221:13",
+    "expiry_date": "11.05.27",
+    "ingredients": [
+      "200 g tôm,",
+      "200 g mực,",
+      "300 g nghêu.",
+      "Nấm các loại,",
+      "rau muống,",
+      "rau nhút;",
+      "sả cây dập dập,",
+      "riềng,",
+      "bún/mì",
+      "tây,",
+      "Nước hầm xương gà 60%,",
+      "(sả, riềng,",
+      "ớt,",
+      "lá chanh,",
+      "hành",
+      "gừng),",
+      "muối i-ốt,",
+      "đường,",
+      "cà chua dạng sệt,",
+      "bột gia vị chanh,",
+      "dầu cọ,",
+      "nước mắm,",
+      "oleoresin capsicum,"
+    ],
+    "additives": [
+      "chất điều vị (621, 631, 627, 951, 640),",
+      "chất điều chỉnh độ acid (330, 296),",
+      "màu tự nhiên (paprika oleoresin),",
+      "chất ổn định (415),",
+      "chất chống oxy hóa (307b), 304)."
+    ],
+    "warnings": [
+      "Dùng 1 lần sau khi mở bao bì.",
+      "Sản phẩm có chứa nguyên liệu có nguồn gốc từ cá."
+    ],
+    "nutrition_value": {
+      "Năng": "193(Kcal)",
+      "Carbo- hydrat": "16,5 (g)",
+      "Chất": "10,4",
+      "Chất đạm tổng": "6,6 (g)",
+      "Đường số": "13,5 (g) (g)",
+      "Chất bão hòa béo": "4,6 (g)",
+      "Natri": "5843,3(mg)"
+    }
+  }
+}

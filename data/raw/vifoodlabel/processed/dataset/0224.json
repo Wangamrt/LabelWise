@@ -1,0 +1,37 @@
+{
+  "id": "0224",
+  "image": "0224.jpeg",
+  "meta": {
+    "token_count": 41,
+    "entity_counts": {
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng:": "433,6 ~650,4 kcal",
+      "Carbohydrat": "14,4 ~26,9 g",
+      "Chất đạm:": "14,5 ~27,1 g",
+      "Chất béo;": "34,6 ~5.52 g",
+      "Natri (Na):": "<1500 g",
+      "Chất béo bão hòa:": "<8 g",
+      "Đường tổng SỐ;": "12,3 ~22,9"
+    }
+  }
+}

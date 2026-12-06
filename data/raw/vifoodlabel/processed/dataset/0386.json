@@ -1,0 +1,83 @@
+{
+  "id": "0386",
+  "image": "0386.jpeg",
+  "meta": {
+    "token_count": 437,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 24,
+      "MANUFACTURER": 13,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 4,
+      "WARNING": 3
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Otto Sandwich Chà bông xốt Mayonnaise cay",
+    "net_weight": "8",
+    "manufacturer": "CÔNG//NHH TY TNHH CHẾ BIẾN BÁNH KẸO PHẠM NGUYÊN 613 TRẦN ĐẠI NGHĨA, ẤP 2 TP. HỒ CHÍ MINH, VIỆT NAM. CHI NHÁNH MIỀN B TNHH PHẠM CHẾ BIẾN THỰC PHẨM Đường NGUYÊN E3, Khu Lạc Đạo, Tỉnh công nghiệ Hưng Yên, Việt TNHH CHẾ NHÁNH MIỀN NAM PHẠM NGUYÊN BIẾN THỰC PHẨM 126A, Ấp 2, Xã Đức Việt Nam. Hòa, Tỉnh",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "xốt mayonnaise cay (13,7%)",
+      "[dầu thực vật (cọ),",
+      "đường,",
+      "bơ tươi,",
+      "bột lòng trắng",
+      "trứng,",
+      "muối,",
+      "bột ớt,",
+      "bột cốt dừa,",
+      "dịch nước cốt",
+      "chanh",
+      "hạt nêm,",
+      "hạt",
+      "điều màu],",
+      "chà bông gà / ruốc gà (3,1 %),",
+      "đường,",
+      "dextrose,",
+      "dầu thực vật (cọ),",
+      "nước đường mật ngô,",
+      "men,",
+      "muối,",
+      "sữa béo,",
+      "gluten,"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (330, 338),",
+      "chất điều vị (621),",
+      "chất bảo quản (202),",
+      "cồn thực phẩm,",
+      "chất bảo quản (282, 200),",
+      "chất nhũ hóa (471),",
+      "hương liệu",
+      "chất tổng xử hợp (sữa, bơ),",
+      "chất chống oxy hóa (300),",
+      "lý bột [516, 1100(i)]."
+    ],
+    "warnings": [
+      "Thành phần có chứa bột mì, trứng, sữa, gluten và có thể chứa đậu nành, cá."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "266 kcal 13%",
+      "Chất đạm (Protein)": "6,86 g 14%",
+      "Carbohydrate": "36,6 g 11%",
+      "Đường tổng số (Total sugars)": "8,55 g",
+      "Chất béo (Fat)": "9,88 g 18%",
+      "Natri (Sodium)": "287 mg 14%",
+      "Canxi (Calcium)": "60,0 mg 6%",
+      "Xơ dinh dưỡng (Dietary fiber)": "1,95 g"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "0030",
+  "image": "0030.jpeg",
+  "meta": {
+    "token_count": 203,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "blue",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Alpenliebe Jelly",
+    "net_weight": "",
+    "manufacturer": "PERFETTI VAN MELLE CONFECTIONERY (CHINA) CO. LTD.",
+    "origin": "TRUNG QUỐC",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "SIRÔ GLUCOZA,",
+      "ĐƯỜNG,",
+      "NƯỚC ÉP TRÁI CÂY CÔ ĐẶC* (DỨA, TÁO, VÀI) (0,36%),",
+      "DẦU THỰC VẬT,"
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1404, 440),",
+      "GELATIN,",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330, 331(iii)),",
+      "HƯƠNG LIỆU TỔNG HỢP,",
+      "CHẤT LÀM BÓNG (903, 901),",
+      "CHẤT TẠO MÀU TỔNG HỢP (102, 129, 133)."
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ THỂ CHỨA SỮA."
+    ],
+    "nutrition_value": {}
+  }
+}

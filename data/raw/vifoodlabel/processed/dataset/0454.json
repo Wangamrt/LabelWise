@@ -1,0 +1,83 @@
+{
+  "id": "0454",
+  "image": "0454.jpeg",
+  "meta": {
+    "token_count": 385,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "INGREDIENT": 23,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH CON CÁ BỐNG BANG MOCHI SÔ CÔ LA ĐẬU ĐỎ",
+    "net_weight": "232 g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "ĐƯỜNG,",
+      "TRỨNG,",
+      "BỘT Mì",
+      "SHORTENING THỰC VẬT",
+      "NHÂN ĐẬU ĐỎ 4,2%",
+      "DẦU THỰC VẬT",
+      "SÔ - CÔ - LA SỮA NGUYÊN CHẤT 2,1%,",
+      "KEM SỮA ĐÁNH TIỆT TRÙNG",
+      "CHẤT BÉO THỰC VẬT,",
+      "MALTODEXTRIN,",
+      "SỮA BỘT NGUYÊN KEM;",
+      "CỒN THỰC PHẨM,",
+      "MẠCH NHA ISOMALTO OLIGO;",
+      "BỘT SỮA DỪA",
+      "BỘT CACAO,",
+      "SỮA BỘT BÉO;",
+      "SỮA BỘT GẦY,",
+      "BỘT LÒNG TRẮNG TRỨNG,",
+      "MUỐI,",
+      "TINH BỘT GẠO;",
+      "BỘT KEM SỮA;",
+      "MUỐI I- ốt,",
+      "HỖN HỢP BỘT CACAO VÀ BƠ CACAO;"
+    ],
+    "additives": [
+      "CHẤT TẠO NGỌT TỰ NHIÊN (964),",
+      "CHẤT NHŨ HÓA (471);",
+      "CHẤT ổn ĐỊNH (1442) 1440, ,415),",
+      "CHẤT LÀM ẨM (420(ii); 422);",
+      "CHẤT NHŨ HÓA (477) 471, 475 322(i), 473a, 491, 470(i).",
+      "CHẤT TẠO XỐP (500(ii); 450(i), 341(ii); 341(i) 575)",
+      "HƯƠNG LIỆU NHÂN TẠO (VANI; SỮA ĐẬU ĐỎ),",
+      "CHẤT xử LÝ BỘT (1100(v),",
+      "CHẤT TẠO MÀU TỔNG HỢP (124) 102 133),",
+      "HƯƠNG LIỆU GIỐNG TỰ NHIÊN (BÁNH Mì),",
+      "CHẤT NHŨ HÓA (476)"
+    ],
+    "warnings": [
+      "SẢN PHẨM CHỨA CÁC THÀNH PHẦN DỊ ỨNG: TRỨNG, LÚA Mì, SỮA ĐẬU NÀNH VÀ CÓ THỂ CHỨA cá",
+      "BẢO QUẢN NƠI KHÔ RÁO; THOÁNG MÁT; TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT ĐỘ CAO.",
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC có DẤU HIỆU MỐC HAY HƯ HỎNG."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "388 kcal",
+      "Chất đạm": "6,1 g",
+      "Cacbohydrat": "53,7 g",
+      "Đường tổng số": "27,7 g",
+      "Chất béo": "16,8 g",
+      "Natri": "250,3 mg"
+    }
+  }
+}

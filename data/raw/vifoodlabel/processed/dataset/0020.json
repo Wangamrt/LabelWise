@@ -1,0 +1,54 @@
+{
+  "id": "0020",
+  "image": "0020.jpeg",
+  "meta": {
+    "token_count": 289,
+    "entity_counts": {
+      "INGREDIENT": 7,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 12,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Hạt Điều CỦI RANG Premium Quality",
+    "net_weight": "",
+    "manufacturer": "DEVIE JOIN STOCK COMPANY. CÔNG TY CỔ PHẦN DEVIE. Company. Factory Branch of Devie Joint Stock",
+    "origin": "Việt Nam. Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Hạt Điều Việt Nam (99.7%),",
+      "Muối biển (0.3%).",
+      "Vietnamese Cashew Kernels (99.7%),",
+      "Sea Salt (0.3%)."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không dùng khi sản phẩm hết hạn.",
+      "Don't use when the product expired."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "615Kcal 31%",
+      "Chất đạm/ Protein": "20.1g 40%",
+      "Carbohydrate": "28.3g 9%",
+      "Chất béo /Total Fat": "46.8g 84%",
+      "Trans Fat": "0g",
+      "Vitamin B1 Thiamin": "0.28mg 24%",
+      "Sắt/ Iron": "6.99mg 54%",
+      "Magie/ Magnesium": "221mg",
+      "Kẽm/ Zinc": "3.95mg 42%",
+      "Đồng/ Copper": "1.86mg 149%",
+      "Natri/ Sodium": "297mg 15%"
+    }
+  }
+}

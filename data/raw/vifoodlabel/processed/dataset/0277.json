@@ -1,0 +1,62 @@
+{
+  "id": "0277",
+  "image": "0277.jpeg",
+  "meta": {
+    "token_count": 152,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 15,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 0,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH QUY SÔCÔLA OREO VỊ",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Indonesian",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường,",
+      "(dầu cọ,",
+      "bột cacao (3,9%),",
+      "sirô fructose,",
+      "tinh bột bắp,",
+      "muối,",
+      "Wheat flour,",
+      "sugar,",
+      "(palm-",
+      "cocoa powder (3,9%),",
+      "fructose syrup,",
+      "corn starch,",
+      "salt,"
+    ],
+    "additives": [
+      "chứa chất chống oxi hóa TBHQ (319),",
+      "chất tạo xốp (500(ii), 503(ii)),",
+      "chất nhũ hóa (322(i)),",
+      "hương liệu vani giống tự nhiên",
+      "contains antioxidant TBHQ (319)",
+      "emulsifier (322(i),",
+      "raising agents (500(ii), 503(ii))",
+      "nature identical vanilla flavour"
+    ],
+    "warnings": [
+      "sản phẩm có chứa lúa mì và đậu nành",
+      "Sản phẩm có thể chứa sữa và đậu phộng",
+      "Bảo quản nơi khô",
+      "May contain milk and peanuts",
+      "Contains wheat and soy",
+    ],
+    "nutrition_value": {}
+  }
+}

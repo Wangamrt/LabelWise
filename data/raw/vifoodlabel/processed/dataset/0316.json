@@ -1,0 +1,63 @@
+{
+  "id": "0316",
+  "image": "0316.jpeg",
+  "meta": {
+    "token_count": 403,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 5,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 29,
+      "NUTRITION_VALUE": 18,
+      "PRODUCT_NAME": 2,
+      "WARNING": 6
+    },
+    "num_relations": 18,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Khô Lương RUỐC THỊT",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "28/02/2026",
+    "expiry_date": "27/02/2027",
+    "ingredients": [
+      "Bột mì,",
+      "đường kính trắng",
+      "dầu oliu,",
+      "ruốc thịt (0.5%),",
+      "muối ăn,"
+    ],
+    "additives": [
+      "chất tạo xốp (INS 503(ii), INS 500(ii));",
+      "(Hương) sữa)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát, tránh ẩm ướt",
+      "Sản phẩm có chứa sữa, lúa mì, mè, đậu phộng"
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "425 kcal 21%",
+      "Chất đạm (Protein)": "21.9g 44%",
+      "Carbohydrate": "60.7 g 19%",
+      "đường Total Sugars tổng số": "27.9 g",
+      "Chất": "10.5 g 19%",
+      "Natri béo Fat": "263 mg 13%",
+      "Năng": "2000kcal",
+      "Carbahydrate": "325g",
+      "Natri": "2000mg",
+      "Energy Fat": "2000kcal:",
+      "Protein": "50g",
+      "Carbahydrates": "325g",
+      "Fat": "56g",
+      "Saturated Sugars": "20g",
+      "Sodium Sodium": "2000mg"
+    }
+  }
+}

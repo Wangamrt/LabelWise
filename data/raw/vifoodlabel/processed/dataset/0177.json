@@ -1,0 +1,45 @@
+{
+  "id": "0177",
+  "image": "0177.jpeg",
+  "meta": {
+    "token_count": 196,
+    "entity_counts": {
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "WARNING": 4
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "Không dành cho người nhạy cảm với Sữa",
+      "Không dùng cho trẻ dưới 1 tuổi",
+      "Không sử dụng sản phẩm khi hết hạn hoặc bao bì bị hở, phồng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "79,9",
+      "Chất đạm": "3,13",
+      "Chất béo": "4,10",
+      "Carbohydrat": "7,61",
+      "Đường tổng Số": "7,61",
+      "Vitamin B2": "130",
+      "Axit pantothenic": "230",
+      "Natri": "34.4",
+      "Canxi": "110",
+      "Phốt pho": "75,0"
+    }
+  }
+}

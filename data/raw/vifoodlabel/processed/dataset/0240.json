@@ -1,0 +1,56 @@
+{
+  "id": "0240",
+  "image": "0240.jpeg",
+  "meta": {
+    "token_count": 212,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 4,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước dừa tươi (98%),",
+      "đường",
+      "Coconut water (98%),",
+      "sugar,"
+    ],
+    "additives": [
+      "hương liệu tự nhiên,",
+      "chất chống oxy hóa (300),",
+      "chất điều chỉnh độ acid (330)/",
+      "natural flavours,",
+      "antioxidant (300),",
+      "acidity regulator (330)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát",
+      "Sau khi mở, đậy kín và bảo quản lạnh (6°C -8°C) dùng trong ngày"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "15,2 kcal",
+      "CARBOHYDRAT/ CARBOHYDRATE": "3,8 g",
+      "ĐƯỜNG TỔNG số TOTAL SUGARS": "3,6 g",
+      "ĐƯỜNG BỐ sung THÊM/ sugars added": "1,6 g",
+      "CHẤT ĐẠM PROTEIN": "<0,5 g",
+      "CHẤT BÉO TOTAL Fat": "<0,5 g",
+      "NATRI/ SODIUM": "15,7 mg"
+    }
+  }
+}

@@ -26,6 +26,7 @@ như nhau (chữ trong logo, hoa văn...); dùng để so tương đối giữa 
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
 import time
@@ -61,7 +62,12 @@ def load_gt(split: str) -> dict[str, list[tuple[float, float, float, float, str]
     """file ảnh -> danh sách từ (x0, y0, x1, y1, text) theo pixel của ảnh gốc."""
     splits = pd.read_parquet(ROOT / "data" / "processed" / "vifoodlabel.parquet",
                              columns=["file", "split"]).set_index("file").split
-    tasks = json.loads(GT_JSON.read_text(encoding="utf-8"))
+    # git chỉ giữ bản nén .json.gz (bản gốc 151 MB vượt giới hạn 100 MB/file của GitHub)
+    if GT_JSON.exists():
+        tasks = json.loads(GT_JSON.read_text(encoding="utf-8"))
+    else:
+        with gzip.open(GT_JSON.with_suffix(".json.gz"), "rt", encoding="utf-8") as f:
+            tasks = json.load(f)
     out = {}
     for t in tasks:
         file = Path(t["data"]["image"]).name

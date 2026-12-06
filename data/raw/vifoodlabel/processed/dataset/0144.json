@@ -1,0 +1,72 @@
+{
+  "id": "0144",
+  "image": "0144.jpeg",
+  "meta": {
+    "token_count": 202,
+    "entity_counts": {
+      "ADDITIVE": 27,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 4,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 5
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "SỮA DINH DƯỠNG PHA SẴN METACARE",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN DINH DƯỜNG NUTRICARE. Phường Tòa nhà Nutricare, Số 8, Khu A-TT2 Him Lam, Vạn Phúc, Quận Hà Đông, Thành phổ Hà Nội.",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa (93,9%)",
+      "(Nước;",
+      "Sữa bột,",
+      "Chất béo sữa,",
+      "Sữa Non (Colostrum) (100 mg/l)),",
+      "Sucrose,",
+      "Béo thực vật,"
+    ],
+    "additives": [
+      "Chất ổn định (466, 460(i), 407, 471),",
+      "(Tricanxi phosphat,",
+      "Dinatri phosphat,",
+      "Kali clorid,",
+      "Natri clorid,",
+      "Kali iodid,",
+      "Magiê oxit,",
+      "Natri selenit,",
+      "Mangan sulfat,",
+      "Kẽm oxit,",
+      "Đồng sulfat,",
+      "Retinyl acetat,",
+      "Natri-L-ascorbat,",
+      "DL-alpha tocopheryl acetat,",
+      "Phylloquinon,",
+      "Thiamin hydroclorid,",
+      "Riboflavin,",
+      "Niacinamid,",
+      "Canxi-D-pantothenat,",
+      "Pyridoxin hydroclorid,",
+      "D-Biotin,",
+      "Axit folic,",
+      "Cyanocobalamin,",
+      "Cholecalciferol)",
+      "Taurin,",
+      "Chất chống (Lợi oxi hóa (Hỗn hợp Tocopherol),",
+      "Postbiotic khuẩn Lactococcus lactis Plasma)."
+    ],
+    "warnings": [
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {}
+  }
+}

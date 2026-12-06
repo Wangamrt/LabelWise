@@ -1,0 +1,70 @@
+{
+  "id": "0138",
+  "image": "0138.jpeg",
+  "meta": {
+    "token_count": 208,
+    "entity_counts": {
+      "ADDITIVE": 26,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 3,
+      "ORIGIN": 1,
+      "WARNING": 6
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Tetra Pak CÔNG TY cổ PHẦN SỨA VITADAIRY Tầng VIỆT 5, Số NAM 37 Tôn Đức Thắng, phố Phường Sài Gòn, Thành Hồ Chĩ Minh, Việt Nam.",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Sữa bột gầy (7,8%),",
+      "Đường,",
+      "Dầu thực vật, Chất XƠ hoà tan (FOS/Inulin),",
+      "Dầu cá giàu DHA,",
+      "Hương liệu tổng hợp dùng cho thực phẩm,"
+    ],
+    "additives": [
+      "L-Lysine HCI,",
+      "Chất ổn đinh (460(i), 466, 407 339(ii)),",
+      "Chất nhữ hóa (471),",
+      "Chất béo chuỗi trung bình (MCT),",
+      "(Vitamin",
+      "A,",
+      "D3,",
+      "E,",
+      "B1,",
+      "B2,",
+      "B6,",
+      "Niacin",
+      "Canxi -D- Pantothenat,",
+      "Axit Folic,",
+      "Biotin,",
+      "Magie Oxid,",
+      "Sắt (III) Pyrophotphat,",
+      "Kẽm Oxid,",
+      "Đồng Sulphat",
+      "Monohydrat,",
+      "Kali Iodid,",
+      "Mangan Sulphat,",
+      "Natri Selenit),",
+      "2'-Fucosyllactose (2'-FL HMO),",
+      "Chất chống oxy hoá (307b)."
+    ],
+    "warnings": [
+      "Có chứa sữa, đậu nành, dầu cá.",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Một Số thanh phần có thể bị kết lắng nhưng không làm thay đổi chắt lượng sản phẩm.",
+      "Lưu ý lắc kĩ trước khi sử dụng. Bảo quản nơi khô ráo, thoáng mát, trãnh ánh năng trực tiếp."
+    ],
+    "nutrition_value": {}
+  }
+}

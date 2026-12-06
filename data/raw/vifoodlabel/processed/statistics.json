@@ -1,0 +1,250 @@
+{
+  "n_images": 550,
+  "totals": {
+    "tokens": 158302,
+    "entities": 23516,
+    "relations": 4014
+  },
+  "token_length": {
+    "min": 41,
+    "max": 755,
+    "mean": 287.82,
+    "median": 277.0,
+    "std": 110.43,
+    "p25": 212.75,
+    "p75": 342.0,
+    "p90": 430.0
+  },
+  "entity_distribution": {
+    "INGREDIENT": {
+      "count": 6593,
+      "pct": 28.0,
+      "group": "primary"
+    },
+    "NUTRITION_VALUE": {
+      "count": 4144,
+      "pct": 17.6,
+      "group": "primary"
+    },
+    "NUTRITION_NAME": {
+      "count": 4097,
+      "pct": 17.4,
+      "group": "primary"
+    },
+    "ADDITIVE": {
+      "count": 3995,
+      "pct": 17.0,
+      "group": "primary"
+    },
+    "WARNING": {
+      "count": 2297,
+      "pct": 9.8,
+      "group": "primary"
+    },
+    "MANUFACTURER": {
+      "count": 945,
+      "pct": 4.0,
+      "group": "secondary"
+    },
+    "PRODUCT_NAME": {
+      "count": 506,
+      "pct": 2.2,
+      "group": "secondary"
+    },
+    "ORIGIN": {
+      "count": 439,
+      "pct": 1.9,
+      "group": "secondary"
+    },
+    "NET_WEIGHT": {
+      "count": 243,
+      "pct": 1.0,
+      "group": "secondary"
+    },
+    "EXPIRY_DATE": {
+      "count": 142,
+      "pct": 0.6,
+      "group": "secondary"
+    },
+    "MFG_DATE": {
+      "count": 115,
+      "pct": 0.5,
+      "group": "secondary"
+    }
+  },
+  "entity_groups": {
+    "primary": {
+      "spans": 21126,
+      "pct": 89.8
+    },
+    "secondary": {
+      "spans": 2390,
+      "pct": 10.2
+    }
+  },
+  "long_tail_entities": [
+    "ORIGIN",
+    "NET_WEIGHT",
+    "EXPIRY_DATE",
+    "MFG_DATE"
+  ],
+  "relation_per_image": {
+    "min": 0,
+    "max": 59,
+    "mean": 7.3,
+    "median": 6.0,
+    "std": 5.75,
+    "p25": 6.0,
+    "p75": 8.0,
+    "p90": 13.0,
+    "total": 4014,
+    "images_with_zero": 75
+  },
+  "product_category": {
+    "beverage": {
+      "count": 157,
+      "pct": 28.5
+    },
+    "cake": {
+      "count": 121,
+      "pct": 22.0
+    },
+    "dried_food": {
+      "count": 115,
+      "pct": 20.9
+    },
+    "snack": {
+      "count": 56,
+      "pct": 10.2
+    },
+    "seasoning": {
+      "count": 50,
+      "pct": 9.1
+    },
+    "candy": {
+      "count": 37,
+      "pct": 6.7
+    },
+    "other": {
+      "count": 14,
+      "pct": 2.5
+    }
+  },
+  "background_color": {
+    "white": {
+      "count": 173,
+      "pct": 31.5
+    },
+    "yellow": {
+      "count": 122,
+      "pct": 22.2
+    },
+    "red": {
+      "count": 88,
+      "pct": 16.0
+    },
+    "green": {
+      "count": 61,
+      "pct": 11.1
+    },
+    "blue": {
+      "count": 56,
+      "pct": 10.2
+    },
+    "other": {
+      "count": 50,
+      "pct": 9.1
+    }
+  },
+  "material": {
+    "paper": {
+      "count": 223,
+      "pct": 40.5
+    },
+    "foil": {
+      "count": 147,
+      "pct": 26.7
+    },
+    "plastic": {
+      "count": 128,
+      "pct": 23.3
+    },
+    "can_bottle": {
+      "count": 44,
+      "pct": 8.0
+    },
+    "other": {
+      "count": 8,
+      "pct": 1.5
+    }
+  },
+  "splits": {
+    "train": {
+      "images": 440,
+      "tokens": 127639,
+      "relations": 3199
+    },
+    "dev": {
+      "images": 55,
+      "tokens": 14508,
+      "relations": 427
+    },
+    "test": {
+      "images": 55,
+      "tokens": 16155,
+      "relations": 388
+    }
+  },
+  "field_coverage": {
+    "ingredients": {
+      "present": 512,
+      "pct": 93.1,
+      "group": "primary"
+    },
+    "additives": {
+      "present": 461,
+      "pct": 83.8,
+      "group": "primary"
+    },
+    "nutrition_value": {
+      "present": 473,
+      "pct": 86.0,
+      "group": "primary"
+    },
+    "warnings": {
+      "present": 484,
+      "pct": 88.0,
+      "group": "primary"
+    },
+    "product_name": {
+      "present": 297,
+      "pct": 54.0,
+      "group": "secondary"
+    },
+    "manufacturer": {
+      "present": 334,
+      "pct": 60.7,
+      "group": "secondary"
+    },
+    "origin": {
+      "present": 342,
+      "pct": 62.2,
+      "group": "secondary"
+    },
+    "net_weight": {
+      "present": 175,
+      "pct": 31.8,
+      "group": "secondary"
+    },
+    "mfg_date": {
+      "present": 98,
+      "pct": 17.8,
+      "group": "secondary"
+    },
+    "expiry_date": {
+      "present": 111,
+      "pct": 20.2,
+      "group": "secondary"
+    }
+  }
+}

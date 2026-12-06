@@ -1,0 +1,36 @@
+{
+  "id": "0015",
+  "image": "0015.jpeg",
+  "meta": {
+    "token_count": 48,
+    "entity_counts": {
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Carbohydrat": "% 11,6",
+      "Năng lượng": "Kcal/ 100 g 538,9",
+      "Protein": "% 21,5",
+      "Lipid": "% 45,1",
+      "Canxi": "mg/ 100 g 665,7",
+      "Xơ thô": "% 10,0"
+    }
+  }
+}

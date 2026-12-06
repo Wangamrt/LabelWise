@@ -1,0 +1,44 @@
+{
+  "id": "0289",
+  "image": "0289.jpeg",
+  "meta": {
+    "token_count": 158,
+    "entity_counts": {
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "Sản phẩm có chứa: trứng, gluten lúa mì, đậu nành, cá, tôm, cua. Không sử dụng sản  phẩm quá hạn hoặc bao bì không còn nguyên vẹn.",
+      "Bảo quản nơi khô mát và tránh ánh nắng mặt trời.",
+      "Nên pha chế ngay sau khi mở bao bì.",
+      "Tránh để gần hóa chất hoặc sản phẩm có mùi mạnh."
+    ],
+    "nutrition_value": {
+      "năng lượng": "375,7 kcal",
+      "Chất béo:": "13,51 g",
+      "Chất béo bão hòa:": "7,44 g",
+      "Carbohydrat": "55,29g g",
+      "Chất đạm": "7.09g",
+      "Đường tổng số": "3.86g",
+      "Natri:": "2167 mg"
+    }
+  }
+}

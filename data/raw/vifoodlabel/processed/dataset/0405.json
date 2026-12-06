@@ -1,0 +1,85 @@
+{
+  "id": "0405",
+  "image": "0405.jpeg",
+  "meta": {
+    "token_count": 344,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 24,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 2,
+      "WARNING": 6
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH QUY SỮA MILK BISCUITS",
+    "net_weight": "160g 160 g",
+    "manufacturer": "",
+    "origin": "Việt Nam/ Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "Dầu thực vật,",
+      "Đường",
+      "Tinh bột bắp",
+      "Đường bắp,",
+      "Bột whey (1,1%);",
+      "Dầu bơ khan,",
+      "Mạch nha,",
+      "Bột nếp",
+      "Shortening",
+      "Bột sữa béo (0,58%).",
+      "Muối,",
+      "Wheat flour;",
+      "Vegetable oil",
+      "Sugar,",
+      "Corn starch,",
+      "Corn syrup,",
+      "Whey powder (1.1%);",
+      "Anhydrous milk fat,",
+      "Glucose syrup;",
+      "Glutinous rice flour;",
+      "Shortening",
+      "Whole milk powder (0.58%),",
+      "Salt,"
+    ],
+    "additives": [
+      "Chất tạo xốp (500(ii), 503(ii)),",
+      "Hương liệu tổng hợp (Sữa; Vani);",
+      "Chất điều chỉnh độ acid (450(i);",
+      "Chất nhũ hóa (322(i)",
+      "Chất chống oxy hóa (223).",
+      "Leavening agents [Sodium hydrogen carbonate (ins500(ii)) Ammonium hydrogen carbonate (ins503(ii)).",
+      "Artificial flavorings (Milk; Vanillin),",
+      "Acidity regulator [Disodium diphosphate (ins450(i)) Emulsifier [Lecithin (ins322(i)",
+      "Antioxidant [Sodium metabisulfite (ins223)]"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo; thoáng mát, tránh ánh nắng trực tiếp",
+      "Thành phần sản phẩm có chứa: Lúa mì đậu nành sữa",
+      "Sản phẩm có thể chứa trứng mè, hạnh nhân cá động vật giáp xác;",
+      "Store in a cool, dry place and keep away from sunlight",
+      "Contains: Wheat, soybean, milk.",
+      "May contain egg. sesame, almond, fish, crustaceans"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "474 kcal 24%",
+      "Chất đạm": "5,66 g 11%",
+      "Carbohydrat": "73,86 g 23%",
+      "Đường tổng số": "19,90 g",
+      "Chất béo": "17,10 g 31%",
+      "Chất béo bão hòa": "7,19 g 36%",
+      "Natri": "417 mg 21%"
+    }
+  }
+}

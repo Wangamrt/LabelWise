@@ -1,0 +1,51 @@
+{
+  "id": "0059",
+  "image": "0059.jpeg",
+  "meta": {
+    "token_count": 97,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 9,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Kẹo FRUTAL",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "KẸO HOA QUẢ THẬP CẨM VỊ DỨA,",
+      "CHERRY,",
+      "DÂU TÂY",
+      "CHANH",
+      "CAM",
+      ":XI RÔ GLUCOSE,",
+      "ĐƯỜNG,",
+      "TRÁI CÂY NGHIỀN,",
+      "DẦU HƯỚNG DƯƠNG"
+    ],
+    "additives": [
+      "CHẤT ĐIỀU CHỈNH DỘ ACID: ACID CITRIC - INS 330;",
+      "PHẨM MÀU NHÂN TAO: ALLURA RED AC - INS 129,",
+      "TARTRAZIN - INS 102,",
+      "SUNSET YELLOW FCF - INS 110;",
+      "HƯƠNG LIỆU NHÂN TẠO.",
+      "CHỨA TARTRAZIN",
+      "KHÔNG CHỨA GLUTEN."
+    ],
+    "warnings": [
+      "KHÔNG SỬ DỤNG CHO NGƯỜI BỊ MẪN CẢM VỚI BẤT CỨ THÀNH PHẦN NÀO CỦA SẢN PHẨM."
+    ],
+    "nutrition_value": {}
+  }
+}

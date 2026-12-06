@@ -1,0 +1,78 @@
+{
+  "id": "0428",
+  "image": "0428.jpeg",
+  "meta": {
+    "token_count": 335,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 22,
+      "NET_WEIGHT": 2,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 8
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH Mì Hoa cúc NGÀN LỚP NAM VIỆT QUẤT FE'STA",
+    "net_weight": "140 g 140 g",
+    "manufacturer": "",
+    "origin": "Việt Nam Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "Bơ thực vật (18.1%).",
+      "Đường,",
+      "Trứng gà,",
+      "Nam việt quất (4.3%),",
+      "Đường bắp,",
+      "Men",
+      "Bột sữa béo",
+      "Gluten từ lúa mì,",
+      "Muối,",
+      "Cồn thực phẩm",
+      "Wheat flour,",
+      "Vegetable butter (18.1%).",
+      "Sugar,",
+      "Whole egg",
+      "Cranberries (4.3%),",
+      "Corn syrup,",
+      "Yeast,",
+      "Whole milk powder,",
+      "Vital wheat gluten,",
+      "Salt,",
+      "Food alcohol."
+    ],
+    "additives": [
+      "Chất làm ẩm (420(ii).",
+      "Chất nhũ hóa (471) 1400 481(i). 477, 322(i).",
+      "Chất bảo quản (282) 200).",
+      "Hương liệu tổng hợp (Bơ, Vani),",
+      "Chất xử lý bột (1100(i); 1100(iii)).",
+      "Chất chống oxy hóa (300, 304).",
+      "Humectant (ins420(ii)).",
+      "Emulsifiers (ins471, ins1400, ins481(i) ins477, ins322(i).",
+      "Preservatives (ins282) ins200),",
+      "Artificial flavorings (Butter) Vanillin),",
+      "Flour treatment agents (ins1100(i) ins1100(iii))",
+      "Antioxidant agents (ins300, ins304)"
+    ],
+    "warnings": [
+      "Bên trong có khí Nitơ để bảo quản.",
+      "Thành phần sản phẩm có chứa: Lúa mì, trứng sữa đậu nành",
+      "Sản phẩm có thể chứa mè, hạnh nhân, dừa cá động vật giáp xác.",
+      "Bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp.",
+      "Inside is nitrogen gas for preservation.",
+      "Contains Wheat, egg. milk, soybean.",
+      "May contain sesame almond coconut, fish crustaceans",
+      "Store in a cool, dry place and keep away from sunlight."
+    ],
+    "nutrition_value": {}
+  }
+}

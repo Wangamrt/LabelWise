@@ -1,0 +1,74 @@
+{
+  "id": "0054",
+  "image": "0054.jpeg",
+  "meta": {
+    "token_count": 418,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 2,
+      "WARNING": 6
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SỮA TH TH MILK JOINT STOCK COMPANY",
+    "origin": "Việt Nam / Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "sữa hoàn toàn từ sữa bò tươi (25%),",
+      "đường,",
+      "chiết xuất lúa mạch (2,5%),",
+      "yến mạch (2%),",
+      "bột cacao tách béo (0,7%),",
+      "vitamin (B6, acid folic, B12).",
+      "Water,",
+      "fresh cow milk (25%),",
+      "sucrose,",
+      "malt extract (2.5%),",
+      "oast (2%),",
+      "fat reduced cocoa powder (0.7%),",
+      "vitamins (B6, folic acid, B12)."
+    ],
+    "additives": [
+      "chất ổn định (471, 412, 418),",
+      "hương liệu tự nhiên,",
+      "khoáng chất (calci carbonat),",
+      "stabilizers (471, 412, 418),",
+      "natural flavorings,",
+      "mineral (calcium carbonate),"
+    ],
+    "warnings": [
+      "Phù hợp cho trẻ từ 2 tuổi trở lên.",
+      "Suitable for children from 2 years of age.",
+      "Sản phẩm có chứa sữa, lúa mạch và yến mạch.",
+      "Contains milk, barley and oats.",
+      "Sản phẩm có chứa yến mạch, nên thận trọng khi sử dụng cho trẻ nhỏ.",
+      "Be careful to feed children with the oats."
+    ],
+    "nutrition_value": {
+      "Năng": "66,8 kcal",
+      "Chất đạm / Protein": "1,3 g",
+      "Carbohydrat / Carbohydrate": "12,7 g",
+      "Đường tổng số / Total Sugars": "11,5 g",
+      "Chất béo / Total Fat": "1,2 g",
+      "Natri / Sodium": "17 mg",
+      "Vitamin B6": "120 μg",
+      "Vitamin B12": "0,16 μg",
+      "Acid Folic / Folic Acid": "28 μg",
+      "Calci / Calcium": "60 mg"
+    }
+  }
+}

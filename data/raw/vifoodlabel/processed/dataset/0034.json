@@ -1,0 +1,73 @@
+{
+  "id": "0034",
+  "image": "0034.jpeg",
+  "meta": {
+    "token_count": 420,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 20,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Rong Biển Nướng Giòn TRỘN CHÀ BÔNG CÁ HỒI",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH CJ FOODS VIỆT NAM - CHI NHÁNH HIỆP PHƯỚC",
+    "origin": "Việt Nam",
+    "mfg_date": "09.11.2025 14: 43",
+    "expiry_date": "09.08.2026",
+    "ingredients": [
+      "Dầu cọ,",
+      "rong biển 28,9%,",
+      "chà bông cá hồi 12,4%",
+      "[cá hồi,",
+      "thịt nạc gà,",
+      "đường,",
+      "nước mắm,",
+      "hạt nêm,",
+      "chiết xuất nấm men,",
+      "muối,",
+      "chất xơ,",
+      "màu điều,",
+      "bột tỏi,",
+      "bột tiêu,",
+      "maltodextrin,",
+      "đường làm bánh,",
+      "dầu mè,",
+      "muối,"
+    ],
+    "additives": [
+      "phẩm màu tổng hợp (110, 120),",
+      "chất bảo quản (202)],",
+      "chất điều vị (621),",
+      "hỗn hợp calci lactat và calci gluconat 0,5%,",
+      "hương liệu tự nhiên,",
+      "hương liệu giống tự nhiên."
+    ],
+    "warnings": [
+      "Có chứa cá, lúa mì (gluten).",
+      "Không sử dụng sản phẩm khi đã hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "78 kcal",
+      "Carbohydrat:": "3,48 g",
+      "Chất béo:": "5,36 g",
+      "Chất đạm:": "3,08 g",
+      "Chất béo bão hòa:": "2,13 g",
+      "Natri:": "261 mg"
+    }
+  }
+}

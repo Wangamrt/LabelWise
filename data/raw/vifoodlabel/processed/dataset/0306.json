@@ -1,0 +1,81 @@
+{
+  "id": "0306",
+  "image": "0306.jpeg",
+  "meta": {
+    "token_count": 451,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "XỐT HOÀN CHỈNH LẨU GÀ",
+    "net_weight": "",
+    "manufacturer": "FOODS VIỆT NAM CÔNG TY TNHH CJ",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "tinh bột ngô,",
+      "đường",
+      "nước",
+      "dầu mắm cọ",
+      "Nước,",
+      "đường",
+      "muối,",
+      "[muối]",
+      "bột nghệ,",
+      "bột nấm",
+      "tương đậu nành,",
+      "thịt",
+      "gà.",
+      "tỏi,",
+      "lên men",
+      "nước tương",
+      "hành tây.",
+      "(đường thực vật hương 0.5%",
+      "bột tiêu đen,",
+      "bột ớt,",
+      "maltodextrin)"
+    ],
+    "additives": [
+      "chất điều vị (621, 631. 627),",
+      "phẩm màu tổng hợp (150d)",
+      "(hương) thịt gà).",
+      "từ",
+      "nước luộc gà 1,9%",
+      "chất làm dày (1422)",
+      "chất điều vị (621)",
+      "bột chiết xuất",
+      "hương liệu gà nhân hợp tạo (950)",
+      "phẩm màu tổng hợp [160a(i)]",
+      "chất bảo quản (202)",
+      "chất tạo ngọt tổng"
+    ],
+    "warnings": [
+      "Có chứa cá đậu nành, lúa mì (gluten)",
+      "Được sản xuất chung dây chuyền với sản phẩm chứa sữa, trứng giáp xác động vật thân mềm, đậu phộng, hạt cây",
+      "Không hoặc sản dùng sản phẩm khi có dấu hiệu hư hỏng, phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "106 kcal",
+      "Chất đạm": "2.42g",
+      "Carbohydrat": "22,7g",
+      "Đường tổng số": "19,6 g",
+      "Chất béo": "0,51g",
+      "Natri": "6600 mg"
+    }
+  }
+}

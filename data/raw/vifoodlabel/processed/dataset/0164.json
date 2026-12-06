@@ -1,0 +1,61 @@
+{
+  "id": "0164",
+  "image": "0164.jpeg",
+  "meta": {
+    "token_count": 245,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 5,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa tươi (81%)",
+      "đường",
+      "nước ép táo hoàn nguyên",
+      "chất xơ thực phẩm (inulin)",
+      "men Streptococcus thermophilus và Lactobacillus bulgaricus;"
+    ],
+    "additives": [
+      "chất ổn định (466) 418(i) 412)",
+      "chất điều chỉnh độ acid (270; 331(iii)",
+      "hương liệu tự nhiên",
+      "vitamin (A D3)",
+      "kẽm sulphat"
+    ],
+    "warnings": [
+      "Có chứa sữa.",
+      "Không sử dụng cho người mẫn cảm với thành phần của sản phẩm",
+      "Bảo quản nơi khô ráo và thoáng mát"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "99,8",
+      "Chất đạm": "2,8",
+      "Chất béo": "3.4",
+      "Carbohydrat": "14,5",
+      "Đường tổng số": "14",
+      "Vitamin A": "210",
+      "Vitamin D3": "70",
+      "Chất xơ": "0.40",
+      "Kẽm": "0,80",
+      "Calci": "90",
+      "Natri": "95"
+    }
+  }
+}

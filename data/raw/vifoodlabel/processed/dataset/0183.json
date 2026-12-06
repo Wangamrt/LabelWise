@@ -1,0 +1,50 @@
+{
+  "id": "0183",
+  "image": "0183.jpeg",
+  "meta": {
+    "token_count": 212,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty Cổ phần Sữa Quốc Tế l.of",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(sữa bò tươi)",
+      "đường (2,8 %)"
+    ],
+    "additives": [
+      "chất ổn định (INS 407, INS 471),",
+      "hương liệu tự nhiên (hương sữa),",
+      "(K2 - MK7, A, D3, natri selenit)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "76,1",
+      "Chất đạm": "3,0",
+      "Chất béo": "3,7",
+      "Carbohydrat": "7,7",
+      "Đường tổng số": "7,7",
+      "Natri": "38"
+    }
+  }
+}

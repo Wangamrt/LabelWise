@@ -1,0 +1,73 @@
+{
+  "id": "0558",
+  "image": "0558.jpeg",
+  "meta": {
+    "token_count": 308,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 12,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 13,
+      "NUTRITION_VALUE": 13,
+      "WARNING": 3
+    },
+    "num_relations": 13,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "15/03/2026",
+    "expiry_date": "15/03/2027",
+    "ingredients": [
+      "Sugar,",
+      "Corn (30%),",
+      "Vegetable Fat,",
+      "Whey Powder,",
+      "(contains Milk Solids,",
+      "Cheese Solids,",
+      "Maltodextrin,",
+      "Wheat Flour,",
+      "Salt,",
+      "Milk Powder",
+      "Natural Colour: Paprika Oleoresin,",
+      "Vitamin (A, B1, B2),"
+    ],
+    "additives": [
+      "Vegetable Oil (contains Antioxidant TBHQ (E319)),",
+      "Flavour Enhancer (Monosodium Glutamate (E621) and Disodium 5'-Ribonucleotide (E635)),",
+      "Synthetic Colour (Ponceau 4R (E124) and Sunset Yellow FCF (E110))),",
+      "Emulsifier Soy Lecithin (E322),",
+      "Raising Agent Sodium Bicarbonate (E500(ii)),",
+      "Flavour Enhancer Monosodium Glutamate (E621),",
+      "Synthetic Colour Sunset Yellow FCF (E110)."
+    ],
+    "warnings": [
+      "For allergens, see ingredients in bold.",
+      "May also contain Egg, Hazelnut and Peanut.",
+      "DO NOT ACCEPT IF PACKAGING IS DAMAGED."
+    ],
+    "nutrition_value": {
+      "Total Fat/ Tổng chất béo": "2 g 3%",
+      "Sat. Fat/ Chất béo bão hòa": "1.5 g 7%",
+      "Trans Fat/ Chất béo chuyển hóa": "0 g",
+      "Cholesterol": "0 mg 0%",
+      "Sodium/ Natri": "35 mg 2%",
+      "Total Carbohydratel/ Tổng Carbohydrat": "6 g 2%",
+      "Total Sugars/ Tổng đường": "4 g",
+      "Includes": "3 g Added Sugars",
+      "Bao gồm": "3 g đường thêm 6%",
+      "Protein/ Chất đạm": "0 g",
+      "Vit. A/ Vitamin A": "110 mcg 15%",
+      "Vit. B1/ Vitamin B1": "0.23 mg 20%",
+      "Vit. B2/ Vitamin B2": "0.19 mg 15%"
+    }
+  }
+}

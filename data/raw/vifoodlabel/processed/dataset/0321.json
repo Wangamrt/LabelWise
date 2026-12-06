@@ -1,0 +1,63 @@
+{
+  "id": "0321",
+  "image": "0321.jpeg",
+  "meta": {
+    "token_count": 312,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 4,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CHIN-SU Masan consumer CÔNG TY TNHH MỘT THÀNH VIÊN CÔNG NGHIỆP MASAN Hiệp, Lô 06, khu công nghiệp Tân Đông Hiệp A, phường Tân Đông thành phố Dĩ An, tỉnh Bình Dương, Việt Nam",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "ớt 117 g/kg,",
+      "đường,",
+      "muối,",
+      "tỏi,",
+      "cà chua cô",
+      "đặc,",
+      "chiết xuất ớt 500 mg/kg,",
+      "bột wasabi"
+    ],
+    "additives": [
+      "dextrose,",
+      "chất ổn định (1422, 415),",
+      "chất bảo quản (211, 202),",
+      "meltodextrin,",
+      "chất điều vị (621, 620, 635),",
+      "chất điều chỉnh độ acid (260, 330)",
+      "chất liệu (211, 202),",
+      "chất tạo ngọt (950, 951) tổng hợp,",
+      "hương 300), tổng hợp,",
+      "chất tạo màu (110, 124) tổng hợp,",
+      "chất chống oxy hóa (223, 221,"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiep Đây náp kín và nên bảo quản lạnh sau khi mở nắp."
+    ],
+    "nutrition_value": {
+      "Carbohydrat/ Carbohydrate": "18,8g;",
+      "Năng lượng/ Energy": ">= 56,6 kcal;",
+      "Natri/ Sodium": "1810 mg;",
+      "Đường tổng số/ Total Sugars": "12,6"
+    }
+  }
+}

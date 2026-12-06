@@ -1,0 +1,64 @@
+{
+  "id": "0486",
+  "image": "0486.jpeg",
+  "meta": {
+    "token_count": 346,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "180g",
+    "manufacturer": "SUC SONG MOI COMPANY LIMITED",
+    "origin": "Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(Glucose syrup,",
+      "Refined palm kernel oil",
+      "refined coconut oil,",
+      "Caseinate,",
+      "Sugar,",
+      "Maltodextrine,",
+      "Coconut cream powder used in food industry",
+      "skimmed milk powder),",
+      "Instant coffee powder (100 % from green coffee beans) (8.2 %),",
+      "Salt (1.5 %)*",
+      "Synthetic flavours used in food industry",
+      "(coconut milk flavour)."
+    ],
+    "additives": [
+      "Stabilizers (E340ii, E452i),",
+      "Emulsifier (E471),",
+      "Anti-caking agent (E551),",
+      "Colour (E160a)),"
+    ],
+    "warnings": [
+      "Do not use for those who are allergic to the product ingredients.",
+      "Keep children out of reach to avoid burns when preparing Saltcoffee"
+    ],
+    "nutrition_value": {
+      "Energy / Năng lượng": "90 kcal 5 %",
+      "Protein / Chất đạm": "0,9 g 2 %",
+      "Total Fat / Chất béo tổng": "3,1 g 6 %",
+      "Trans Fat / Chất béo Trans": "0 g 0 %",
+      "Carbohydrates / Hydrat cacbon": "14,8 g 5 %",
+      "Total Sugars / Đường tổng số": "8,2 g -",
+      "Sodium / Natri": "114,4 mg 6 %"
+    }
+  }
+}

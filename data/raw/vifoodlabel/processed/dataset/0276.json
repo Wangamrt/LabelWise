@@ -1,0 +1,92 @@
+{
+  "id": "0276",
+  "image": "0276.jpeg",
+  "meta": {
+    "token_count": 591,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 20,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 17,
+      "NUTRITION_VALUE": 18,
+      "ORIGIN": 1,
+      "WARNING": 6
+    },
+    "num_relations": 17,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN MONDELEZ KINH ĐÔ VIỆT NAM MONDELEZ KINH DO VIET NAM JOINT STOCK COMPANY",
+    "origin": "Việt Nam",
+    "mfg_date": "22/01/26",
+    "expiry_date": "22/01/27",
+    "ingredients": [
+      "Sugar,",
+      "(Wheat Flour,",
+      "Palm,",
+      "Palm Olein),",
+      "Cocoa Powder (7%),",
+      "Maltodextrin,",
+      "High Fructose Syrup,",
+      "Corn Starch,",
+      "Dextrose,",
+      "Salt,",
+      "(dầu cọ,",
+      "đường,",
+      "bột mì,",
+      "olein cọ),",
+      "bột cacao (7%),",
+      "maltodextrin,",
+      "nước đường high fructose,",
+      "tinh bột bắp,",
+      "dextroza,",
+      "muối,"
+    ],
+    "additives": [
+      "Zinc Oxide,",
+      "Iron Pyrophosphate),",
+      "Emulsifier (Soy Lecithin),",
+      "Color (Caramel III (150c)),",
+      "Nature Identical Chocolate Flavor,",
+      "Artificial Vanillin Flavor,",
+      "(hương sôcôla giống tự nhiên,",
+      "hương vani tổng hợp),",
+      "chất nhũ hóa (322(i)),",
+      "phẩm màu tổng hợp (150c),"
+    ],
+    "warnings": [
+      "Contains Wheat, Soy",
+      "May Contain Milk",
+      "sản phẩm có chứa lúa mì, đậu nành",
+      "Sản phẩm có thể chứa sữa",
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {
+      "Energy": "86kcal 474kcal",
+      "Protein": "0.9g 5.0g",
+      "Fat": "3.5g 19.3g",
+      "Saturated Fat": "1.6g 8.9g",
+      "Trans Fat": "0g",
+      "Cholesterol": "0mg 0mg",
+      "Carbohydrates": "12.6g 70.0g",
+      "Sugars": "8.4g 46.8g",
+      "Dietary Fibre": "0.3g 1.8g",
+      "Sodium": "37mg 206mg",
+      "Năng lượng:": "477 kcal 24%",
+      "Chất đạm:": "5,9g 12%",
+      "Carbohydrat;": "70,0g 22%",
+      "Đường tổng số": "46,8g",
+      "Chất béo": "19,3g 34%",
+      "Chất béo bão hòa": "8,9g 45%",
+      "Natri:": "195 mg 10%"
+    }
+  }
+}

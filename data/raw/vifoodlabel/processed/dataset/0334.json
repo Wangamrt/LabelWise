@@ -1,0 +1,38 @@
+{
+  "id": "0334",
+  "image": "0334.jpeg",
+  "meta": {
+    "token_count": 148,
+    "entity_counts": {
+      "INGREDIENT": 1,
+      "NUTRITION_NAME": 4,
+      "NUTRITION_VALUE": 4,
+      "PRODUCT_NAME": 1
+    },
+    "num_relations": 4,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "RONG BIẾN HÀN QUỐC",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Rong biển Hàn Quốc 100%"
+    ],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "157,2 235,8",
+      "Carbohydrat": "≤6",
+      "Chất đạm": "16,72 25,08",
+      "Chất béo": "≤6"
+    }
+  }
+}

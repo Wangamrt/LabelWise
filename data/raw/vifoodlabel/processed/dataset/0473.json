@@ -1,0 +1,26 @@
+{
+  "id": "0473",
+  "image": "0473.jpeg",
+  "meta": {
+    "token_count": 471,
+    "entity_counts": {},
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

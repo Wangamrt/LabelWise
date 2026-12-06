@@ -1,0 +1,52 @@
+{
+  "id": "0528",
+  "image": "0528.jpeg",
+  "meta": {
+    "token_count": 224,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH ZEMLYA",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "dextrose,",
+      "bột chanh (1,2%),",
+      "(hương chanh,",
+      "hương trà),",
+      "chiết xuất trà đen (0,9%),",
+      "vitamin C (acid L-ascorbic) (0,3%),",
+      "muối i-ốt,",
+      "bột mật ong (0,07%)."
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (INS 330, INS 331(iii), INS 296),",
+      "(caramen nhóm IV - INS 150d),",
+      "chất tạo ngọt tổng hợp (INS 950, INS 955),"
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng (Kcal)": "54 3",
+      "Carbohydrate (g)": "14 4",
+      "Đường (g)": "12",
+      "Vitamin C (mg)": "40 46",
+      "Natri (mg)": "38 2"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "0392",
+  "image": "0392.jpeg",
+  "meta": {
+    "token_count": 226,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 10,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 9,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "Xốt Mayonnaise Aji-mayo",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(dầu đậu nành,",
+      "dầu hạt cải)",
+      "nước",
+      "đường,",
+      "trứng gà tươi 4 %",
+      "muối,",
+      "bột trứng,",
+      "giấm,",
+      "bột kem không sữa,",
+      "bột mù tạt"
+    ],
+    "additives": [
+      "chất ổn định (Hydroxypropy distarch phosphat, Gôm xanthan)",
+      "chất điều vị Mononatri L-glutamat",
+      "chất điều chỉnh độ acid (Acid acetic băng, Acid citric)",
+      "chất bảo quản (Kali) sorbat, Dinatri ethylendiamintetraacetat (EDTA))",
+      "chất chống oxy hóa Butyl hydroxytoluen (BHT)",
+      "chất tạo ngọt tổng hợp Sucralose (Triclorogalacto sucrose)",
+      "hương sữa tổng hợp,",
+      "phẩm màu Beta-caroten tổng hợp."
+    ],
+    "warnings": [
+      "Sản phẩm không dành cho người nhạy cảm với trứng sữa và sulfit.",
+      "Để sản phẩm Ở nơi thoáng mát, tránh ánh nắng",
+      "Sau khi mở bao bì, bảo quản trong ngăn mát tủ lạnh để sản phẩm luôn ngon"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "568* 85*",
+      "Chất đạm": "1",
+      "Chất béo": "56* 8,4*",
+      "Carbohydrat": "16* 2,4*",
+      "Đường tổng số": "18",
+      "Natri": "1271"
+    }
+  }
+}

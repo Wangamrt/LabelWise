@@ -1,0 +1,51 @@
+{
+  "id": "0457",
+  "image": "0457.jpeg",
+  "meta": {
+    "token_count": 272,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH GREEN WORLD",
+    "origin": "Việt Nam",
+    "mfg_date": "NSX:11/05/2026",
+    "expiry_date": "HSD:11/05/2027",
+    "ingredients": [
+      "Rong biển: 70%,",
+      "đường: 15%,",
+      "dầu bắp: 5%,",
+      "mè: 5%,",
+      "dầu mè: 4%,",
+      "muối: 1%."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không dùng sản phẩm nếu dj ứng với thành trong sản phẩm. phần có"
+    ],
+    "nutrition_value": {
+      "Chất đạm": "20.8g",
+      "Chất béo": "29.4 g",
+      "Năng lượng": "462 kcal",
+      "Đường tổng số": "15.5 g",
+      "Natri": "1270 mg",
+      "Carbohydrat": "16.3 g"
+    }
+  }
+}

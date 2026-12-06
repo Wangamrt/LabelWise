@@ -1,0 +1,64 @@
+{
+  "id": "0142",
+  "image": "0142.jpeg",
+  "meta": {
+    "token_count": 250,
+    "entity_counts": {
+      "ADDITIVE": 20,
+      "INGREDIENT": 9,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THỰC PHẨM BỔ SUNG SỬA DINH DƯỠNG PHA SẴN METACARE COLOSTRUMS",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(Nước,",
+      "Sữa,",
+      "Chất béo sữa",
+      "Sữa Non (Colostrum)",
+      "Sucrose",
+      "Chất béo thực vật",
+      "DHA",
+      "HMO (2'-FL),",
+      "Postbiotic (Lợi khuẩn lactococcus lactis Plasma)"
+    ],
+    "additives": [
+      "Chất xơ hòa tan (FOS/Inulin)",
+      "Chất ổn định (471, 407, 412),",
+      "(Dinatri phosphat,",
+      "Magiê oxit",
+      "Kẽm sulfat,",
+      "Kali iodid;",
+      "Natri selenit)",
+      "(Vitamin K2 (MK7)",
+      "Nicotinamid,",
+      "DL-alpha-tocopheryl acetat",
+      "Phylloquinon",
+      "Cholecaldferol,",
+      "Cami-D-pantothenat;",
+      "Riboflavin",
+      "Pyridoxin hydrodorid,",
+      "Thiamin mononitrate",
+      "Retinyle acetat",
+      "Axit folic)",
+      "Hương liệu tổng hợp dùng trong thực phẩm (Bơ Sữa, Vani)",
+      "Chất chống oxi hóa (Hỗn hợp Tocopherol)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {}
+  }
+}

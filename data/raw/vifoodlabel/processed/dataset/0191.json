@@ -1,0 +1,60 @@
+{
+  "id": "0191",
+  "image": "0191.jpeg",
+  "meta": {
+    "token_count": 321,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SỮA ĐẬU NÀNH GIÀU CANXI NO BRAND",
+    "net_weight": "190 ml/",
+    "manufacturer": "Yonsei University Yonsei Dairy",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(hàm lượng rắn của đậu nành 7%",
+      "đậu nành)",
+      "nước tinh khiết.",
+      "fructose",
+      "dầu ngọc bích,",
+      "polysaccharide đậu nành),",
+      "muối tinh luyện",
+      "(Saccarose,",
+      "tinh bột bắp,"
+    ],
+    "additives": [
+      "(chất chống đông vón INS170(i),",
+      "chất nhũ hóa INS475",
+      "hương đậu nành tổng hợp",
+      "chất làm dầy INS407,",
+      "chất nhũ hóa INS414",
+      "Vitamin D3,",
+      "Vitamin E,",
+      "chất chống đông vón INS551)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa đậu nành",
+      "Ở nơi khô thoáng tránh ánh nắng mặt trời, sau khi mở hộp vui lòng bảo quản trong tủ lạnh hoặc nhanh chóng sử dụng càng sớm càng tốt",
+      "Có thể xuất hiện cặn tuy nhiên không có vấn đề gì về chất lượng, vui lòng lắc hộp và thưởng thức.",
+      "Vui lòng không uống nếu vật chứa bị biến dạng bị hư hỏng hoặc bên trong đã bị biến chất",
+      "Trong trường hợp hâm nóng sản phẩm phải đổ sữa qua đồ đựng riêng và sử dụng",
+      "Sản phẩm này được sản xuất tại thiết bị sản xuất giống như các sản phẩm sử dụng như sữa; trứng đậu phộng mì đào, cà chua, quả óc chó, kiều mạch axit sunfua, hạt thông"
+    ],
+    "nutrition_value": {}
+  }
+}

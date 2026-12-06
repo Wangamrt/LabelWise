@@ -1,0 +1,64 @@
+{
+  "id": "0533",
+  "image": "0533.jpeg",
+  "meta": {
+    "token_count": 273,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "Teriyaki Sauce",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH DAESANG VIỆT NAM CHI NHÁNH CONG STYTNHH TNHH DAESANG VIỆT NAM TẠI HẢI DƯƠNG",
+    "origin": "Việt Nam",
+    "mfg_date": "29.04.2026 08:4304",
+    "expiry_date": "12 tháng kể từ NSX",
+    "ingredients": [
+      "Đường ngô HFCS,",
+      "đường mạch nha,",
+      "đường,",
+      "muối,",
+      "dứa (2,5%)",
+      "gừng (2%),",
+      "nước tương (đậu nành, nước),",
+      "dầu cọ,",
+      "dầu mè,",
+      "tiêu,",
+      "tỏi,"
+    ],
+    "additives": [
+      "chất làm dày (INS1422, INS415),",
+      "chất tạo màu tự nhiên INS150c),",
+      "chất điều vi (INS621, INS627, INS631),",
+      "chất điển chỉnh độ acid (INS296, INS260),",
+      "chất bảo quản (INS202, INS211)."
+    ],
+    "warnings": [
+      "Không sử dụng cho người dị ứng với các thành phần của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "154,4 ~ 231,6 kcal",
+      "Carbohydrat:": "36,0 5 55,1 g",
+      "Chất đạm:": "0,7 0300000099 1,2 g",
+      "Chất béo:": "0,5 0300000099 0,9 g",
+      "Natri(Na):": "< 1900 mg",
+      "Đường tổng số:": "28,5 ~ 43,0 g"
+    }
+  }
+}

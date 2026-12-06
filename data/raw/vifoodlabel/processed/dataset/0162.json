@@ -1,0 +1,61 @@
+{
+  "id": "0162",
+  "image": "0162.jpeg",
+  "meta": {
+    "token_count": 186,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 5,
+      "NUTRITION_NAME": 12,
+      "NUTRITION_VALUE": 12,
+      "WARNING": 4
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "sữa bò tươi (144 g/l",
+      "đường",
+      "xirô fructoza",
+      "nước ép nho cô đặc 8.5 g/l)"
+    ],
+    "additives": [
+      "chất ổn định (466 418(i)),",
+      "chất điều chỉnh độ acid (270, 330)",
+      "hương liệu giống tự nhiên",
+      "hương liệu tổng hợp",
+      "hương liệu tự nhiên,",
+      "vitamin (B1 B3 B5 B6 A D3)"
+    ],
+    "warnings": [
+      "Có chứa sữa",
+      "Không sử dụng cho người mẫn cảm với thành phần sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "69.7",
+      "Chất đạm": "0,50",
+      "Chất béo": "0,50",
+      "Carbohydrat": "15.8",
+      "Đường tổng số": "14.8",
+      "Vitamin B3": "2700",
+      "Vitamin D3": "70",
+      "Vitamin B1": "130",
+      "Vitamin B5": "630",
+      "Vitamin B6": "165",
+      "Vitamin A": "250",
+      "Natri": "36"
+    }
+  }
+}

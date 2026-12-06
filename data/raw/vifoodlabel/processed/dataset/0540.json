@@ -1,0 +1,51 @@
+{
+  "id": "0540",
+  "image": "0540.jpeg",
+  "meta": {
+    "token_count": 200,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CHI NHÁNH CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ VÀ SẢN XUẤT TRÍ VIỆT PHÁT",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "bột bí đao (3%),",
+      "hạt chia (2%),",
+      "bột trà (1%),",
+      "(hương bí đao),"
+    ],
+    "additives": [
+      "phẩm màu tổng hợp (INS 150d),",
+      "chất tạo ngọt tổng hợp (INS 951)."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm hết hạn."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "396 Kcal 55 Kcal",
+      "Chất đạm": "0,50 g 0,07 g",
+      "Carbohydrat": "97,4 g 13,6 g",
+      "Đường tổng số": "86,7 g 12,1 g",
+      "Chất béo": "0,34 g 0,05 g",
+      "Natri": "95,1 mg"
+    }
+  }
+}

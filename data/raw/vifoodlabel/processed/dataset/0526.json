@@ -1,0 +1,60 @@
+{
+  "id": "0526",
+  "image": "0526.jpeg",
+  "meta": {
+    "token_count": 296,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 5,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "thống truyền Chuẩn vị CHẢ RAM TÔM Shrimp Spring Roll",
+    "net_weight": "200 g [7.05 oz]",
+    "manufacturer": "CÔNG TY CỔ PHẦN QUỐC TẾ HOA DOANH CHI NHÁNH CÔNG TY CỔ PHẦN QUỐC TẾ HOA ADOANH",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "12 tháng kể từ ngày sản xuất.",
+    "ingredients": [
+      "Tôm (35%),",
+      "bánh tráng phơi sương,",
+      "thịt heo,",
+      "đường,",
+      "hành tím,",
+      "muối I-ốt,",
+      "hạt nêm,",
+      "tiêu đen,"
+    ],
+    "additives": [
+      "chất điều vị (621),",
+      "chất bảo quản [262[i], 260]."
+    ],
+    "warnings": [
+      "Không dùng sản phẩm có vị chua",
+      "Không dùng sản phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "274 Kcal",
+      "Chất đạm": "7,86 g",
+      "Carbohydrate": "29,2 g",
+      "Đường tổng số": "5,72 g",
+      "Chất béo, trong đó": "14,0 g",
+      "Chất béo bão hòa": "5,90 g",
+      "Natri": "319 mg"
+    }
+  }
+}

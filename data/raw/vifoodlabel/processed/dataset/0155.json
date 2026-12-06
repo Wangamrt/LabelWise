@@ -1,0 +1,75 @@
+{
+  "id": "0155",
+  "image": "0155.jpeg",
+  "meta": {
+    "token_count": 289,
+    "entity_counts": {
+      "ADDITIVE": 16,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 12,
+      "WARNING": 9
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "đường,",
+      "xirô glucoza,",
+      "sữa bột (20 g/l),",
+      "nước trái cây ép cô đắc (9,6g/l),",
+      "Water,",
+      "mixed fruit juice concentrate (9.6 g/l),"
+    ],
+    "additives": [
+      "chất ổn định (440,",
+      "calci lactat,",
+      "chất béo sữa",
+      "chất điều chỉnh độ acid (270, 330),",
+      "hương kẹo nho tổng hợp dùng cho thực phẩm,",
+      "vitamin (D3, A, B12, B6)./",
+      "sugar,",
+      "glucose syrup,",
+      "milk powder (20 g/l),",
+      "stabilizers (440, 466),",
+      "calcium lactate,",
+      "milk fat,",
+      "acidity regulators (270, 330),",
+      "artificial grape candy flavour,",
+      "vitamins (D3, A, B12, B6)."
+    ],
+    "warnings": [
+      "Có chứa sữa./ Contains milk.",
+      "Không dùng cho trẻ dưới 2 tuổi./ Do not use for children under 2 years old.",
+      "Bảo quản nơi khô ráo và thoáng mát./ Store in a cool and dry place.",
+      "Hàm lượng các vitamin và khoáng chất không thấp hơn 80% giá trị ghi trên nhãn.",
+      "Thành phần của sản phẩm có thể bị lắng, nhưng chất lượng sản phẩm không thay đổi./ Product compositions may be ??? product quality is not affected.", 
+    ],
+    "nutrition_value": {
+      "Năng lượng Energy  Sugars": "77,4 kcal",
+      "Chất đạm/ Protein": "0,7 g",
+      "Chất béo/ Total Fat": "0,29 g",
+      "Carbohydrat/ Carbohydrate": "18 g",
+      "Đường tổng số/ Total": "15,8 g",
+      "Calci/Calcium": "66 mg",
+      "Natri/Sodium": "24,2 mg",
+      "Vitamin A": "220 IU",
+      "Vitamin D3": "66 IU",
+      "Vitamin B6": "154 ?g",
+      "Vitamin B12": "0,24 ?g"
+    }
+  }
+}

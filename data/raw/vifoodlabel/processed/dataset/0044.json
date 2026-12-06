@@ -1,0 +1,81 @@
+{
+  "id": "0044",
+  "image": "0044.jpeg",
+  "meta": {
+    "token_count": 345,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 29,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "30 g",
+    "manufacturer": "Pepsico Công ty TNHH Thực phẩmh Việt Nam",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "6 tháng",
+    "ingredients": [
+      "Khoai tây 61,5%,",
+      "dầu thực vật,",
+      "tảo Biển Nori 7% (maltodextrin,",
+      "đường,",
+      "muối I-ốt,",
+      "tảo biển 0,7%,",
+      "bột nước tương,",
+      "hương liệu giống tự nhiên,",
+      "tôm,",
+      "tỏi,",
+      "gừng,",
+      "",
+      "Potatoes 61.5%,",
+      "vegetable oil",
+      "Nori Seaweed Seasoning 7% (maltodextrin,",
+      "sugar,",
+      "iodized salt,",
+      "seaweed  0.7%,",
+      "sol sauce powder,",
+      "nature identical flavor,",
+      "shrimp,",
+      "garlic,",
+      "ginger", 
+    ],
+    "additives": [
+      "chất điều vị (621, 635),",
+      "chất chống đông vón 551,",
+      "chất tạo ngọt tổng hợp 951),",
+      "chất khí đóng gói 941.",
+      "flavor enhancers (621, 635),",
+      "anticaking agent 551,",
+      "artificial  sweetener 951,",
+      "packaging gas 941."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa nguyên liệu từ đậu nành và tôm.  ",
+      "Không phù hợp với người dị ứng chất tạo ngọt. ",
+      "Contains Soybeans and Shrimp.",
+      "Contains Phenylalanine, not suitable for Phenylketonurics"
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "160 Kcal",
+      "Chất đạm (Protein)": "2 g 8,0%",
+      "Carbohydrat (Carbohydrate)": "18 g 4,0%",
+      "Đường tổng số (Total Sugars)": "2 g 5,5%",
+      "Chất béo (Fat)": "9 g 16,1%",
+      "Chất béo bão hoà (Saturated Fat)": "4 g 20,0%",
+      "Natri (Sodium)": "125 mg 6,3%"
+    }
+  }
+}

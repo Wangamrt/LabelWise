@@ -1,0 +1,37 @@
+{
+  "id": "0298",
+  "image": "0298.jpeg",
+  "meta": {
+    "token_count": 150,
+    "entity_counts": {
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "443 kcal 22%",
+      "Chất đạm/ Protein": "8.63 g 17%",
+      "Carbohydrat Carbohydrate": "45.5g 14%",
+      "Đường tổng Số/ Total Sugars": "23.1g",
+      "Chất béo Total Fat": "24.7g 44%",
+      "Chất béo bão hòa/ Saturated Fat": "10.3 g 52%",
+      "Natri/ Sodium": "564 mg 28%"
+    }
+  }
+}

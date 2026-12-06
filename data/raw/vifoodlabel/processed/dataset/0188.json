@@ -1,0 +1,86 @@
+{
+  "id": "0188",
+  "image": "0188.jpeg",
+  "meta": {
+    "token_count": 341,
+    "entity_counts": {
+      "ADDITIVE": 22,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 16,
+      "NUTRITION_VALUE": 16,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 12
+    },
+    "num_relations": 16,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "(kcal) (mg)",
+    "net_weight": "",
+    "manufacturer": "Thực Phẩm Dinh Dưỡng Công Ty CP",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước",
+      "sữa bột",
+      "chất béo sữa)",
+      "nước,",
+      "thạch dừa (5 %)",
+      "đường,",
+      "xirô glucose",
+      "chất béo thực vật",
+      "bột cacao (0.85%)",
+      "muối"
+    ],
+    "additives": [
+      "chiết xuất từ mầm lúa mạch (2%)",
+      "B6",
+      "K2",
+      "A",
+      "D3",
+      "vitamin B1",
+      "B3",
+      "B5",
+      "natri polyphosphat",
+      "kẽm oxyd", 
+      "trikali citrat",
+      "tricalci phosphat,",
+      "chất ổn định (418(i))",
+      "chất nhũ hóa (322(i)",
+      "chất tạo ngọt tự nhiên steviol glycosid từ Stevia",
+      "(hương sô cô la)",
+      "chất tạo tổng ngọt hợp sucralose",
+      "taurin"
+    ],
+    "warnings": [
+      "Có chứa sữa, gluten và lecithin từ đậu nành.",
+      "Không dùng cho người mẫn cảm với thành phần sản phẩm.",
+      "Bảo quản nơi khô ráo và thoáng mát"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "75,2",
+      "Chất đạm": "1,6",
+      "Chất béo": "2,2",
+      "Carbohydrat": "12,3",
+      "Đường tổng số": "12",
+      "Calci": "85",
+      "Vitamin D3": "50",
+      "Vitamin K2": "6.0",
+      "Kẽm": "0,8",
+      "Phospho": "55",
+      "Taurin": "2,0",
+      "Vitamin B1": "120",
+      "Vitamin B5": "833",
+      "Vitamin B6": "150",
+      "Vitamin A": "250",
+      "Natri": "35"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "0259",
+  "image": "0259.jpeg",
+  "meta": {
+    "token_count": 230,
+    "entity_counts": {
+      "ADDITIVE": 16,
+      "INGREDIENT": 14,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH BÔNG LAN SOLITE PHIÊN BẢN MINNIE VỊ DÂU",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trứng,",
+      "bột mì,",
+      "đường,",
+      "dầu thực vật (dầu nành),",
+      "mạch nha,",
+      "sữa bột nguyên chất,",
+      "muối,",
+      "Eggs,",
+      "wheat flour,",
+      "sugar,",
+      "vegetable oil (soya),",
+      "maltose syrup,",
+      "whole milk powder,",
+      "salt,"
+    ],
+    "additives": [
+      "chất làm ẩm (422, 420(ii)),",
+      "chất nhũ hóa (477, 471, 475, 1520, 322(i), 491, 470(i)),",
+      "chất tạo xốp (500(ii), 450(i)),",
+      "chất điều chỉnh độ acid (575, 330),",
+      "hương liệu tổng hợp,",
+      "chất bảo quản (202),",
+      "chất ổn định (415),",
+      "chất tạo màu tổng hợp (124).",
+      "humectants (422, 420(ii)),",
+      "emulsifiers (477, 471, 475, 1520, 322(i), 491, 470(i)),",
+      "raising agents (500(ii), 450(i))",
+      "acidity regulators (575, 330)",
+      "artificial flavors
+      "preservative (202)",
+      "stabilizer (415),",
+      "artificial color (124)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa lúa mì, trứng, sữa, đậu nành.",
+      "Contain: wheat, egg, milk, soy"
+    ],
+    "nutrition_value": {
+      "Energy/ Năng lượng:": "399 kcal 20%",
+      "Protein/ Chất đạm:": "6,9g 14%",
+      "Carbohydrate/ Carbohydrat": "53,7g 17%",
+      "Total Sugars Đường tổng số": "21.7g",
+      "Total Fat Chất béo:": "17.4g 31%",
+      "Saturated Fat/ Chất béo bão hòa:": "4,3g 22%",
+      "Sodium/": "265 mg 13%"
+    }
+  }
+}

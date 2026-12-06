@@ -1,0 +1,71 @@
+{
+  "id": "0210",
+  "image": "0210.jpeg",
+  "meta": {
+    "token_count": 309,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 9
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "175 g 192 g",
+    "manufacturer": "CÔNG TY cổ PHẦN DAESANG ĐỨC VIỆT",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt gà,",
+      "nước đá,",
+      "đạm đậu nành,",
+      "tinh bột bắp,",
+      "dầu thực vật,",
+      "(đường,",
+      "muối),",
+      "bột lòng trắng trứng,",
+      "bột whey,",
+      "chất xơ từ lúa mì,",
+      "nước ướp thịt,",
+      "bột gia thịt heo plus 0.2%,"
+    ],
+    "additives": [
+      "chất ổn định (1420, 420(i)),",
+      "chất nhũ hóa (451(i), 450(i), 407)",
+      "chất điều chỉnh độ acid (262(i), 331(iii)),",
+      "chất điều vị (621),",
+      "chất chống oxy hóa (316),",
+      "hương dầu hành tự nhiên",
+      "hương heo tổng hợp",
+      "hương dầu tỏi tự nhiên",
+      "chất giữ màu (250)",
+      "phẩm màu erythrosin tổng hợp (127)"
+    ],
+    "warnings": [
+      "Sản phẩm bảo quản ở nhiệt độ thường tại nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp.",
+      "Tránh để sản phẩm gần nơi có chuột, bọ và côn trùng.",
+      "Không sử dụng sản phẩm sau ngày hết hạn, có hiện tượng hư hỏng hoặc khi dị ứng với bất kì thành phần nào của sản phẩm. Sản phẩm có chứa: Nguyên liệu có nguồn gốc từ đậu nành, trứng, lúa mì, sữa. Khi vỏ ngoài cây xúc xích bị rách hoặc thủng thì tuyệt đối không được sử dụng."  
+    ],
+    "nutrition_value": {
+      "Năng lượng": "184",
+      "Protein": "9.87",
+      "Carbohydrate": "14.5",
+      "Đường tổng số": "1.91",
+      "Lipid": "9.61",
+      "Chất": "3.36",
+      "Natri béo bão hòa": "476"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "0028",
+  "image": "0028.jpeg",
+  "meta": {
+    "token_count": 348,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH GẤU KOALA'S MARCH HƯƠNG VỊ SỮA HOKKAIDO",
+    "net_weight": "37g",
+    "manufacturer": "Công ty TNHH Lotte Thái Lan.",
+    "origin": "Thái Lan.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Chất béo thực vật 23% (dầu hạt cọ hydro hoá hoàn toàn,",
+      "dầu cọ,",
+      "dầu hạt cọ,",
+      "dầu hạt cải hydro hoá hoàn toàn),",
+      "đường 21%,",
+      "bột mì 18%,",
+      "lactose 14%,",
+      "tinh bột bắp 6%",
+      "bơ thực vật (shortening) 5% (dầu cọ tinh luyện,",
+      "dầu cọ đặc tinh luyện,",
+      "dầu hạt cọ tinh luyện,",
+      "bột whey khử khoáng 3%,",
+      "sữa bột tách béo 1,8%,",
+      "trứng 1%,",
+      "đường nghịch đảo 1% (sucrose, glucose, fructose),",
+      "muối,",
+      "sữa bột nguyên kem 0,3%,"
+    ],
+    "additives": [
+      "chất nhũ hoá DMG (INS 471),",
+      "Chất chống oxy hoá (INS 307b, INS 307c)),",
+      "chất ổn định (INS 170(i)),",
+      "chất tạo xốp (INS 500(ii), INS 503(ii)),",
+      "chất nhũ hoá (INS 322(ii)),",
+      "hương liệu nhân tạo,",
+      "chất tạo màu tự nhiên (INS 150a)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa lúa mì, sữa, trứng và đậu nành, có thể chứa gluten từ ngũ cốc, các loại hạt và đậu lupin, lecithin từ hạt hướng dương và cam.",
+      "Không sử dụng khi có dấu hiệu hư hỏng hoặc đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "202 kcal;",
+      "Chất đạm": "1,35g;",
+      "Carbohydrat": "25,00g;",
+      "Đường tổng số": "14,90g;",
+      "chất béo": "10,70g;",
+      "Natri": "77,70mg."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "0440",
+  "image": "0440.jpeg",
+  "meta": {
+    "token_count": 755,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 18,
+      "MANUFACTURER": 20,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 4,
+      "WARNING": 22
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "blue",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Queenam SÔ CÔ LA SỮA CHUA PHỦ HẠNH NHÂN - HẠT ĐIỀU - MẮC CA YOGURT CHOCOLATE COATED ALMOND - CASHEW NUT - MACADAMIA NUT",
+    "net_weight": "150G",
+    "manufacturer": "FANCY HALAL FOODS SẢN XUẤT FANCY FOODS Số 1 Ngự Bình, TNHH CÔNG TY TNHH THƯƠNG Thành MẠI phố Hồ Chí Minh Phường 2, Quận THƯƠNG Tân MẠI SẢN XUẤT FANCY FOODS Ấp Bắc Lân, Xã Bà Điểm, Huyện Hóc MANUFACTURE Môn, TRADING Co., City Ltd. Bình, Thành phố Hồ Chí Minh FANCY FOODS Mon District, Ho Chi Minh No 1 Ngu FANCY Binh FOODS 1/8 Bac Lan Hamlet, Ba Diem Commune, Hoc Str, Ward 2, Tan TRADING Binh District, Ho Chi Minh Co., City Ltd.",
+    "origin": "Việt Nam/ Vietnam",
+    "mfg_date": "20.01.26",
+    "expiry_date": "19.07.27",
+    "ingredients": [
+      "Sô Cô La Sữa chua",
+      "(Bột sữa, Bơ Ca cao,",
+      "Đường,",
+      "Chất béo thực vật,",
+      "Bột Sữa",
+      "chua (5%),",
+      "Hạt Hạnh nhân,",
+      "Hạt Điều,",
+      "Hạt Mắc ca.",
+      "Yogurt Chocolate",
+      "(Milk Solids,",
+      "Cocoa Butter,",
+      "Sugar,",
+      "Vegetable Fat,",
+      "Yogurt Powder (5%),",
+      "Almonds,",
+      "Cashew Nuts,",
+      "Macadamia Nuts."
+    ],
+    "additives": [
+      "Chất nhũ hóa (Lecithin đậu nành (INS 322i), INS 476),",
+      "Chất làm bóng (INS 414, INS 904);",
+      "Hương Sữa chua Tổng hợp",
+      "Hương Vanila Tự nhiên;",
+      "Emulsifiers",
+      "(Soya Lecithin (INS 322i), INS 476),",
+      "Polishing Agents (INS 414, INS 904);",
+      "Synthetic Yogurt Flavor,",
+      "Natural Vanilla Extract);"
+    ],
+    "warnings": [
+      "Có thể chứa một lượng rất nhỏ thành phần các loại hạt khác.",
+      "May contain traces of nuts.",
+      "Không dùng cho người dị ứng với các thành phần sản phẩm.",
+      "Nhai kỹ trước khi nuốt.",
+      "Lưu ý khi cho trẻ em dưới 3 tuổi sử dụng, có thể bị hóc khi sử dụng sản phẩm.",
+      "Do not use for individuals allergic to any of the product ingredients. Chew thoroughly before swallowing.",
+      "Caution when administering to children under 3 years old, as choking may occur when using the product.",
+      "Bảo quản ở nơi sạch sẽ, khô ráo, thoáng mát, không có mùi lạ. Tránh chánh nắng mặt trời đột trực tiếp và sự thay đổi nhiệt độ ngột.",
+      "Keep in a dry, clean, and cool place, free from foreign odors. Avoid moisture, sunlight temperature exposure."
+    ],
+    "nutrition_value": {
+      "Năng": "599 kcal",
+      "Chất lượng/ Energy": "10,0",
+      "Carbohydrat/ đạm/ Protein": "37,7",
+      "Natri/ béo/ Sodium Total Fat Sugars": "90,6",
+      "Chất tổng số/ Total Total Carbohydrate": "45,4 mg g",
+      "Đường": "32,0 g"
+    }
+  }
+}

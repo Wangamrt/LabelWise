@@ -1,0 +1,60 @@
+{
+  "id": "0399",
+  "image": "0399.jpeg",
+  "meta": {
+    "token_count": 315,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 10,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 9
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "Salted Egg Yolk Sauce",
+    "net_weight": "100 g",
+    "manufacturer": "Dh Foods Lầu 9, 728 CÔNG TY CỔ PHẦN phố DH FOODS Hồ Minh, Việt Nam. 730 Võ Văn Phường Chợ Quán, Thành An Công Ty Cổ Phần Dh Foods Chi Nhánh KCN Tân Long Kim, C6, Đường 8B, Khu xưởng Kizuna, Lô K, Xã Cần Giuộc, Tỉnh Tây Ninh, Việt Nam.",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Đường,",
+      "Lòng Đỏ Trứng Muối 14%,",
+      "Dầu",
+      "Thực Vật,",
+      "Nước Mắm,",
+      "Dầu Màu",
+      "Điều,",
+      "Giấm,",
+      "Bơ Thực Vật,",
+      "Muối."
+    ],
+    "additives": [
+      "Chất Ổn Định (1422),",
+      "Chất Điều Vị (621),"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô mát tránh để nơi ánh nắng trực tiếp. Đậy kín sau khi sử dụng"
+    ],
+    "nutrition_value": {
+      "Giá trị năng lượng (Protein)": "343 kcal;",
+      "Chất đạm (Carbohydrate)": "5,37 g;",
+      "Carbohydrat tổng số (Total": "20,5 g;",
+      "Đường": "19,1 g;",
+      "Chất béo (Fat) Sugars)": "26,4 g;",
+      "Natri": "867 mg."
+    }
+  }
+}

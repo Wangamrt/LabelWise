@@ -1,0 +1,40 @@
+{
+  "id": "0217",
+  "image": "0217.jpeg",
+  "meta": {
+    "token_count": 174,
+    "entity_counts": {
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SẢN XUẤT THỰC PHẨM ANH KIM",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "71,4 - 132,6",
+      "Carbohydrat": "11,9 -22,1",
+      "Chất đạm": "2,5 -4,7",
+      "Chất béo": "1,5 - 2,8",
+      "Natri": "242,9 - 451,1",
+      "Canxi": "31,9 -59,2",
+      "Folic Acid": "38,6 - 71,7",
+      "Vitamin B1": "373,1",
+      "Vitamin B6": "198,1"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "0404",
+  "image": "0404.jpeg",
+  "meta": {
+    "token_count": 164,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 3,
+      "NUTRITION_VALUE": 3,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 3,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM QUỐC TẾ NAM DƯƠNG",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "muối,",
+      "Nước;",
+      "(khô đậu nành 111 g/ lít)"
+    ],
+    "additives": [
+      "chiết xuất nấm men,",
+      "chất điều vị: (621, 627 631).",
+      "phẩm màu (màu tổng hợp): 150c",
+      "hương nước tương",
+      "chất điều chỉnh độ acid: 330",
+      "chất bảo quản: 202,",
+      "chất ổn định: 415",
+      "chất tạo ngọt tự nhiên: 960a"
+    ],
+    "warnings": [
+      "Sản phẩm chứa nguyên liệu CÓ nguồn gốc từ đậu nành"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "20 Kcal",
+      "Chất đạm": "6g",
+      "Natri": "5120 mg"
+    }
+  }
+}

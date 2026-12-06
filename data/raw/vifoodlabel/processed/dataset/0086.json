@@ -1,0 +1,64 @@
+{
+  "id": "0086",
+  "image": "0086.jpeg",
+  "meta": {
+    "token_count": 227,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 18,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường (47,2%),",
+      "sữa",
+      "(nước,",
+      "sữa bột,",
+      "sữa tươi chuẩn hóa),",
+      "dầu thực vật,",
+      "whey bột,",
+      "lactoza,",
+      "maltodextrin,",
+      "Sugar (47.2%),",
+      "milk",
+      "(water,",
+      "milk powder",
+      "standardized fresh mik),",
+      "vegetable oil,",
+      "whey powder,",
+      "lactose,",
+      "maltodextrin,"
+    ],
+    "additives": [
+      "chất nhũ hóa (322(i), 460(i), 401, 466).",
+      "emulsifiers (322(i), 460(i), 401, 466)."
+    ],
+    "warnings": [
+      "Có chứa sữa, lecithin đậu nành./ Contains milk, soy lecithin.",
+      "Không dùng cho người dị ứng với các thành phần của sản phẩm./ Do not use for people who are allergic to the ingredients of the product."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "334 kcal",
+      "Chất đạm/ Protein": "2,7 g",
+      "Chất béo/ Total Fat": "10,8 g",
+      "Carbohydrat/ Carbohydrate": "56,7 g",
+      "Đường tổng số/ Total Sugars": "54,9 g",
+      "Natri/ Sodium": "38,2 mg"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "0159",
+  "image": "0159.jpeg",
+  "meta": {
+    "token_count": 315,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 12,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 7
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước đường xirô glucoza",
+      "Sữa bột 20 g/l",
+      "nước táo ép cô đặc [74 g/l",
+      "nước cam ép cô đặc 5.3 g/l",
+      "chất béo sữa",
+      "Water",
+      "sugar",
+      "glucose syrup",
+      "milk powder 20 g/l",
+      "apple juice concentrate 7.4 g/l",
+      "orange juice concentrate 5.3 g/l)",
+      "milk fat"
+    ],
+    "additives": [
+      "chất ổn định 440 466",
+      "calci lactat",
+      "chất điều chỉnh độ acid 270 330",
+      "hương cam tổng hợp dùng cho thực phẩm",
+      "chất chống oxy hóa 300",
+      "vitamin B6 A D3 B12)",
+      "stabilizers (440) 466)",
+      "calcium lactate",
+      "acidity regulators (270 330)",
+      "artificial orange flavours",
+      "antioxidant [300]",
+      "vitamins B6 A D3, B12)"
+    ],
+    "warnings": [
+      "Có chứa sữa",
+      "Contains milk",
+      "Không dùng cho trẻ dưới 2 tuổi.",
+      "Do not use for children under 2 years old",
+      "Bảo quản nơi khô ráo và thoáng mát",
+      "Store in a cool and dry place"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "127kcal",
+      "Chất đạm Protein": "1,1g",
+      "Chất béo/ Total Fat": "0.47g",
+      "Carbohydrat Carbohydrate": "29.5g",
+      "Đường tổng số/ Total Sugars": "27,9g",
+      "Calci/ Calcium": "108 mg",
+      "Natri/ Sodium": "39,6mg",
+      "Vitamin A": "360 IU",
+      "Vitamin D3": "108 IU",
+      "Vitamin B6": "252 µg",
+      "Vitamin B12": "0,39 µg"
+    }
+  }
+}

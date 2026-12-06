@@ -1,0 +1,70 @@
+{
+  "id": "0323",
+  "image": "0323.jpeg",
+  "meta": {
+    "token_count": 365,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 4,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "85 ml",
+    "manufacturer": "CÔNG TY CỔ PHẦN SỮA TH Xóm Bình Nghĩa, Xã Nghĩa Bình, Huyện Nghĩa Đàn, Tỉnh Nghệ An. TH MILK JOINT STOCK COMPANY",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "sữa hoàn toàn từ sữa bò tươi",
+      "tách béo (40%),",
+      "đường (sucrose, fructose),",
+      "(chất",
+      "hương liệu tự nhiên chua (hương",
+      "màu dâu), củ",
+      "màu cải đỏ), tự nhiên",
+      "lợi khuẩn",
+      "chiết xuất từ quả lý đen,",
+      "Lactobacillus paracasei (TH_L.casei, TH.paracasei). milk",
+      "Water,",
+      "reduced fat fresh cow",
+      "natural",
+      "(40%),",
+      "sugars (sucrose, fructose),",
+      "flavoring (strawberry),",
+      "natural colorings (blackcurrant cultures",
+      "extract, red radish colour);",
+      "active probiotic",
+      "Lactobacillus paracasei (TH_L.casei, TH.paracasei)."
+    ],
+    "additives": [
+      "chất ổn định (440),",
+      "stabilizer (440),"
+    ],
+    "warnings": [
+      "Không dùng cho trẻ dưới 1 tuổi."
+    ],
+    "nutrition_value": {
+      "Năng lượng / Energy": "56,4 kcal",
+      "Chất đạm 1 Protein": "1,2 g",
+      "Carbohydrat / Carbohydrate": "12,9 g",
+      "Đường tổng số / Total Sugars": "12,7 g",
+      "Chất béo / Total Fat": "< 0,5 g",
+      "Natri/ / Sodium": "20 mg",
+      "Calci/ / Calcium": "40 mg"
+    }
+  }
+}

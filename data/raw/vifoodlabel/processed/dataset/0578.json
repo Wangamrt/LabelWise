@@ -1,0 +1,49 @@
+{
+  "id": "0578",
+  "image": "0578.jpeg",
+  "meta": {
+    "token_count": 333,
+    "entity_counts": {
+      "INGREDIENT": 7,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THƯƠNG MẠI XUẤT NHẬP KHẨU PHẠM GIA PHÁT CÔNG TY TNHH THỰC PHẨM CHAY THỊNH PHÁT",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Hoa chuối (70%),",
+      "bột mì,",
+      "muối I-ốt,",
+      "đường,",
+      "dầu đậu nành,",
+      "gia vị chay (trích từ bắp),",
+      "tiêu"
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Total Fat/ Béo tổng": "9 9 16%",
+      "Sodium/ Natri": "220 mg 11%",
+      "Carbohydrate/ Carbohydrat": "8 g 2%",
+      "Total Sugars/ Đường tổng": "Less than 1g g",
+      "Protein/ Chất đạm": "4 g"
+    }
+  }
+}

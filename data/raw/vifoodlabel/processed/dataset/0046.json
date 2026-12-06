@@ -1,0 +1,59 @@
+{
+  "id": "0046",
+  "image": "0046.jpeg",
+  "meta": {
+    "token_count": 214,
+    "entity_counts": {
+      "ADDITIVE": 35,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 4,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 4,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "PREMIUM EGG NOODLE",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "bột mì (95%),",
+      "muối,",
+      "trứng gà tươi (3,5%),",
+      "Wheat flour (95%),",
+      "salt,",
+      "fresh egg (3.5%),"
+    ],
+    "additives": [
+      "chất điều chỉnh độ axit: INS 451(i), INS 500(i), INS 501(i),",
+      "chất làm dày: (INS 405),",
+      "chất điều vị: (INS 621,INS 627,INS 631)
+      "chất chống đông vón (INS 551),",
+      "màu tự nhiên:(INS 164, INS160 b(ii)",
+      "acidity regulator: (INS 451(i),INS 500(i), INS 501(i),",
+      "thicker: (INS 405),",
+      "flovour enhancers: (INS 621,INS 627,INS 631)",
+      "anticaking agent (INS 551),",
+      "natural extracts:(INS 164, INS 160b(ii)",
+    ],
+    "warnings": [
+      "Sản phẩm có chứa gluten, trứng",
+      "This product contains gluten, trứng",
+    ],
+    "nutrition_value": {
+      "Hàm lượng béo/Fat content (g)":"0.8-1.2",
+      "Hàm lượng carbohydrate/Carbohydrate content (g)":"58.8-88.2",
+      "Hàm lượng protein/Protein content (g)":"8.9-13.3",
+      "Năng lượng/Calories (kcal)":"278-416",
+    }
+  }
+}

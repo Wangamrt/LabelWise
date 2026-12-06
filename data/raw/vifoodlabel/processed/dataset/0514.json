@@ -1,0 +1,78 @@
+{
+  "id": "0514",
+  "image": "0514.jpeg",
+  "meta": {
+    "token_count": 346,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 4,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 15
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BAKED COCONUT CRACKERS BÁNH DỪA NƯỚNG BAKED COCONUT CRACKERS",
+    "net_weight": "160 g 160 g",
+    "manufacturer": "VIETNAM LIBRA COMPANY LIMITED",
+    "origin": "Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường,",
+      "cơm dừa sấy (1%),",
+      "mạch nha,",
+      "muối,",
+      "men khô,",
+      "Wheat flour,",
+      "sugar,",
+      "dried grated",
+      "coconut(1%),",
+      "maltose syrup,",
+      "salt,",
+      "yeast,"
+    ],
+    "additives": [
+      "chất béo thực vật,",
+      "chất tạo xốp (INS 503(ii), INS 500(ii), INS 450(i)),",
+      "hương thực phẩm tổng hợp (dừa, vani),",
+      "chất nhũ hóa (INS 322(i)),",
+      "chất xử lý bột (INS 223).",
+      "vegetable fat,",
+      "raising agents (INS 503(ii),",
+      "INS 500(ii), INS 450(i)),",
+      "synthetic food flavorings",
+      "(coconut, vanillin),",
+      "emulsifier (INS 322(i)),",
+      "flour treatment agent",
+      "(INS 223)."
+    ],
+    "warnings": [
+      "Không dùng sản phẩm khi hết hạn sử dụng, bị mốc, có mùi vị lạ.",
+      "Sản phẩm chứa các thành phần có thể gây dị ứng như bột mì, đậu nành từ chất nhũ hoá và sulfit.",
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "519 Kcal",
+      "Chất đạm/ Protein": "7,49 g",
+      "Chất béo/ Total fat": "24,7 g",
+      "Chất béo bão hòa/ Saturated fat": "10,308 g",
+      "Chất béo chuyển hóa/ Trans fat": "0,127 g",
+      "Carbohydrat/ Carbohydrate": "66,12 g",
+      "Đường tổng số/ Total sugars": "19,3 g",
+      "Chất xơ tổng số/ Total dietary fiber": "1,25g g",
+      "Cholesterol": "0,0 mg",
+      "Natri/ Sodium": "388 mg"
+    }
+  }
+}

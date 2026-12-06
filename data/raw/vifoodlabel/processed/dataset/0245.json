@@ -1,0 +1,58 @@
+{
+  "id": "0245",
+  "image": "0245.jpeg",
+  "meta": {
+    "token_count": 405,
+    "entity_counts": {
+      "ADDITIVE": 16,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "TRÀ KOMBUCHA PROTEIN BIOK VỊ MẬN",
+    "net_weight": "75",
+    "manufacturer": "Dawon Bio",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "[bột whey protein isolate,",
+      "[50% mận (từ Hàn Quốc),",
+      "[kombucha trà đen (dịch chiết trà đen (từ Sri Lanka),",
+      "probiotic (từ Canada)",
+      "men),",
+      "chất xơ hòa tan",
+      "Fructooligosaccharides"
+    ],
+    "additives": [
+      "chất ổn định lecithin INS 322(i)];",
+      "chất ổn định Dextrin INS 1400);",
+      "chất ổn định Dextrin INS 1400,",
+      "chất ổn định Dextrin INS 1400,",
+      "Acid citric INS 330;",
+      "Natri bicarbonate INS 500(ii);",
+      "chất điều vị Erythritol INS 968;",
+      "chất ổn định Dextrin INS 1400;",
+      "Bột hương liệu mận tổng hợp;",
+      "[chiết xuất trà đen cô đặc (chất rắn 15%) (từ Sri Lanka),",
+      "chất ổn định Dextrin INS 1400;",
+      "chất tạo ngọt Sucralose INS 955);",
+    ],
+    "warnings": [
+      "Những người có cơ địa đặc biệt dị ứng, phụ nữ mang thai, cho con bú hoặc đang điều trị bệnh nên kiểm tra thành phần trước khi sử dụng",
+      "Nơi khô ráo, thoáng mát, tránh ánh nắng chiếu trực tiếp vào sản phẩm"
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "0082",
+  "image": "0082.jpeg",
+  "meta": {
+    "token_count": 246,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THỰC PHẨM BỔ SUNG BÁNH QUY ĂN SÁNG MIZ VỊ SÔ CÔ LA",
+    "net_weight": "",
+    "manufacturer": "CHI NHÁNH CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "BỘT MÌ,",
+      "ĐƯỜNG,",
+      "SHORTENING TỪ ĐỘNG VẬT VÀ THỰC VẬT,",
+      "SÔ CÔ LA TRẮNG (10,2%),",
+      "SỮA BỘT NGUYÊN KEM,",
+      "BỘT CACAO (2,9%),",
+      "MẠCH NHA FRUCTOSE",
+      "BỘT WHEY,",
+      "CÁC KHOÁNG CHẤT (CALCI CARBONAT (0,9%), SẮT (III) PYROPHOSPHAT (0,03%)),",
+      "MUỐI I-ỐT,",
+      "BỘT QUẾ"
+    ],
+    "additives": [
+      "CHẤT TẠO XỐP (503(II), 500(II)),",
+      "HƯƠNG LIỆU TỔNG HỢP (BÁNH QUY, VANI, SỮA),",
+      "CHẤT NHŨ HÓA (322(I)),"
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ CHỨA CÁC THÀNH PHẦN DỊ ỨNG SAU: LÚA MÌ, SỮA, ĐẬU NÀNH VÀ CÓ THỂ CHỨA TRỨNG",
+      "TRẺ EM TỪ 4 TUỔI TRỞ LÊN VÀ NGƯỜI LỚN."
+    ],
+    "nutrition_value": {}
+  }
+}

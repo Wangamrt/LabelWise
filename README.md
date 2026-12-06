@@ -1,5 +1,9 @@
 # LabelWise
-Multimodal RAG for food-label question answering with grounded citations (CLIP, BLIP, OCR, FLAN-T5) — Vietnamese &amp; English.
+Multimodal RAG for food-label question answering with grounded citations (CLIP, multilingual-e5, BLIP, OCR, Qwen2.5) — Vietnamese &amp; English.
+
+> **Chỉ dùng cho mục đích học tập, phi thương mại.** Đây là bài tập lớn học phần Chuyên đề Công nghệ thông tin. Dữ liệu
+> dùng trong dự án có giấy phép phi thương mại (ViFoodLabel, CC BY-NC 4.0), nên dự án và mọi dữ liệu dẫn xuất đi kèm
+> không được dùng cho mục đích thương mại. Chi tiết ở mục [Nguồn dữ liệu và giấy phép](#nguồn-dữ-liệu-và-giấy-phép).
 
 ## Cài đặt
 
@@ -14,7 +18,13 @@ pip install -r requirements.txt
 
 ## Tái tạo dữ liệu
 
-Ảnh và dữ liệu không đưa lên git (khác giấy phép); chạy các lệnh sau từ thư mục gốc repo.
+Repo đã chứa sẵn ảnh, dữ liệu đã xử lý (`data/processed/`) và cache (OCR, caption, embedding, FAISS) nên clone về là chạy app và đánh giá được ngay, không cần chạy lại các bước dưới. Chỉ có ba thứ không nằm trong git:
+
+- `data/raw/off/food.parquet` (7,7 GB, vượt giới hạn 100 MB/file của GitHub): chỉ cần khi chạy lại bước 3–4, tải đúng bản cũ bằng `python -m src.data.download_off` (theo commit ghi trong `data/raw/off/REVISION`).
+- `data/raw/vifoodlabel/label_studio/label_studio_exported_data.json` (151 MB): git giữ bản nén `.json.gz`, `src/eval/ocr_cer.py` đọc thẳng bản nén.
+- `data/raw/self/inbox/`: ảnh gốc từ điện thoại, đã được sắp xếp và đổi tên vào `data/raw/self/images/`.
+
+Mô hình không nằm trong git: các mô hình chính tự tải từ Hugging Face lần chạy đầu, còn hai mô hình thử ở vòng 2 (`models/bge-reranker-v2-m3`, `models/qwen3-1.7b`) tải bằng `python scripts/download_models.py`. Muốn tái tạo dữ liệu từ đầu thì chạy các lệnh sau từ thư mục gốc repo.
 
 | Bước | Lệnh | Kết quả |
 |---|---|---|
@@ -106,8 +116,17 @@ Test: `python -m pytest tests`
 
 ## Nguồn dữ liệu và giấy phép
 
-- **ViFoodLabel**: Huynh Thi Cam Dung et al., Mendeley Data, [doi:10.17632/v97x4ys84h.1](https://doi.org/10.17632/v97x4ys84h.1). CC BY-NC 4.0, chỉ dùng phi thương mại.
-- **Open Food Facts**: [openfoodfacts/product-database](https://huggingface.co/datasets/openfoodfacts/product-database). Dữ liệu ODbL, ảnh CC BY-SA 3.0.
-- **Ảnh tự chụp**: của nhóm.
+Dự án chỉ phục vụ học tập và nghiên cứu, **phi thương mại**. Ai dùng lại dữ liệu trong repo này cần giữ nguyên ghi
+nguồn và tuân theo giấy phép của từng nguồn dưới đây.
+
+| Nguồn | Ghi nguồn | Giấy phép | Điều kiện khi dùng lại |
+|---|---|---|---|
+| ViFoodLabel | Huynh Thi Cam Dung et al., Mendeley Data, [doi:10.17632/v97x4ys84h.1](https://doi.org/10.17632/v97x4ys84h.1) | CC BY-NC 4.0 | Ghi nguồn; chỉ phi thương mại |
+| Open Food Facts | [openfoodfacts.org](https://world.openfoodfacts.org), bản [openfoodfacts/product-database](https://huggingface.co/datasets/openfoodfacts/product-database) | Dữ liệu ODbL, ảnh CC BY-SA 3.0 | Ghi nguồn; dữ liệu dẫn xuất giữ cùng giấy phép (share-alike) |
+| Ảnh tự chụp | Ảnh sản phẩm do người thực hiện dự án tự chụp | Dùng cho học tập, phi thương mại | Không dùng cho mục đích thương mại |
+
+Các file dẫn xuất (`data/processed/`, `cache/`: metadata, chữ OCR, caption, index và embedding) được tạo từ các nguồn
+trên nên kế thừa các điều kiện này: ghi nguồn, phi thương mại, và phần lấy từ Open Food Facts giữ giấy phép ODbL.
+Tên và nhãn hiệu sản phẩm thuộc về chủ sở hữu tương ứng.
 
 Hệ thống chỉ cung cấp thông tin in trên nhãn, không phải tư vấn y tế.

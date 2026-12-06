@@ -1,0 +1,68 @@
+{
+  "id": "0361",
+  "image": "0361.jpeg",
+  "meta": {
+    "token_count": 269,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 11,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 16,
+      "WARNING": 8
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "18/01/2026 SMD",
+    "expiry_date": "18/01/2027",
+    "ingredients": [
+      "Wheat Flour,",
+      "Sugar,",
+      "Vegetable Oil (contains Antioxidant",
+      "Powder,",
+      "Cocoa Powder (3,68%),",
+      "Corn TBHQ),",
+      "Whey Flavour (contains Natural Colour Caramel IV Sulphite Starch,",
+      "Synthetic",
+      "Emulsifier Soy Lecithin,",
+      "Salt,",
+      "Ammonia Process),"
+    ],
+    "additives": [
+      "Maltodextrin,",
+      "Raising Agent,",
+      "Antioxidant Tocopherol), B1, B2).",
+      "Vitamin (A(contains"
+    ],
+    "warnings": [
+
+    ],
+    "nutrition_value": {
+      "Total Fat/ Tổng chất béo": "1.5g 3%",
+      "Calories/ Năng lượng": "50",
+      "Sat. Fat/ Chất béo bão hòa": "1g 4%",
+      "Trans Fat/ Chất béo chuyển hóa": "Og 0%",
+      "Cholesterol": "0mg 1%",
+      "Sodium/ Natri": "20mg",
+      "Total Carbohydrate/": "7g",
+      "Total Sugars/ Tổng đường": "3g",
+      "Added Sugars": "3g",
+      "đường thêm": "3g",
+      "Protein less than/ Chất đạm": "ít hơn 0g",
+      "Vit. A/ Vitamin A": "170mcg 20%",
+      "Vit. B2/ Vitamin B2": "0.19mg 15%",
+      "Vit. B1/ Vitamin B1": "0.19mg 15%"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "0041",
+  "image": "0041.jpeg",
+  "meta": {
+    "token_count": 333,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 3,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SỮA TH TH MILK COMPANY JOINT STOCK",
+    "origin": "Viêt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "sữa hoàn toàn từ sữa bò tươi tách béo (40%),",
+      "đường (sucrose, fructose),",
+      "Water,",
+      "reduced fat fresh cow milk (40%),",
+      "sugars (sucrose, fructose)."
+    ],
+    "additives": [
+      "chất ổn định (440),",
+      "hương liệu tự nhiên (hương dâu),",
+      "màu tự nhiên (chất chiết xuất từ quả lý chua đen, màu củ cài đỏ),",
+      "lợi khuẩn Lactobacillus paracasei (TH_L.casei, TH.paracasei).",
+      "stabilizer (440),",
+      "natural flavoring",
+      "(strawberry natural colorings (blackcurrant extract, red radish colour),",
+      "Digestive probiotic cultures Lactobacillus paracaser (TH_L.casei, TH.paracasei)."
+    ],
+    "warnings": [
+      "Không dùng cho trẻ duới 1 tuổi."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "56,4 kcal",
+      "Chất đạm/ Protein": "1,2 g",
+      "Carbohydrat/ Carbohydrate": "12,9 g",
+      "Đường tổng số Total Sugars": "12,7 g",
+      "Chất béo/ Total Fat": "<0,5 g",
+      "Natri/ Sodium": "20 mg",
+      "Calci/ Calcium": "40 mg"
+    }
+  }
+}

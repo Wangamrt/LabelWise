@@ -1,0 +1,49 @@
+{
+  "id": "0548",
+  "image": "0548.jpeg",
+  "meta": {
+    "token_count": 99,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 5,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Bột Gạo Lứt Hạt Sen BROWN RICE AND LOTUS SEED DRINK",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "18/01/2026",
+    "expiry_date": "17/01/2027",
+    "ingredients": [
+      "Gạo lứt (45 %)",
+      "đường cát trắng",
+      "hạt sen (10 %),",
+      "bột kem không sữa,",
+      "mantodextrin,"
+    ],
+    "additives": [
+      "hương vani tổng hợp."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "381 kcal",
+      "Chất đạm": "3,54 g",
+      "Carbohydrat": "80,6 g",
+      "Đường tổng số": "32,5 g",
+      "Chất béo": "4,25 g",
+      "Natri": "134 mg"
+    }
+  }
+}

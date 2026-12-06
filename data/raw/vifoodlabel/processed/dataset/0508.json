@@ -1,0 +1,65 @@
+{
+  "id": "0508",
+  "image": "0508.jpeg",
+  "meta": {
+    "token_count": 281,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 3,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CP SỮA VIỆT NAM VIETNAM DAIRY PRODUCTS JSC.",
+    "origin": "Việt Nam Vietnam.",
+    "mfg_date": "12 tháng trước HSD./ 12 months before EXP.",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường (48,5%),",
+      "nước,",
+      "dầu thực vật,",
+      "whey bột,",
+      "sữa bột,",
+      "maltodextrin,",
+      "lactoza,",
+      "Sugar (48.5%),",
+      "water,",
+      "vegetable oil,",
+      "whey powder,",
+      "milk powder,",
+      "maltodextrin,",
+      "lactose,"
+    ],
+    "additives": [
+      "chất nhũ hóa (322(i), 415, 460(i), 401, 466)./",
+      "emulsifiers (322(i), 415, 460(i), 401, 466)."
+    ],
+    "warnings": [
+      "Có chứa sữa, lecithin đậu nành./",
+      "Contains milk, soy lecithin.",
+      "Không dùng cho người dị ứng với các thành phần của sản phẩm.",
+      "Do not use for people who bare allergic to the ingredients of the product."
+    ],
+    "nutrition_value": {
+      "Năng lượng/Energy / Energy": "331 kcal",
+      "Chất đạm / Protein": "2,0g",
+      "Chất béo / béo/Total Fat": "10,2g",
+      "Carbohydrat / Carbohydrate": "57,9g",
+      "Đường tổng số / Total Sugars": "54,5g",
+      "Natri / Sodium": "38,2mg"
+    }
+  }
+}

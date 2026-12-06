@@ -1,0 +1,53 @@
+{
+  "id": "0264",
+  "image": "0264.jpeg",
+  "meta": {
+    "token_count": 149,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 11,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Bánh Bouchee LOTTE CHOCOLAT Vị Phô Mai",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì",
+      "mạch nha,",
+      "đường",
+      "hỗn hợp sô cô la (3,7%)",
+      "bột phô mai (2.2%)",
+      "cồn thực phẩm",
+      "bột trứng",
+      "đường dextrose",
+      "gelatin",
+      "muối,",
+      "protein sữa"
+    ],
+    "additives": [
+      "chất làm ẩm (420(ii), 422)",
+      "chất ổn định (1440, 1401)",
+      "chất tạo xốp (503(ii), 500 (ii).",
+      "(hương phô mai)",
+      "chất tạo màu tổng hợp (102 110)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa gluten trứng sữa đậu nành và được sản xuất trên cùng dây chuyền với sản phẩm có chứa đậu phộng",
+      "Bảo quản nơi khô ráo; thoáng mát, tránh ánh nắng trực tiếp và nhiệt độ cao"
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "0322",
+  "image": "0322.jpeg",
+  "meta": {
+    "token_count": 333,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 14,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 8,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Xốt mì ý bằm thịt",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "30102025",
+    "expiry_date": "30102027",
+    "ingredients": [
+      "Nước,",
+      "hành tây",
+      "(thịt bò.",
+      "thịt heo);",
+      "cà chua xay nhuyễn,",
+      "cà rốt,",
+      "đường,",
+      "muối ăn, dứa",
+      "dầu",
+      "đậu nành,",
+      "hỗn hợp gia vị",
+      "tỏi xay nhuyễn",
+      "ớt chuông",
+      "xoài,"
+    ],
+    "additives": [
+      "chất làm dày (1414);",
+      "chất điều vị (621,) 627 631)",
+      "dịch cao nấm men,",
+      "chiết xuất thịt bò,",
+      "phẩm màu tự nhiên (150a)"
+    ],
+    "warnings": [
+      "Để nơi khô ráo tránh ánh nắng mặt trời.",
+      "Sản phẩm này có chứa thành phần đậu nành gây dị ứng."
+    ],
+    "nutrition_value": {
+      "năng lượng (Energy):": "83 (kcal);",
+      "Chất đạm (Protein):": "4,2g 8%);",
+      "Carbohydrate:": "7,8g (2%);",
+      "Natri (Sodium):": "853 mg (43 %)",
+      "Chất béo bão hoà (Saturated Fat):": "1,4g (7%);",
+      "Đường tổng số": "6,0 g;",
+      "Chất béo": "3.9g"
+    }
+  }
+}

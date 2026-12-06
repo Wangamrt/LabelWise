@@ -1,0 +1,66 @@
+{
+  "id": "0389",
+  "image": "0389.jpeg",
+  "meta": {
+    "token_count": 215,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 24,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 4,
+      "ORIGIN": 3
+    },
+    "num_relations": 4,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "45 g",
+    "manufacturer": "",
+    "origin": "Việt Nam Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Gói xốt cháo khô (27g):",
+      "Gạo (100%). tôm (25%),",
+      "cà rốt (8%),",
+      "trứng gà (5%),",
+      "bột (45g):",
+      "Nước hầm xương,",
+      "thịt",
+      "dầu ăn dinh dưỡng cho trẻ nhãn hiệu Kiddy gạo (2%),",
+      "bột năng (1%),",
+      "muối,",
+      "Instant",
+      "đường,",
+      "Meat and porridge (27g):",
+      "Rice (100%).",
+      "Bone broth,",
+      "shrimps (25%),",
+      "carrots (8%), vegetables",
+      "eggs (5%), sauce",
+      "rice pack flour (45g): (2%),",
+      "tapioca starch (1%),",
+      "Kiddy oil,",
+      "sugar,",
+      "salt,"
+    ],
+    "additives": [
+      "chất điều vị (INS 621).",
+      "Calcium carbonate,",
+      "Calcicum carbonate,"
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng/ Calories": "Kcal/72g 89,6 166,4",
+      "Hàm lượng Carbohydrate": "g/72g 19,0 35,4",
+      "Hàm lượng Protein/ Protein": "g/72g 2,1 3,9",
+      "Hàm lượng Chất béo/ Lipid": "g/72g 0,6 1,1"
+    }
+  }
+}

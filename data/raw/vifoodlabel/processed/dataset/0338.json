@@ -1,0 +1,72 @@
+{
+  "id": "0338",
+  "image": "0338.jpeg",
+  "meta": {
+    "token_count": 395,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 15,
+      "MANUFACTURER": 18,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "CHEESY DURIAN Bánh xốp ống Deka Jumbo phô mai sầu riêng Cheesy Durian",
+    "net_weight": "140 g (14 g x 10 cây)",
+    "manufacturer": "PT.DUA KELINCI FOOD INDUSTRY PATI 59163, INDONESIA MALAYSIA - KARA MARKETING (M) SDN BHD (199901013983) No.19, Jalan TPP 1/1A, Taman Industri Puchong, PHILIPPINES - JR AND R DISTRIBUTORS INC. Jalan Malaysia. Puchong, 47100 Puchong, Selangor Darul Ehsan, Baesa Industrial Terminal 232 Quirino Highway Baesa, Quezon City Philippines AUSTRALIA Unit 3, 4A Bachell - SONY Avenue. TRADING Lidcombe., PTYLTD LTD NSW 2141, VIỆT NAM - CÔNG TY TNHH THỰC PHẨM ÂN NAM Australia 41 Thảo Điền, P. Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh, Việt Nam BRUNEI DARUSSALAM - SYARIKAT PERNIAGAAN MALAR SETIA Lot Q52-Q54 Tapak Perindustrian Lambak Kanan, BB1714. NBD.",
+    "origin": "Indonesia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "Đường,",
+      "Chất béo thực vật",
+      "Bột sữa,",
+      "Bột whey,",
+      "finh bột ngô,",
+      "Bột kem dừa (có chứa Đạm sữa),",
+      "Gia vị phô mai (có chứa Đường,",
+      "Sản phẩm từ Sữa,",
+      "Bột phô mai (0,02%),",
+      "Muối,",
+      "Bột dừa,",
+      "Đạm đậu nành thúy phân,",
+      "Muối,",
+      "Bột sầu rieng (0,04%)"
+    ],
+    "additives": [
+      "Chất nhũ hóa: Lecithin đậu nành,",
+      "Maltodextrin,",
+      "Chất điều vị: Mononatri L-glutamat,",
+      "Chất chống đông vón: Dioxyd silic VÔ định hình,",
+      "Chất tạo màu tư nhiên: Paprika oleoresin,",
+      "Curcumin",
+      "Hương liệu bơ tổng hợp),",
+      "Hương liệu tổng hợp (Sâu riêng, Đường thốt nốt, Vani),",
+      "Chất tạo màu tổng hợp: Tartrazin."
+    ],
+    "warnings": [
+      "Có chứa lúa mì, đậu nành và sữa. Có thể chứa trứng và đậu phộng.",
+      "Bảo quản ở nơi khô ráo, thoáng mát, tránh ánh sáng mạnh."
+    ],
+    "nutrition_value": {
+      "Nắng lượng": "70 kcal,",
+      "Chất đạm": "1 g,",
+      "Chất beo": "3 g,",
+      "Carbohydrat": "10 g,",
+      "Đường tổng": "6 g,",
+      "Natri": "25 mg."
+    }
+  }
+}

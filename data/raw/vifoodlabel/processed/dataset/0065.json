@@ -1,0 +1,63 @@
+{
+  "id": "0065",
+  "image": "0065.jpeg",
+  "meta": {
+    "token_count": 316,
+    "entity_counts": {
+      "INGREDIENT": 14,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 9,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THANH CƠM LỨT - HẠT DINH DƯỠNG - RONG BIỂN Brown rice, Nutritional Seeds & Seaweed Bar",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Gạo lứt (40%),",
+      "hạt điều (11%),",
+      "hạt bí xanh (10%),",
+      "hạt hạnh nhân (8%),",
+      "rong biển (6%),",
+      "óc chó (4%),",
+      "glucose syrup từ bắp,", 
+      "muối,",
+      "bột ớt.",
+      "Puffed brown rice (40%).",
+      "Cashew nut kernels (11%),",
+      "Pumpkin seed kernels (5%),",
+      "Almond nuts (8%),",
+      "Seaweed (6%),",
+      "Walnut (4%)",
+      "Glucose syrup from corn,",
+      "salt,", 
+      "chili powder."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng đối với người có khả năng mẫn cảm hoặc dị ứng với các thành phần trong sản phẩm.",
+      "Not use for people allergic to above ingredients."
+    ],
+    "nutrition_value": {
+      "Calories": "554",
+      "Total fat (Tổng béo)": "36.1 g",
+      "Saturated Fat (Béo no)": "7.9 g 40 %",
+      "Carbohydrate": "33.0 g 12%",
+      "Sodium (Natri)": "235mg",
+      "Dietary Fiber (Chất xơ)": "6.0 g 21%",
+      "Total Sugar (Đường)": "12.9 g",
+      "Protein": "21.3 g 43 %"
+    }
+  }
+}

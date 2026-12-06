@@ -1,0 +1,51 @@
+{
+  "id": "0418",
+  "image": "0418.jpeg",
+  "meta": {
+    "token_count": 169,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 6,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "WARNING": 4
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Gạo,",
+      "nước,",
+      "muối,",
+      "Rice;",
+      "water,",
+      "salt,"
+    ],
+    "additives": [
+      "chất bảo quản E211.",
+      "E211 preservative"
+    ],
+    "warnings": [
+      "Không dùng sản phẩm hư hỏng hoặc hết hạn sử dụng",
+      "Do not use damaged or expired products"
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy).": "100-160 kcal",
+      "Chất đạm (Protein).": "2.3-2.9g",
+      "Chất bột đường (Carbohydrate).": "30.3-33.3 g",
+      "Chất béo (Fat).": "<0.6 g",
+      "Natri (Sodium).": "256-306 mg"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0589",
+  "image": "0589.jpeg",
+  "meta": {
+    "token_count": 243,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "DẺO BOOM KẸO DẺO THẠCH CHANH DÂY HƯƠNG",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "MẠCH NHA MALTOSE,",
+      "ĐƯỜNG,",
+      "NƯỚC ÉP TÁO CÔ ĐẶC (8%),",
+      "GELATIN,",
+      "ĐƯỜNG TREHALOSE,",
+      "HẠT CHIA,",
+      "(CHANH DÂY),",
+      "NƯỚC ÉP CÀ RỐT ĐEN CÔ ĐẶC,"
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1200,Q 440, 1442, 407),",
+      "CHẤT LÀM ẨM (420(ii)),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330, 331(iii), 296, 334),",
+      "CHẤT LÀM BÓNG (903, 901),",
+      "CHẤT TẠO MÀU TỔNG HỢP (160a(i))."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "320kcal",
+      "Tổng Carbohydrate": "76g 28%",
+      "Đường tổng": "51g",
+      "Đường thêm vào": "51g 102%",
+      "Tổng chất béo": "0g 0%",
+      "Natri": "65mg 3%",
+      "Chất đạm": "3g"
+    }
+  }
+}

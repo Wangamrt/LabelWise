@@ -1,0 +1,62 @@
+{
+  "id": "0045",
+  "image": "0045.jpeg",
+  "meta": {
+    "token_count": 254,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "SNACK KHOAI TÂY KARAMUCHO STRONG LÁT DÀY - VỊ CAY ĐẶC BIỆT",
+    "net_weight": "",
+    "manufacturer": "CÔNG TRÁCH NHIỆM HỮU HẠN KOIKEYA VIỆT",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Khoai tây 59,0%,",
+      "dầu thực vật",
+      "bột gia vị cay 6,0%",
+      "(đường,",
+      "bột rau,",
+      "muối,"
+      "gia vị và thảo mộc (tiêu trắng, ớt đỏ),",
+      "bột nước tương,",
+    ],
+    "additives": [
+      "chất điều vị (INS 621, INS 627, INS 508, INS 631),",
+      "maltodextrin,",
+      "chất điều chỉnh độ acid (INS 330, INS 331(iii)),",
+      "chất chống đông vón (INS 551),",
+      "phẩm màu tự nhiên (INS 160c(i)),",
+      "phẩm màu tổng hợp (INS 150c),",
+      "chất tạo ngọt tổng hợp (INS 951),",
+      "chất làm dày (INS 339(ii)))."
+    ],
+    "warnings": [
+      "Sản phẩm không phù hợp cho người dị ứng với gluten, đậu nành.",
+    ],
+    "nutrition_value": {
+      "Năng lượng": "537 kcal",
+      "Chất đạm": "8,2g",
+      "Carbohydrat": "51,1g 16,4%",
+      "Đường tổng số": "3,4g 15,7%",
+      "Chất béo": "33,3g",
+      "Chất béo bão hòa": "14,5g 59,5%",
+      "Natri": "549,4mg 72,5% 27,5%"
+    }
+  }
+}

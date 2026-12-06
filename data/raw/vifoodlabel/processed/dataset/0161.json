@@ -1,0 +1,71 @@
+{
+  "id": "0161",
+  "image": "0161.jpeg",
+  "meta": {
+    "token_count": 308,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 7,
+      "NUTRITION_NAME": 16,
+      "NUTRITION_VALUE": 15,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "đường",
+      "xirô fructoza",
+      "thạch dừa (50 g/l)",
+      "sữa bột (20 g/l",
+      "nước ép táo hoàn nguyên (10 g/l)",
+      "chất béo thực vật"
+    ],
+    "additives": [
+      "calci lactat",
+      "chất ổn định (466) 418(i)",
+      "chất điều chỉnh độ acid (270 330",
+      "(hương) cam",
+      "hương ngọt)",
+      "chất tạo màu tự nhiên (160b(ii)",
+      "vitamin K2 B1 B3 B5 B6 A D3)",
+      "taurin",
+      "kẽm sulphat."
+    ],
+    "warnings": [
+      "Có chứa sữa",
+      "Không dùng cho người mẫn cảm với thành phần sản phẩm",
+      "Bảo quản nơi khô ráo và thoáng mát"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "69,5",
+      "Chất đạm": "0,70",
+      "Chất béo (g": "0.30",
+      "Carbohydrat": "16",
+      "Đường tổng số": "13.5",
+      "Calci": "85",
+      "Vitamin": "70",
+      "Vitamin K2": "60",
+      "Kẽm": "0,80",
+      "Vitamin A": "250",
+      "Natri": "37",
+      "Taurin": "2,0",
+      "Vitamin B1": "130",
+      "Vitamin B5": "630",
+      "Vitamin B6": "165"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "0585",
+  "image": "0585.jpeg",
+  "meta": {
+    "token_count": 383,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 1,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "WARNING": 3
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THANH AN THANH AN COMPANY LIMITED",
+    "origin": "",
+    "mfg_date": "04/07/2022",
+    "expiry_date": "04/07/2023",
+    "ingredients": [
+      "100% Yến mạch nguyên chất ăn liên nguyên cám"
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm khi hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy kcal": "324 - 540 - 27% 36% 24%",
+      "Chất đạm/ Protein g": "10 - 16 19.69% 36.57% 21.33%",
+      "Chất béo/ Lipid g": "10 13 17.03% 31.14% 13.97%",
+      "Carbohydrate g": "53 88",
+      "Chất Xơ/ Fiber g": "7 12 50% 67% 50%"
+    }
+  }
+}

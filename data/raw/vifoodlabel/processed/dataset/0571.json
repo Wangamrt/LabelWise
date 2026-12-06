@@ -1,0 +1,75 @@
+{
+  "id": "0571",
+  "image": "0571.jpeg",
+  "meta": {
+    "token_count": 162,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 23,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Indonesia",
+    "mfg_date": "18/02/2026",
+    "expiry_date": "18/02/2027",
+    "ingredients": [
+      "Wheat Flour,",
+      "Sugar,",
+      "Vegetable Fat,",
+      "Milk Powder,",
+      "Whey Powder,",
+      "Corn Starch,",
+      "Maltodextrin,",
+      "Coconut Cream Powder",
+      "Milk Protein),",
+      "Cheese Seasoning",
+      "Sugar,",
+      "Dairy Products,",
+      "Cheese Powder (0.02%),",
+      "Salt",
+      "Coconut Powder,",
+      "Hydrolyzed Soy Protein,",
+      "Paprika Oleoresin,",
+      "Synthetic Butter Flavour],",
+      "Salt,",
+      "(Durian,",
+      "Palm Sugar,",
+      "Vanilla),",
+      "Durian Powder (0.04%),"
+    ],
+    "additives": [
+      "Emulsifier Soya Lecithin (E322),",
+      "Flavour Enhancer Monosodium Glutamate (E621),",
+      "Anticaking Agent Silicon Dioxide (E551),",
+      "Turmeric Coloring (E100(i)),",
+      "Synthetic Colouring Tartrazine (E102)."
+    ],
+    "warnings": [
+      "Contains wheat, soy, and milk",
+      "Manufactured on equipments that also process products that egg and peanuts."
+    ],
+    "nutrition_value": {
+      "Total Fat": "3g 4%",
+      "Saturated Fat": "1.5g 7%",
+      "Protein": "1g 1%",
+      "Total Carbohydrate": "10g 3%",
+      "Sugar": "6g",
+      "Salt (Sodium)": "25mg 2%"
+    }
+  }
+}

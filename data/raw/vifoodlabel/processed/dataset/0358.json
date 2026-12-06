@@ -1,0 +1,84 @@
+{
+  "id": "0358",
+  "image": "0358.jpeg",
+  "meta": {
+    "token_count": 399,
+    "entity_counts": {
+      "ADDITIVE": 20,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH CON CÁ BỐNG BANG MOCHI CỐM XANH ĐẬU ĐỎ",
+    "net_weight": "145 g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "TRỨNG (21,7%);",
+      "ĐƯỜNG,",
+      "BỘT Mì,",
+      "NHÂN",
+      "SHORTENING ĐỎ THỰC VẬT",
+      "ĐẬU [3,7%),",
+      "DẦU THỰC VẬT",
+      "BỘT SỮA DỪA (1,7%),",
+      "CHẤT BÉO THỰC VẬT",
+      "MALTODEXTRIN,",
+      "CỒN THỰC PHẨM,",
+      "MẠCH NHA ISOMALTO OLIGO",
+      "MẠCH NHA GLUCOSE",
+      "HỖN HỢP CỐM DẠNG BỘT (0,5%),",
+      "BỘT SỮA GẦY TINH",
+      "BỘT GẠO NẾP",
+      "BỘT LÒNG TRẮNG TRỨNG",
+      "MUỐI;",
+      "BỘT SỮA NGUYÊN",
+      "KEM",
+      "MUỐI I-ỐT,"
+    ],
+    "additives": [
+      "NHIÊN (964);",
+      "CHẤT TẠO NGỌT TỰ",
+      "CHẤT NHŨ HÓA (471);",
+      "CHẤT ổn ĐỊNH 1442 415 1440)",
+      "CHIẾT XUẤT ĐẬU ĐỎ DẠNG BỘT (2,1%)",
+      "CHẤT LÀM Ẩm (420(ii); 422 1520)",
+      "CHẤT NHŨ HÓA (492) 322(i),",
+      "CHẤT NHŨ HÓA (471, 477, 475 322(i) 491 470(i)",
+      "CHẤT TẠO XỐP (575) ,500(ii), ,450(i), 341(ii), 341(i)",
+      "HƯƠNG LIỆU TỔNG HỢP (ĐẬU ĐỎ, LÁ DỨA, CỐM, DỪA; VANI);",
+      "CHẤT TẠO MÀU TỰ NHIÊN (150a) 120 141(ii);",
+      "(HƯƠNG) BÁNH);",
+      "CHẤT XỬ LÝ BỘT (1100(V)",
+      "CHẤT TẠO MÀU TỔNG HỢP (102) 160a(i) 133)"
+    ],
+    "warnings": [
+      "BẢO QUẢN NƠI KHÔ RÁO THOÁNG MÁT TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT Độ CAO",
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC CÓ DẤU Hiệu Mốc HAY HƯ HỎNG",
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI CÁC THÀNH PHẦN SAU: TRỨNG LÚA Mì, SỮA ĐẬU NÀNH VÀ CÓ THỂ CHỨA CÁ."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "111 kcal",
+      "Chất béo": "4,2g",
+      "Natri": "73 mg",
+      "Carbohydrat": "16,6g",
+      "Đường tổng số": "7g",
+      "Chất đạm": "1,6g"
+    }
+  }
+}

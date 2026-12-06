@@ -1,0 +1,59 @@
+{
+  "id": "0070",
+  "image": "0070.jpeg",
+  "meta": {
+    "token_count": 171,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Ông Thọ SỮA ĐẶC CÓ ĐƯỜNG",
+    "net_weight": "40 g",
+    "manufacturer": "CÔNG TY CP SỮA VIỆT NAM VIET NAM DAIRY PRODUCTS JSC",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường (47,2%),",
+      "sữa (44,4%)",
+      "(nước,",
+      "sữa bột,",
+      "chất béo sữa,",
+      "whey bột,",
+      "sữa tươi),",
+      "dầu thực vật (8,1%),"
+    ],
+    "additives": [
+      "chất nhũ hóa (322(i)),",
+      "lactoza.",
+    ],
+    "warnings": [
+      "sữa lecithin đậu nành.",
+      "Không dùng cho người dị ứng với các thành phần của sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "341 kcal",
+      "Chất đạm": "4,8 g",
+      "Chất béo": "11,3 g",
+      "Carbohydrat": "55,2 g",
+      "Đường tổng số": "54,2 g",
+      "Natri": "35,8 mg",
+      "Calci": "160 mg"
+    }
+  }
+}

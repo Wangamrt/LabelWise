@@ -1,0 +1,42 @@
+{
+  "id": "0178",
+  "image": "0178.jpeg",
+  "meta": {
+    "token_count": 216,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 2,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THỰC PHẨM BỔ SUNG SỮA TƯƠI ÍT ĐƯỜNG BỔ SUNG SỮA NON META FRESH",
+    "net_weight": "",
+    "manufacturer": "Chi nhánh Công ty CP Dinh dưỡng Nutricare,",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa bò tươi nguyên chất (97%),",
+      "Sucrose (2,8%).",
+      "Sữa non (colostrum) (100 mg/l)"
+    ],
+    "additives": [
+      "Chất ổn định (460(i), 466 407, 471)",
+      "Hương giống tự nhiên dùng cho thực phẩm"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {}
+  }
+}

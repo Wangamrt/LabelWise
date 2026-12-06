@@ -1,0 +1,76 @@
+{
+  "id": "0479",
+  "image": "0479.jpeg",
+  "meta": {
+    "token_count": 316,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 19,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 6
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "((dầu cọ không hydro hóa),",
+      "(dầu hạt cải hydro hóa toàn phần)),",
+      "bơ,",
+      "muối,",
+      "chiết xuất mạch nha,",
+      "bột mạch nha,",
+      "men,",
+      "bột Miso,",
+      "Wheat flour,",
+      "((Non-Hydrogenated Palm),",
+      "(Fully Hydrogenated Rapeseed)),",
+      "Butter,",
+      "Salt,",
+      "Malt Extract,",
+      "Malt",
+      "Flour,",
+      "Yeast,",
+      "Miso Powder,"
+    ],
+    "additives": [
+      "chất tạo xốp (Natri hydro carbonat),",
+      "chất điều hòa bột (như sau): (tinh bột ngô) (amoni clorid (chất xử lý bột)), (Calci carbonat (chất xử lý bột))",
+      "Raising Agent (Sodium Bicarbonate),",
+      "Dough Conditioner (As Follows): ((Corn Starch, (Ammonium Chloride (Flour Treatment Agent)), (Calcium Carbonate (Flour Treatment Agent)))."
+    ],
+    "warnings": [
+      "Chứa ngũ cốc chứa gluten (lúa mì, lúa mạch), sữa và đậu nành.",
+      "Có thể chứa hạt vừng.",
+      "Không sử dụng cho người bị mẫn cảm với bất cứ thành phần nào của sản phẩm.",
+      "Contains Cereals containing gluten (Wheat, Barley), Milk and Soya.",
+      "May contain Sesame.",
+      "Not for people who are allegic to any ingredient of the product."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Calories (kcal)": "117",
+      "Năng lượng từ chất béo/ Calories from Fat": "29",
+      "Chất béo/ Total Fat (g)": "3",
+      "Chất béo bão hòa/ Saturated Fat (g)": "2",
+      "Chất béo chuyển thể/ Trans Fat (g)": "0",
+      "Cholesterol (mg)": "1",
+      "Natri/ Sodium (mg)": "135",
+      "Carbohydrat/ Total Carbohydrates (g)": "20",
+      "Chất xơ/ Dietary Fiber (g)": "0",
+      "Đường/ Sugar (g)": "0",
+      "Chất đạm/ Total Protein (g)": "3"
+    }
+  }
+}

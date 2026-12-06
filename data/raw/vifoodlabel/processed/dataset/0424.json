@@ -1,0 +1,75 @@
+{
+  "id": "0424",
+  "image": "0424.jpeg",
+  "meta": {
+    "token_count": 443,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 28,
+      "MANUFACTURER": 4,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 3,
+      "WARNING": 10
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "TRÁNG NƯỚNG PHỦ TÔM BÁNH NƯỚNG SNACK TAPIOCA CRACKER WITH GRILLED SHRIMP TOASTED",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN IPP SACHI IPP SACHI JOINT STOCK COMPANY",
+    "origin": "Việt Nam Vietnam",
+    "mfg_date": "12 01 2026",
+    "expiry_date": "12 10 2026",
+    "ingredients": [
+      "Tinh bột sắn (70%),",
+      "nước cốt dừa (15%),",
+      "mè trắng",
+      "(7%),",
+      "tôm",
+      "khô (5%),",
+      "ớt",
+      "tỏi,",
+      "muối phơi sấy tự nhiên,",
+      "tiêu đen,",
+      "đường,",
+      "dầu điều,",
+      "hành tím",
+      "nước mắm.",
+      "Tapioca",
+      "salt, sesame (7%),",
+      "dried shrimp starch (5%), (70%),",
+      "coconut milk (15%),",
+      "white",
+      "dried black pepper,",
+      "sugar,",
+      "cashew",
+      "red chilli,",
+      "fresh garlic,",
+      "natural dried",
+      "oil,",
+      "purple onion,",
+      "fish sauce."
+    ],
+    "additives": [],
+    "warnings": [
+      "Sản phẩm có chứa dừa, mè và tôm.",
+      "Không sử dụng sản phẩm khi thấy hiện tượng ẩm, mốc, hết hạn sử dụng hoặc bao bì không nguyên vẹn."
+    ],
+    "nutrition_value": {
+      "NĂNG": "412 kcal",
+      "Chất đạm/ Protein": "4,69 g 9%",
+      "Chất béo Fat": "8,35 g",
+      "Carbohydrat không bao gồm xơ": "79.5g 24%",
+      "Natri/ Sodium": "739 mg 37%",
+      "Đường tổng/ Total Sugar": "12,1g"
+    }
+  }
+}

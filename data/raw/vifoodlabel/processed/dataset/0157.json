@@ -1,0 +1,74 @@
+{
+  "id": "0157",
+  "image": "0157.jpeg",
+  "meta": {
+    "token_count": 296,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "WARNING": 9
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ Xóm Bình PHẦN SỮA TH Tinh Nghệ Nghĩa, An. Xã Nghĩa Đà???,",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "sữa hoàn toàn từ sữa bò tươi (17%),",
+      "đường HFCS,",
+      "đường,",
+      "nước ép táo cố đặc,",
+      "nước ép cam cô đặc (1 g/L),",
+      "khoáng chất (calci carbonat).",
+      "Water,",
+      "fresh cow milk (17%),",
+      "high fructose corn syrup,",
+      "sucrose,",
+      "apple juice concentrate,",
+      "orange juice concentrate (1 g/L),",
+    ],
+    "additives": [
+      "chất ổn định (440)",
+      "chất điều chinh độ acid (330),", 
+      "hương liệu tự nhiên,",
+      "vitamin (B6; B12 acid folic),",
+      "stabilizer (440),",
+      "acidity regulator (330),",
+      "natural flavorings",
+      "mineral (calcium carbonate).",
+      "vitamins (B6, B12, folic acid),",
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Phù hợp cho trẻ từ 2 tuổi trở lên.",
+      "Sản phẩm có chứa sữa.",
+      "Thành phần sản phẩm có thể lắng đọng tự nhiên.",
+      "(*) Hàm lượng dinh dưỡng không thấp hơn 80% giá trị ghi trên nhãn. "
+    ],
+    "nutrition_value": {
+      "Năng lượng 1 Energy": "59,8 kcal",
+      "Chất đạm 7 Protein": "0,6 g",
+      "Carbohydrat / Carbohydrate": "13 g",
+      "Đường tổng số / Total Sugars": "12,6 g",
+      "Chất béo 1 Total Fat": "0,6 g",
+      "Natri / Sodium": "12 mg",
+      "Vitamin B6": "120 ?g",
+      "Vitamin B12": "0,16 ?g",
+      "Acid Folic I Folic Acid": "26 ?g"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "0097",
+  "image": "0097.jpeg",
+  "meta": {
+    "token_count": 170,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 6,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "AMOS The World's Candy Innovator",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "GLUCOSE SYRUP (FROM CORN),",
+      "SUGAR,",
+      "WATER,",
+      "GELATIN,",
+      "CONCENTRATED PEACH JUICE,",
+      "COCONUT OIL,"
+    ],
+    "additives": [
+      "SORBITOL,",
+      "CITRIC ACID,",
+      "ARTIFICIAL FLAVOR,",
+      "MALIC ACID,",
+      "GLYCEROL,",
+      "PECTIN,",
+      "CARNAUBA WAX,",
+      "SODIUM",
+      "CITRATE,",
+      "TITANIUM DIOXIDE,",
+      "AGAR,",
+      "FD&C RED 40."
+    ],
+    "warnings": [
+      "MAY CONTAIN MILK AND SOY.",
+      "SMALL OBJECTS SUCH AS HARD AND SOFT CANDIES MAY INADVERTENTLY BECOME LODGED IN THE THROAT."
+    ],
+    "nutrition_value": {
+      "Calories": "100",
+      "Total Fat": "0g 0%",
+      "Sodium": "10mg 0%",
+      "Total Carbohydrate": "24g 9%",
+      "Total Sugars": "17g",
+      "Protein": "2g"
+    }
+  }
+}

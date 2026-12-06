@@ -1,0 +1,61 @@
+{
+  "id": "0282",
+  "image": "0282.jpeg",
+  "meta": {
+    "token_count": 329,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH KEM XỐP PHÔ MAI RICHEESE NABATI CHEESE CREAM WAFER",
+    "net_weight": "120 g",
+    "manufacturer": "PT Kaldu Sari Nabati Indonesia",
+    "origin": "Indonesia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường",
+      "bột whey,",
+      "bột phô mai 4,650%",
+      "maltodextrin,",
+      "tinh bột ngô,",
+      "muối,"
+    ],
+    "additives": [
+      "(Ponceau 4R (Cochineal red A) (INS 124)",
+      "Sunset yellow FCF (INS 110)),",
+      "chất chống oxy hóa d-alpha-Tocopherol (INS 307a)),",
+      "chất nhũ hóa: Lecithing (INS 322(i)),",
+      "chất tạo xốp Natri hydro carbonat (INS 500(ii)),",
+      "vitamin A",
+      "vitamin B1",
+      "vitamin B2",
+      "vitamin B6",
+      "vitamin B12,",
+      "chất chống oxy hóa Acid ascorbic (L-) (INS 300),",
+      "chất điều vị Mononatri L glutamat (INS 621),",
+      "phẩm màu tổng hợp Sunset yellow FCF (INS 110),",
+      "chất điều chỉnh độ acid (INS 330),"
+    ],
+    "warnings": [
+      "Bảo quản sản phẩm nơi khô ráo, thoáng mát. Tránh ánh nắng trực tiếp.",
+      "Sản phẩm có chứa bột mì, sữa và đậu nành",
+      "Sản phẩm có thể chứa: Hạt phỉ và đậu phộng."
+    ],
+    "nutrition_value": {}
+  }
+}

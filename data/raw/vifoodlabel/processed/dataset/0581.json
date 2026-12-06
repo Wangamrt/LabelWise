@@ -1,0 +1,65 @@
+{
+  "id": "0581",
+  "image": "0581.jpeg",
+  "meta": {
+    "token_count": 512,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 5,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 10
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Kimchi CẢI THẢO CẮT LÁT",
+    "net_weight": "",
+    "manufacturer": ". CÔNG TY TNHH CJ FOODS VIỆT NAM CHI NHÁNH HIỆP PHƯỚC VIỆT NAM . CÔNG TY TNHH CJ FOODS CHI NHÁNH LONG AN",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "02 tháng kể từ ngày sản xuất.",
+    "ingredients": [
+      "(cải thảo,",
+      "nước,",
+      "muối),",
+      "củ cải trắng,",
+      "tỏi,",
+      "bột ớt,",
+      "nước mắm,",
+      "hẹ,",
+      "ruốc muối,",
+      "hành baro,",
+      "hành tây,",
+      "gừng,",
+      "nguyên liệu thực phẩm Betabate-100,",
+      "vi khuẩn lên men,"
+    ],
+    "additives": [
+      "chất làm dày (415),",
+      "chất điều vị (621),",
+      "chất tạo ngọt tổng hợp (950)."
+    ],
+    "warnings": [
+      "Có chứa cá, tôm, đậu nành.",
+      "Được sản xuất chung dây chuyền sản xuất các sản phẩm có chức lúa mì, sữa, trứng, động vật thân mềm, đậu phộng, hạt cây."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "21,0 kcal",
+      "Chất đạm": "2,6 g",
+      "Carbohydrat": "1,7 g",
+      "Đường tổng số": "1,7 g",
+      "Chất béo": "0,4 g",
+      "Natri": "807 mg"
+    }
+  }
+}

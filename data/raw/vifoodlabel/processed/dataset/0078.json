@@ -1,0 +1,70 @@
+{
+  "id": "0078",
+  "image": "0078.jpeg",
+  "meta": {
+    "token_count": 317,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH GẠO NƯỚNG AN VỊ NGÔ NƯỚNG BƠ",
+    "net_weight": "120g (16 gói X 7,5g)",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA,",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "GẠO JAPONICA 46,3%,",
+      "DẦU THỰC VẬT",
+      "ĐƯỜNG,",
+      "TINH BỘT KHOAI TÂY,",
+      "BỘT GIA VỊ NGÔ BƠ NGỌT 3,3%",
+      "(ĐƯỜNG,",
+      "BỘT SỮA,",
+      "MUỐI,",
+      "BƠ LẠT ANCHOR 1,7%,",
+      "BỘT GIA VỊ MUỐI",
+      "(MUỐI,",
+      "MUỐI I-ỐT,",
+      "HÀNH LÁ SẤY,"
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1420),",
+      "HƯƠNG LIỆU TỔNG HỢP,",
+      "CHẤT ĐIỀU VỊ (621, 635),",
+      "CHIẾT XUẤT NẤM MEN,",
+      "CHẤT CHỐNG ĐÔNG VÓN (551),",
+      "CHẤT TẠO NGỌT NHÂN TẠO (955),",
+      "CHẤT ĐIỀU VỊ (621)),",
+      "HƯƠNG LIỆU TỔNG HỢP (NGÔ),",
+      "CHẤT TẠO MÀU TỔNG HỢP (160a(i))."
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ CHỨA: SỮA VÀ CÓ THỂ CHỨA ĐẬU NÀNH, LÚA MÌ, TÔM, CÁ"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "490 kcal",
+      "Chất đạm": "3g",
+      "Carbohydrat": "74g",
+      "Đường tổng số": "10g",
+      "Chất béo": "20g",
+      "Chất béo bão hoà": "10g",
+      "Natri": "710mg"
+    }
+  }
+}

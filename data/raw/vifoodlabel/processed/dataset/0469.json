@@ -1,0 +1,71 @@
+{
+  "id": "0469",
+  "image": "0469.jpeg",
+  "meta": {
+    "token_count": 336,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH KARO GẤU SỢI GÀ",
+    "net_weight": "100 g",
+    "manufacturer": "CÔNG TY cổ PHẦN THỰC PHẨM RICHY MIỀN NAM (G) CÔNG TY cổ PHẦN THỰC PHẨM RICHY MIỀN BẮC (B)",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "Dầu thực vật",
+      "Chà bông gà",
+      "Trứng gà tươi (24,3%)",
+      "Bột mì.",
+      "Mạch nha.",
+      "(10,3%)",
+      "Shortening",
+      "Muối,",
+      "phẩm.",
+      "Cồn thực"
+    ],
+    "additives": [
+      "Chất nhũ hoá (471,",
+      "Chất làm ẩm (420(ii); 422)",
+      "xốp (500(ii) 450(i))",
+      "Chất 1520, 322(i) 475. 477. 472e, 415 491, 470(i)).",
+      "Chất tạo quản (202. 282)",
+      "điều chỉnh độ acid (330, 341(ii). 341(i); 524)",
+      "Chất bảo",
+      "Chất tạo màu tổng hợp (160a(i).",
+      "Chất ổn định (509)"
+    ],
+    "warnings": [
+      "Bên trong có khí Nitơ để bảo quản.",
+      "Không sử dụng sản phẩm đã hết hạn. nành",
+      "Sản phẩm có thể",
+      "Thành phần sản phẩm có chứa: Lúa mì, trứng. cá đậu chứa sữa mè, hạnh nhân, động vật giáp xác.",
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "438 kcal",
+      "Chất đạm": "9,31g",
+      "Carbohydrat": "44,54",
+      "Đường tổng số": "26,9 g g",
+      "Chất": "24.6 g",
+      "Natri béo": "543 mg"
+    }
+  }
+}

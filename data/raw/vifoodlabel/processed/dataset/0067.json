@@ -1,0 +1,57 @@
+{
+  "id": "0067",
+  "image": "0067.jpeg",
+  "meta": {
+    "token_count": 205,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 10,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 10,
+      "PRODUCT_NAME": 1,
+      "WARNING": 5
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Snack Bắp Sữa Vị",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bắp (30%),",
+      "Dầu Ăn",
+      "Bột Mì,",
+      "Đường,",
+      "Sữa Bột (8%),",
+      "Bột Gạo,",
+      "Muối I-ôt,",
+      "Bột Kem Không Sữa,",
+      "Chất Xơ Lúa Mì,"
+    ],
+    "additives": [
+      "Chất Chống Oxy Hóa (320, 321)).",
+      "Chất Ổn Định (471, 170(i)).",
+      "Hương Sữa Giống Tự Nhiên."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa Lúa Mì Sữa.",
+      "Được sản xuất trên cùng thiết bị và/ hoặc trên dây chuyền chế biến các sản phẩm có thành phần gây dị ứng như: Đậu Nành. Hải Sản, Trứng, Yến Mạch và Đậu Phộng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "165 kcal",
+      "Chất béo": "10g",
+      "Natri": "120mg 6%",
+      "Carbohydrat": "16g",
+      "Đường tổng số": "5g",
+      "Chất": "2g"
+    }
+  }
+}

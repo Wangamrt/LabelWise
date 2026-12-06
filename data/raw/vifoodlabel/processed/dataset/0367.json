@@ -1,0 +1,88 @@
+{
+  "id": "0367",
+  "image": "0367.jpeg",
+  "meta": {
+    "token_count": 370,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "INGREDIENT": 27,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 12,
+      "NUTRITION_VALUE": 12,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "TASTY MALTED COCOA SAUCE + WHOLE GRAND BISCUITS BÁNH QUY CHẤM VỊ CACAO LÚA MẠCH OVALTINE",
+    "net_weight": "50 g",
+    "manufacturer": "Shanghai Mcvolf Food Co. Ltd",
+    "origin": "Trung Quốc",
+    "mfg_date": "20251211",
+    "expiry_date": "",
+    "ingredients": [
+      "đường",
+      "bột cacao 1,94%",
+      "bột sữa",
+      "si rô",
+      "glucose,",
+      "dầu cọ",
+      "si rô fructose",
+      "bột whey",
+      "muối),",
+      "dầu hướng",
+      "dương,",
+      "đường",
+      "bơ hạt phỉ,",
+      "bột cacao 2.34%",
+      "maltodextrin.",
+      "Bột mì nguyên cám",
+      "đường",
+      "dầu cọ",
+      "tinh bột",
+      "biến tính vật lý,",
+      "tinh bột ngô",
+      "inulin",
+      "bột yến mạch",
+      "bột sữa,",
+      "muối",
+      "chất béo sữa",
+      "khan,"
+    ],
+    "additives": [
+      "(chiết xuất lúa mạch 8,31%",
+      "chất nhũ hóa",
+      "[mono và diglycerid của các acid béo INS 471,",
+      "Lecithin INS 322(i).",
+      "chất tạo xốp INS 503(ii)",
+      "chất xơ",
+      "đậu Hà Lan",
+      "chất xử lý bột INS 170(i)",
+      "chất tạo xốp INS 500(ii)",
+      "chất",
+      "chống oxi hóa INS 223"
+    ],
+    "warnings": [
+      "Bảo quản: Nơi khô mát",
+      "Sản phẩm có chứa lúa mì lúa mạch sữa và các sản phẩm từ sữa; các loại hạt họ đậu, sản phẩm từ đậu nành",
+      "Có thể chứa trứng và đậu phộng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "167kcal",
+      "Chất đạm": "1,3g",
+      "Chất béo": "10,4g",
+      "Carbohydrat": "17,1g",
+      "Đường tổng số": "13.7g",
+      "Natri": "27mg"
+    }
+  }
+}

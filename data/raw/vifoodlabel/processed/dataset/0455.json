@@ -1,0 +1,54 @@
+{
+  "id": "0455",
+  "image": "0455.jpeg",
+  "meta": {
+    "token_count": 160,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 7,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đậu nành (60%)",
+      "môn sữa (20%)",
+      "ớt tươi,",
+      "muối,",
+      "nước,",
+      "rượu,",
+      "đường."
+    ],
+    "additives": [
+      "chất điều vị (INS 621, INS 627, INS 631),",
+      "chất bảo quản (INS 281)."
+    ],
+    "warnings": [
+      "Để nơi khô ráo thoáng mát, hợp vệ sinh.",
+      "Đậy kín nắp hũ sau mỗi lần sử dụng",
+      "Không sử dụng sản phẩm khi có hiện tượng mốc đen."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "128 kcal",
+      "Chất đạm/ Protein": "10,4g",
+      "Carbohydrat/ Carbohydrate": "6,8g",
+      "Đường tổng số Total Sugars": "6,4g",
+      "Chất béo Total Fat": "6,6g",
+      "Natri/ Sodium": "3140 mg"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "0227",
+  "image": "0227.jpeg",
+  "meta": {
+    "token_count": 234,
+    "entity_counts": {
+      "INGREDIENT": 4,
+      "NUTRITION_NAME": 20,
+      "NUTRITION_VALUE": 18
+    },
+    "num_relations": 16,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước ép đứa (96%)",
+      "sơri (4%)",
+      "Victoria pineapple (96%)",
+      "acerola cherry (4%)"
+    ],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng Calories": "120",
+      "Chất béo toàn phần Total Fat": "Og 0%",
+      "Chất béo bão hòa Saturated Fat": "0g 0%",
+      "Chất béo trans Trans Fat": "0g",
+      "Cholesterole Cholesterole": "0mg 0%",
+      "Na-tri Sodium": "0mg 0%",
+      "Carbohydrate Total": "28g 10%",
+      "Chất xơ Dietary": "0g 0%",
+      "Đường tổng Total": "24g",
+      "Đường thêm vào Includes": "0g 0%",
+      "Vitamin C": "25%",
+      "Chất đạm Protein": "1g",
+      "Vitamin D": "0mcg",
+      "Can-xi Calcium": "12.9mg 0%",
+      "Sắt Iron": "0.00mg",
+      "Ka-Ii Potassium": "210mg 4%"
+    }
+  }
+}

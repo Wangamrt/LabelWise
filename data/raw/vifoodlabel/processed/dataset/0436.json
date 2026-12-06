@@ -1,0 +1,50 @@
+{
+  "id": "0436",
+  "image": "0436.jpeg",
+  "meta": {
+    "token_count": 125,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 6,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 5
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "tương hột (làm từ đậu nành) (22,5%)",
+      "đường,",
+      "muối,",
+      "tỏi,",
+      "xơ lúa mì,"
+    ],
+    "additives": [
+      "chất ổn định (1422, 415).",
+      "chất điều chỉnh vị 621, 631, 627. 955",
+      "chất điều quản độ acid (330, 331),",
+      "chất bảo quản (202),",
+      "màu tổng hợp (150c)"
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "(84 126) kcal",
+      "Chất đạm": "0,8 1,2 g",
+      "Carbohydrate": "19,3 29,0 g",
+      "Chất": "0,4 0,6 g",
+      "Natri": "(1079,2 1618,8) mg"
+    }
+  }
+}

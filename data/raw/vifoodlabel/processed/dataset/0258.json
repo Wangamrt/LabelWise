@@ -1,0 +1,82 @@
+{
+  "id": "0258",
+  "image": "0258.jpeg",
+  "meta": {
+    "token_count": 290,
+    "entity_counts": {
+      "ADDITIVE": 22,
+      "INGREDIENT": 27,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SOLITE BÁNH BÔNG LAN KEM BƠ SỮA",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trứng gà (23%),",
+      "bột mì,",
+      "đường",
+      "dầu thực vật (dầu cọ),",
+      "mạch nha,",
+      "shortening,",
+      "xirô fructoza,",
+      "sữa bột nguyên chất,",
+      "sữa tươi (1.1%),",
+      "bơ (1,1%),",
+      "sữa bột tách béo",
+      "muối,",
+      "cồn thực phẩm,",
+      "Eggs (23%),",
+      "wheat flour,",
+      "sugar,",
+      "vegetable oils (palm),",
+      "maltose syrup,",
+      "shortening,",
+      "fructose syrup,",
+      "whole milk powder,",
+      "fresh milk (1,1%),",
+      "butter (1,1%),",
+      "skim milk powder,",
+      "salt,",
+      "alcohol for food,"
+    ],
+    "additives": [
+      "chất làm ẩm (420(ii), 422),",
+      "chất nhũ hóa (475, 471, 1520, 322(i), 477, 491, 470(i))",
+      "chất ổn định (1422, 1440, 415),",
+      "chất điều chỉnh độ acid (575, 330),",
+      "chất tạo xốp (500(ii)),",
+      "hương liệu tổng hợp (sữa, bơ sữa, bơ, vani),",
+      "chất bảo quản (202)",
+      "chất điều vị (1104),",
+      "chất tạo màu tổng hợp (160a(i)),",
+      "humectants (420(ii), 422)",
+      "emulsifiers (475, 471, 1520, 322(i), 477, 491, 470(i)),",
+      "stabilizers (1422, 1440, 415),",
+      "acidity regulators (575, 330),",
+      "raising agent (500(ii)),",
+      "artificial flavors (milk, butter milk butter, vanilla)",
+      "preservative (202),",
+      "flavor enhancer (1104),",
+      "artificial color (160a(i))."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa trứng, sữa, lúa mì đậu nành",
+      "Contains: egg, milk, wheat, soy"
+    ],
+    "nutrition_value": {}
+  }
+}

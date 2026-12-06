@@ -1,0 +1,64 @@
+{
+  "id": "0166",
+  "image": "0166.jpeg",
+  "meta": {
+    "token_count": 236,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 9,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "Nước ép trái cây nguyên chất (30 g/L)",
+      "đường tinh luyện",
+      "đường fructose",
+      "(thạch dừa",
+      "đường",
+      "bột sữa (20 g/L)",
+      "chất béo thực vật",
+      "Beta glucan."
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (INS330))",
+      "chất ổn định (INS 466, INS 418)",
+      "chất điều chỉnh độ acid (INS 330, INS 270)",
+      "(hương cam),",
+      "phẩm màu tự nhiên (INS 160b(ii))",
+      "chất tạo ngọt tự nhiên (steviol glycoside từ stevia),",
+      "vitamin và khoáng chất (A B1, B6, Kẽm lactat),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa, thạch dừa.",
+      "Miếng thạch dừa nhỏ cẩn thận tránh gây hóc, đặc biệt ở trẻ em"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "113",
+      "Chất đạm": "1,2",
+      "Chất béo": "0,5",
+      "Carbohydrate": "25,8",
+      "Vitamin A": "170",
+      "Vitamin B1": "255",
+      "Vitamin B6": "306",
+      "Kẽm": "561",
+      "Beta glucan": "6"
+    }
+  }
+}

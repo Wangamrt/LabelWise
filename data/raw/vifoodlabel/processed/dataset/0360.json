@@ -1,0 +1,66 @@
+{
+  "id": "0360",
+  "image": "0360.jpeg",
+  "meta": {
+    "token_count": 305,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 25,
+      "MANUFACTURER": 5,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 13,
+      "PRODUCT_NAME": 5
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "chua Sữa khô hua ocube",
+    "net_weight": "",
+    "manufacturer": "Tropiex Công Tầng ty Trách Nhiệm Hữu Hạn Grand Thành Phố Điện Biên 72, Tòa nha Landmark 81, 720A Thạnh, Hồ Chí Phủ, Phường 22, Quận Bình Minh, Việt Nam",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(sữa tươi,",
+      "nước,",
+      "bột sữa,",
+      "chất béo thực vật",
+      "cà chua (12%),",
+      "đường,",
+      "gelatine, thermophilus",
+      "Lactobacillus",
+      "men Streptococcus",
+      "bulgaricus.",
+      "vegetable",
+      "fats)",
+      "(fresh milk,",
+      "water,",
+      "milk powders,",
+      "(78%),",
+      "tomato (12%),",
+      "sugar,",
+      "gelatine.",
+      "thermophilus",
+      "Streptococcus bulgaricus.",
+      "Lactobacillus"
+    ],
+    "additives": [
+      "chất ổn định (1422, 471),",
+      "stabilizers (1422, 471),"
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Calories (kcal)": "491 25%",
+      "Chất đạm": "8.81g 18%",
+      "Carbohydrate": "64.1g 20%",
+      "Đường tổng số": "41.4g",
+      "Chất béo (Fat)": "22.2g 40%",
+      "Natri (Sodium)": "189mg 9%"
+    }
+  }
+}

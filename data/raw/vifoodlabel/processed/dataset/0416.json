@@ -1,0 +1,49 @@
+{
+  "id": "0416",
+  "image": "0416.jpeg",
+  "meta": {
+    "token_count": 171,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trái dâu tây 15%",
+      "nước",
+      "đường tinh luyện"
+    ],
+    "additives": [
+      "chất bảo quản Natri benzoate",
+      "màu thực phẩm Ponceau 4R."
+    ],
+    "warnings": [
+      "Sản phẩm được bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp.",
+      "Không dùng khi sản phẩm hết hoặc có dấu hiệu hư hạn hỏng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "110",
+      "Béo tổng": "0g 0%",
+      "Natri": "90mg 4%",
+      "Carbohydrat": "27g 8%",
+      "Đường tổng": "23g",
+      "Chất đạm ít hơn": "1g"
+    }
+  }
+}

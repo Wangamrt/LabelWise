@@ -1,0 +1,73 @@
+{
+  "id": "0566",
+  "image": "0566.jpeg",
+  "meta": {
+    "token_count": 213,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 25,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì 607,12 g/kg,",
+      "dầu cọ,",
+      "tinh bột khoai mì,",
+      "muối,",
+      "đường,",
+      "bột nghệ,",
+      "bột cà ry,",
+      "Dầu cọ",
+      "đường,",
+      "protein đậu nành,",
+      "muối,",
+      "cải bẹ xanh sấy,",
+      "cà rốt sấy,",
+      "bắp sấy,",
+      "củ cải,",
+      "(tỏi,",
+      "tiêu,",
+      "ớt,",
+      "gừng,",
+      "baro),",
+      "bột chiết xuất",
+      "bột nấm 0,02"
+    ],
+    "additives": [
+      "chất nhũ hóa (466),",
+      "chất điều chỉnh độ acid (501(i), 500(i)),",
+      "chất làm ẩm (451(i)),",
+      "phẩm màu curcumin tự nhiên",
+      "chất chống oxy hóa (320, 321).",
+      "chất điều vị (621, 631, 627, 364(ii)),",
+      "hương liệu (tổng hợp, giống tự nhiên),",
+      "chất chống đông vón (551),"
+    ],
+    "warnings": [
+    ],
+    "nutrition_value": {
+      "Năng lượng": "288 kcal",
+      "Chất đạm": "6,6 q",
+      "Carbohydrat": "39,7 g",
+      "Đường tổng số": "3,9 g",
+      "Chất béo": "11,4 g",
+      "Chất béo bão hòa": "6,0 g",
+      "Natri": "1.307 mg"
+    }
+  }
+}

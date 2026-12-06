@@ -1,0 +1,52 @@
+{
+  "id": "0248",
+  "image": "0248.jpeg",
+  "meta": {
+    "token_count": 197,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "TRÀ XANH LATTE (GREEN TEA LATTE)",
+    "net_weight": "130 g",
+    "manufacturer": "NOKCHAWON CO .LTD",
+    "origin": "Hàn Quốc",
+    "mfg_date": "2025/08/18",
+    "expiry_date": "2027/08/17",
+    "ingredients": [
+      "(sữa,",
+      "đậu nành,",
+      "sữa tách béo),",
+      "đường trắng,",
+      "trà xanh 6%,",
+      "muối,",
+      "dextrin,"
+    ],
+    "additives": [
+      "Silic dioxide (INS 551),",
+      "Glycine (INS 640),",
+      "Trisodium citrate (INS 331(iii)",
+      "hương liệu tổng hợp"
+    ],
+    "warnings": [
+      "Nơi khô ráo thoáng mát Tránh ánh sáng trực tiếp",
+      "Không sử dụng sản phẩm khi đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {}
+  }
+}

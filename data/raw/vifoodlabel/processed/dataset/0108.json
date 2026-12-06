@@ -1,0 +1,52 @@
+{
+  "id": "0108",
+  "image": "0108.jpeg",
+  "meta": {
+    "token_count": 286,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 1,
+      "PRODUCT_NAME": 4,
+      "WARNING": 5
+    },
+    "num_relations": 0,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Nước Yến sào Khánh Hòa Sanest",
+    "net_weight": "",
+    "manufacturer": "Công ty yến sào Khánh Hòa",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "Yến sào 7.5%",
+      "đường tinh luyện",
+      "Water",
+      "Salanganes Nest 7.5%",
+      "refined sugar"
+    ],
+    "additives": [
+      "chất ổn định (406, 401 415)",
+      "chất làm dày (327)",
+      "hương liệu giống tự nhiên",
+      "stabilizers (406, 401, 415)",
+      "thickener (327)",
+      "nature-identical flavoring"
+    ],
+    "warnings": [
+      "Tránh ánh nắng trực",
+      "Sản phẩm không chất bảo quản",
+      "Keep in cool, airy places.",
+      "Avoid direct sunlight.",
+      "No unpreservatives."
+    ],
+    "nutrition_value": {}
+  }
+}

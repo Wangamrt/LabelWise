@@ -1,0 +1,52 @@
+{
+  "id": "0400",
+  "image": "0400.jpeg",
+  "meta": {
+    "token_count": 107,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 5,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Cà chua (75 %)",
+      "đường",
+      "nước,",
+      "muối iod (NaCl, KIO3),",
+      "dấm,"
+    ],
+    "additives": [
+      "chất ổn định (1422)",
+      "chất bảo quản (211)",
+      "chất điều vị (621)"
+    ],
+    "warnings": [
+      "Người dị ứng với các thành phần trên cần lưu ý khi sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "107 kcal",
+      "Chất đạm (Protein)": "2,02 g",
+      "Carbohydrat (Carbohydrate)": "24,3 g",
+      "Chất béo (Total Fat)": "0,2 g",
+      "Natri (Sodium)": "1260 mg",
+      "Đường tổng SỐ (Total sugars)": "23,9 g"
+    }
+  }
+}

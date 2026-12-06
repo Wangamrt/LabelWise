@@ -1,0 +1,68 @@
+{
+  "id": "0340",
+  "image": "0340.jpeg",
+  "meta": {
+    "token_count": 315,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 5
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "Mứt Sệt Chanh Dây",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Cánh Đồng Vàng",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trái Chanh Dây (22%);",
+      "đường mía,",
+      "nước,",
+      "muối,",
+      "Passion Fruit (22%),",
+      "cane sugar,",
+      "water,",
+      "salt,"
+    ],
+    "additives": [
+      "chất ổn định (415) 466, 1422),",
+      "chất điều chỉnh độ acid (330),",
+      "chất bảo quản (202),",
+      "hương liệu chanh dây tổng hợp",
+      "màu thực phẩm tổng hợp (160a(i)",
+      "stabilizers (415) 466, 1422),",
+      "acidity regulator (330),",
+      "preservative (202),",
+      "passion fruit flavor,",
+      "food color (160a(i))"
+    ],
+    "warnings": [
+      "Bảo quản: Ở nơi khô ráo thoáng mát tránh ánh nắng trực tiếp",
+      "Giữ lạnh sau khi mở",
+      "Sản nắp phẩm có thành phần trái cây tươi màu sắc có thể thay đổi là hiện tượng bình thường.",
+      "Không sử dụng sản phẩm khi hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Calories Năng lượng": "52kcal",
+      "Total Fat/ Tổng chất béo": "0.03 g",
+      "Cholesterol": "0 mg 0%",
+      "Sodium /Natri": "5 mg 4%",
+      "Carbohydrate Carbohydrate": "12.8 g",
+      "Total Sugars Tổng đường": "12.3 g g 0%",
+      "Protein Chất đạm": "0.06"
+    }
+  }
+}

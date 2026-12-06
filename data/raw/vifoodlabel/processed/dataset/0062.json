@@ -1,0 +1,56 @@
+{
+  "id": "0062",
+  "image": "0062.jpeg",
+  "meta": {
+    "token_count": 135,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 12,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Kẹo Butter Toffees",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "XI RÔ GLUCOSE;",
+      "ĐƯỜNG;",
+      "DẦU THỰC VẬT",
+      "(ĐÂU HẠT CỌ HYDRO HÓA,",
+      "DẦU CỌ ĐÃ PHÂN ĐOẠN VÀ HYDRO HÓA,",
+      "DẦU ĐẬU NÀNH ĐÃ PHÂN ĐOẠN VÀ HYDRO HÓA HOẶC DẦU HẠT CẢI ĐÃ PHÂN ĐOẠN VÀ HYDRO HÓA,",
+      "DẦU HƯỚNG DƯƠNG);",
+      "BỘT SỮA TÁCH BÉO;",
+      "BƠ (3%);",
+      "SỮA BỘT NGUYÊN KEM;",
+      "MUỐI;",
+      "CHẤT BÉO BƠ;"
+    ],
+    "additives": [
+      "HƯƠNG SỮA CHUA TỰ NHIÊN;",
+      "ACID LACTIC;",
+      "CHẤT NHŨ HÓA:",
+      "LECITHIN,",
+      "MONO VÀ DIGLYCERID CỦA CÁC ACID BÉO:",
+      "HƯƠNG LIỆU NHÂN TẠO:",
+      "HƯƠNG SỮA CHUA QUẢ MỌNG;",
+      "PHẨM MÀU NHÂN TẠO: ALLURA RED AC."
+    ],
+    "warnings": [
+      "CHỨA SỮA VÀ DẪN XUẤT CỦA ĐẬU NÀNH. CÓ THỂ CHỨA LÚA MÌ (GLUTEN) VÀ ĐẬU PHỘNG.",
+      "KHÔNG SỬ DỤNG CHO NGƯỜI BỊ MẪN CẢM VỚI BẤT CỨ THÀNH PHẦN NÀO CỦA SẢN PHẨM."
+    ],
+    "nutrition_value": {}
+  }
+}

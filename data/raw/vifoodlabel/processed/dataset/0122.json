@@ -1,0 +1,42 @@
+{
+  "id": "0122",
+  "image": "0122.jpeg",
+  "meta": {
+    "token_count": 207,
+    "entity_counts": {
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH WANT WANT VIETNAM",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nặng mặt trời chiếu trực tiếp nơi ẩm ướt nhiệt độ cao.",
+      "Không dùng sản phẩm CÓ dấu hiệu hư hỏng hoặc hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "392",
+      "Chất đạm/ Protein": "5.78",
+      "Chất béol Fat": "<0.5",
+      "Carbohydrat/ Carbohydrate": "91.47",
+      "Natri/ Sodium": "9.7",
+      "Đường/ Total sugars": "9.84"
+    }
+  }
+}

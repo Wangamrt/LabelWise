@@ -1,0 +1,73 @@
+{
+  "id": "0196",
+  "image": "0196.jpeg",
+  "meta": {
+    "token_count": 339,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 15,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH QUY NHÂN KEM NO BRAND",
+    "net_weight": "744 g",
+    "manufacturer": "MRS Bectors food specialities ltd",
+    "origin": "Ấn Độ",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "[bột mì,",
+      "đường,",
+      "dầu cọ,",
+      "si rô đường nghịch đảo,",
+      "bột ca cao,",
+      "tinh bột ngô (có thể chứa ngô biến đổi gen),",
+      "muối tinh,",
+      "bột whey,",
+      "[đường,",
+      "dầu cọ,",
+      "tinh bột ngô (có thể chứa ngô biến đổi gen),",
+      "sữa bột tách béo",
+      "muối tinh,",
+      "bột vani]"
+    ],
+    "additives": [
+      "chất tạo màu tự nhiên phẩm màu (INS 150a),",
+      "chất tạo xốp (INS 503(i)),",
+      "chất ổn định (INS 500(ii),",
+      "chất nhũ hóa (INS 481(i), INS 472a),",
+      "chất điều chỉnh độ acid (INS 450(iii)",
+      "chất chống oxy hóa (INS 322(i) từ đậu nành)]",
+      "chất chống oxy hóa (INS 322(i)),",
+      "hương liệu tổng hợp (hương vani)"
+    ],
+    "warnings": [
+      "Chứa lúa mì, sữa, đậu nành",
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng",
+      "Sản phẩm này được sản xuất theo dây chuyền với các sản phẩm có sử dụng nguyên liệu từ axit lưu huỳnh"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "155 kcal,",
+      "natri:": "110 mg",
+      "carbohydrat:": "21 g.",
+      "đường tổng số:": "11 g",
+      "chất béo:": "7 g",
+      "chất béo bão hòa:": "3 g",
+      "chất đạm:": "2 g"
+    }
+  }
+}

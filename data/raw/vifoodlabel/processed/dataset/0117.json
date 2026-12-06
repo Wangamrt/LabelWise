@@ -1,0 +1,68 @@
+{
+  "id": "0117",
+  "image": "0117.jpeg",
+  "meta": {
+    "token_count": 397,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 5
+    },
+    "num_relations": 8,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "candy",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "THẠCH UỐNG HƯƠNG DƯA LƯỚI CÓ THẠCH DỪA (SWEET coco MELON)",
+    "net_weight": "120 ml",
+    "manufacturer": "QINQIN HOLDINGS CO.LTD",
+    "origin": "Trung Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước tỉnh khiết 64,37%",
+      "thạch dừa 11%",
+      "nước ép táo 10%",
+      "đường glucose trái cây 7,08%",
+      "nước ép dưa lưới 5%",
+      "đường trắng 1.39%"
+    ],
+    "additives": [
+      "chất điều chỉnh độ Acid Calci lactat (INS 327) 0,42%",
+      "chất chống oxy hóa acid citric (INS 330) 0,15%,",
+      "chất chỉnh độ acid Sodium citrate (INS 331(ii) 0.13%,",
+      "hương tổng hợp (hương dưa lưới) 0,12%",
+      "bột konjac 0,08%",
+      "chất ổn định Carrageenan (INS 407) 0,08%,",
+      "chất điều vị Kali clorid (INS 508) 0.08%",
+      "chất điều chỉnh độ Acid malic (DL-) (INS 296) 0,06%,",
+      "chất bảo quản Natri",
+      "chất benzoat (INS 211) 0,04%",
+      "chất điều vị Sucralose (INS 955) 0.02%,",
+      "Phẩm tạo màu tổng hợp (Phẩm màu vàng chanh Lemon Yellow số 4, màu xanh Brilliant blue số 1 (INS 133))"
+    ],
+    "warnings": [
+      "Sản phẩm có nguy cơ có thể bị hỏng sau khi mở gói, vì vậy vui lòng sử dụng càng sớm càng tốt. Nếu ăn hết cùng lúc có thể bị nghẹn, vui lòng chú ý cẩn thận khi cho trẻ em và người lớn tuổi sử dụng.",
+      "Bảo quân nơi khô mát, tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {
+      "Natri": "49,2 2mg",
+      "Chất béo": "0 g 0%",
+      "Cacbohydrat": "12 g",
+      "chất béo": "0 g,",
+      "Đường": "10,8 g 11%",
+      "í béo bão hòa": "0g 0%,",
+      "Cholesterol chuyển hóa": "0 mg 0%,",
+      "Protein": "0 g 0%"
+    }
+  }
+}

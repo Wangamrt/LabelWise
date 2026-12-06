@@ -1,0 +1,56 @@
+{
+  "id": "0226",
+  "image": "0226.jpeg",
+  "meta": {
+    "token_count": 199,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CHI CÔNG TY TNHH CJ FOODS VIỆT NAM NHÁNH HIỆP PHƯỚC",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Dầu cọ rong biển 27,9%,",
+      "mè,",
+      "đường,",
+      "(đường tinh luyện,",
+      "bột bắp),",
+      "dầu mè,",
+      "maltodextrin;",
+      "muối;"
+    ],
+    "additives": [
+      "hương liệu nước tương giống tự nhiên (chứa 3 g nước tương)\"",
+      "chất điều vị (621)",
+      "hương liệu tự nhiên"
+    ],
+    "warnings": [
+      "Có chứa đậu nành, lúa mì (gluten). Được sản xuất chung dây chuyền sản xuất các sản phẩm có chứa sữa, cá, giáp xác"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "57 kcal",
+      "Carbohydrat": "2,02 g",
+      "Chất béo;": "4.47 g",
+      "Chất đạm:": "1,5 g",
+      "Đường tổng số:": "2 g",
+      "Chất béo bão hòa:": "1,59 g",
+      "Natri:": "117"
+    }
+  }
+}

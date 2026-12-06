@@ -1,0 +1,40 @@
+{
+  "id": "0270",
+  "image": "0270.jpeg",
+  "meta": {
+    "token_count": 102,
+    "entity_counts": {
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "336 g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC CÓ DẤU HIỆU MỐC HAY HƯ HỎNG"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "130 kcal",
+      "Chất béo": "6 g",
+      "Natri": "40 mg",
+      "Carbohydrat": "17g",
+      "Đường tổng SỐ": "11g",
+      "Chất đạm": "1g"
+    }
+  }
+}

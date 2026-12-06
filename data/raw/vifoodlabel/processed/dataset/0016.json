@@ -1,0 +1,72 @@
+{
+  "id": "0016",
+  "image": "0016.jpeg",
+  "meta": {
+    "token_count": 376,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 14,
+      "NUTRITION_VALUE": 14,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH MTV Thương mại - Sản xuất - Trồng trọt Tân Tân Tan Tan Cultivation - Trading - Manufacturing Company Limited",
+    "origin": "Việt Nam VietNam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đậu phộng (70%),",
+      "đường tinh luyện,",
+      "tỏi (4.5%),",
+      "ớt (3%),",
+      "mè,",
+      "dầu thực vật",
+      "muối,",
+      "Peanuts (70%),",
+      "refined sugar,",
+      "garlic (4.5%),",
+      "chili (3%),",
+      "sesame,",
+      "vegetable oil,",
+      "salt,"
+    ],
+    "additives": [
+      "hương liệu tổng hợp (hương tỏi tổng hợp, hương ớt tổng hợp),",
+      "chất điều vị (627, 631).",
+      "artificial food flavouring (garlic flavour, chili flavour),",
+      "flavour enhancers (627, 631)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa đậu phộng, mè. Xem thành phần in đậm.",
+      "For allergens, contains peanuts, sesame. See ingredients in bold."
+    ],
+    "nutrition_value": {
+      "Calories/ Năng lượng": "160 kcal",
+      "Total fat Chất béo": "10 g 13%",
+      "Saturated Fat/ Chất béo bão hòa": "2.0 g 10%",
+      "Trans Fat/ Chất béo chuyển hóa": "0 g",
+      "Cholesterol/ Hàm lượng Cholesterol": "0 mg 0%",
+      "Sodium/ Natri": "150 mg 7%",
+      "Total Carbohydrate/ Carbohydrat": "9 g 3%",
+      "Dietary Fiber/ Chất xơ": "2 g 7%",
+      "Total Sugars/ Đường tổng số": "5 g",
+      "Protein/ Chất đạm": "7 g",
+      "Vitamin D": "0 mcg 0%",
+      "Calcium/ Canxi": "0 mg 0%",
+      "Iron/ Sắt": "0.5 mg 2%",
+      "Potassium/ Kali": "160 mg 4%"
+    }
+  }
+}

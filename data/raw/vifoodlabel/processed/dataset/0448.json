@@ -1,0 +1,79 @@
+{
+  "id": "0448",
+  "image": "0448.jpeg",
+  "meta": {
+    "token_count": 584,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 29,
+      "MANUFACTURER": 11,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 3,
+      "PRODUCT_NAME": 7,
+      "WARNING": 22
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "TH true FOOD CHÁO TƯƠI FRESH PORRIDGE SƯỜN TỔ YẾN WITH PORK RIBS AND BIRDS NEST",
+    "net_weight": "",
+    "manufacturer": "Sodium Biến Thực Phẩm Công ty TNHH Chế Phong Công Nghệ Cao TH Phường Lê Hồng Ứng Dụng Số 227, Phố Hai Bà Trưng, Bình. thị và ??? Phố Thái Bình, Tỉnh Thái 10, KCN, đô Tỉnh ??? Thành Số 18, Đường Tiên Du, Đại Đồng, Huyện VSIP Bắc Ninh, Xã",
+    "origin": "Vietram Nam Việt",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước hầm xương (nước, xương",
+      "heo),",
+      "đậu xanh,",
+      "gạo (6,4%)",
+      "(Japonica, nếp cái",
+      "hoa vàng),",
+      "thịt sườn heo (1,76%),",
+      "dầu hướng dương,",
+      "nước mắm,",
+      "hành tím,",
+      "tổ yến (0,18%),",
+      "muối,",
+      "tiêu đen.",
+      "Bone broth",
+      "(water,",
+      "pork bone),",
+      "mung bean,",
+      "rice (6.4%)",
+      "(Japonica,",
+      "round",
+      "quinous rice),",
+      "pork ribs (1.76%),",
+      "sunflower oil,",
+      "fish sauce,",
+      "shallot,",
+      "bird's",
+      "nest (0.18%),",
+      "salt,",
+      "black pepper."
+    ],
+    "additives": [
+      "chất điều vị (621),",
+      "flavor enhancer (621),"
+    ],
+    "warnings": [
+      "Lưu ý khi tiếp xúc với sản phẩm sau khi làm nóng.",
+      "Be careful when handling the product after heating",
+      "Không cho trực tiếp gói sản phẩm vào lò vi sóng",
+      "Do not microwave the pouch."
+    ],
+    "nutrition_value": {
+      "Năng lượng 1 Energy": "151,8 kcal",
+      "Chất": "11,8 g",
+      "Carbohydrat đạm 1 Protein 1 Carbohydrate": "18,5 g",
+      "Chất béo / Total Fat": "3,4 g",
+      "Natri": "624 mg"
+    }
+  }
+}

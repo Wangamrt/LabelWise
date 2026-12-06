@@ -1,0 +1,55 @@
+{
+  "id": "0484",
+  "image": "0484.jpeg",
+  "meta": {
+    "token_count": 269,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 6,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 2,
+      "NUTRITION_VALUE": 2,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 2,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "26 01 26",
+    "expiry_date": "26 01 27",
+    "ingredients": [
+      "Nước mắm cốt,",
+      "Nước mắm cốt cá hồi (20%);",
+      "nước;",
+      "muối,",
+      "đường,",
+      "dầu cá hồi"
+    ],
+    "additives": [
+      "chiết xuất nấm men,",
+      "chất điều vị (635),",
+      "chất điều chỉnh acid (330),",
+      "hương liệu (tổng hợp, giống tự nhiên),"
+    ],
+    "warnings": [
+      "Sản phẩm chứa nguyên liệu có nguồn gốc từ thủy sản",
+      "Không CÓ sử dụng sản phẩm nếu dị ứng với các thành phần trong sản phẩm.",
+      "Bảo chiếu quản Ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.",
+      "Đóng kín nắp sau khi sử dụng."
+    ],
+    "nutrition_value": {
+      "nitơ": "20-24 g",
+      "nito axit amin": "50 %"
+    }
+  }
+}

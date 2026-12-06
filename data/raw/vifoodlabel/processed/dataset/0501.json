@@ -1,0 +1,68 @@
+{
+  "id": "0501",
+  "image": "0501.jpeg",
+  "meta": {
+    "token_count": 330,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 11
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH MÌ HOA CÚC NGÀN LỚP FE'STA",
+    "net_weight": "120 g",
+    "manufacturer": "CÔNG TY cổ PHẦN THỰC PHẨM RICHY MIỀN NAM (G)",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "Bơ thẻ thực vật,",
+      "Bơ thơm,",
+      "Đường, béo,",
+      "Trứng,",
+      "Men,",
+      "Bột sữa ngô,",
+      "Muối,",
+      "Xi-rô từ lúa mì,",
+      "(Bơ, Vani),",
+      "Gluten",
+      "Cồn thực phẩm."
+    ],
+    "additives": [
+      "Chất làm ẩm (420(ii), 422),",
+      "Chất nhũ hóa (477, 471, 481(i), 322(i)),",
+      "Chất bảo quản (282, 211),",
+      "Chất xử lý bột (1100(i), 1100(iii)),",
+      "Chất chống oxy hóa (300, 304),"
+    ],
+    "warnings": [
+      "Bên trong có khí Nitơ để bảo quản.",
+      "Không sử dụng sản phẩm đã hết hạn.",
+      "Thành phần sản phẩm có chứa: Lúa mì, trứng, sữa, đậu nành.",
+      "Sản phẩm có thể chứa cá, mè, hạnh nhân động vật giáp xác.",
+      "Hình ảnh chỉ mang tính chất minh họa."
+    ],
+    "nutrition_value": {
+      "Năng đạm lượng": "403",
+      "Chất": "9,24",
+      "Carbohydrat": "50,87",
+      "Đường tổng số": "21,5",
+      "Chất béo": "17.7",
+      "Natri": "272"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "0285",
+  "image": "0285.jpeg",
+  "meta": {
+    "token_count": 343,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 3,
+      "WARNING": 10
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "SNACK MỰC GIA VỊ TƯƠNG ỚT SRIRACHA TALAETHONG CUTTLEFISH CRACKER SRIRACHA SAUCE SEASONING TALAETHONG",
+    "net_weight": "100",
+    "manufacturer": "WEALTHY FOOD MANUFACTURING LTD",
+    "origin": "Thái Lan",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột sắn 27%;",
+      "bột mì, 27%;",
+      "đường 17%;",
+      "gia vị tương ớt sriracha",
+      "tinh bột sắn biến tính 1%",
+      "dầu thực vật 10%;",
+      "bột mực khô 1%;",
+      "muối tinh chế i-ốt 1%;",
+    ],
+    "additives": [
+      "phẩm màu nhân tạo (INS 110)] ",
+      "hương liệu giống tự nhiên]",
+      "chất điều vị (INS 621; INS 635);",
+      "[chất làm dày (INS 1404)]"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát. Tránh ánh nắng mặt trời.",
+      "Không dùng sản phẩm khi đã hết hạn sử dụng. Đóng kín miệng gói sau không ăn hết.",
+      "Sản phẩm có chứa đậu nành động vật thân giáp khi lúa mì, mở hoặc có thể chứa sữa, cá và sulphite."
+    ],
+    "nutrition_value": {
+      "Energy/ Năng lượng": "417.16 Kcal 20",
+      "Total Fat/ Chất béo": "11.28g 14",
+      "Saturated Fat/ Béo bão hòa": "2.88g 48",
+      "Sodium/ Natri": "961.62mg 23",
+      "Carbohydrates Carbohydrat": "74.54g",
+      "Total Sugars/ Đường tổng số": "24.81g 9",
+      "Protein/ Chất đạm": "4.37g"
+    }
+  }
+}

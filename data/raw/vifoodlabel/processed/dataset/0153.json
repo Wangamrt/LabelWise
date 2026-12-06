@@ -1,0 +1,46 @@
+{
+  "id": "0153",
+  "image": "0153.jpeg",
+  "meta": {
+    "token_count": 132,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 7,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "nước ép trái cây nguyên chất (30g/L),",
+      "đường tinh luyện",
+      "đường fructose",
+      "bột sữa (20 g/L),",
+      "chất béo thực vật",
+      "Beta glucan."
+    ],
+    "additives": [
+      "chất ổn định (INS 466 INS 418)",
+      "chất điều chỉnh độ acid (ins 330, INS 270)",
+      "(hương cam)",
+      "phẩm màu tự nhiên (INS 160b (ii)",
+      "vitamin và khoáng chất (A B6 C Kẽm lactat)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa"
+    ],
+    "nutrition_value": {}
+  }
+}

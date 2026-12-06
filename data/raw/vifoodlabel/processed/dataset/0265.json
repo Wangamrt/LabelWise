@@ -1,0 +1,39 @@
+{
+  "id": "0265",
+  "image": "0265.jpeg",
+  "meta": {
+    "token_count": 188,
+    "entity_counts": {
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7
+    },
+    "num_relations": 7,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "324 g",
+    "manufacturer": "Nhà máy Lotte Mỹ Phước",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "113 kcal 5,65 %",
+      "Chất đạm": "1,31 g 2,62 %",
+      "Carbohydrat": "17,6 g 5,42 %",
+      "Đường tổng số": "7,13 g",
+      "Chất béo": "4,21 g 7,52 %",
+      "Chất béo bão hòa": "2,16 g 10,8 %",
+      "Natri": "101 mg 5,05 %"
+    }
+  }
+}

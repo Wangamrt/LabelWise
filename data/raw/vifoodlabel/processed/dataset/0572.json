@@ -1,0 +1,65 @@
+{
+  "id": "0572",
+  "image": "0572.jpeg",
+  "meta": {
+    "token_count": 413,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 5,
+      "WARNING": 9
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Hạt Nêm Vi Thịt Heo, Xương Ống Và Tủy PORK, BONE AND MARROW FLAVOR SEASONING GRANULEST",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM QUỐC TẾ NAM DƯƠNG",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "15 tháng kể từ NSX",
+    "ingredients": [
+      "Muối ăn,",
+      "đường,",
+      "tinh bột khoai",
+      "mì,",
+      "cà rốt,",
+      "hành,",
+      "tỏi,",
+      "xương ống và tủy (0,036 %)),",
+      "dầu gạo",
+      "lứt tinh luyện (1 %),",
+      "đạm thực vật thủy phân,",
+      "tiêu,"
+    ],
+    "additives": [
+      "chất điều vị (INS 621, INS 631, INS 627)",
+      "hỗn hợp từ nguyên liệu tươi 3,25 % (thịt đậu (1 %),",
+      "chất ổn định (INS 1422),",
+      "hương liệu tổng hợp: hương thịt,",
+      "phẩm màu tự nhiên: màu nghệ và (INS 160a(iii))."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa nguyên liệu nguồn gốc từ đậu nành.",
+      "Không dùng sản phẩm hết hạn sử dụng, sản phẩm có mùi lạ"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "157 kcal",
+      "Chất đạm": "16,3 g",
+      "Carbohydrate": "21,7g",
+      "Chất béo": "0,6g",
+      "Đường tổng số": "12,6g",
+      "Natri": "22210 mg"
+    }
+  }
+}

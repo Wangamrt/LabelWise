@@ -1,0 +1,74 @@
+{
+  "id": "0354",
+  "image": "0354.jpeg",
+  "meta": {
+    "token_count": 371,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 22,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 22,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH QUY YẾN MẠCH SOCOLA",
+    "net_weight": "156 g (6 gói x 26 g) 26g g (1 pack/1 gói)",
+    "manufacturer": "URC SNACK FOODS (MALAYSIA) SDN. BHD. (BATU PAHAT) (198201012921) Lot 9366, Batu 7, Simpang 3, Tongkang Pecah, 83010 Batu Pahat, Johor, Malaysia. Lot 9366, Batu 7, Simpang 3, Tongkang Pecah, 83010 Batu Pahat, Johor Malaysia.",
+    "origin": "Malaysia.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "yến mạch (19,8%),",
+      "hạt sôcôla (14,6%)",
+      "(đường)",
+      "chất béo thực vật (dầu cọ),",
+      "bột cacao,",
+      "cacao khối,",
+      "bơ cacao,",
+      "đường",
+      "chất béo thực vật (dầu cọ),",
+      "mạch nha,",
+      "bột cacao (2,7%),",
+      "muối,",
+      "hạt phỉ,"
+    ],
+    "additives": [
+      "chất nhũ hóa (322(i), 476),",
+      "chất ổn định (492),",
+      "hương liệu tổng hợp),",
+      "chất bổ sung (calci carbonat),",
+      "chất tạo xốp (500(ii), 503(ii), 450(i)),",
+      "chất nhũ hóa (322(i)),",
+      "hương liệu tổng hợp (sôcôla, vani)."
+    ],
+    "warnings": [
+      "Sản phẩm chứa bột mì; đậu nành, các loại hạt. Có thể có chứa sữa và đậu phộng vì được sản xuất tại nhà máy có sử dụng nguyên liệu sữa và đậu phộng.",
+      "Sư dụng từ 2 tuổi trở lên"
+    ],
+    "nutrition_value": {
+      "Energy/Năng lượng": "508 kJ (121 kcal)",
+      "Protein/Chất đạm": "2.1g g",
+      "Total fat/Chất béo": "4.4g g",
+      "Saturated fat/Chất béo bão hòa": "2.3 g",
+      "Trans fat/Chất béo trans": "0.0 g",
+      "Cholesterol/Cholesterol": "Omg mg",
+      "Carbohydrate/Carbohydrate": "18 g",
+      "Total sugars/Đường tổng số": "6.9g g",
+      "Dietary fibre/Chất xơ": "1.3 g",
+      "Sodium/Natri": "65 mg",
+      "Calcium/Canxi": "106 mg"
+    }
+  }
+}

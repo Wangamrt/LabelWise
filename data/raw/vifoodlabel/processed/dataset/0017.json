@@ -1,0 +1,89 @@
+{
+  "id": "0017",
+  "image": "0017.jpeg",
+  "meta": {
+    "token_count": 671,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 15,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 28,
+      "NUTRITION_VALUE": 28,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 2,
+      "WARNING": 1
+    },
+    "num_relations": 28,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Crispy Seaweed Big Sheet Classic Flavor Taokaenoi Brand SNACK RONG BIỂN TAO KAE NOI BIG SHEET VỊ TRUYỀN THỐNG",
+    "net_weight": "38,4 g (12 gói x 3,2 g)",
+    "manufacturer": "Taokaenol Food & Marketing Public Co., Ltd. TAOKAENOI FOOD & MARKETING PUBLIC CO., LTD.",
+    "origin": "Thái Lan THAILAND",
+    "mfg_date": "20092025",
+    "expiry_date": "20122026",
+    "ingredients": [
+      "Seaweed,",
+      "Refined Mixed Oil",
+      "(Palm Oil,",
+      "Antioxidant",
+      "Rice Bran Oil),",
+      "Original Flavour Seasoning",
+      "(Maltodextrin,",
+      "Pepper,",
+      "Salt,",
+      "Rong biển 50%,",
+      "hỗn hợp dầu tinh luyện 44%",
+      "[dầu cọ,",
+      "dầu cám gạo],",
+      "gia vị truyền thống 6%",
+      "(maltodextrin,",
+      "tiêu,", 
+      "muối,"
+    ],
+    "additives": [
+      "(Butylated Hydroxytoluene (INS321))),",
+      "Flavour Enhancer (INS627, INS631))",
+      "chất chống oxy hóa (INS 321)),",
+      "chất điều vị (INS 627, INS 631))."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm nếu bao bì bị hư hỏng hoặc hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Energy": "21 kcal",
+      "Total Fat": "1.9g 3%",
+      "Saturated Fat": "0.6g 3%",
+      "Trans Fat": "0g",
+      "Cholesterol": "0mg 0%",
+      "Vitamin A": "6%",
+      "Vitamin C": "0%",
+      "Sodium": "20mg 1%",
+      "Total Carbohydrate": "0.5g %0",
+      "Dietary Fiber": "0.5g 2%",
+      "Sugars": "0g",
+      "Protein": "0.6g",
+      "Calcium": "0%",
+      "Iron": "1%",
+      "Năng lượng": "21kcal",
+      "Tổng chất béo": "1,9g 3%",
+      "Chất béo bão hòa": "0,6g 3%",
+      "Chất béo chuyển hóa": "0g",
+      "Natri": "20mg 1%",
+      "Tổng Carbohydrate": "0,5g 0%",
+      "Chất": "0,5g",
+      "Đường xơ": "0g 2%",
+      "*Vitamin C": "0%",
+      "Sắt": "1%",
+      "Canxi": "0%"
+    }
+  }
+}

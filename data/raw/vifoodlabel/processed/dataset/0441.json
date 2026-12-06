@@ -1,0 +1,59 @@
+{
+  "id": "0441",
+  "image": "0441.jpeg",
+  "meta": {
+    "token_count": 280,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 3,
+      "WARNING": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "CÁ MÚ TẨM TẾ SA",
+    "net_weight": "350g",
+    "manufacturer": "Vipafood",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "83,34% Cá mú,",
+      "sốt sa tế:",
+      "(xả xay,",
+      "ớt xay,",
+      "tỏi",
+      "xay) 6,17%,",
+      "(đầu nành,",
+      "nước tương bột ốt 8,12%,",
+      "(muối,",
+      "đường,",
+      "hạt nệm) 2,37%"
+    ],
+    "additives": [
+      "chất điều vị (621),"
+    ],
+    "warnings": [
+      "Bảo quản ở nhiệt độ <= -18*C hoặc trong ngăn đông"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "121",
+      "Chất đạm": "17.7",
+      "Carbohydrat": "1.29",
+      "Đường": "0.75",
+      "Chất tổng SỐ": "5.02",
+      "Chất béo béo": "0.83",
+      "Natri bão hòa": "447"
+    }
+  }
+}

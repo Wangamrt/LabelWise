@@ -1,0 +1,74 @@
+{
+  "id": "0198",
+  "image": "0198.jpeg",
+  "meta": {
+    "token_count": 340,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH CHOCO PIE VỊ DÂU NO BRAND",
+    "net_weight": "240 g",
+    "manufacturer": "CUNDO FOOD co. LTD",
+    "origin": "Trung Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường",
+      "xi rô glucose,",
+      "mỡ trừu (dầu cọ),",
+      "(dâu tây 50%",
+      "đường",
+      "xi rô glucose,",
+      "quả mâm xôi 11,15%),",
+      "dầu cọ,",
+      "trứng",
+      "bột ca cao 2,69%;",
+      "đường lactose",
+      "bột sữa;",
+      "gelatin (heo),",
+      "muối tinh luyện",
+      "tinh bột ngô (có thể chứa ngô biến đổi gen)",
+      "ca cao khối 0,13%;"
+    ],
+    "additives": [
+      "chất tạo ngọt nhân tạo (INS 420(i))",
+      "chất điều chỉnh độ acid 2 loại [INS 503(ii), INS 500(ii)]",
+      "ethanol,",
+      "chất nhũ hóa (INS 322(i)) từ đậu nành,",
+      "hương liệu nhân tạo",
+      "chất làm dày (INS 415),",
+      "chất tạo màu nhân tạo: phẩm màu (120, INS 164)"
+    ],
+    "warnings": [
+      "Có chứa lúa mì, trứng, sữa đậu nành và thịt heo",
+      "Bảo quản nơi thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng",
+      "Sản phẩm này được sản xuất trên thiết bị sản xuất cùng với các sản phẩm sử dụng thịt bò"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "407 Kcal,",
+      "Natri:": "430 mg",
+      "carbohydrat": "64 g",
+      "đường tổng số": "32 g",
+      "chất béo bão hòa:": "10 g",
+      "chất đạm:": "4 g"
+    }
+  }
+}

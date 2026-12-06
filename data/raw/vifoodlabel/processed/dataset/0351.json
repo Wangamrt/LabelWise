@@ -1,0 +1,59 @@
+{
+  "id": "0351",
+  "image": "0351.jpeg",
+  "meta": {
+    "token_count": 241,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "KẸO DẺO BURGER KHỔNG LỒ FUNMORE.",
+    "net_weight": "50g",
+    "manufacturer": "King Joy (Xiamen) Bio-Tech Co. Ltd.",
+    "origin": "Trung Quốc.",
+    "mfg_date": "23/10/2025",
+    "expiry_date": "22/01/2027",
+    "ingredients": [
+      "Xi-rô glucose 63.46%",
+      "đường 26.11%",
+      "gelatin 5.49%",
+      "tinh bột bắp 2.98%,"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (INS 330),",
+      "chất làm ẩm (INS 420(i))",
+      "chất làm bóng (INS 903).",
+      "phẩm màu nhân tạo (Tartrazin) (INS 102) Allura red AC (INS 129)",
+      "Brilliant blue FCF (INS) 133).",
+      "hương liệu nhân tạo"
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm khi hết hạn sử dụng",
+      "Bảo quản nơi khô ráo và thoáng mát"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "364 kcal;",
+      "carbohydrat": "82 g",
+      "đường tổng số:": "74 g;",
+      "chất đạm:": "9g",
+      "natri:": "14 mg"
+    }
+  }
+}

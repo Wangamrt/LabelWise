@@ -1,0 +1,60 @@
+{
+  "id": "0244",
+  "image": "0244.jpeg",
+  "meta": {
+    "token_count": 338,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 1,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 4
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Thực phẩm bảo vệ sức khỏe CONDITION MULTI ",
+    "net_weight": "72 g",
+    "manufacturer": "KOLMAR BNH CO, LTD",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột hỗn hợp lactose,"
+    ],
+    "additives": [
+      "Chất độn (Cellulose vi tinh thể),",
+      "Chất chống đông vón (Dioxyd silic Magnesi stearat),",
+      "Chất nhũ hóa (Hydroxypropyl methyl cellulose Calci carboxymethyl cellulose Ester của polyglycerol với các acid béo),",
+      "Chất tạo màu tổng hợp (Titan dioxyd),",
+      "(Chiết xuất màu đỏ Monascus,",
+      "Chiết xuất màu cacao)"
+    ],
+    "warnings": [
+      "Nơi khô ráo, tránh ánh nắng trực tiếp và nhiệt độ cao. Để xa tầm tay trẻ em.",
+      "Thực phẩm này không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh. Không dùng cho người có mẫn cảm với bất kỳ thành phần nào của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Chiết xuất Hồng sâm (Red Panax ginseng extract)": "100mg",
+      "Vitamin C (Acid L ascorbic)": "100mg",
+      "Vitamin B3 (Niacin Nicotinamid)": "15mg NE",
+      "Vitamin E (DL- alpha - tocopheryl acetat)": "11mg a-TE",
+      "Kẽm (Kẽm oxyd)": "8,5mg",
+      "Vitamin B5 (Acid pantothenic D-pantothenat calci)": "5mg",
+      "Vitamin B6 (Pyridoxin hydrochlorid)": "1,5mg",
+      "Vitamin B2 (Riboflavin)": "1,4mg",
+      "Vitamin B1 (Thiamin mononitrat)": "1,2mg",
+      "Vitamin D (Cholecalciferol)": "10µg",
+      "Vitamin B12 (Cyanocobalamin)": "2.4µg"
+    }
+  }
+}

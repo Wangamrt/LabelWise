@@ -1,0 +1,56 @@
+{
+  "id": "0093",
+  "image": "0093.jpeg",
+  "meta": {
+    "token_count": 253,
+    "entity_counts": {
+      "INGREDIENT": 3,
+      "NUTRITION_NAME": 19,
+      "NUTRITION_VALUE": 16
+    },
+    "num_relations": 16,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước mía (85,6%)",
+      "sơ ri (10%)",
+      "tắc (4,3%),", 
+      "muối" (0,1%).",
+      "Sugarcane juice (85.6%)",
+      "acerola (10%),",
+      "calamansi (4.3%),",
+      "salt (0.1%)."
+    ],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng Calories": "180",
+      "Chất béo toàn phần Total Fat": "0g 0%",
+      "Chất béo bão": "0g 0%",
+      "Chất béo trans Trans Fat": "0g",
+      "Cholesterol Cholesterol": "0mg 0%",
+      "Na-tri Sodium": "100mg 4%",
+      "Carbohydrate Total": "42g 15%",
+      "Chất xơ Dietary Fiber": "0g 0%",
+      "Đường tổng Total Sugars": "41g",
+      "Đường thêm vào Includes": "0g 0%",
+      "Chất đạm Protein": "2g",
+      "Vitamin D": "Omcg 0%",
+      "Sắt/ Iron": "2.2mg 10%",
+      "Can-xi/ Calcium": "40mg 4%",
+      "Ka-li/ Potassium": "140mg 2%",
+      "Vitamin C": "135mg 150%"
+    }
+  }
+}
