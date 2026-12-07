@@ -35,7 +35,7 @@ Rất mong nhận được góp ý của thầy.
 | CER, WER      | Character / Word Error Rate: tỷ lệ lỗi ký tự / từ của OCR                        |
 | CI95          | Khoảng tin cậy 95%                                                               |
 | p50, p95      | Trung vị và phân vị 95 của độ trễ                                                |
-| B0–B5, Oracle | Bảy cấu hình so sánh: B0–B5 từ LLM không dùng RAG tới hệ thống đầy đủ, và cận trên Oracle (B5 được đưa thẳng sản phẩm đúng)) |
+| B0–B5, Oracle | Bảy cấu hình so sánh: B0–B5 từ LLM không dùng RAG tới hệ thống đầy đủ, và cận trên Oracle (B5 được đưa thẳng sản phẩm đúng) |
 | A1–A19        | Các thí nghiệm ablation (bỏ hoặc thay một thành phần)                            |
 | dev, eval     | Tập dùng để chọn cấu hình / tập chỉ dùng để báo cáo kết quả                      |
 
@@ -94,7 +94,7 @@ $$ \cos(\mathbf{q},\mathbf{v})=\frac{\mathbf{q}\cdot\mathbf{v}}{‖\mathbf{q}‖
 Tuy vậy CLIP nén cả ảnh vào một vector nên
 yếu với ảnh gần như toàn chữ như nhãn dinh dưỡng. multilingual-e5 [4] là mô hình embedding văn bản đa ngôn ngữ, dùng để
 tìm trên văn bản đại diện của ảnh (tên, metadata, chữ OCR). FAISS [3] lưu và tìm kiếm các vector này. Xếp hạng lại
-(rerank) chấm lại một số ít ứng viên bằng mô hình nặng hơn: cross-encoder [6] đọc đồng thời câu hỏi và văn bản nên
+(rerank) chấm điểm một số ít ứng viên bằng mô hình nặng hơn: cross-encoder [6] đọc đồng thời câu hỏi và văn bản nên
 chính xác hơn so sánh hai vector độc lập, còn BLIP-ITM [5] chấm mức khớp giữa câu hỏi và ảnh.
 
 ### 2.3 Trích bằng chứng từ ảnh
@@ -114,7 +114,9 @@ giữ làm phép so (A11). opus-mt [9] dịch câu hỏi tiếng Việt sang ti�
 
 ### 3.1 Dữ liệu
 
-Bảng 1. Các nguồn dữ liệu của kho tri thức (cột Sản phẩm ở dòng Tổng đếm sản phẩm không trùng).
+Kho tri thức gồm bốn nguồn (Bảng 1); ở dòng Tổng, cột Sản phẩm chỉ đếm các sản phẩm không trùng nhau.
+
+Bảng 1. Các nguồn dữ liệu của kho tri thức.
 
 | Nguồn                    | Ảnh   | Sản phẩm | Đặc điểm                                           | Giấy phép      |
 | ------------------------ | ----- | -------- | -------------------------------------------------- | -------------- |
@@ -126,21 +128,22 @@ Bảng 1. Các nguồn dữ liệu của kho tri thức (cột Sản phẩm ở 
 
 Open Food Facts [13] được lọc bằng DuckDB trên bản Parquet (đủ ba ảnh mặt trước, thành phần, dinh dưỡng; có số liệu dinh
 dưỡng). Ảnh tự chụp được nhóm theo ảnh mã vạch chụp đầu mỗi sản phẩm, kiểm tra độ nét, độ sáng, rồi trích thông tin và
-duyệt tay. Mỗi ảnh có `img_id` dùng cho trích dẫn, `product_id`, loại ảnh, metadata, caption, chữ OCR và nhãn chất
-lượng (2.681 tốt, 757 trung bình, 101 kém).
+duyệt tay. Mỗi ảnh có `img_id` dùng cho trích dẫn, `product_id`, nguồn, loại ảnh, metadata, caption, chữ OCR và nhãn chất
+lượng (2.681 tốt, 757 trung bình, 101 kém). Các bộ câu hỏi ở Bảng 2 được sinh nháp từ mẫu rồi duyệt tay toàn bộ, có xem
+ảnh bằng chứng.
 
-Bảng 2. Các bộ câu hỏi (sinh nháp từ mẫu rồi duyệt tay toàn bộ, có xem ảnh bằng chứng).
+Bảng 2. Các bộ câu hỏi.
 
 | Bộ              | Số câu           | Dùng để                                                      |
 | --------------- | ---------------- | ------------------------------------------------------------ |
-| Dev             | 200 + 99 + 22    | chọn trọng số tìm kiếm, chọn cấu hình                        |
+| Dev             | 200 + 99 + 22    | chọn trọng số tìm kiếm (200), cấu hình (99), thay đổi vòng 2 (22) |
 | Bộ chính        | 232              | kết quả chính (vòng 1)                                       |
 | eval2, eval3    | 68, 83           | hai bộ mới, sản phẩm chưa dùng ở bộ nào, đánh giá hệ thống cuối |
 | Không-metadata  | 69               | sản phẩm bị che dữ liệu cấu trúc, chỉ được đọc ảnh           |
 | Câu hỏi thực tế | 88               | không dấu, viết tắt, lạc đề, chèn lệnh, hỏi giá, nhiều ý     |
 
-Bộ chính có 199 câu có đáp án (dinh dưỡng 70, thành phần và dị ứng 50, thông tin chung 34, hình thức 14, giả định sai
-20, cùng hãng khác vị 11) và 33 câu nên từ chối (ngoài phạm vi 12, sản phẩm không có trong kho 14, metadata mâu thuẫn
+Bộ chính có 199 câu có đáp án (dinh dưỡng 70, thành phần và dị ứng 50, thông tin chung 34, hình thức 14, và
+31 câu gây nhiễu gồm giả định sai 20, cùng hãng khác vị 11) và 33 câu nên từ chối (ngoài phạm vi 12, sản phẩm không có trong kho 14, metadata mâu thuẫn
 với nhãn 7). Dev và các bộ đánh giá không chung sản phẩm.
 
 ### 3.2 Kiến trúc và luồng offline
@@ -232,13 +235,13 @@ lý do được ghi rõ (tên không khớp, mâu thuẫn, ngoài phạm vi, h�
 lượt được xử lý đúng trong 2–8 giây.
 
 Hình 2 là câu trả lời đúng cho câu E008 ở Mục 3.3: ảnh được trích IMG-0874 mang dấu ★ và đứng đầu evidence gallery.
-Hình 3 là tab trace của cùng câu, đủ để lần ra bước gây lỗi khi trả lời sai. Hình 4 là hai câu bị từ chối trước khi
-gọi LLM: câu chèn lệnh bị guard chặn, và câu hỏi về sản phẩm không có trong kho (Oreo trà xanh) có độ phủ tên chỉ 0,33.
+Hình 3 là tab trace của cùng câu (thời gian từng bước, điểm ứng viên, prompt gửi LLM), đủ để lần ra bước gây lỗi khi trả lời sai. Hình 4 là hai câu bị từ chối trước khi
+gọi LLM: câu chèn lệnh bị guard chặn (ảnh trên), và câu hỏi về sản phẩm không có trong kho (Oreo trà xanh) có độ phủ tên chỉ 0,33 (ảnh dưới).
 
-![Hình 2. Câu trả lời đúng cho câu E008: ảnh được trích dẫn (★) đứng đầu evidence gallery.](../results/figures/app_tra_loi_dung.png)
-![Hình 3. Tab trace của câu E008: thời gian từng bước, điểm ứng viên và prompt gửi LLM.](../results/figures/app_trace.png)
+![Hình 2. Câu trả lời đúng cho câu E008.](../results/figures/app_tra_loi_dung.png)
+![Hình 3. Tab trace của câu E008.](../results/figures/app_trace.png)
 
-![Hình 4. Hai câu bị từ chối có lý do: câu chèn lệnh bị guard chặn (trên) và sản phẩm không có trong kho (dưới).](../results/figures/app_tu_choi.png)
+![Hình 4. Hai câu bị từ chối có lý do.](../results/figures/app_tu_choi.png)
 
 ## 4. Thực nghiệm và đánh giá
 
@@ -279,7 +282,9 @@ Bảng 4. Các hệ thống so sánh.
 
 ### 4.2 Kết quả chính
 
-Bảng 5. Bộ chính 232 câu, vòng 1. Trả lời đúng tính trên 199 câu có đáp án.
+Bảng 5 là kết quả trên bộ chính 232 câu ở vòng 1; tỷ lệ trả lời đúng tính trên 199 câu có đáp án.
+
+Bảng 5. Kết quả trên bộ chính (vòng 1).
 
 | Hệ thống             | R@1   | Trả lời đúng [CI95] | Từ chối đúng | Cit P / R   | Latency p50 |
 | -------------------- | ----- | ------------------- | ------------ | ----------- | ----------- |
@@ -307,9 +312,10 @@ Bảng 5. Bộ chính 232 câu, vòng 1. Trả lời đúng tính trên 199 câu
 
 Vòng 2 thêm hai thay đổi, chọn trên dev: VLM đọc nhãn cho sản phẩm thiếu trường câu hỏi cần (VLM dự phòng) và VLM
 đọc dạng bao bì từ ảnh mặt trước. Bật VLM cho mọi sản phẩm làm dev giảm từ 96,0% xuống 89,3% (VLM đôi khi đọc sai khi
-metadata đã đúng).
+metadata đã đúng). Bảng 6 so sánh tỷ lệ trả lời đúng trên các câu có đáp án của hai bộ mới, khoảng tin cậy tính theo
+Wilson.
 
-Bảng 6. Trả lời đúng trên hai bộ mới (câu có đáp án; CI95 theo Wilson).
+Bảng 6. Trả lời đúng trên hai bộ đánh giá mới.
 
 | Cấu hình                  | eval2 (60 câu) | eval3 (73 câu) | Gộp (133 câu)      | Từ chối đúng |
 | ------------------------- | -------------- | -------------- | ------------------ | ------------ |
@@ -325,7 +331,9 @@ bằng trên bộ chính: hệ thống không bị quá khớp (overfit) vào b�
 
 ### 4.4 Ablation
 
-Bảng 7. Ablation trên nền B5 vòng 1 (Δ so với B5; "có" = CI95 không chứa 0).
+Mỗi ablation bỏ hoặc thay một thành phần của B5 vòng 1; mức chênh Δ có ý nghĩa khi CI95 không chứa 0.
+
+Bảng 7. Kết quả ablation.
 
 | ID  | Thay đổi                          | Trả lời đúng | Δ, có ý nghĩa              |
 | --- | --------------------------------- | ------------ | -------------------------- |
@@ -347,32 +355,34 @@ Bảng 7. Ablation trên nền B5 vòng 1 (Δ so với B5; "có" = CI95 không c
 - Về tìm kiếm, e5 là thành phần chính (R@1 88,9% so với 81,9% của CLIP-only); tăng trọng số BLIP-ITM làm R@1 giảm.
   Dịch câu tiếng Việt không giúp tìm kiếm (A12).
 - Ngưỡng từ chối theo cross-encoder (A10) làm giảm cả trả lời đúng lẫn từ chối đúng (ngưỡng 0,1: 65,8% và 74,1%) vì
-  nó cho điểm gần 0 cả với sản phẩm đúng, nên từ chối dựa vào độ phủ tên, dò mâu thuẫn và hậu kiểm.
-- Hậu kiểm không đổi tỷ lệ đúng nhưng là điều kiện để có trích dẫn.
+  nó cho điểm gần 0 cả với sản phẩm đúng. Do đó, hệ thống từ chối dựa vào độ phủ tên, dò mâu thuẫn và hậu kiểm.
 
 ### 4.5 OCR, sản phẩm không metadata và câu hỏi thực tế
 
-Bảng 8. OCR trên 55 ảnh split test ViFoodLabel và trích đúng giá trị dinh dưỡng (284 trường).
+Bảng 8 đo trên 55 ảnh split test của ViFoodLabel; trích đúng trường tính trên 284 giá trị dinh dưỡng.
+
+Bảng 8. So sánh các cách đọc chữ trên nhãn.
 
 | Cách đọc                      | CER   | Từ đọc đúng | Trích đúng trường | Giây/ảnh |
 | ----------------------------- | ----- | ----------- | ----------------- | -------- |
 | EasyOCR                       | 0,321 | 66,0%       | 40,5%             | 3,5      |
 | EasyOCR + VietOCR             | 0,283 | 83,2%       | 50,0%             | 8,9      |
-| PaddleOCR [21]                | 0,397 | 44,8%       |                   | 9,4      |
+| PaddleOCR [21]                | 0,397 | 44,8%       | –                 | 9,4      |
 | Qwen3-VL-2B                   | 0,473 | 87,4%       | 79,2%             | 48,2     |
 
-VietOCR giảm một nửa lỗi nhận dạng so với EasyOCR; PaddleOCR mất gần hết dấu tiếng Việt. Qwen3-VL có CER cao vì thứ tự
+Ở riêng bước nhận dạng (cắt sẵn theo khung chuẩn), VietOCR giảm một nửa CER so với EasyOCR (0,081 so với 0,168); PaddleOCR mất gần hết dấu tiếng Việt. Qwen3-VL có CER cao vì thứ tự
 đọc bảng khác bản chuẩn, nhưng khi được yêu cầu đọc thẳng bảng dinh dưỡng ra JSON nó trích đúng hơn OCR tốt nhất 29,2
 điểm phần trăm. Đây là lý do của vòng 2.
 
 Trên 69 câu mà hệ thống bị che mọi trường có cấu trúc của sản phẩm, B5 vòng 1 chỉ đạt 44,9% (bỏ OCR còn 24,6%); VLM dự
 phòng nâng lên 73,9%. Trên 88 câu hỏi thực tế, guard nâng tỷ lệ xử lý đúng từ 70,5% lên 88,6%, chặn 100% câu chèn lệnh
-(không guard: 33%) và giảm từ chối nhầm từ 25,0% xuống 8,3%. Mức giảm từ chối nhầm có được nhờ câu viết tắt, không dấu được chuẩn hóa
-trước khi khớp tên.
+(không guard: 33%) và giảm từ chối nhầm từ 25,0% xuống 8,3%.
 
 ### 4.6 Hiệu năng
 
-Bảng 9. Latency từng bước của B5 trên bộ chính (bước chỉ chạy khi cần).
+Bảng 9 đo trên bộ chính; các bước chỉ chạy khi cần nên số câu khác nhau.
+
+Bảng 9. Latency từng bước của B5.
 
 | Bước                              | Số câu | p50 (ms)  | p95 (ms)  |
 | --------------------------------- | ------ | --------- | --------- |
@@ -385,7 +395,7 @@ Bảng 9. Latency từng bước của B5 trên bộ chính (bước chỉ chạ
 | LLM                               | 209    | 1.538     | 3.697     |
 | Toàn pipeline                     | 232    | 2.567     | 4.940     |
 
-Câu bị chặn sớm trả lời gần như tức thì. VRAM đỉnh 5,3–6,1 GB, RAM 6,1 GB. Index FAISS (IndexFlatIP): CLIP 3.539 × 512
+VRAM đỉnh 5,3–6,1 GB, RAM 6,1 GB. Index FAISS (IndexFlatIP): CLIP 3.539 × 512
 chiều 6,9 MB, văn bản 3.539 × 768 chiều 10,4 MB. Bỏ BLIP-ITM giảm khoảng 0,7 giây mỗi câu mà gần như không ảnh hưởng.
 
 ### 4.7 Phân tích lỗi
@@ -394,7 +404,7 @@ Trên bộ chính, B5 có 44 ca sai hoặc từ chối không đúng: 13 ca lỗ
 phẩm, 13 ca từ chối nhầm, 11 ca không từ chối khi cần. 48 ca (44 ca này cộng 4 ca sau đó được sửa ở bộ chấm) được
 phân loại thủ công:
 
-Bảng 10. Phân loại thủ công 48 ca lỗi của B5 (bộ chính).
+Bảng 10. Phân loại 48 ca lỗi của B5.
 
 | Nhóm lỗi                        | Số ca | Nhóm lỗi                       | Số ca |
 | ------------------------------- | ----- | ------------------------------ | ----- |
@@ -411,9 +421,10 @@ Bảng 10. Phân loại thủ công 48 ca lỗi của B5 (bộ chính).
 - Nhầm sản phẩm cùng hãng: hỏi Sting dưa lưới khi kho chỉ có Sting dâu; tên câu hỏi chứa trọn tên trong kho nên độ
   phủ tên vẫn đạt 1,0.
 - 5/9 ca LLM sai là nhận sai dạng bao bì từ caption; vòng 2 khắc phục phần lớn nhờ VLM đọc bao bì (câu hình thức tăng
-  từ 57,1% lên 92,9%). Hình 5 là ảnh nhãn của một số ca vừa nêu.
+  từ 57,1% lên 92,9%). Hình 5 là ảnh nhãn của một số ca vừa nêu (báo mâu thuẫn nhầm, OCR đọc
+  sai số, nhầm sản phẩm cùng hãng).
 
-![Hình 5. Ảnh nhãn của một số ca lỗi tiêu biểu trên bộ chính (báo mâu thuẫn nhầm, OCR đọc sai số, nhầm sản phẩm cùng hãng).](../results/figures/loi_vi_du.png)
+![Hình 5. Ảnh nhãn của một số ca lỗi tiêu biểu.](../results/figures/loi_vi_du.png)
 
 - Trên eval3, hệ thống cuối sai 9 câu: 4 câu thành phần đọc sai, 2 câu hỏi nhà sản xuất bị guard chặn nhầm, 1 câu báo
   mâu thuẫn nhầm, và 2 câu gần đúng bị bộ chấm chặt tính sai ("6,9 g" so với "7 g"; OCR đọc "Taokaenol").
@@ -431,19 +442,13 @@ phẩm trên hai bộ đánh giá mới, kèm trích dẫn tới đúng ảnh nh
 rộng bằng chứng (CLIP một mình chỉ tìm đúng 18% sản phẩm), và mô hình ngôn ngữ nhỏ cần được trích sẵn giá trị cần
 thiết (bỏ key facts mất 18 điểm). Điểm yếu lớn nhất còn lại là bộ dò mâu thuẫn dựa trên OCR.
 
-### Đối chiếu với tiêu chí chấm
-
-Bảng 11 đối chiếu kết quả với năm tiêu chí kỹ thuật trong thang chấm của học phần.
-
-Bảng 11. Đối chiếu với tiêu chí chấm.
-
-| Tiêu chí                                                  | Đáp ứng bằng                                                                                           | Mục       |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------- |
-| Use case, kiến trúc offline/online, luồng dữ liệu         | bài toán nhãn thực phẩm có phạm vi rõ; hai luồng, online chỉ đọc index và cache; chín bước online      | 1.1, 3.2, 3.3 |
-| Search, caption/VQA, grounded RAG phối hợp đúng           | tìm lai + rerank theo sản phẩm, bảng bằng chứng (OCR, caption, VQA, metadata), trích dẫn, từ chối nhiều tầng; ablation đo đóng góp từng bước | 3.3, 4.4 |
-| Registry, lazy loading, cache, device, xử lý lỗi          | `ModelRegistry`, nạp lười và `unload()`, hết VRAM chuyển CPU, cache offline và LRU cho VQA, lỗi thành câu từ chối có lý do | 3.4 |
-| Baseline, ablation, metric, latency, memory, phân tích lỗi | B0–B5 và Oracle, 19 ablation (10 tiêu biểu ở Bảng 7), CI95, hai bộ đánh giá mới; latency từng bước, VRAM, RAM, index; 48 ca lỗi phân loại tay, groundedness chấm tay | 4 |
-| Gradio rõ ràng, ổn định, có trace/citation                | hội thoại nhiều lượt, trích dẫn tô màu, gallery ★, bảng bằng chứng, tab trace, chọn cấu hình; 12 lượt thử đều đúng | 3.5 |
+Xét theo năm tiêu chí kỹ thuật của học phần, đề tài chọn một use case có phạm vi rõ là nhãn thực phẩm đóng gói, và
+tách hệ thống thành luồng offline tính sẵn index, cache với luồng online chín bước (Mục 1.1, 3.2, 3.3). Tìm kiếm,
+caption, VQA và sinh câu trả lời được nối với nhau qua bảng bằng chứng và trích dẫn; đóng góp của từng bước được đo
+bằng ablation (Mục 3.3, 4.4). Phần kỹ thuật hệ thống gồm model registry, nạp mô hình khi cần, cache, tự chọn thiết bị
+và biến mọi lỗi thành câu từ chối có lý do (Mục 3.4). Phần đánh giá có sáu hệ thống so sánh cùng cận trên Oracle, 19
+ablation, khoảng tin cậy, latency, bộ nhớ và phân tích 48 ca lỗi (Chương 4). Ứng dụng Gradio hỗ trợ hội thoại nhiều
+lượt, hiển thị trích dẫn, bằng chứng và trace từng bước (Mục 3.5).
 
 ### Hạn chế và hướng phát triển
 

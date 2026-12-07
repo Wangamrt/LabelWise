@@ -485,6 +485,8 @@ def build():
             if SHORT and not getattr(build, "_first_done", False):
                 p.paragraph_format.page_break_before = True
                 build._first_done = True
+            if SHORT and text == "TÀI LIỆU THAM KHẢO":
+                p.paragraph_format.page_break_before = True  # cả danh mục nằm trọn một trang, không để vài mục lẻ ở trang trước
             add_inline(p, text, size=None)
         elif kind == "para":
             p = doc.add_paragraph()

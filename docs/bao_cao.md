@@ -35,7 +35,7 @@ Rất mong nhận được góp ý của thầy.
 | CER, WER      | Character / Word Error Rate: tỷ lệ lỗi ký tự / từ của OCR                        |
 | CI95          | Khoảng tin cậy 95%                                                               |
 | p50, p95      | Trung vị và phân vị 95 của độ trễ                                                |
-| B0–B5, Oracle | Bảy cấu hình so sánh: B0–B5 từ LLM không dùng RAG tới hệ thống đầy đủ, và cận trên Oracle (B5 được đưa thẳng sản phẩm đúng)) |
+| B0–B5, Oracle | Bảy cấu hình so sánh: B0–B5 từ LLM không dùng RAG tới hệ thống đầy đủ, và cận trên Oracle (B5 được đưa thẳng sản phẩm đúng) |
 | A1–A19        | Các thí nghiệm ablation (bỏ hoặc thay một thành phần)                            |
 | dev, eval     | Tập dùng để chọn cấu hình / tập chỉ dùng để báo cáo kết quả                      |
 
