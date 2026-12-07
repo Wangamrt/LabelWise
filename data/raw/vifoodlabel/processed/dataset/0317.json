@@ -1,0 +1,58 @@
+{
+  "id": "0317",
+  "image": "0317.jpeg",
+  "meta": {
+    "token_count": 331,
+    "entity_counts": {
+      "INGREDIENT": 3,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 13,
+      "NUTRITION_VALUE": 11,
+      "PRODUCT_NAME": 1,
+      "WARNING": 8
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "NHO KHÔ",
+    "net_weight": "500 G",
+    "manufacturer": "CÔNG TY TNHH TRADING PERFECT PARTNER",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nho Vàng",
+      "Nho Đỏ",
+      "Nho Đen"
+    ],
+    "additives": [],
+    "warnings": [
+      "Trước khi mở seal của bao bì",
+      "bảo quản nơi",
+      "khô ráo - thoáng mát",
+      "SAU KHI MỞ SEAL",
+      "BAO BÌ",
+      "bảo quản trong ngăn mát tủ lạnh",
+      "Không dùng sản phẩm khi hết hạn không ăn túi hút ẩm hút oxy (nếu có) trong",
+      "sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng Calories": "2,000 2,500",
+      "Tổng chất béo Total fat": "65g 80g",
+      "Total carbohydrate": "300g 375g",
+      "Béo": "9",
+      "Carbohydrate": "4",
+      "Đạm": "4",
+      "Năng lượng từ béo Calories from fat": "0",
+      "Tổng chất béo Total Fat": "0g 0%",
+      "Carbohydrat Carbohydrate": "71g 24%",
+      "Chất đạm Protein": "2,4g"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "0197",
+  "image": "0197.jpeg",
+  "meta": {
+    "token_count": 360,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 13,
+      "NUTRITION_VALUE": 13,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 13,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BÁNH HARD TACK NO BRAND",
+    "net_weight": "215 g",
+    "manufacturer": "Sangil Food Co Ltd Sangnok Confectionery",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mỳ,",
+      "đường,",
+      "mỡ trừu (dầu cọ),",
+      "gạo,",
+      "bột kem thực vật",
+      "tinh bột ngô,",
+      "đường glucose,",
+      "muối tinh chế,",
+      "Đường"
+    ],
+    "additives": [
+      "chất điều chống oxy hoá (INS 222)",
+      "chất chỉnh độ acid (INS 330),",
+      "chất điều chỉnh độ acid (INS 331(iii))"
+    ],
+    "warnings": [
+      "Có chứa lúa mỳ, sữa, đậu nành, axit sunfurơ",
+      "Nơi thoáng mát, tránh ánh nắng trực tiếp, sau khi mở nắp cần phải bảo quản lạnh và nên dùng hết luôn",
+      "Sản phẩm này được sản xuất trên cùng thiết bị sản xuất giống với các sản phẩm sử dụng trứng, tam giác mạch, đậu phộng, thịt lợn, óc chó, thịt gà, thịt bò, hạt thông, trai, cà chua, mực",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "430 kcal,",
+      "chất đạm": "9 g",
+      "cacbohydrate:": "79 g",
+      "chất béo;": "8 g",
+      "chất béo bão hòa:": "3,7 g",
+      "đường tổng số": "15 g",
+      "natri": "420 mg",
+      "Năng lượng": "20 kcal,",
+      "cacbohydrate béo": "5 g",
+      "chất": "0 g"
+    }
+  }
+}

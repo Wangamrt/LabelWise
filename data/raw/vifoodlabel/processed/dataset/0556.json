@@ -1,0 +1,83 @@
+{
+  "id": "0556",
+  "image": "0556.jpeg",
+  "meta": {
+    "token_count": 430,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 24,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 12
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH QUY YẾN MẠCH DÂU TÂY VÀ LÝ CHUA ĐEN Yến bột",
+    "net_weight": "156 g",
+    "manufacturer": "URC SNACK FOODS (MALAYSIA) SDN. BHD. Lot 9366, Batu 7, Simpang 3, Tongkang Pecah, 83010 Batu Pahat, Johor, Malaysia. URC SNACK FOODS (MALAYSIA) SDN. BHD. (BATU PAHAT)",
+    "origin": "Malaysia.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Oat Flakes,",
+      "Wheat Flour,",
+      "(Palm Oil),",
+      "Sugar,",
+      "Glucose Syrup,",
+      "(Strawberry,",
+      "Blackcurrant),",
+      "Milk Powder,",
+      "Calcium Carbonate,",
+      "Hazelnut,",
+      "Salt and",
+      "Artificial Flavouring.",
+      "lúa mạch (34,6%),",
+      "mì,",
+      "(dầu cọ),",
+      "đường,",
+      "mạch nha,",
+      "(dâu tây,",
+      "sữa bột,",
+      "(calci carbonat),",
+      "hạt phỉ,",
+      "muối,",
+      "(dâu tây)."
+    ],
+    "additives": [
+      "[Sodium Bicarbonate (E500 (ii)),",
+      "Ammonium Bicarbonate (E503 (ii))],",
+      "Emulsifier -Lecithin (E322),",
+      "chất tạo xốp (500(ii), 503(ii)),",
+      "chất nhũ hóa (322(i)),"
+    ],
+    "warnings": [
+      "Sản phẩm chứa bột mì, sữa, các loại hạt, đậu nành.",
+      "Có thể chứa đậu phộng vì được sản xuất tại nhà máy có sử dụng nguyên liệu đậu phộng.",
+      "2 tuổi trở lên",
+      "This has been product made may in contain a factory traces that of uses peanuts, peanuts"
+    ],
+    "nutrition_value": {
+      "Energy/Năng lượng": "123 kcal (517kJ) 474 kcal (1991kJ)",
+      "Protein/Chất đạm": "2.3g 8.7g",
+      "Total fat/Chất béo": "5.0g 19.3g",
+      "Saturated fat/Chất béo bão hòa": "2.0g 7.6g",
+      "Trans fat/Chất béo trans": "0.0g 0.0g",
+      "Cholesterol/Cholesterol": "0mg 0mg",
+      "Carbohydrate/Carbohydrat": "17.3g 66.4g",
+      "Total sugars/Đường tổng số": "5.6g 21.6g",
+      "Dietary fibre/Chất xơ": "1.4g 5.2g",
+      "Sodium/Natri": "57mg 220mg",
+      "Calcium/Canxi": "88mg 337mg"
+    }
+  }
+}

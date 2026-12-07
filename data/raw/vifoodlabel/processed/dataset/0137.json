@@ -1,0 +1,53 @@
+{
+  "id": "0137",
+  "image": "0137.jpeg",
+  "meta": {
+    "token_count": 229,
+    "entity_counts": {
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Sữa yến mạch Koita",
+    "net_weight": "1L/hộp",
+    "manufacturer": "Sterilgardan Alimenti Sp.A",
+    "origin": "Ý",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "yến mạch (11%);",
+      "dầu hướng dương",
+      "muối biên"
+    ],
+    "additives": [],
+    "warnings": [
+      "Có chứa yến mạch (gluten)",
+      "Không thich hợp cho trẻ SƠ sinh trừ khi có SỰ tư vấn y tế",
+      "Sản phẩm sau khi mở nắp cần bào quản lạnh (Ở nhiệt độ dưới 4°C) và sử dụng trong thời gian 3-4 ngày"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "0,049 kcal (2%)",
+      "Chất béo": "1.4g (2%)",
+      "chất béo bão hoà": "0,3g (2%)",
+      "natri": "32mg (1%)",
+      "Carbohydrat": "8.4 g (3%)",
+      "chất XƠ": "0,5g (<2%).",
+      "đường tổng số": "3,2g,",
+      "Chất đạm": "0.7g (1%)"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "0390",
+  "image": "0390.jpeg",
+  "meta": {
+    "token_count": 357,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 4,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 9,
+      "WARNING": 15
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "108 g",
+    "manufacturer": "PHẦN TY CỔ VIỆT NAM LIWAYWAY CÔNG",
+    "origin": "",
+    "mfg_date": "190326C4JLG",
+    "expiry_date": "",
+    "ingredients": [
+      "Khoai Tây (65.7%),",
+      "Dầu Ăn",
+      "(1.3%),",
+      "Đường,",
+      "Gia",
+      "Chiết Vị Gạch Xuất Cua Nấm Men,",
+      "Bột",
+      "Bột Whey, Nước Tương,",
+      "Bột Lòng",
+      "Đỏ",
+      "Trứng,",
+      "Bột Tỏi,",
+      "Gia",
+      "Vị",
+      "Sốt Cay",
+      "Thủy Phân,",
+      "Bột Ớt,",
+      "Bột Hành,",
+      "Muối",
+      "(0.3%), I-ốt,",
+      "Bột Kem Không Sữa,"
+    ],
+    "additives": [
+      "Chất Chống Oxy Hóa (320, 321)),",
+      "Màu Thực Phẩm Tự Nhiên (160c(i))."
+    ],
+    "warnings": [
+
+    ],
+    "nutrition_value": {
+      "Chất béo": "8 g",
+      "Chất": "3 14%",
+      "Natri": "135 mg g 15%",
+      "Carbonhydrat": "17 7%",
+      "Chất xơ": "1 g g 5%",
+      "Đường tổng số": "1"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "0173",
+  "image": "0173.jpeg",
+  "meta": {
+    "token_count": 154,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 3,
+      "INGREDIENT": 6,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 1
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "02/03/26 22:05",
+    "expiry_date": "02/11/26 03 G2",
+    "ingredients": [
+      "(nước,",
+      "sữa bột,",
+      "chất béo sữa)",
+      "đường (2.8%)",
+      "dầu thực vật."
+    ],
+    "additives": [
+      "chất ổn định (471. 407, 401 412 452(i).",
+      "hương liệu (tổng hợp. giống tự nhiên tự nhiên) dùng cho thực phẩm",
+      "hỗn hợp vitamin và khoáng chất (C (Natri-L-ascorbat) B5 (D-pantothenat. calci). B3 (Nicotinamid) A (Retiny acetat) B2 (Riboflavin) B6 Pyridoxin hydroclorid) B1 (Thiamin mononitrat) B9 (Acid pteroymonoglu- tamic) K1 (Phytomenadion) D3 (Cholecalciferol) Biotin (D-Biotin) E (DL-alpha-tocopheryl acetat) B12 (Cyanocobalamin) Magnesl oxyd. Sắt (III) Pyrophosphata Kẽm sulfat, Kali iodid)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "160,2",
+      "Chất đạm": "6.6",
+      "Chất béo": "7",
+      "Carbohydrat": "17.6",
+      "Đường tổng SỐ": "16.9",
+      "Omega 3": "19,8",
+      "Omega 6": "400,4",
+      "Vitamin A": "385,7",
+      "Vitamin D3": "71,5",
+      "Calci": "264.9",
+      "Natri": "83,6"
+    }
+  }
+}

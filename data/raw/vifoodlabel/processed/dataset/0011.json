@@ -1,0 +1,60 @@
+{
+  "id": "0011",
+  "image": "0011.jpeg",
+  "meta": {
+    "token_count": 309,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "375",
+    "manufacturer": "Công Ty CP Sữa Việt Nam.",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "đường,",
+      "sữa bột tách béo (3,3%)/ milk",
+      "powder (3,3%)",
+      "xirô fructoza,",
+      "xirô glucoza,",
+      "vitamin D3."
+    ],
+    "additives": [
+      "chất ổn định (405, 466),",
+      "màu tự nhiên (141(ii), 100(i)),",
+      "hương liệu (hương dưa gang) tổng hợp dùng cho thực phẩm,
+      "Lactobacillus paracasei (LCASE 431™ ),"
+    ],
+    "warnings": [
+      "có chứa sữa/ Contains milk",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Dùng hết sau khi mở/ Consume once."
+    ],
+    "nutrition_value": {
+      "NÀNG LƯỢNG/ ENERGY": "66,4 kcal",
+      "CHẤT ĐẠM/ PROTEIN": "1,1 g",
+      "CHẤT BÉO/ TOTAL FAT": "<0,1 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "15,5 g",
+      "ĐƯỜNG TỔNG SỐ/ TOTAL SUGARS": "15,3 g",
+      "VITAMIN D3": "75 NI",
+      "NATRI/ SODIUM": "20 mg"
+    }
+  }
+}

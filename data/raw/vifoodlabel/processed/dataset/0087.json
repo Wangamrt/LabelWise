@@ -1,0 +1,54 @@
+{
+  "id": "0087",
+  "image": "0087.jpeg",
+  "meta": {
+    "token_count": 110,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 6,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "WARNING": 1
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "07.12.25 B",
+    "expiry_date": "07.12.26 T",
+    "ingredients": [
+      "Đường,",
+      "chất xơ 3,4 % (chất xơ hòa tan Inulin 3,3%),",
+      "bột trà đen 1,2%,",
+      "bột đào 1%,",
+      "maltodextrin,",
+      "Vitamin C (Acid L-ascorbic) 0,2%,"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (Acid citric, Acid malic (DL-)),",
+      "hương tổng hợp (đào, sả),",
+      "hương tự nhiên (trái cây, cam),",
+      "chất tạo ngọt tự nhiên Steviol glycosid từ Stevia rebaudiana Bertoni 0,025 %."
+    ],
+    "warnings": [
+      "Sản phẩm không dành cho người nhạy cảm với Sữa, Gluten, Sulfit, Đậu nành."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "(kcal) 31-44",
+      "Carbohydrat": "(g) <11",
+      "Đường tổng số": "(g) <11",
+      "Natri": "(mg) <1",
+      "Vitamin C": "(mg) ≥11(**)"
+    }
+  }
+}

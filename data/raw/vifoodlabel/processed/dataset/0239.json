@@ -1,0 +1,46 @@
+{
+  "id": "0239",
+  "image": "0239.jpeg",
+  "meta": {
+    "token_count": 120,
+    "entity_counts": {
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 7
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "330 ml",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "Lưu trữ sản phẩm ở nơi khô ráo thoáng mát.",
+      "Sau khi mở hộp, bảo quản lạnh và sử dụng trong vòng 24 giờ."
+    ],
+    "nutrition_value": {
+      "Acid béo bão hoà": "0g",
+      "Acid béo dạng trans": "0g",
+      "Acid béo không bão hoà đơn": "0g",
+      "Acid béo không bão hoà đa": "0g",
+      "Cholesterol": "0mg",
+      "Natri": "31mg",
+      "Chất béo tổng SỐ": "0g",
+      "Đường": "2,9g",
+      "Carbohydrat": "3,6g",
+      "Chất đạm": "0g",
+      "Năng lượng": "15kcal\n"
+    }
+  }
+}

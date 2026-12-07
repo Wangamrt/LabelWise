@@ -1,0 +1,56 @@
+{
+  "id": "0515",
+  "image": "0515.jpeg",
+  "meta": {
+    "token_count": 177,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN GOODY GROUP,",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước,",
+      "đường,",
+      "con Scoby,",
+      "trà xanh,",
+      "trà đen),",
+      "nước ép vải giống",
+      "nước ép kiwi 1%,",
+      "2.8%,"
+    ],
+    "additives": [
+      "chất ổn định (440),",
+      "chất được chiết xuất từ cây cỏ ngọt tự nhiên tạo ngọt (960a),",
+      "màu thực phẩm tổng hợp (129)."
+    ],
+    "warnings": [
+      "Men kết tinh và thịt trái cây có trong sản phẩm là hoàn toàn tự nhiên, không ảnh hưởng đến chất lượng."
+    ],
+    "nutrition_value": {
+      "Năng": "19 kcal",
+      "Chất béo": "0g 0%",
+      "Natri": "0mg 0%",
+      "Carbohydrat": "4.7g 1%",
+      "Đường": "4.4g",
+      "Chất đạm": "0g 0%"
+    }
+  }
+}

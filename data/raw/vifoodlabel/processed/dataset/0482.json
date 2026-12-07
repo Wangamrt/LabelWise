@@ -1,0 +1,43 @@
+{
+  "id": "0482",
+  "image": "0482.jpeg",
+  "meta": {
+    "token_count": 194,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 5,
+      "NET_WEIGHT": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "PANCAKE MIX",
+    "net_weight": "14.15 OZ (400 g)",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Wheat Flour 60%,",
+      "Sugar 25%,",
+      "Milk Powder 10%,",
+      "Artificial Vanilla Extract),",
+      "Salt 2%."
+    ],
+    "additives": [
+      "Raising Agent (INS 500(ii), INS 450(i)),",
+      "Stabilizing Agent (INS 415(i)),"
+    ],
+    "warnings": [
+      "Do not it raw batter"
+    ],
+    "nutrition_value": {}
+  }
+}

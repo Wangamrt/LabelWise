@@ -1,0 +1,57 @@
+{
+  "id": "0131",
+  "image": "0131.jpeg",
+  "meta": {
+    "token_count": 184,
+    "entity_counts": {
+      "INGREDIENT": 1,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 16,
+      "NUTRITION_VALUE": 16,
+      "WARNING": 5
+    },
+    "num_relations": 16,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "đạm",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Hoàn toàn từ sữa bò tươi (100%)."
+    ],
+    "additives": [],
+    "warnings": [
+      "Hàm lượng các chất không thấp hơn 80% giá trị ghi nhãn.",
+      "Có chứa sữa.",
+      "Không sử dụng cho người mẫn cảm với thành phần của sản phẩm.",
+      "Không sử dụng chất bảo quản.",
+      "Sử dụng cho trẻ từ 1 tuổi trở lên."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "kcal 68",
+      "Chất": "g 3,5",
+      "Chất béo": "g 4,0",
+      "Carbohydrat": "g 4.6",
+      "Đường tổng số": "g 4,6",
+      "Vitamin A": "IU 110",
+      "Vitamin B1": "?g 18",
+      "Vitamin B2": "?g 150",
+      "Vitamin B6": "?g 30",
+      "Biotin": "?g 4,5",
+      "Natri": "mg 40",
+      "Calci": "mg 110",
+      "Phospho": "mg 95",
+      "Magnesi": "ing 8,0",
+      "Kẽm": "?g 320",
+      "lod": "?g 10"
+    }
+  }
+}

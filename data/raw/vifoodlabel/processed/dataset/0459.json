@@ -1,0 +1,65 @@
+{
+  "id": "0459",
+  "image": "0459.jpeg",
+  "meta": {
+    "token_count": 229,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 15,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "bột",
+      "mì,",
+      "đường,",
+      "Trứng",
+      "dầu gà (24,5 %)",
+      "xốt sô cô la (22,1 %)",
+      "mạch nha,",
+      "thực",
+      "vật",
+      "cồn",
+      "nguyên liệu thực phẩm (bột thực bánh phẩm,",
+      "sữa (0,4 %)",
+      "muối,",
+      "04 BQ",
+      "Liquid),"
+    ],
+    "additives": [
+      "chất ổn định (1442);",
+      "chất làm ẩm (422)",
+      "chất tạo xốp (bakemate) 500(ii))",
+      "hương liệu tổng hợp (vani);",
+      "hương liệu giống tự nhiên (bơ)."
+    ],
+    "warnings": [
+      "Sản phẩm chứa trứng, bột mì, sữa.",
+      "Dùng ngay khi mở gói sản phẩm",
+      "Sản phẩm được đóng gói có chứa gói hút oxy bên trong, không được ăn."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "320 13,0 %",
+      "Chất đạm:": "6,5g 12,4 %",
+      "Carbohydrat:": "40,3g",
+      "Đường tổng số:": "24,6 g 26,3 %",
+      "Chất béo:": "14,7 g",
+      "Natri:": "293,3 mg 14,7 %"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "0434",
+  "image": "0434.jpeg",
+  "meta": {
+    "token_count": 392,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 25,
+      "MANUFACTURER": 5,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH CUSTAS TIRAMISU",
+    "net_weight": "281,4 g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "BỘT mì,",
+      "ĐƯỜNG",
+      "DẦU THỰC VẬT,",
+      "CHẤT BÉO THỰC VẬT,",
+      "TRỨNG",
+      "MẠCH NHA",
+      "MALTOSE;",
+      "ĐƯỜNG",
+      "NÂU,",
+      "CỒN THỰC PHẨM",
+      "BỘT SỮA NGUYÊN KEM,",
+      "BỘT KEM SỮA",
+      "MẠCH NHA PHÔ",
+      "ISOMALTO OLIGO,",
+      "BỘT CACAO",
+      "MALTODEXTRIN,",
+      "BỘT",
+      "MẠI,",
+      "BỘT SỮA GẦY,",
+      "MUỐI,",
+      "BỘT WHEY",
+      "BỘT CÀ PHÊ,",
+      "HỖN HỢP",
+      "BỘT CACAO VÀ BƠ CACAO,",
+      "BỘT QUẾ"
+    ],
+    "additives": [
+      "CHẤT LÀM ẨM (420(ii) 1520, 422)",
+      "CHẤT NHŨ HÓA (477, 471, 475, 322(i) 491, 473 ,470(i). 476),",
+      "CHẤT ỔN ĐỊNH (170(i) 1442 415),",
+      "CHẤT TẠO HƯƠNG",
+      "CHẤT TẠO MÀU TỰ SỮA NHIÊN (150a) VANI),",
+      "CHẤT TẠO XỐP 575, 500(ii),",
+      "HƯƠNG LIỆU TỔNG HỢP (KEM PHÔ MAI, cà PHÊ CHUA MUỐI I-ỐT,",
+      "LIỆU GIỐNG TỰ NHIÊN CÀ PHÊ PHÔ MAI)",
+      "HƯƠNG LIỆU TỰ NHIÊN (KEM)",
+      "CHẤT TẠO MÀU TỔNG HỢP (160a(i)"
+    ],
+    "warnings": [
+      "Bảo QUẢN NƠI KHÔ RÁO THOÁNG MÁT, TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT",
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI TRỨNG, LÚA MÌ, SỮA ĐẬU NÀNH"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "110",
+      "Chất béo": "6g",
+      "Natri": "40 mg",
+      "Carbohydrat": "12 g",
+      "Đường tổng số": "6 g",
+      "Chất đạm": "1 g"
+    }
+  }
+}

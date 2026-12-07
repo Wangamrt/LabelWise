@@ -1,0 +1,71 @@
+{
+  "id": "0432",
+  "image": "0432.jpeg",
+  "meta": {
+    "token_count": 361,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 3,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 6,
+      "WARNING": 10
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Oishi Snack Tôm CAY NỒNG Oishi Snack Tôm CAY NỒNG Oishi Snack Tôm CAY NỒNG",
+    "net_weight": "65 g",
+    "manufacturer": "CÔNG TY LIWAYWAY CỔ PHẦN VIỆT NAM",
+    "origin": "Việt Nam",
+    "mfg_date": "250326B4JLD",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột Mì",
+      "(Gia Vị",
+      "Tôm Cay",
+      "Mạch Nha",
+      "Muối I-ốt,",
+      "Tinh Bột Sắn,",
+      "Đường,",
+      "Tinh Bột Bắp,",
+      "Tôm",
+      "(6%),",
+      "Ớt Mảnh,",
+      "Chất Xơ"
+    ],
+    "additives": [
+      "Dầu Ăn (với Chất",
+      "Chống Oxy Hóa (320, 321),",
+      "Chất Điều Vị (621),",
+      "Chất Điều Chỉnh Độ Acid (330),",
+      "Chất Nhũ Hóa (322(i), 471),",
+      "Chất Tạo Xốp (500(11)),",
+      "Màu Thực Phẩm",
+      "Tự Nhiên (160c(i), 164),",
+      "Màu Thực Phẩm Tổng Hợp (129)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa Lúa Mì, Hải Sản và Đậu Nành, Yến Mạch, Trứng."
+    ],
+    "nutrition_value": {
+      "Năng": "130 Kcal",
+      "Chất": "3 g",
+      "Chất béo bão hòa": "1.5g 8%",
+      "Natri": "265 mg",
+      "Carbohydrat": "22 g 7%",
+      "Chất xơ": "ít hơn 5 mg",
+      "Đường": "4 g",
+      "Chất tổng số": "3 g"
+    }
+  }
+}

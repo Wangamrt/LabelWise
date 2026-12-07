@@ -1,0 +1,69 @@
+{
+  "id": "0504",
+  "image": "0504.jpeg",
+  "meta": {
+    "token_count": 354,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 18,
+      "MANUFACTURER": 5,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BỎNG NGÔ VỊ KEM",
+    "net_weight": "260 g 260g/chai",
+    "manufacturer": "Huafuyuan Tianjin Food Co.,Ltd Food Co.,Ltd Tianjin Huafuyuan",
+    "origin": "Trung Quốc",
+    "mfg_date": "02/11/2025",
+    "expiry_date": "",
+    "ingredients": [
+      "Corn (30.5%),",
+      "palm oil,",
+      "white sugar,",
+      "maltose syrup,",
+      "(phospholipid,",
+      "B-Carotene,",
+      "soybean lecithin),",
+      "edible flavor.",
+      "bỏng ngô",
+      "(30.5%),",
+      "dầu cọ,",
+      "đường trắng,",
+      "xiro",
+      "mạch nha,",
+      "{phospholipids,",
+      "hợp",
+      "hương",
+      "liệu thực phẩm nhân tạo."
+    ],
+    "additives": [
+      "(beta-caroten 160a(i)},"
+    ],
+    "warnings": [
+      "sản phẩm có chứa thành phần gây dị ứng: ngô"
+    ],
+    "nutrition_value": {
+      "Năng lượng/Energy": "kcal 505 25%",
+      "Chất đạm/Protein": "g 3,1 5%",
+      "Carbohydrat/Carbohydrate": "g 73 24%",
+      "Đường tổng số/Sugars": "g 19,8",
+      "Chất béo/Total Fat": "g 22,2 37%",
+      "Chất béo bão hòa/Saturated fat": "g 10,8 54%",
+      "Chất béo chuyển hóa/Trans Fat": "g 0",
+      "Natri/Sodium": "mg 0 0%"
+    }
+  }
+}

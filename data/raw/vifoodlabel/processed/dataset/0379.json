@@ -1,0 +1,69 @@
+{
+  "id": "0379",
+  "image": "0379.jpeg",
+  "meta": {
+    "token_count": 321,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 19,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "HÒA CÔNG TY CỔ PHẦN VINACAFÉ BIÊN nghiệp Long Lô đất số C.I.III 00190000009 3+5+7, Khu công Nai, Việt Nam Thành, Xã An Phước, Tinh Đồng",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "(bột mì,",
+      "glucose syrup,",
+      "bột đậu nành,",
+      "chiết xuất mầm",
+      "lúa mạch,",
+      "đường",
+      "tinh bột bắp,",
+      "dextrose",
+      "bột",
+      "nếp,",
+      "bột gạo,",
+      "fructose syrup,",
+      "muối,",
+      "(glucose syrup,",
+      "dầu thực vật,",
+      "protein sữa,"
+    ],
+    "additives": [
+      "chất ổn định (1414),",
+      "hương liệu tổng hợp),",
+      "chiết xuất mầm lúa mạch,",
+      "chất ổn định (340(ii), 452(i)),",
+      "chất nhũ hóa (471, 472e),",
+      "chất chống đông vón (551))."
+    ],
+    "warnings": [
+      "Sản phẩm chứa các nguyên liệu có nguồn gốc từ lúa mạch, sữa, lúa mì, đậu nành.",
+      "Bảo quản nơi khô ráo, để thoáng mát, tránh ánh nắng trực tiếp. Tránh gần hóa chất và sản phẩm có mùi mạnh."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "449 kcal",
+      "Carbohydrat/ Carbohydrate": "79,9 g",
+      "Chất đạm/ Protein": "4,9g g",
+      "Chất béo/ Total fat": "12,2g g",
+      "Đường tổng số Total sugars": "42,8 g",
+      "Natri/ Sodium": "385 mg"
+    }
+  }
+}

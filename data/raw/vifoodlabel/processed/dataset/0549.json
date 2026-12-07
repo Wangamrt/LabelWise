@@ -1,0 +1,56 @@
+{
+  "id": "0549",
+  "image": "0549.jpeg",
+  "meta": {
+    "token_count": 401,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 4,
+      "WARNING": 1
+    },
+    "num_relations": 4,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "SÁO ĐEN SƯƠNG BỘT CHIA HẠT and CHIA SEEDS JELLY BLACK GLASS",
+    "net_weight": "",
+    "manufacturer": "MẠI VÀ SẢN XUẤT THỰC PHẨM TÂN VIỆT Á CÔNG TY tnhh THƯƠNG",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột sương sáo đen (50%)",
+      "(Cây sương sáo khô 80%,",
+      "bột kem không sữa non",
+      "dairy creamer",
+      "(Glucose syrup,",
+      "chất béo thực vật",
+      "đạm sữa,",
+      "Hạt chia (10%)."
+    ],
+    "additives": [
+      "chất ổn định INS 1414);",
+      "chất ổn định (INS 414),",
+      "chất nhũ hóa (INS 322i),",
+      "chất chống đông vón (INS 551)),"
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm đã hết hạn."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "kcal/100 g",
+      "Protein": "g/100 g 0,68-1,26",
+      "Carbohydrat": "g/100 g",
+      "Natri": "mg/100 g 1935-3593"
+    }
+  }
+}

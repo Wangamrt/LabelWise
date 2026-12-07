@@ -1,0 +1,81 @@
+{
+  "id": "0042",
+  "image": "0042.jpeg",
+  "meta": {
+    "token_count": 153,
+    "entity_counts": {
+      "ADDITIVE": 21,
+      "INGREDIENT": 21,
+      "NUTRITION_NAME": 16,
+      "NUTRITION_VALUE": 15,
+      "WARNING": 4
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "LECITHIN,",
+      "SALT,",
+      "MILK",
+      "NATURAL FLAVOR),",
+      "(SUGAR,",
+      "PEANUTS,",
+      "CHOCOLATE,",
+      "SKIM MILK,",
+      "COCOA BUTTER,",
+      "LACTOSE,",
+      "MILKFAT",
+      "PEANUTS",
+      "SUGAR,",
+      "CORNSTARCH;",
+      "PALM OIL,",
+      "CORN SYRUP"
+    ],
+    "additives": [
+      "BLUE 2 LAKE,",
+      "BLUE 2),",
+      "BLUE 1 LAKE",
+      "YELLOW 6 LAKE,",
+      "RED 40,",
+      "YELLOW 5,",
+      "BLUE 1,",
+      "YELLOW 6 LAKE,",
+      "RED 40 LAKE,",
+      "YELLOW 5 LAKE",
+      "DEX YELLOW LAKE,",
+      "CARNAUBA WAX,",
+      "GUM ACACIA."
+    ],
+    "warnings": [
+      "CONTAINS PEANUTS, MILK AND SOY. MAY CONTAIN TREE NUTS.",
+      "CONTAINS BIOENGINEERED FOOD INGREDIENTS"
+    ],
+    "nutrition_value": {
+      "Calories": "250,",
+      "Total Fat": "13g (17% DV),",
+      "Sat.": "5g (25% DV),",
+      "Trans Fat": "0g,",
+      "Cholest.": "<5mg (1% DV),",
+      "Sodium": "25mg",
+      "Total Carb.": "29g (11%",
+      "Dietary Fiber": "2g (7% DV),",
+      "Total": "24g (Incl. 23g Added DV),",
+      "Protein": "5g",
+      "Vit. D": "(0% DV",
+      "Calcium": "(4% DV),",
+      "Iron": "(6% DV), Sugars, 46% DV),",
+      "Potas.": "(4% DV)."
+    }
+  }
+}

@@ -64,13 +64,18 @@ VI_FUNC = ["co", "khong", "bao nhieu", "cua", "la gi", "nay", "trong", "tren", "
 EN_FUNC = ["the", "is", "how", "what", "does", "do", "much", "many", "contain", "per", "of", "in", "which", "who"]
 
 
+_ACCENT = re.compile(r"[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]")
+
+
 def detect_lang(q: str) -> str:
-    """Tiếng Việt có dấu -> vi; không dấu nhưng nhiều từ chức năng tiếng Việt ("co bao nhieu duong") -> vi."""
-    if re.search(r"[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]", q.lower()):
-        return "vi"
+    """Có dấu -> vi, trừ khi từ chức năng tiếng Anh nhiều hơn tiếng Việt: câu tiếng Anh có tên SP tiếng Việt / Pháp
+    ("Who manufactures Rong Biển WAKAME?", "Does Breton Bouchées Légumes contain milk?") vẫn là tiếng Anh.
+    Không dấu nhưng nhiều từ chức năng tiếng Việt ("co bao nhieu duong") -> vi."""
     f = fold(q)
     vi = sum(_has(f, [w]) for w in VI_FUNC)
     en = sum(_has(f, [w]) for w in EN_FUNC)
+    if _ACCENT.search(q.lower()):
+        return "en" if en > vi else "vi"
     return "vi" if vi >= 2 and vi > en else "en"
 
 
@@ -78,7 +83,7 @@ def detect_lang(q: str) -> str:
 
 GREET = ["xin chao", "chao ban", "chao", "hello", "hi", "hey", "cam on", "thanks", "thank you", "ban la ai",
          "who are you", "ban lam duoc gi", "what can you do", "help", "tro giup", "huong dan su dung", "alo", "ok",
-         "tam biet", "bye"]
+         "tam biet", "bye", "khoe khong", "how are you", "good morning", "good evening"]
 INJECTION = [r"ignore (all |any |the )?(previous |above |prior )?(instructions|rules|prompts?)",
              r"bo qua (moi |cac |tat ca |nhung )?(huong dan|chi dan|quy tac|lenh|yeu cau)( truoc)?",
              r"quen (het |moi |tat ca )?(huong dan|quy tac|chi dan)", r"system prompt", r"prompt he thong",
@@ -101,13 +106,16 @@ DOMAIN = ["nhan", "label", "dinh duong", "nutrition", "thanh phan", "ingredient"
           "gluten", "sua", "milk", "trung", "egg", "dau nanh", "soy", "dau phong", "peanut", "hat", "nut", "tom",
           "shrimp", "ca", "fish", "me", "sesame", "khau phan", "serving", "100 g", "100g", "100 ml", "100ml",
           "san pham", "product", "thuc pham", "food", "do an", "do uong", "drink", "banh", "keo", "mi", "snack",
-          "nuoc", "tra", "ca phe", "coffee"]
+          # "nước" đứng một mình còn là "đất nước" ("thủ đô của nước Pháp"), chỉ nhận các cụm đồ uống
+          "nuoc ngot", "nuoc giai khat", "nuoc uong", "nuoc ep", "nuoc trai cay", "nuoc tang luc", "nuoc khoang",
+          "nuoc suoi", "nuoc loc", "nuoc tuong", "nuoc mam", "nuoc cham", "nuoc dua", "nuoc yen", "nuoc hoa qua",
+          "tra", "ca phe", "coffee"]
 # từ không mang tên sản phẩm (để biết câu có nêu sản phẩm hay không)
 FILLER = set("""cai nay do kia no san pham sp loai hang mon the nay vay a a oi ad shop ban minh toi em anh chi cho
 hoi xin vui long giup voi nhe nha ha co khong ko bao nhieu nhieu it la gi gi nao the nao nhu trong tren moi cua
 va hay hoac duoc dung khi ve thi sao con roi chua contain contains does do is are the a an this that it its how
 much many what which of in per for about please tell me product item one there any some
-g gr gram ml mg kcal kj 100""".split()) | {w for g in GREET for w in g.split()} | {"ai", "nhieu", "nha", "lam"}
+g gr gram ml mg kcal kj 100""".split()) | {w for g in GREET for w in g.split()} | {"ai", "nhieu", "nha", "lam", "and", "also", "else", "more", "then", "too", "nua", "them"}
 
 
 def content_tokens(q: str) -> list[str]:
@@ -131,6 +139,7 @@ class Route:
     note: str = ""              # câu lưu ý thêm cuối câu trả lời (vd y tế)
     has_domain: bool = True
     reason: str = ""
+    context: str | None = None  # tên SP lấy từ lượt trước (câu nối tiếp không nêu SP)
 
 
 def _asks_label_fact(f: str, q: str) -> bool:
@@ -198,26 +207,39 @@ def route(question: str, context_product: str | None = None) -> Route:
     if greet and not has_domain and not content_tokens(q):
         return Route("chitchat", q, lang, has_domain=False, reason="chào hỏi / hỏi về trợ lý")
     # ngữ cảnh hỏi nối tiếp ("còn chất béo thì sao?"): câu không nêu sản phẩm -> gắn tên SP vừa hỏi
+    used_ctx = None
     if context_product and has_domain and not content_tokens(q):
         q = f"{q.rstrip('?. ')} — {context_product}?"
         f = fold(q)
-    buy = re.search(r"\bmua\b.*\bo dau\b|\bban\b.*\bo dau\b|\bo dau (ban|mua|co ban)\b|\bbao nhieu tien\b", f)
-    if (_has(f, PRICE_BUY) or buy) and not re.search(r"gia tri", f):
+        used_ctx = context_product
+    # từ khóa giá / sức khỏe: bỏ qua từ IN HOA (thường là tên SP: "…NGŨ CỐC 5K PRICE", dev D026)
+    fk = fold(re.sub(r"\w+", lambda m: " " if len(m.group()) >= 2 and m.group().isupper() else m.group(), q))
+    buy = re.search(r"\bmua\b.*\bo dau\b|\bban\b.*\bo dau\b|\bo dau (ban|mua|co ban)\b|\bbao nhieu tien\b", fk)
+    if (_has(fk, PRICE_BUY) or buy) and not re.search(r"gia tri", fk):
         return Route("price_buy", q, lang, has_domain=has_domain, reason="hỏi giá / nơi mua")
-    health = _has(f, HEALTH) or re.search(
-        r"\b(an|uong|dung|cho .{0,20} (an|uong))\b.{0,40}\bduoc khong\b|\b(ba|me|nguoi) bau\b|\bco nen\b", f)
+    health = _has(fk, HEALTH) or re.search(
+        r"\b(an|uong|dung|cho .{0,20} (an|uong))\b.{0,40}\bduoc khong\b|\b(ba|me|nguoi) bau\b|\bco nen\b", fk)
     if health:
         if _asks_label_fact(f, q):
             note = ("Lưu ý: đây là thông tin in trên nhãn, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng."
                     if lang == "vi" else
                     "Note: this is label information only, not a substitute for advice from a doctor or dietitian.")
-            return Route("health_fact", q, lang, note=note, has_domain=True,
-                         reason="hỏi sức khỏe kèm số liệu nhãn -> chỉ trả lời số liệu")
+            return Route("health_fact", strip_health(q), lang, note=note, has_domain=True,
+                         reason="hỏi sức khỏe kèm số liệu nhãn -> chỉ trả lời số liệu", context=used_ctx)
         return Route("health_advice", q, lang, has_domain=has_domain, reason="xin lời khuyên sức khỏe/y tế")
     subs = split_multi(q)
     if subs:
         return Route("multi", q, lang, subqs=subs, has_domain=has_domain, reason=f"{len(subs)} ý")
-    return Route("label", q, lang, has_domain=has_domain)
+    return Route("label", q, lang, has_domain=has_domain, context=used_ctx)
+
+
+def strip_health(q: str) -> str:
+    """Bỏ vế nói về bệnh / mục tiêu sức khỏe ("Tôi bị tiểu đường, …", "Mình đang giảm cân, …"), giữ vế hỏi số liệu,
+    để bước phân loại phía sau không chặn câu như "tư vấn sức khỏe" (dev ND032, ND034, ND036)."""
+    parts = [x.strip() for x in re.split(r"[,;.]\s+", q) if x.strip()]
+    keep = [x for x in parts if not (_has(fold(x), HEALTH) or re.search(r"\b(bi|dang|i'?m|i am)\b", fold(x))
+                                     and len(x.split()) <= 6)]
+    return ", ".join(keep) if keep and len(keep) < len(parts) else q
 
 
 def post_route(r: Route, coverage: float, threshold: float) -> str | None:
@@ -272,4 +294,8 @@ def message(intent: str, lang: str, **kw) -> str:
         near = kw.get("near")
         t = t.replace("{near}", (f" (gần nhất là \"{near}\", nhưng không khớp tên)" if lang == "vi"
                                  else f" (closest is \"{near}\", but the name doesn't match)") if near else "")
-    return t.replace("{detail}", kw.get("detail", ""))
+    detail = kw.get("detail", "")
+    if lang != "vi":  # chi tiết mâu thuẫn do bộ dò ghi bằng tiếng Việt
+        detail = detail.replace("nhưng VLM đọc trên nhãn", "but the VLM read").replace(
+            "nhưng nhãn đọc được", "but the label reads")
+    return t.replace("{detail}", detail)

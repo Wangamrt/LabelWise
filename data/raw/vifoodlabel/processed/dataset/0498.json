@@ -1,0 +1,72 @@
+{
+  "id": "0498",
+  "image": "0498.jpeg",
+  "meta": {
+    "token_count": 252,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 19,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 5
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Bouchee LOTTE CHOCOLAT vị Socola Bánh",
+    "net_weight": "162 g",
+    "manufacturer": "",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "đường,",
+      "Bột mì,",
+      "mạch nha,",
+      "SÔ cô la",
+      "bột cacao",
+      "3,7%,",
+      "sữa gầy,",
+      "bơ đậu phộng,",
+      "cồn",
+      "muối,",
+      "thực phẩm,",
+      "bột trứng,",
+      "đường dextrose,",
+      "gelatin, cacao,",
+      "hương sô cô Ia,",
+      "hợp",
+      "(hương",
+      "hương bơ),",
+      "protein sữa."
+    ],
+    "additives": [
+      "chất nhũ hóa (471),",
+      "chất chống oxy hóa (307b)),",
+      "chất điều chỉnh độ axit (501(i)))",
+      "chất làm ẩm (422, 420(ii)), (1440, 1401),",
+      "chất ổn định",
+      "chất tạo xốp (500(ii), 503(ii)),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa gluten, trứng, sữa, đậu nành, đậu phộng."
+    ],
+    "nutrition_value": {
+      "Năng": "116 kcal 5,80 %",
+      "Chất đạm": "1,49 g 2,98 %",
+      "Carbohydrat": "17,2 g 5,29 %",
+      "Đường tổng số": "6,59 g 8,20 %",
+      "Chất béo": "4,59 g",
+      "Chất béo bão hòa": "2,38 g 11,9 %",
+      "Natri": "54,3 mg 2,72 %"
+    }
+  }
+}

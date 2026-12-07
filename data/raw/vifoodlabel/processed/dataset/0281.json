@@ -1,0 +1,51 @@
+{
+  "id": "0281",
+  "image": "0281.jpeg",
+  "meta": {
+    "token_count": 245,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH XỐP KEM PHÔ MAI DÂU/ NABATI STRAWBERRY CHEESECAKE FLAVOURED WAFER",
+    "net_weight": "120 g",
+    "manufacturer": "PT Kaldu Sari Nabati Indonesia",
+    "origin": "Indonesia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "Đường",
+      "Bột whey",
+      "Maltodextrin",
+      "Bột phô mai (1%),",
+      "Muối;"
+    ],
+    "additives": [
+      "Chất nhũ hóa Lecithin đậu nành (INS 322(i)),",
+      "Hương liệu dâu tổng hợp,",
+      "Chất tạo xốp Natri hydro carbonate (INS 500(ii))",
+      "Chất điều chỉnh độ acid Acid Lactid (INS 270)",
+      "Phẩm màu Carmine tự nhiên (INS 120)"
+    ],
+    "warnings": [
+      "Bảo quản sản phẩm nơi khô ráo; thoáng mát. Tránh ánh nắng trực tiếp.",
+      "Sản phẩm có chứa bột mì, bột whey, sữa, phô mai, đậu nành.",
+      "Sản phẩm có thể chứa trứng, hạt phỉ và đậu phộng."
+    ],
+    "nutrition_value": {}
+  }
+}

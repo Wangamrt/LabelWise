@@ -1,0 +1,73 @@
+{
+  "id": "0409",
+  "image": "0409.jpeg",
+  "meta": {
+    "token_count": 371,
+    "entity_counts": {
+      "ADDITIVE": 24,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 5,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "DẺO BOOM JELLY MIX VỊ HỖN HỢP KẸO KẸO DẺO BOOM VỊ ĐÀO KẸO DÊO BOOM VI NHO: KẸO Dẻo BOOM HƯƠNG DÂU:",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "12 THÁNG KỂ TỪ NGÀY SẢN XUẤT",
+    "ingredients": [
+      "ĐƯỜNG,",
+      "MẠCH NHA MALTOSE,",
+      "GELATIN,",
+      "ĐƯỜNG,",
+      "MACH NHA MALTOSE,",
+      "GELATIN,",
+      "ĐƯỜNG,",
+      "MẠCH NHA MALTOSE,",
+      "GELATIN,"
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1200, 1442, 440),",
+      "NƯỚC ÉP ĐÀO CÔ ĐẶC (5,0%),",
+      "CHẤT ĐIỀU CHÍNH ĐỘ ACID (330, 334, 296),",
+      "HƯƠNG LIỆU TỔNG HỢP VÀ GIỐNG TỰ NHIÊN (ĐÀO),",
+      "NƯỚC ÉP CÀ RỐT ĐEN CÔ ĐẶC,",
+      "CHẤT LÀM BÓNG (903, 901).",
+      "CHẤT LÀM DÀY (1200, 1442, 440),",
+      "NƯỚC ÉP NHO CÔ ĐẶC (5,0%),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330, 334, 296),",
+      "HƯƠNG LIỆU TỔNG HỢP (NHO),",
+      "NƯỚC ÉP cà RỐT ĐEN CỔ ĐẶC,",
+      "CHẤT LÀM BÓNG (903, 901).",
+      "CHẤT LÀM DÀY (1200, 1442, 440),",
+      "NƯỚC ÉP TÁO CÔ ĐẶC (4,9%),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ",
+      "CHÁT (330, TẠO MÀU 334, 296),",
+      "CHẤT TẠO MÀU TỔNG HỢP (129)."
+    ],
+    "warnings": [
+      "TRẺ EM CẦN có SỰ GIÁM SÁT CỦA NGƯỜI LỚN KHI ĂN."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "340 kcal",
+      "Carbohydrate": "77",
+      "Đường tổng SỐ": "71 g",
+      "Chất béo": "0 g",
+      "Natri": "5 mg",
+      "Chất đạm": "7 g"
+    }
+  }
+}

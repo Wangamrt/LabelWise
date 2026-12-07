@@ -1,0 +1,58 @@
+{
+  "id": "0094",
+  "image": "0094.jpeg",
+  "meta": {
+    "token_count": 220,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty CP Sữa Việt Nam. Vietnam Dairy Products JSC.",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước dừa tươi (93%),",
+      "đường,",
+      "nước tắc (1,6%),",
+      "Coconut water (93%),",
+      "sugar,",
+      "calamansi fruit compound (1.6%),"
+    ],
+    "additives": [
+      "hương liệu tự nhiên,",
+      "chất điều chỉnh độ acid (332(ii), 330),",
+      "chất chống oxy hóa (300)/",
+      "natural flavours,",
+      "acidity regulators (332(ii), 330),",
+      "antioxidant (300)."
+    ],
+    "warnings": [
+      "Sau khi mở, đậy kín và bảo quản lạnh (6°C - 8°C), dùng hết trong 3 ngày."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "36 kcal",
+      "CARBOHYDRAT/ CARBOHYDRATE": "9 g",
+      "ĐƯỜNG TỔNG SỐ/ TOTAL SUGARS": "6,6 g",
+      "ĐƯỜNG BỔ SUNG THÊM SUGARS ADDED": "5,5 g",
+      "CHẤT ĐẠM PROTEIN": "S'O> g",
+      "CHẤT BÉO/ TOTAL FAT": "<0,5 g",
+      "NATRI/ SODIUM": "15 mg"
+    }
+  }
+}

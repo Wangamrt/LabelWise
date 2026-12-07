@@ -1,0 +1,57 @@
+{
+  "id": "0051",
+  "image": "0051.jpeg",
+  "meta": {
+    "token_count": 303,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "NƯỚC UỐNG ĐIỆN GIẢI REVIVE",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Nước giải khát Suntory Pepsico Việt Nam",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước bão hòa CO2",
+      "đường sucrose và dextrose,",
+      "Vitamin B3, B6 B12."
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (330,331(iii) 340(i),",
+      "chất điện giải (Nacl)",
+      "chất nhũ hóa (414, 1450, 445(iii),",
+      "hương liệu tổng hợp,",
+      "chất bảo quản (211, 202, 385)",
+      "chất tạo ngọt tổng hợp (Acesulfam Kali 950)"
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng/ Energy (kcal)": "40",
+      "Chất đạm/ Protein (g)": "0",
+      "Chất béo/ Fat (g)": "0",
+      "Chất béo bão hòa/ Sat.Fat (g)": "0",
+      "Carbohydrate (g)": "10",
+      "Đường tổng/ Total sugars": "10",
+      "Natri/ Sodium (mg)": "92",
+      "Kali/ Potassium (mg)": "28",
+      "Vitamin B3": "32 20%",
+      "Vitamin B6 (mg)": "0,32 25%",
+      "VitaminB12(ug) B12 (µg)": "0,4 17%"
+    }
+  }
+}

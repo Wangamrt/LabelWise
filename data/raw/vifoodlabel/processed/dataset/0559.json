@@ -1,0 +1,53 @@
+{
+  "id": "0559",
+  "image": "0559.jpeg",
+  "meta": {
+    "token_count": 177,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 4,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Trà Hòa Tan Vị Vải Hạt Chia CHIA SEEDS AND LYCHEE FLAVOURED TEA",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "hạt chia đen (organic) (9 %),",
+      "trà tinh chế (0,5 %),",
+      "muối,"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (INS 330),",
+      "phẩm màu tổng hợp (INS 150d),",
+      "chất tạo ngọt tổng hợp (INS 950)."
+    ],
+    "warnings": [
+      "Không dùng sản phẩm hết hạn sử dụng",
+      "Không sử dụng cho người có dị ứng với các thành phần của phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "403 Kcal",
+      "Carbohydrat": "94,30 g",
+      "Chất béo": "2,08 g",
+      "Chất đạm": "1,67 g",
+      "Natri": "211,10 mg",
+      "Đường tổng số": "89,90 g"
+    }
+  }
+}

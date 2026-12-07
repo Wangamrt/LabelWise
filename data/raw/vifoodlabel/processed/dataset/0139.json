@@ -1,0 +1,73 @@
+{
+  "id": "0139",
+  "image": "0139.jpeg",
+  "meta": {
+    "token_count": 226,
+    "entity_counts": {
+      "ADDITIVE": 23,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 2,
+      "NUTRITION_VALUE": 4,
+      "ORIGIN": 1,
+      "WARNING": 6
+    },
+    "num_relations": 3,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TỶ CỔ PHẦN SỬA VITADAIRY VIỆT NAM Đức Tầng 5, Số 37 Tôn Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam.",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước;",
+      "Sữa bột gầy (8%),",
+      "Đường,",
+      "Dáu thực vật,",
+      "Chất béo sữa,,"
+    ],
+    "additives": [
+      "Chất xơ hòa tan (FOS/ Inulin),",
+      "L-Lysine HCI,",
+      "Chấtt ổn định (460(i), 466, 407, 339(ii)),",
+      "Bột béo MCT (1047 mg/L),",
+      "Chất nhũ hóa (471),",
+      "Canxi Photphat,",
+      "Hương liệu tổng hợp dùng cho thực phẩm,",
+      "(Vitamin A,",
+      "D3,",
+      "E,",
+      "B1,",
+      "B2,",
+      "B6",
+      "Niacin,",
+      "Canxi -D- Pantothenat,",
+      "Axit Folic,",
+      "Biotin, Magie Oxid,",
+      "Sắt (III) Pyrophotphat,",
+      "Kẽm Oxid,",
+      "Đông Sulphat Monohydrat,",
+      "Kali Iodid,",
+      "Mangan Sulphat, Natri Selenit),",
+      "2'-Fucosyllactose (2'-FL HMO), Vitamin K2 MK-7, Chất chống oxy hóa (307b),"
+    ],
+    "warnings": [
+      "Có chứa sữa, đậu nành dầu cá.",
+      "Không dùng cho trẻ dưới ? tuổi.",
+      "Một SỐ thành phần có thể bị kết lắng nhưng không làm thay đối chất lượng sản phẩm.",
+      "Lưu ý lắc kĩ trước",
+      "Bảo quản khi sử nơi dụng. khô ráo và thoáng mát, tránh ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {
+      "Sữa non ColosigG 24h": "(157 mg/L),",
+      "Lactococcus lactis strain Plasma": "(10,4mg/L)."
+    }
+  }
+}

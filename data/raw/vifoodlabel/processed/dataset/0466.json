@@ -1,0 +1,26 @@
+{
+  "id": "0466",
+  "image": "0466.jpeg",
+  "meta": {
+    "token_count": 291,
+    "entity_counts": {},
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

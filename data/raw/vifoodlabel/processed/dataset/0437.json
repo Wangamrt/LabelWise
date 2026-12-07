@@ -1,0 +1,67 @@
+{
+  "id": "0437",
+  "image": "0437.jpeg",
+  "meta": {
+    "token_count": 303,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 14,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "blue",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Gạo Nướng Vị Dừa Sấy Giòn Bánh",
+    "net_weight": "138 g",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "210326B5IB",
+    "expiry_date": "6 tháng kể từ ngày sản xuất.",
+    "ingredients": [
+      "Gạo Japonica (58%).",
+      "Đường,",
+      "Bột Sữa Dừa (4.6%),",
+      "Tinh",
+      "Bột Khoai Mì,",
+      "Muối I-ốt,",
+      "Bột Kem",
+      "Không Sữa,",
+      "Mật Mía,",
+      "Maltodextrin,",
+      "Mạch Nha,",
+      "Sữa Bột Gầy,",
+      "Dầu Bơ",
+      "Khan,"
+    ],
+    "additives": [
+      "Dầu Ăn (với Chất Chống Oxy Hóa (320, 321)),",
+      "Hương Dừa Nướng Nhân Tạo,",
+      "Chất Nhũ Hóa (322(1)),",
+      "Chất Điều Chỉnh Độ Acid (330)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa Đậu Nành và Sữa. Lúa Mì, Hải Sản, Trứng, Yến Mạch và Đậu Phộng"
+    ],
+    "nutrition_value": {
+      "Chất béo": "6 g 11%",
+      "Chất béo bão hòa": "3 g 15%",
+      "Cholesterol": "0 mg",
+      "Natri": "190 mg 10%",
+      "Carbohydrat": "21 g 6%",
+      "Đường tổng số": "6 g",
+      "Chất": "2 g 4%"
+    }
+  }
+}

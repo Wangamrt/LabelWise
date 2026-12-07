@@ -1,0 +1,89 @@
+{
+  "id": "0450",
+  "image": "0450.jpeg",
+  "meta": {
+    "token_count": 566,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 29,
+      "MANUFACTURER": 8,
+      "NET_WEIGHT": 36,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 27,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 2,
+      "WARNING": 14
+    },
+    "num_relations": 24,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Pocky Rose flavour BÁNH QUE POCKY HƯƠNG VỊ HOA HỒNG",
+    "net_weight": "33g Fully Hydrogenated Vegetable Oils (Palm Kernel Oil, Palm Oil, Rapeseed Oil) (Soybean), Whole Milk Powder(9%) (Soybean), Lactose(Milk), Modified Starch, Shortening (Fully Hydrogenated Palm Oil, Emulsifier (Propylene Glycol Esters of Fatty Acids), Antioxidant (Tocopherols)), Inulin, Whole Wheat Flour, Malt Extract(Wheat; (Wheat, Barley, Rye, Oat), Salt, Natural Flavours, Emulsifier (Lecithin) (Soybean), Colours (Carmines, Beet Red), Raspberry Powder(0.2%), Acidity Regulator (Malic Acid). Contains Rose Flavoured Cream 47%. 33 g",
+    "manufacturer": "Thai Glico Co., Ltd 157 Tiwanon Road, Pathumthani Province, Thái Lan CÔNG TY TNHH EZAKIg GLICO VIỆT NAM Phòng 1306, Tầng 13, Cao ốc Mê Linh Point, số 02 Ngô Đức Kế, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh, Việt Nam CÔNG TY CỔ PHẦN THƯƠNG MẠI DỊCH vụ SẢN XUẤT HƯƠNG THỦY Nhà ở số 39, khu nhà ở tại phân khu 18A, đường Nguyễn Hữu Thọ, xã Nhà Bè, Thành phố Hồ Chí Minh, Việt Nam Thai Glico Co., Ltd. 157 Tiwanon Road, Pathumthani Province, Thailand Under License of Ezaki Glico Co., Ltd., Japan",
+    "origin": "Thái Lan Thailand",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường",
+      "dầu thực vật hydro hóa hoàn toàn",
+      "(dầu nhân cọ,",
+      "dầu cọ",
+      "dầu hạt cải)",
+      "(đậu nành),",
+      "sữa bột nguyên kem 9%",
+      "(đậu nành),",
+      "đường lactose",
+      "(sữa)",
+      "shortening",
+      "(dầu hydro hóa hoàn toàn,",
+      "chất xơ inulin,",
+      "bột mì nguyên cám,",
+      "chiết xuất mạch nha",
+      "(lúa mì,",
+      "lúa mạch,",
+      "lúa mạch đen,",
+      "yến mạch),",
+      "muối,",
+      "hương liệu",
+      "(hương hoa hồng,",
+      "hương vanilla) tự nhiên",
+      "(đậu nành)",
+      "bột quả mâm xỏi 0,2 %,",
+      "Chứa kem hương vị hoa hồng 47 %.",
+      "Wheat Flour,",
+      "Sugar,"
+    ],
+    "additives": [
+      "chất làm dày (distarch phosphat),",
+      "chất nhũ hóa (este của propylen glycol với acid béo),",
+      "chất chống oxy hóa",
+      "chất nhũ hóa (lecithin)",
+      "chất tạo màu (carmin, beet red)",
+      "chất điều chỉnh độ acid (acid malic (DL-))."
+    ],
+    "warnings": [
+      "Sản phẩm chứa nguyên liệu có nguồng gốc từ lúa mì, gluten, sữa, đậu nành, lúa mạch, lúa mạch đen và yến mạch.",
+      "Được sản xuất tại cơ sở có SỬ dụng hạnh nhân.",
+      "Tránh nhiệt độ cao và ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "160 kcal",
+      "Năng lượng từ chất béo": "64 kcal",
+      "Chất béo": "6,8g",
+      "Chất béo bão hòa": "5,6g",
+      "Chất béo dạng trans": "0 g",
+      "Cholesterol": "2",
+      "Chất đạm": "2,4g",
+      "Carbohydrate": "22,3g",
+      "Xơ": "2,5g",
+      "Đường thực tổng phẩm số": "10,6",
+      "Natri": "45 mg"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "0443",
+  "image": "0443.jpeg",
+  "meta": {
+    "token_count": 445,
+    "entity_counts": {
+      "ADDITIVE": 22,
+      "INGREDIENT": 18,
+      "MANUFACTURER": 20,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Bibica Bibica CORPORATION CÔNG THÀNH TY VIÊN CỔ TẬP PHẦN ĐOÀN Bibica PAN A MEMBER OF THE PAN GROUP 443 Thường Kiệt, Phường Tân Hòa, TP Hồ Chí Minh, Minh Việt Nam. City, 443 Ly Thuong Kiet Street, Tan Hoa Ward, Ho Chi Vietnam. VIÊN BIBICA MIỀN TÂY CÔNG TY Đường TNHH VL MỘT 4, KCN THÀNH Vĩnh Lộc 2, Xã Mỹ Yên, Tỉnh Tây Ninh, Lô Việt A1/1-3, Nam. ONE MEMBER COMPANY LIMITED Lot A1/1-3, VL4 Road, Vinh Loc 2 Industrial Zone, My Yen Commune, Tay Ninh Province, Vietnam. CỔ PHẦN PHÂN PHỐI HÀNG TIÊU DÙNG PAN CÔNG Lô A1/1-9 TY Đường VL 3, KCN Vĩnh Lộc 2, Xã Mỹ Yên, Tỉnh Tây Ninh, Việt Nam. COMPANY PAN (PANCG) CONSUMER GOODS DISTRIBUTION JOINT STOCK Lot A1/1-9, VL3 Road, Vinh Loc 2 Industrial Zone, My Yen Commune, Tay Ninh Province, Vietnam.",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "đường,",
+      "mạch nha,",
+      "0.1% rong biển,",
+      "mì,",
+      "dầu thực vật tinh luyện,",
+      "dầu",
+      "điều vị",
+      "gelatin,",
+      "(rong biển) tổng hợp,",
+      "vegetable oil sugar,",
+      "glucose syrup,",
+      "0.1% seaweed,",
+      "Wheat flour, powder,",
+      "salt,",
+      "whey",
+      "sesame oil,",
+      "gelatine,",
+      "(seaweed)"
+    ],
+    "additives": [
+      "chất làm ẩm",
+      "chất tạo xốp (500(ii), 503(ii), 341(ii)),",
+      "muối,",
+      "(420(ii),",
+      "bột whey,",
+      "shorterning,",
+      "chất nhũ hóa (322(i)),",
+      "mè,",
+      "chất xử lý bột (223, 1101(i)).",
+      "humectant (420(ii),",
+      "shortening,",
+      "leavening agents (500(ii), 503(ii), 341(ii),",
+      "422),",
+      "emulsifier (322(i),",
+      "flavor enhancer",
+      "(621),",
+      "flour",
+      "treatment",
+      "agent (223, 1101(i))."
+    ],
+    "warnings": [
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "481 kcal",
+      "Carbohydrat I Carbohydrate": "62g",
+      "Chất béo/ Total Fat": "23 g",
+      "Đường tổng số Total Sugars": "25g",
+      "Chất": "7.0g",
+      "Natri/ Sodium": "563 mg"
+    }
+  }
+}

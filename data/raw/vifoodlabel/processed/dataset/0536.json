@@ -1,0 +1,57 @@
+{
+  "id": "0536",
+  "image": "0536.jpeg",
+  "meta": {
+    "token_count": 280,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 6,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY NÚI TIÊN TNHH NƯỚC TINH KHIẾT NUI TIEN LIMITED PURE WATER COMPANY",
+    "origin": "Viet Nam Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "đường,",
+      "trà Ô long (4g/l),",
+      "lương phấn thảo,",
+      "muối,",
+      "Water,",
+      "sucrose,",
+      "Oolong tea (4 g/l),",
+      "platostoma palustre,",
+      "salt,"
+    ],
+    "additives": [
+      "hương liệu tự nhiên,",
+      "chất điều chỉnh độ acid (330).",
+      "natural flavoring,",
+      "acidity regulator (330)."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng 1 Energy": "29,2 kcal",
+      "Chất đạm / Protein": "0 g",
+      "Carbohydrat/ / Carbohydrate": "7,3 g",
+      "Đường tổng số / Total Sugars": "7,2 g",
+      "Chất béo / Total Fat": "0 g",
+      "Natri / Sodium": "7 mg",
+      "Polyphenol / Polyphenols": "≥5 mg"
+    }
+  }
+}

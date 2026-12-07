@@ -1,0 +1,82 @@
+{
+  "id": "0412",
+  "image": "0412.jpeg",
+  "meta": {
+    "token_count": 310,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Uni- President Việt Nam",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "dầu cọ,",
+      "tinh bột khoai mì",
+      "tinh bột khoai tây (10 g/kg)",
+      "muối,",
+      "bột trứng (0,5 g/kg)",
+      "Nước,",
+      "dầu cọ",
+      "muối,",
+      "hành",
+      "đường",
+      "cốt nước tương,",
+      "(bột hành,",
+      "bột tiêu,",
+      "bột thảo quả),",
+      "tỏi",
+      "gừng",
+      "bột sữa dừa,",
+      "Giả thịt (từ protein lúa mì)",
+      "(hành lá",
+      "cà rốt)"
+    ],
+    "additives": [
+      "chất điều vị (621) 631 627)",
+      "chất ổn định (1210) 451(i) 405).",
+      "chất điều chỉnh độ acid (330 260)",
+      "chất tạo xốp (500(ii) 452(i)",
+      "chất tạo màu (màu tổng hợp (101(iii)",
+      "màu tự nhiên (164).",
+      "chất chống oxy hóa (320) 307b)",
+      "chất điều vị (621 631, 627; 364(ii)",
+      "hương liệu tổng hợp dùng cho thực phẩm (hương bò, hương mùi tàu)",
+      "chất tạo màu (màu tổng hợp (150d) màu tự nhiên (160c(i)).",
+      "chiết xuất nấm men chất bảo quản (202 211)",
+      "chất tạo ngọt tổng hợp (950),",
+      "chất làm dày (415).",
+      "chất chống oxy hóa (319)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: trứng sữa gluten lúa mì, đậu nành, cá",
+      "Không sử dụng sản phẩm quá hạn hoặc bao bì không còn nguyên vẹn"
+    ],
+    "nutrition_value": {
+      "Giá trị năng lượng:": "289,92 kcal",
+      "Chất béo:": "10,94 g",
+      "Chất béo bão hòa:": "6,13g",
+      "Carbohydrat:": "40,94 g",
+      "Chất đạm:": "5,97 g",
+      "Đường tổng số:": "1,5g",
+      "Natri:": "1376 mg"
+    }
+  }
+}

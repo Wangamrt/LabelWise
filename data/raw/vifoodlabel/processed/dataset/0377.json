@@ -1,0 +1,80 @@
+{
+  "id": "0377",
+  "image": "0377.jpeg",
+  "meta": {
+    "token_count": 400,
+    "entity_counts": {
+      "ADDITIVE": 20,
+      "INGREDIENT": 27,
+      "MANUFACTURER": 5,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH CUSTAS TIRAMISU",
+    "net_weight": "(12 gói x 23,45 g) 281,4 g",
+    "manufacturer": "CÔNG TY NA3, TNHH KHU THỰC CÔNG PHẨM NGHIỆP ORION Mỹ PHƯỚC VINA. 2, PHƯỜNG MỸ PHƯỚC, THÀNH (M) LÔ-E-13-CN PHỐ BẾN ĐƯỜNG CÁT, TỈNH BÌNH DƯƠNG, VIỆT NAM. (Y) KHU CÔNG NGHIỆP PYÊN PHONG, XÃ YÊN TRUNG, HUYỆN YÊN PHONG, TỈNH BẮC NINH, VIỆT NAM.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "TRỨNG,",
+      "BỘT MÌ,",
+      "ĐƯỜNG,",
+      "DẦU THỰC VẬT,",
+      "CHẤT BÉO THỰC VẬT,",
+      "MẠCH NHA NHA",
+      "MALTOSE,",
+      "ĐƯỜNG NÂU,",
+      "BỘT SỮA NGUYỄN KEM,",
+      "BỘT KEM SỮA,",
+      "MẠCH",
+      "BỘT PHÔ",
+      "ISOMALTO OLIGO,",
+      "BỘT CACAO,",
+      "CÀ",
+      "MAI,",
+      "BỘT SỮA GẦY,",
+      "MUỐI,",
+      "BỘT WHEY,",
+      "BỘT PHÊ,",
+      "MUỐI I-ỐT,",
+      "HỐN HỢP",
+      "BỘT",
+      "CACAO",
+      "VÀ",
+      "BƠ CACAO,",
+      "BỘT QUẾ,"
+    ],
+    "additives": [
+      "CHẤT LÀM ẨM (420(ii), 1520, 422),",
+      "CHẤT NHŨ HÓA (477, 471, 475, 322(i), 491, 473, 470(i), 476),",
+      "CỒN THỰC PHẨM,",
+      "CHẤT ỔN ĐỊNH (170(i),"
+    ],
+    "warnings": [
+      "BẢO QUẢN NƠI KHÔ RÁO, THOÁNG MÁT, TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT ĐỘ CAO.",
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI CÁC THÀNH PHẦN SAU: TRỨNG, LÚA MÌ, SỮA, ĐẬU NÀNH.",
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC CÓ DẤU HIỆU MỐC HAY HƯ HỎNG. DÙNG QUẢN NGAY NƠI SAU KHI MỞ GÓI."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "110 kcal",
+      "Chất béo": "6 g",
+      "Natri": "40 mg",
+      "Carbohydrat": "12 g",
+      "Đường tổng số": "6 g",
+      "Chất đạm": "1 g"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "0256",
+  "image": "0256.jpeg",
+  "meta": {
+    "token_count": 323,
+    "entity_counts": {
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 16
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN THỰC PHẨM RICHY MIỀN NAM RICHY FOOD SOUTHERN JOINT STOCK COMPANY",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Total Fat Tổng chất béo": "3.5g 4%",
+      "Saturated Fat/ Chất béo bão hòa": "2.5g 13%",
+      "Trans fat/ Chất béo chuyển hóa": "0g",
+      "Cholesterol": "10mg 3%",
+      "Sodium/ Natri": "55mg 2%",
+      "Total Carbohydrate/ Tổng Carbohydrate": "11g 4%",
+      "Dietary Fiber/ Chất xơ": "0g 0%",
+      "Total Sugars Đường tổng": "7g",
+      "Includes 4g Added Sugars/ Đường thêm vào": "4g 8%",
+      "Protein/ Chất đạm less than": "1g",
+      "Vitamin D": "0mcg 0%",
+      "Calcium/ Canxi": "10mg 0%",
+      "Iron/ Sắt": "0.1mg 0%",
+      "Potassium/ Kali": "10mg 0%"
+    }
+  }
+}

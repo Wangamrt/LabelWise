@@ -1,0 +1,56 @@
+{
+  "id": "0342",
+  "image": "0342.jpeg",
+  "meta": {
+    "token_count": 301,
+    "entity_counts": {
+      "INGREDIENT": 8,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "PIZZA MANNA",
+    "net_weight": "280 g",
+    "manufacturer": "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI DỊCH VỤ HIỀN THẢO",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "nước 26.7%;",
+      "dầu",
+      "Bột thực mì 59.3% vật,",
+      "trứng gà,",
+      "bơ thực vật BOS,",
+      "đường muối",
+      "men khô",
+      "(Saccharomyces cerevisiae)"
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản đông lạnh ở nhiệt độ ≤ -18°C",
+      "Dùng ngay khi chế biến",
+      "không đông lại sau khi rã đông"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "306 Kcal",
+      "Chất đạm": "9.9 g",
+      "Carbohydrat": "54.6 g",
+      "Đường tổng số": "4.9 g",
+      "Chất béo": "5.4 g",
+      "Chất béo bão hòa": "3.2 g",
+      "Natri": "244 mg"
+    }
+  }
+}

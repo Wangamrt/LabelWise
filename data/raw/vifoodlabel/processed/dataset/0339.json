@@ -1,0 +1,63 @@
+{
+  "id": "0339",
+  "image": "0339.jpeg",
+  "meta": {
+    "token_count": 300,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 6,
+      "NUTRITION_NAME": 13,
+      "NUTRITION_VALUE": 13,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 2,
+      "WARNING": 8
+    },
+    "num_relations": 13,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Vietnamcacao mât của đất",
+    "net_weight": "",
+    "manufacturer": "CỔ PHẦN CA CAO CHI NHÁNH CÔNG TY VIỆT NAM Phường Tân Định, Số 4 Trần Doãn Khanh, Minh, Việt Nam. Thành Phố Hồ Chí",
+    "origin": "Việt Nam VIETNAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột ca cao (70 %),",
+      "hương vani tổng hợp.",
+      "đường mía",
+      "Cocoa powder (70 %),",
+      "sugar",
+      "cane (12%),",
+      "synthetic vanilla flavor."
+    ],
+    "additives": [
+      "malto dextrin,",
+      "malto dextrin,"
+    ],
+    "warnings": [
+      "Nơi sạch sẽ, khô ráo thoáng mát. Tránh nắng chiếu trực tiếp vào sản phẩm.",
+      "Không sử dụng nếu dị ứng với các thành phần có trong thành phần của sản phầm."
+    ],
+    "nutrition_value": {
+      "Serving size": "100 g",
+      "Total Energy": "395,00 kcal",
+      "Protein": "15 g",
+      "Lipid": "6,04 g",
+      "Carbohydrate": "70,30 g",
+      "Total Sugar": "36,90 g",
+      "Sodium": "15,20 mg",
+      "Năng lượng": "395,00 kcal",
+      "Đạm": "15 g",
+      "Béo": "6,04 g",
+      "Carbohydrat": "70,30 g",
+      "Đường Tổng": "36,90 g",
+      "Natri": "15,20mg mg"
+    }
+  }
+}

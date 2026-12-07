@@ -1,0 +1,65 @@
+{
+  "id": "0519",
+  "image": "0519.jpeg",
+  "meta": {
+    "token_count": 282,
+    "entity_counts": {
+      "ADDITIVE": 13,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công TNHH Taisho Việt Nam,",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Đường",
+      "Mật ong (500 mg),",
+      "Caffein (80mg),"
+    ],
+    "additives": [
+      "Chất điều chỉnh độ acid (330, 331iii),",
+      "Taurine (1000 mg),",
+      "Hương liệu tổng hợp,",
+      "Chất bảo quản (211), B3 (50mg),",
+      "Màu caramel tự nhiên (150d),",
+      "Vitamin (621), (20mg),",
+      "Chất tạo ngọt tự nhiên (960a),",
+      "Chất điều chống vị oxy",
+      "Vitamin B6 (4 mg),",
+      "Vitamin B2 (3.2 mg),",
+      "Chất hóa (310),",
+      "Vitamin B1 (0.5 mg)"
+    ],
+    "warnings": [
+      "Sản phẩm không phù hợp với người dị ứng với caffeine, người bị bệnh tiểu đường, phụ nữ mang thai và trẻ em."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "178 Kcal",
+      "Lipid": "<0,05 g",
+      "Sodium": "216 mg",
+      "Protein": "<1,5 g",
+      "Carbohydrate": "43,0 g",
+      "Tổng đường": "40,5 g 45,5%",
+      "Vitamin B1": "0,5 mg 290,9%",
+      "Vitamin B2": "3,2 mg 142,9%",
+      "Vitamin B3": "20 mg 307,7%",
+      "Vitamin B6": "4 mg"
+    }
+  }
+}

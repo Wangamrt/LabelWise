@@ -1,0 +1,51 @@
+{
+  "id": "0374",
+  "image": "0374.jpeg",
+  "meta": {
+    "token_count": 542,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 6,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 2,
+      "NUTRITION_VALUE": 2,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 9
+    },
+    "num_relations": 2,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "KẸO GỪNG XOÀI GINGERBON - GINGERBON MANGO",
+    "net_weight": "125 g.",
+    "manufacturer": "PT AGEL LANGGENG JI. Raya Sultan Agung Km. 27 RT.002/07, Pondok Ungu, Medan Satria, Bekasi 17132, Jawa Barat, Indonesia. Công ty Cổ phần Thương mại Dịch vụ Sản xuất Hương Thủy Nhà ở số 39, khu nhà ở tại phân khu 18 A, đường Nguyễn Hữu Thọ, xã Nhà Bè, thành phố Hồ Chí Minh.",
+    "origin": "Indonesia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "tinh bột sắn,",
+      "gừng (7,47%),",
+      "dầu dừa được hydro hóa,"
+    ],
+    "additives": [
+      "hương liệu xoài tổng hợp,"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa dầu dừa",
+      "Được sản xuất tại một nhà máy chế biến đậu phộng.",
+      "Bảo quản nơi khô ráo và thoáng mát. Tránh ánh nắng mặt trời trực tiếp.",
+      "Chỉ sử dụng khi bao bì còn nguyên vẹn. Thận trọng khi sử dụng sản phẩm cho trẻ dưới 3 tuổi do có thể bị hóc những mảnh kẹo nhỏ."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "15 kcal;",
+      "Carbohydrat": "4 g."
+    }
+  }
+}

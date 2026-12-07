@@ -1,0 +1,63 @@
+{
+  "id": "0174",
+  "image": "0174.jpeg",
+  "meta": {
+    "token_count": 227,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "EXPIRY_DATE": 3,
+      "INGREDIENT": 4,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt",
+    "mfg_date": "02/03/26 15:01",
+    "expiry_date": "02/11/26 10 G2",
+    "ingredients": [
+      "(nước)",
+      "sữa bột.",
+      "chất béo sữa).",
+      "dầu thực vật"
+    ],
+    "additives": [
+      "chất ổn định (471.",
+      "407. 401 412 452(i)",
+      "hương liệu (tổng",
+      "hợp. giống tự nhiên tự nhiên) dùng cho thực phẩm",
+      "hỗn hợp vitamin và",
+      "khoáng chất (C (Natri-L-ascorbat) E",
+      "DL -alpha tocopheryl acetat) B5 D-pantothenat calci), B3 Nicotinamid) A (Retinyl acetat) B2 (Riboflavin) B6 (Pyridoxin hydroclorid) B1 (Thiamin mononitrat) B9 (Acid Pteroymonoglutamic) K1 (Phytomenadion). D3 (Cholecalcif- erol); Biotin (D-Biotin). B12 (Cyanoco- balamin); Magnesi oxyd, Sắt (III) Pyrophosphat, Kẽm sulfat, Kali iodid)."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Sản phẩm có chứa sữa."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "133,8",
+      "Chất đạm": "6.6",
+      "Chất béo": "7",
+      "Carbobydrat": "11.1",
+      "Đường tổng số": "9.7",
+      "Omega 3": "18,9",
+      "Omega 6": "411,4",
+      "Vitamin A": "385,7",
+      "Vitamin D3": "71.5",
+      "Calci": "264.9",
+      "Natri": "70"
+    }
+  }
+}

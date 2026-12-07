@@ -1,0 +1,40 @@
+{
+  "id": "0567",
+  "image": "0567.jpeg",
+  "meta": {
+    "token_count": 175,
+    "entity_counts": {
+      "ADDITIVE": 15,
+      "INGREDIENT": 12
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường kính",
+      "đường Dextrose,",
+      "bột quả Đào (0,1%),",
+      "trà (0,1%),"
+    ],
+    "additives": [
+      "chất điều chỉnh độ INS 331(iii)),",
+      "màu thực phẩm tổng hợp (INS 150d),",
+      "chất chống đông vón (INS 551),",
+      "hương liệu tổng hợp: Hương",
+      "chất tạo ngọt tổng hợp"
+    ],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

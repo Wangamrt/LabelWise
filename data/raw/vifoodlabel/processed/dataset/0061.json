@@ -1,0 +1,71 @@
+{
+  "id": "0061",
+  "image": "0061.jpeg",
+  "meta": {
+    "token_count": 285,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 18,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CHI NHÁNH CÔNG TY CỔ PHẦN CA CAO VIỆT NAM",
+    "origin": "",
+    "mfg_date": "17/01/26",
+    "expiry_date": "17/01/27",
+    "ingredients": [
+      "Sô-cô-la compound trắng 86,49 %",
+      "(đường,",
+      "béo thực vật,",
+      "bột sữa,",
+      "bánh quy sôcôla",
+      "kem vani cream-o 13,51 %",
+      "(bột mì,",
+      "đường,",
+      "chất béo thực vật,",
+      "đường",
+      "glucoza,",
+      "bột sữa,",
+      "bột cacao (3 %),",
+      "cacao khối (2%),",
+      "mạch nha,",
+      "muối iốt,",
+      "bột",
+      "lòng đỏ trứng,"
+    ],
+    "additives": [
+      "chất nhũ hóa (INS 492, INS 322(i)),",
+      "hương liệu tổng hợp (vani)),",
+      "chất tạo xốp (INS 500(ii), INS 503(ii)),",
+      "tinh bột bắp,",
+      "chất nhũ hóa (INS 322(i)),",
+      "hương liệu tổng hợp (vani),",
+      "phẩm màu tổng hợp (INS, 150d)))."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm nếu dị ứng với thành phần có trong sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "574kcal",
+      "Chất đạm": "3,389",
+      "Carbohydrat": "49,4g",
+      "Đường tổng số": "44,9g",
+      "Chất béo": "40,3g",
+      "Natri": "911mg"
+    }
+  }
+}

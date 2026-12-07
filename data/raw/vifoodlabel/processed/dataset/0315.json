@@ -1,0 +1,66 @@
+{
+  "id": "0315",
+  "image": "0315.jpeg",
+  "meta": {
+    "token_count": 228,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 10,
+      "NUTRITION_NAME": 24,
+      "NUTRITION_VALUE": 25,
+      "WARNING": 2
+    },
+    "num_relations": 24,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường cát,",
+      "khoai môn",
+      "(30%)",
+      "sầu riêng (5%)",
+      "mứt bí",
+      "lòng đỏ trứng muối;",
+      "nước;",
+      "dầu nành,",
+      "mỡ heo"
+    ],
+    "additives": [
+      "chất bảo quản (221);",
+      "phẩm màu tổng hợp (129)"
+    ],
+    "warnings": [
+      "Bảo quản ở Nhiệt độ thường nơi khô ráo thoáng mát; tránh ánh nắng trực tiếp chiếu vào.",
+      "Không dùng sản phẩm đã quá hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Calories": "383",
+      "Total Fat": "17g 25%",
+      "Saturated Fat": "5g 0%",
+      "Cholesterol": "0mg 4%",
+      "Sodium": "103mg 17%",
+      "Carbohydrate": "51g 12%",
+      "Fiber": "3g",
+      "Sugars": "42g",
+      "Protein": "6g",
+      "Vitamine": "26%",
+      "Calcium A": "5%",
+      "Iron": "25%",
+      "Fat": "9",
+      "Total": "65g 80g 25g",
+      "Sat fat Fat": "65g 80g 25g",
+      "Fiber carbohydrate": "25g"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "0095",
+  "image": "0095.jpeg",
+  "meta": {
+    "token_count": 198,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Yến sào 18% (yến khô 450 mg / 100 ml),",
+      "Đường Isomalt,"
+    ],
+    "additives": [
+      "Calcium lactate (chất điều chỉnh độ acid 327),",
+      "Sodium alginate (chất ổn định 401),",
+      "Hương liệu tổng hợp dùng trong thực phẩm."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Calories/ Năng lượng (kcal)": "≥9",
+      "Protein/ Chất đạm (g)": "≥0.18 ≥0.4%",
+      "Total Fat/ Tổng chất béo (6)": "≤0.01 ≤0.1%",
+      "Total Carbohydrate/ Tổng Carbohydrat (g)": "≥2 ≥0.6%",
+      "Sodium/ Natri (mg)": "≥14 ≥0.7%",
+      "Total Sugars/ Đường tổng (g)": "≥2"
+    }
+  }
+}

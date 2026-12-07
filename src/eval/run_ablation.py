@@ -43,12 +43,21 @@ ABLATIONS = {
     # bổ sung ngoài đề cương: bước trích sẵn giá trị đúng chất được hỏi
     "A14": {"A14_no_key_facts": dict(key_facts=False)},
     "A15": {"A15_no_name_match": dict(use_name=False)},
+    # các bước thêm sau phân tích lỗi trên dev (01/12): tắt từng bước để đo đóng góp trên bộ chính thức
+    "A16": {"A16_no_fact_answer": dict(fact_answer=False)},
+    "A17": {"A17_no_name_cands": dict(name_cands=0)},
+    "A18": {"A18_no_name_rescue": dict(name_rescue=False)},
+    "A19": {"A19_no_guard": dict(guard=False)},
 }
 
 
 def sweep() -> pd.DataFrame:
     """A10: từ lần chạy ngưỡng 0, mô phỏng từ chối khi conf top-1 < t (các lý do từ chối khác giữ nguyên)."""
+    import src.eval.run_eval as E
     d = pd.read_json(RUNS / "A10_base.jsonl", lines=True)
+    qm = {q["qid"]: q for q in E._read_questions()}
+    d = d[d.qid.isin(qm)].copy()
+    d["hit"] = [E.score_row(r, qm[r["qid"]])["hit"] for r in d.to_dict("records")]  # chấm lại bằng bộ chấm hiện tại
     rows = []
     for t in [0.0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]:
         low = d.conf.fillna(1.0) < t

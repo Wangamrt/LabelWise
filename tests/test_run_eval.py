@@ -107,3 +107,31 @@ def test_classify_allergen_free_question():
     from src.pipeline.rag import classify
     assert classify("Mallow Bombs Mango Explosion (Markenburg) is milk-free, right?") == "ingredients"
     assert classify("Who manufactures Monster Energy Sugar Free?") == "general"
+
+
+def test_answer_hit_number_boundary():
+    from src.eval.run_eval import answer_hit
+    assert not answer_hit("Theo nhãn, chất béo là 7.0 g.", "0 g", [])
+    assert not answer_hit("Đường 5.5 g", "5", [])
+    assert answer_hit("Chất béo 0 g [IMG-0001].", "0 g", [])
+    assert answer_hit("Có 5 g đường.", "5 g", [])
+
+
+def test_answer_hit_ignores_wrong_diacritics_on_long_names():
+    gold = "CÔNG TY TNHH THỰC PHẨM ORION VINA"
+    assert answer_hit("Nhà sản xuất là Công ty TNHH Thực phẩm Orion Vinà.", gold, [])
+    assert answer_hit("Made by Công ty TNHH Thực phẩm Orion Viná.", gold, [])
+    assert not answer_hit("Made by Công ty TNHH Thực phẩm Lotte.", gold, [])
+    assert not answer_hit("Sản phẩm dạng gối.", "gói", [])  # từ ngắn: không bỏ dấu
+
+
+def test_score_visual_pack_kind_cross_language_and_plural():
+    from src.eval.run_eval import score_row
+    q = {"answer": "bottle", "should_abstain": False, "type": "answerable_visual", "evidence_ids": [],
+         "question": "What kind of packaging does Muối tôm come in (can, bottle, box, bag...)?"}
+    base = {"abstained": False, "ranked": [], "ranked_pre": [], "gold_pids": [], "citations": []}
+    hit = lambda a: score_row({**base, "answer": a}, q)["hit"]
+    assert hit("Muối tôm được đóng gói trong chai nhựa.") == 1
+    assert hit("Coca-Cola comes in bottles.") == 1
+    assert hit("It comes in cans.") == 0
+    assert hit("It comes in bottles or cans.") == 0  # nước đôi

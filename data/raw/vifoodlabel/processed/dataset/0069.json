@@ -1,0 +1,47 @@
+{
+  "id": "0069",
+  "image": "0069.jpeg",
+  "meta": {
+    "token_count": 121,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 1,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty Cổ phần Sữa Quốc tế Lof",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "nước ép trái cây nguyên chất (30g/L),",
+      "đường tinh luyện,",
+      "đường fructose,",
+      "bột sữa (20 g/L),",
+      "chất béo thực vật",
+      "vitamin và khoáng chất (A, B6 C, kẽm lactat),"
+    ],
+    "additives": [
+      "chất ổn định (INS466, INS 418",
+      "chất điều chỉnh độ acid (INS 330, INS 270),",
+      "Gupny liêu tông hop (huong dâu),",
+      "phẩm màu tự nhiên (INS 120),",
+      "Beta glucan."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa,"
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "0503",
+  "image": "0503.jpeg",
+  "meta": {
+    "token_count": 95,
+    "entity_counts": {
+      "INGREDIENT": 2,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "PRODUCT_NAME": 1
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Sợi mì mềm dai,",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì 88%,",
+      "hỗn hợp củ cải đỏ và củ dền 12%"
+    ],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "(kcal) 363",
+      "Carbohydrat": "(g) 73,61",
+      "Chất đạm": "(g) 12,76",
+      "Chất béo": "(g) <3",
+      "Natri": "(mg) <150"
+    }
+  }
+}

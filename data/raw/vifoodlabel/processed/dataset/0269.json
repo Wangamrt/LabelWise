@@ -1,0 +1,64 @@
+{
+  "id": "0269",
+  "image": "0269.jpeg",
+  "meta": {
+    "token_count": 273,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 22,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH CHOCOPIE VỊ DƯA HẤU",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "HỖN HỢP SÔ-CÔ-LA TRẮNG (26%),",
+      "BỘT MÌ,",
+      "MẠCH NHA GLUCOSE,",
+      "ĐƯỜNG",
+      "ĐƯỜNG DEXTROSE",
+      "HỖN HỢP SÔ-CÔ-LA ĐEN,",
+      "TRỨNG,",
+      "NƯỚC DƯA HẤU (1,5%),",
+      "SỮA BỘT NGUYÊN KEM,",
+      "GELATIN,",
+      "CỒN THỰC PHẨM,",
+      "MUỐI,",
+      "SỮA BỘT GẦY,",
+      "MUỐI I-ỐT,",
+      "PROTEIN SỮA,",
+      "BỘT CACAO,",
+      "MỨT CHANH,",
+      "HỖN HỢP BỘT CACAO VÀ BƠ CACAO"
+    ],
+    "additives": [
+      "CHẤT TẠO XỐP (500(ii), 503(ii))",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (341(i))",
+      "CHẤT ỔN ĐỊNH (415, 1442)",
+      "HƯƠNG LIỆU GIỐNG TỰ NHIÊN (DƯA HẤU, DƯA GANG),",
+      "HƯƠNG LIỆU TỔNG HỢP (SỮA, VANI, HƯƠNG LÀM MÁT),",
+      "CHẤT TẠO MÀU TỰ NHIÊN (141(i), 153),",
+      "CHẤT TẠO MÀU TỔNG HỢP (129, 160a(i)),",
+      "CHẤT NHŨ HÓA (322(i), 476)"
+    ],
+    "warnings": [
+      "BẢO QUẢN NƠI KHÔ RÁO; THOÁNG MÁT; TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT ĐỘ CAO",
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI CÁC THÀNH PHẦN SAU: TRỨNG, LÚA MÌ, SỮA, ĐẬU NÀNH"
+    ],
+    "nutrition_value": {}
+  }
+}

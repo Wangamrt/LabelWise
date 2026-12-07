@@ -1,0 +1,74 @@
+{
+  "id": "0588",
+  "image": "0588.jpeg",
+  "meta": {
+    "token_count": 251,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 25,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "C'EST BON SỢI THỊT GÀ",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "TRỨNG (25,1%),",
+      "BỘT Mì,",
+      "ĐƯỜNG,",
+      "DẦU THỰC VẬT,",
+      "(RUỐC THỊT GÀ) (5,1%)",
+      "(THỊT ỨC GÀ TƯƠI,",
+      "ĐƯỜNG,",
+      "NƯỚC MẮM,",
+      "NƯỚC TƯƠNG),",
+      "MẠCH NHA GLUCOSE,",
+      "BỘT LÒNG TRẮNG",
+      "TRỨNG,",
+      "CỒN THỰC PHẨM,",
+      "MẠCH NHA ISOMALTO ULIGU,",
+      "CALCI CARBONAT (0,44%),",
+      "BƠ,",
+      "MUỘI",
+      "I-ỐT,",
+      "ĐƯỜNG THỰC VẬT LÊN MEN,",
+      "MUỐI,",
+      "SẮT (III) PYROPHOSPHAT (0,04%)."
+    ],
+    "additives": [
+      "CHẤT ĐIỀU VỊ (621),",
+      "CHẤT NHŨ HÓA (477, 471, 322(i), 475, 491, 470(i)),",
+      "CHẤT LÀM ẨM (420(ii), 1520, 422),",
+      "CHẤT ỔN ĐỊNH (1442, 415),",
+      "HƯƠNG LIỆU GIỐNG TỰ NHIÊN (THỊT, BƠ, BÁNH MÌ),",
+      "CHẤT TẠO XỐP (575, 500(ii)),",
+      "CHẤT XỬ LÝ BỘT (1100(iii)),"
+    ],
+    "warnings": [
+      "TRỨNG, LÚA MÌ, SỮA, CÁ VÀ ĐẬU NÀNH."
+    ],
+    "nutrition_value": {
+      "Chất béo": "18 g",
+      "Natri": "410 mg",
+      "Carbohydrat": "47 g",
+      "Đường tổng số": "23 g",
+      "Chất đạm": "10 g",
+      "Sắt": "13 mg",
+      "Canxi": "210 mg",
+      "Năng lượng": "390 kcal"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "0304",
+  "image": "0304.jpeg",
+  "meta": {
+    "token_count": 269,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 6
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BIỂN GIÒN RONG RAU HẠT TRỘN",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH DAESANG VIỆT NAM",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(dầu ngô",
+      "dầu Ô Liu),",
+      "óc chó,",
+      "hạnh nhân",
+      "nấm đông",
+      "ngô",
+      "hạt biển Hàn Quốc (21,6%).",
+      "đường.",
+      "cô,",
+      "cải bó xôi.",
+      "rong",
+      "muối hồng",
+      "maltodextrin"
+    ],
+    "additives": [
+      "chất điều vị (INS621,",
+      "chiết xuất bắp,",
+      "hương thảo)"
+    ],
+    "warnings": [
+      "bảo quản trong bao bì kín nơi khô ráo, thoáng mát; tránh ánh nắng trực tiếp",
+      "Không sử dụng cho người dị ứng với bất ky thành phần nào của sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "436,8",
+      "Carbohydrat:": "16,8 31,3 655,2 kcal",
+      "Chất đạm:": "9,4 17,54 g g",
+      "Chất béo:": "33,6 50,5 g",
+      "Natri (Na):": "<1500 mg",
+      "Chất béo bão hòa:": "<8 g",
+      "Đường tổng số:": "11,8- 22,1 g"
+    }
+  }
+}

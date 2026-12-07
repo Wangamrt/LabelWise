@@ -1,0 +1,60 @@
+{
+  "id": "0204",
+  "image": "0204.jpeg",
+  "meta": {
+    "token_count": 321,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "SÔ CÔ LA VIÊN NHÂN SỮA NO BRAND",
+    "net_weight": "60 g",
+    "manufacturer": "FOODS URC SNACK (MALAYSIA) SDN BHD",
+    "origin": "Malaysia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "dầu hạt cọ hydro hóa",
+      "sữa bột tách béo 13,3%",
+      "bột whey 7%,",
+      "bột ca cao 6,2%",
+      "chiết xuất mạch nha lúa mì"
+    ],
+    "additives": [
+      "chất làm dày (INS 414)",
+      "chất tạo màu nhân tạo: Phẩm màu (INS 171, INS 129, INS 133, INS 110, INS 102)",
+      "chất làm bóng (INS 904 INS 903)",
+      "chất nhũ hóa (INS 322(i) từ đậu nành,",
+      "hương liệu tổng hợp (hương vani)"
+    ],
+    "warnings": [
+      "Có chứa sữa, đậu nành, lúa mì.",
+      "Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng",
+      "Sản phẩm này được sản xuất trên thiết bị sản xuất giống với các sản phẩm sử dụng trứng, tam giác mạch, đậu phộng, cá thu, cua, tôm, cà chua, thịt gà, mực, động vật có vỏ (bao gồm hàu, bào ngư, vẹm)"
+    "nutrition_value": {
+      "Năng lượng": "305 kcal",
+      "Natri": "90 mg",
+      "carbohydrat:": "38 g",
+      "đường tổng số": "31 g",
+      "chất béo bão hòa": "14",
+      "chất": "4 g."
+    }
+  }
+}

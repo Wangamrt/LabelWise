@@ -1,0 +1,81 @@
+{
+  "id": "0593",
+  "image": "0593.jpeg",
+  "meta": {
+    "token_count": 393,
+    "entity_counts": {
+      "ADDITIVE": 17,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 23,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "145 g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "06 THÁNG Kể TỪ NGÀY SẢN XUẤT.",
+    "ingredients": [
+      "ĐƯỜNG,",
+      "TRỨNG (21,4%)",
+      "BỘT Mì,",
+      "NHẦN ĐẬU ĐỎ (4,4%),",
+      "DẦU THỰC VẬT,",
+      "KEM SỮA ĐÁNH",
+      "TIỆT TRÙNG,",
+      "SÔ cô LA SỮA NGUYÊN CHẤT (1,7%)",
+      "BỘT SỮA NGUYÊN KEM,",
+      "MALTODEXTRIN,",
+      "CỒN THỰC",
+      "PHẨM,",
+      "MẠCH NHA ISOMALTO OLIGO,",
+      "BỘT SỮA DỪA,",
+      "BỘT CACAO",
+      "(0,5%)",
+      "BỘT SỬA GẨY,",
+      "BỘT LÒNG TRẮNG TRỨNG,",
+      "MUỐI,",
+      "TINH BỘT GẠO NẾP",
+      "BỘT KEM SỮA,",
+      "HỖN HỢP BỜ CÁCAO VÀ BỘT CACAO (0,1%),",
+      "MUỐI I-ỐT,"
+    ],
+    "additives": [
+      "CHẤT TẠO NGỌT Tự NHIÊN (964),",
+      "(CHỨA CHẤT NHŨ HÓA (471)),",
+      "CHẤT ỔN ĐỊNH (1442, 1440, 415),",
+      "CHẤT LÀM ÂM (420(ii), 422),",
+      "CHẤT BÉO THỰC VẬT,",
+      "CHẤT NHŨ HÓA (477, 471, 475, 322(i), 473(a), 492 491, 470(1)",
+      "CHẤT TẠO XỐP (575, 500(ii), 450(I), 341(ii), 341(i)),",
+      "HƯƠNG LIỆU Tổng HỢP (VANI, SỮA, ĐẬU ĐỎ),",
+      "CHẤT XỬ LÝ BỘT (1100(V);",
+      "HƯƠNG LIỆU GIỐNG TỰ NHIỀN (HƯƠNG BÁNH),",
+      "CHẤT TẠO MÁU TỔNG HỢP (124, 102, 133)."
+    ],
+    "warnings": [
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC CÓ DẤU HIỆU MỐC HAY HƯ HỎNG,"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "113 kcal",
+      "Chất béo": "4,7 g",
+      "Natri": "79 mg",
+      "Carbohydrat": "15,5 g",
+      "Đường tổng số": "8,3 g",
+      "Chất đạm": "1,8 g"
+    }
+  }
+}

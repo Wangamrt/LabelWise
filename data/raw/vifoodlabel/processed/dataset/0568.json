@@ -1,0 +1,55 @@
+{
+  "id": "0568",
+  "image": "0568.jpeg",
+  "meta": {
+    "token_count": 261,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH NƯỚC TINH KHIẾT NÚI TIÊN NUI TIEN PURE LIMITED WATER COMPANY",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "trà xanh (6 g/l),",
+      "lương phấn thảo,",
+      "Water,",
+      "green tea (6 g/l),",
+      "platostomal palustre,"
+    ],
+    "additives": [
+      "chất chống oxi hoá (300),",
+      "hương liệu tự nhiên,",
+      "chất điều chỉnh độ acid (500(ii)),",
+      "chất tạo ngọt tự nhiên (960d).",
+      "antioxidant (300), natural flavorings,",
+      "acidity regulators (500(ii)),",
+      "natural sweetener (960d)."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng /Energy": "1,2 kcal",
+      "Chất đạm / Protein": "0,1 g",
+      "Carbohydrat/ Carbohydrate": "0,2 g",
+      "Đường tổng số / Total Sugars": "0 g",
+      "Chất béo / Total Fat": "0 g",
+      "Natri/ Sodium": "3 mg"
+    }
+  }
+}

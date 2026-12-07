@@ -1,0 +1,60 @@
+{
+  "id": "0179",
+  "image": "0179.jpeg",
+  "meta": {
+    "token_count": 217,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 12,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "WARNING": 10
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Dutch Mill Tasmanian Dairy Pty Ltd",
+    "origin": "Úc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa tươi (96,03%)",
+      "Fresh milk (96.03%)",
+      "Đường (3.8%)",
+      "Sugar (3.8%)"
+    ],
+    "additives": [
+      "Chất ổn định (471, 407, 412)",
+      "Stabilizers (471, 407, 412)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa",
+      "Contains milk",
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Store in a cool, dry place and keep away from direct sunlight",
+      "Ngon hơn khi uống lạnh.",
+      "Best served chilled",
+      "Sản phẩm sử dụng cho 1 lần uống.",
+      "Single serving"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "74,9",
+      "Chất đạm /Protein": "3.1",
+      "Chất béo Total fat": "3.3",
+      "Carbohydrat/": "8.2",
+      "Đường tổng số": "8.2",
+      "Natri Sodium": "32.2",
+      "Canxi Calcium": "112",
+      "Photpho/": "86.9"
+    }
+  }
+}

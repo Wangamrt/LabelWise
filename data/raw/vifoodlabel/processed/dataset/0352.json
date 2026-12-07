@@ -1,0 +1,84 @@
+{
+  "id": "0352",
+  "image": "0352.jpeg",
+  "meta": {
+    "token_count": 277,
+    "entity_counts": {
+      "ADDITIVE": 29,
+      "INGREDIENT": 29,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SOLITE - BÁNH BÔNG LAN TRÒN KEM VỊ BƠ SỮA",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường (14%),",
+      "mạch nha,",
+      "dầu thực vật (dầu cọ),",
+      "gà,",
+      "xirô",
+      "sữa tươi,",
+      "bột nguyên trứng,",
+      "tinh bột bắp,",
+      "muối,",
+      "cồn thực phẩm,",
+      "Wheat flour,",
+      "sugar (14%),",
+      "maltoses syrup,",
+      "vegetable oils (palm),",
+      "egg",
+      "fructoses syrup,",
+      "fresh",
+      "milk,",
+      "whole egg powder,",
+      "corn starch,",
+      "(milk,",
+      "butter milk,",
+      "egg,",
+      "butter,",
+      "vanilla,",
+      "lemon),",
+      "salt,",
+      "alcohol for food,"
+    ],
+    "additives": [
+      "chất làm ẩm (420(ii), 422 420(i)),",
+      "chất ổn định (1422, 415),",
+      "chất tạo xốp (450(i), 500(ii)),",
+      "chất nhũ hóa (475, 471, 322(i), 1520, 491, 470(i)),",
+      "chất điều chỉnh độ acid (330),",
+      "chất bảo quản (202),",
+      "chất điều vị (1104),",
+      "chất tạo màu tổng hợp (160a(i)).",
+      "humectants (420(ii), 422 420(i)),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa trứng, sữa, lúa mì, đậu nành.",
+      "Contains: egg, milk, wheat, soy."
+    ],
+    "nutrition_value": {
+      "Energy/ Năng lượng:": "433 kcal 22 %",
+      "Protein/ Chất đạm:": "3,9 g 8%",
+      "Carbohydrate/ Carbohydrat:": "53 g 16 %",
+      "Total Sugars/ Đường tổng số:": "25,8",
+      "Total Fat/ Chất béo:": "22,8 g 41 %",
+      "Saturated Fat/ Chất béo bão hòa:": "11,2 g 56 %",
+      "Sodium/ Natri:": "345 mg 17 %"
+    }
+  }
+}

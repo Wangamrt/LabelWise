@@ -1,0 +1,59 @@
+{
+  "id": "0488",
+  "image": "0488.jpeg",
+  "meta": {
+    "token_count": 223,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 8,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SÔ CÔ LA CÀ PHÊ VIETNAM LOTUS CHOCOLATE",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "18/05/2026",
+    "expiry_date": "18/05/2027",
+    "ingredients": [
+      "Đường,",
+      "dầu thực vật từ trái ca cao",
+      "bột ca cao",
+      "cà phê.",
+      "Sugar,",
+      "Vegetable oil (from cocoa),",
+      "cocoa powder,",
+      "coffee."
+    ],
+    "additives": [
+      "chất nhũ hóa (E322),",
+      "hương liệu tự nhiên emulsiier (E322)",
+      "natural flavour"
+    ],
+    "warnings": [
+      "Bảo quản: Nơi khô ráo thoáng mát.",
+      "Store in cool & dry place.",
+      "Không dùng sản phẩm khi đã hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng /Energy": "560 kcal,",
+      "Carbohydrate": "52 g.",
+      "Béo tổng/ Total fat": "37,1g,",
+      "Chất đạm /Protein": "4,51 g,",
+      "Đường": "43,7 g,",
+      "Natri/ Sodium": "4,96g"
+    }
+  }
+}

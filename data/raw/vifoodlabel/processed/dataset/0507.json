@@ -1,0 +1,61 @@
+{
+  "id": "0507",
+  "image": "0507.jpeg",
+  "meta": {
+    "token_count": 209,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty Cổ phần Sữa VITADAIRY Việt Nam.",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Đường,",
+      "Siro đường bắp,",
+      "Bột sữa (21 g/l),",
+      "Nước ép táo cô đặc (5,2 g/l),",
+      "Chất béo thực vật,"
+    ],
+    "additives": [
+      "Chất ổn định (466, 418, 327, 471),",
+      "Chất điều chỉnh độ acid (270, 330),",
+      "(hương Nho),",
+      "L-Arginine (100 mg/l),",
+      "Vitamin D3,",
+      "Vitamin K2 MK-7."
+    ],
+    "warnings": [
+      "Có chứa sữa.",
+      "Không dùng cho trẻ dưới 1 tuổi."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "118",
+      "Vitamin K2": "3,78",
+      "Chất đạm": "1,26",
+      "Vitamin D3": "144,4",
+      "Chất béo": "0,76",
+      "Natri": "75",
+      "Carbohydrat": "26,46",
+      "Canxi": "108",
+      "Đường tổng số": "21,1"
+    }
+  }
+}

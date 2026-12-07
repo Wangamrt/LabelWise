@@ -1,0 +1,44 @@
+{
+  "id": "0223",
+  "image": "0223.jpeg",
+  "meta": {
+    "token_count": 106,
+    "entity_counts": {
+      "NUTRITION_NAME": 14,
+      "NUTRITION_VALUE": 14
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Calories": "33",
+      "Total Fat": "2.6 g 3%",
+      "Sat. Fat": "0 g 0%",
+      "Trans Fat": "0 g 0%",
+      "Cholest": "0 mg 0%",
+      "Sodium": "110 mg 5%",
+      "Total Carb": "1.5 g 0%",
+      "Fiber": "0 g 0%",
+      "Total Sugars": "1 g",
+      "Protein": "0.8 g",
+      "Vit D": "0 mcg 0%",
+      "Iron": "0 mg 0%",
+      "Calcium": "3 mg 0%",
+      "Potas": "30 mg 0%"
+    }
+  }
+}

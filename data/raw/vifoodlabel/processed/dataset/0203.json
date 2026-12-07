@@ -1,0 +1,66 @@
+{
+  "id": "0203",
+  "image": "0203.jpeg",
+  "meta": {
+    "token_count": 308,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 20,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 2,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 5
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THANH PROTEIN VỊ CÀ PHÊ NO BRAND",
+    "net_weight": "160 g (40g x 4)",
+    "manufacturer": "CR Food Co, Ltd",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "[đường",
+      "dầu cọ stearin chế biến,",
+      "dầu đậu nành,",
+      "bột ca cao",
+      "bột whey]",
+      "(whey protein phân lập",
+      "fructo oligosaccharide",
+      "kem sữa,",
+      "sản phẩm đậu nành chế biến 8%,",
+      "hạnh nhân 8%,",
+      "(mạch nha,",
+      "isomalto oligosaccharide,",
+      "đường fructose)",
+      "ngũ cốc 4%,",
+      "oligosaccharide",
+      "sản phẩm đường chế biến",
+      "dầu cọ thực vật,",
+      "bột ca cao,",
+      "cà phê 0.2%,",
+      "muối tự nhiên"
+    ],
+    "additives": [
+      "chất nhũ hoá (INS322(i) (từ đậu nành))",
+      "chất làm dày (INS 414),",
+      "hương liệu cà phê tổng hợp,",
+      "chất nhũ hoá (INS 322(i))"
+    ],
+    "warnings": [
+      "Có chứa đậu nành sữa, lúa mì",
+      "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "Sau khi mở nên nhanh chóng dùng hết, do có thể bị nhiễm bẩn bởi sâu, tạp chất hoặc mốc",
+      "Sản phẩm này được sản xuất trên hệ thống sản xuất các sản phẩm có sử dụng đậu phộng óc chó, trứng thịt heo, thịt gà, thịt bò, mực axit sunfurơ",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {}
+  }
+}

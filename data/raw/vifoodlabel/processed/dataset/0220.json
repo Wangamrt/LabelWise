@@ -1,0 +1,59 @@
+{
+  "id": "0220",
+  "image": "0220.jpeg",
+  "meta": {
+    "token_count": 196,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 9
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Cháo tươi thịt bò & cà rốt",
+    "net_weight": "",
+    "manufacturer": "OTOKI",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "gạo (7,5%),",
+      "thịt bò (4%),",
+      "cà rốt (3%),",
+      "dầu nành,",
+      "gạo ST25 (1,5%),",
+      "muối i-ốt,",
+      "tiêu."
+    ],
+    "additives": [
+      "chất làm dày (1442, 1422),",
+      "đạm thực vật thủy phân,"
+    ],
+    "warnings": [
+      "Không dùng cho người bị dị ứng với các thành phần của sản phẩm. Không dùng sản phẩm khi đã hết hạn sử dụng hoặc gói phồng to bất thường. Không đặt trực tiếp gói cháo vào lò vi sóng.",
+      "Mở gói ăn ngay, không cần chế biến gì thêm.",
+      "2. Ngon hơn khi dùng nóng với các cách sau:",
+      "Mở gói, cho sản phẩm vào tô, hâm nóng trong lò vi sóng (800W)",
+    ],
+    "nutrition_value": {
+      "Năng lượng": ">= 58 kcal",
+      "Chất béo": ">= 1,8 g",
+      "Carbohydrate": ">= 9 g",
+      "Chất đạm": ">= 1,2 g",
+      "Natri": ">= 154 mg",
+      "Đường tổng": ">= 1,7 g"
+    }
+  }
+}

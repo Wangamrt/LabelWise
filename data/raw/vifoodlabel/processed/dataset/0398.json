@@ -1,0 +1,55 @@
+{
+  "id": "0398",
+  "image": "0398.jpeg",
+  "meta": {
+    "token_count": 149,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "PRODUCT_NAME": 3,
+      "WARNING": 4
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BÁNH KẸP DỪA ÚT HỒNG VỊ SẦU RIÊNG",
+    "net_weight": "180g",
+    "manufacturer": "DOANH NGHIỆP TƯ NHÂN ÚT HỒNG",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "bột mì,",
+      "nước cốt dừa (40%).",
+      "đường cát,",
+      "bột gạo,",
+      "trứng gà,",
+      "sữa",
+      "mè,"
+    ],
+    "additives": [
+      "hương vani tổng hợp",
+      "hương sầu riêng tổng hợp."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa thành phần bột mì (gluten). có thể gây dị ứng cho người mẫn cảm tới thành phần trên.",
+      "BẢO QUẢN: Nơi khô thoáng tránh ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "470 Kcal",
+      "Chất đạm:": "2,8 g",
+      "Chất béo:": "16 g",
+      "Carbonhydrate:": "68 g",
+      "Đường tổng:": "23 g"
+    }
+  }
+}

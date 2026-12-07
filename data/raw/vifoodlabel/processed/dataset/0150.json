@@ -1,0 +1,68 @@
+{
+  "id": "0150",
+  "image": "0150.jpeg",
+  "meta": {
+    "token_count": 273,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 2,
+      "WARNING": 11
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công Ty CP Sữa Việt Nam. Vietnam Dairy Products JSC. 10 Tân Trào Phường Tân Mỹ, TP Hồ Chí Minh.",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "250926",
+    "ingredients": [
+      "Sữa (93,4%)",
+      "(nước,",
+      "sữa bột,",
+      "sữa tươi chuẩn hóa)/",
+      "Milk (93.4%)",
+      "(water,",
+      "milk powder,",
+      "standardized fresh milk),",
+      "đường (3,5%),",
+      "dầu thực vật,"
+    ],
+    "additives": [
+      "chất ổn định (471, "407, 412),",
+      "chất xơ hòa tan (inulin),",
+      "hương liệu tổng hợp dùng cho thực phẩm,", 
+      "vitamin (A, D3)."
+    ],
+    "warnings": [
+      "Có chứa sữa/ Contains milk.",
+      "Dành cho người trên 3 tuổi.",
+      "Bảo quản nơi ráo và thoáng mát.",
+      "Dùng hết sau khi khô mở/ Consume once.",
+      "* Hàm lượng vitamin & khoáng chất không thấp hơn 80% giá trị trên nhãn. Sản xuất theo công nghệ tiệt trùng.",
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "73,6 kcal",
+      "CHẤT ĐẠM/ PROTEIN": "3,0 g",
+      "CHẤT BÉO/ TOTAL FAT": "3,1 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "8,4 g",
+      "ĐƯỜNG TỔNG SỐ/TOTAL TOTAL SUGARS": "8,3 g",
+      "CHẤT XƠ HOÀ TAN/ SOLUBLE DIETARY FIBER": "140 mg",
+      "NATRI/SODIUM": "39 mg",
+      "CALCI/CALCIUM": "100 mg",
+      "VITAMIN A": "150 IU",
+      "VITAMIN D3": "30 IU"
+    }
+  }
+}

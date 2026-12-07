@@ -1,0 +1,55 @@
+{
+  "id": "0055",
+  "image": "0055.jpeg",
+  "meta": {
+    "token_count": 229,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SỮA TH TH MILK JOINT STOCK COMPANY",
+    "origin": "Việt Nam / Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa hoàn toàn từ sữa bò tươi (98,9%),",
+      "enzym lactase,",
+      "men Streptococcus thermophilus",
+      "Fresh cow milk (98.9%),",
+      "Lactobacillus bulgaricus.",
+      "lactase enzyme,",
+      "Streptococcus thermophilus",
+      "Lactobacillus bulgaricus."
+    ],
+    "additives": [
+      "chất ổn định (gelatin, 471),",
+      "stabilizers (gelatine, 471),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa / Contains milk."
+    ],
+    "nutrition_value": {
+      "Năng lượng / Energy": "63,2 kcal",
+      "Carbohydrat / Carbohydrate": "4,4 g",
+      "Natri / Sodium": "36 mg",
+      "Chất đạm / Protein": "3,3 g",
+      "Chất béo / Total Fat": "3,6 g",
+      "Calci / Calcium": "105 mg"
+    }
+  }
+}

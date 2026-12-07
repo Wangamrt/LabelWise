@@ -1,0 +1,53 @@
+{
+  "id": "0237",
+  "image": "0237.jpeg",
+  "meta": {
+    "token_count": 150,
+    "entity_counts": {
+      "INGREDIENT": 6,
+      "NUTRITION_NAME": 18,
+      "NUTRITION_VALUE": 15
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước dừa (94%),",
+      "Đường,",
+      "Nước ép  tắc (2%)",
+      "/Coconut water (94%),",
+      "Sugar,",
+      "Citrus (calamansi) juice (2%)"
+    ],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Vitamin D": "0mcg 0%",
+      "Calcium": "40mg 4%",
+      "Iron": "0mg 0%",
+      "Potassium": "580mg 10%",
+      "Protein": "0g",
+      "đường bổ sung": "28%",
+      "Đường /Sugars": "26g",
+      "Chất xơ Dietary fiber": "0g 0%",
+      "Carbohydrate": "26g 9%",
+      "Sodium": "130mg 6%",
+      "Cholesterol": "0mg 0%",
+      "Chất béo dạng trans": "0g",
+      "Chất béo bão hòa": "0g 0%",
+      "Béo Tổng Total fat": "0g 0%",
+      "Năng Lượng Calories": "100"
+    }
+  }
+}

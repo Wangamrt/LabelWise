@@ -1,0 +1,60 @@
+{
+  "id": "0394",
+  "image": "0394.jpeg",
+  "meta": {
+    "token_count": 287,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 11,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "PRODUCT_NAME": 2,
+      "WARNING": 5
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "TỎI CHÁY HEO KHÔ Ngũ Vị",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt heo 225 g",
+      "đường",
+      "tỏi",
+      "tỏi khô 7g",
+      "ớt 2g",
+      "muối tươi 9g",
+      "sả",
+      "dầu màu",
+      "gừng",
+      "điều",
+      "ngũ vị hương 1g"
+    ],
+    "additives": [
+      "chất điều vị (INS 621)",
+      "màu caramen tự nhiên",
+      "chất INS150a tạo",
+      "chiết xuất ớt: Paprika oleoresin"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô mát tránh ánh nắng trực tiếp. Không sử dụng cho người dị ứng với bất kỳ thành phần nào của sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "418kcal 21%",
+      "Chất đạm/ Protein": "28g 56%",
+      "Carbohydrat Carbohydrate": "49.4g",
+      "Đường tổng số/ Total sugar": "48.5g",
+      "Chất béo/ Fat": "12g 21%",
+      "Chất béo bão hòa/ Saturated Fat": "5.4g 27%",
+      "Natri/ Sodium": "1675mg 84%"
+    }
+  }
+}

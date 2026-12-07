@@ -1,0 +1,64 @@
+{
+  "id": "0534",
+  "image": "0534.jpeg",
+  "meta": {
+    "token_count": 276,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 16,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Chả Giò Hải Sản Maya MAYO SEAFOOD SPRING ROLL",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN THỰC PHẨM GN",
+    "origin": "Việt Nam",
+    "mfg_date": "04.05.2026",
+    "expiry_date": "04.11.2027",
+    "ingredients": [
+      "(bột mì,",
+      "nước,",
+      "tinh bột khoai mì,",
+      "men",
+      "(saccharomyces cerevisiae)",
+      "muối,",
+      "dầu đậu nành",
+      "tinh luyện,",
+      "đường)",
+      "mayonnaise (19 %),",
+      "mực (12.9 %)",
+      "tôm (8.5 %),",
+      "hành tây,",
+      "đường,",
+      "tinh bột khoai mì,",
+      "muối."
+    ],
+    "additives": [],
+    "warnings": [
+      "Sản phẩm không phù hợp với những người bị dị ứng với các thành phần trên.",
+      "Không dùng sản phẩm hết hạn sử dụng.",
+      "Không sử dụng sản phẩm có màu và mùi lạ bất thường."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "184 kcal",
+      "Chất béo": "6,8 g",
+      "Carbohydrat": "26,1 g",
+      "Chất đạm": "4,6 g",
+      "Đường tổng số": "2,2 g",
+      "Natri": "555 mg"
+    }
+  }
+}

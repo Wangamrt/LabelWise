@@ -1,0 +1,58 @@
+{
+  "id": "0129",
+  "image": "0129.jpeg",
+  "meta": {
+    "token_count": 270,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 2,
+      "WARNING": 10
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty CP Sữa Việt Nam. Vietnam Dairy Products TP. Hồ JSC. Chí Minh. 10 Tân Trào, Phường Tân Mỹ,",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa tươi tách béo qua siêu vì lọc (99,7%)/ Ultra-filtered reduced-fat fresh milk (99.7%),",
+      "lactaza/ laciase."
+    ],
+    "additives": [
+      "chất ổn định (460(i), 466),"
+    ],
+    "warnings": [
+      "Có chứa sữa/ Contains milk.",
+      "Không bổ sung đường sacaroza.",
+      "Không lactoza.",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Sau khi mở, đậy kín và bảo quản lạnh (6?C 8?C), dùng hết trong 24 giờ.",
+      "*Hàm lượng khoáng chất không thấp hơn 80% giá trị trên nhãn.",
+      "2 hộp mỗi ngày đáp ứng hơn 30% lượng đạm theo Nhu cầu dinh dưỡng khuyến nghị của Bộ Y Tế cho người trên 15 tuổi và tương đương trong 80 g ức gà nấu chín (theo số liệu của USDA). đạm, 30% lượng Canxi &",
+      "(#) Tăng khoảng khoảng 60% 65% lượng lượng chất béo trong sữa so với Sữa giảm tươi nguyên chất tiệt trùng Vinamilk Green Farm.",
+      "250 ml sản phẩm chứa 12,5 g đạm."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "44,3 kcal",
+      "CHẤT BÉO/": "1,5 g",
+      "CHẤT ĐẠM/": "5,0 9",
+      "CARBOHYDRAT/ CARBOHYDRATE": "2,7 9",
+      "LACTOZA/ LACTOSE": "< 0,1 g",
+      "CALCI/ CALCIUM": "150 mg",
+      "NATRI/ SODIUM": "38 mg"
+    }
+  }
+}

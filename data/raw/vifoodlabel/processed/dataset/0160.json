@@ -1,0 +1,68 @@
+{
+  "id": "0160",
+  "image": "0160.jpeg",
+  "meta": {
+    "token_count": 275,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 13,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "sữa hoàn toàn từ sữa bò tươi (17%)",
+      "đường HFCS,",
+      "đường,",
+      "nước ép táo cô đặc,",
+      "nước ép dâu cô đặc (4 g/L)",
+      "Water,",
+      "fresh cow milk (17%)",
+      "high fructose corn syrup;",
+      "sucrose",
+      "apple juice concentrate",
+      "strawberry juice concentrate (4 g/L)"
+    ],
+    "additives": [
+      "chất ổn định (440),",
+      "chất điều chỉnh độ acid (330);",
+      "vitamin (B6, B12; acid folic)",
+      "khoáng chất (calci carbonat)",
+      "stabilizer (440);",
+      "acidity regulator (330),",
+      "vitamins (B6; B12 folic acid),",
+      "mineral (calcium carbonate)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Sản phẩm có chứa sữa."
+    ],
+    "nutrition_value": {
+      "Năng lượng Energy": "60,6 kcal",
+      "Chất đạm Protein": "0,6 g",
+      "Carbohydrat/ Carbohydrate": "13,2 g",
+      "Đường tổng số Total Sugars": "12,8 G",
+      "Chất béo Total Fat": "0,6 g",
+      "Natri Sodium": "12 mg",
+      "Vitamin B6": "120 µg",
+      "Vitamin B12": "0,16 µg",
+      "Acid Folic Folic Acid": "26 µg"
+    }
+  }
+}

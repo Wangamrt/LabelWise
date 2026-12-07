@@ -1,0 +1,57 @@
+{
+  "id": "0590",
+  "image": "0590.jpeg",
+  "meta": {
+    "token_count": 324,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 12
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "TRỨNG TƯƠI CHÀ BÔNG KARO BÁNH",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN THỰC PHẨM RICHY MIỀN NAM (G)",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trứng gà tươi (24.6%),",
+      "Bột mì,",
+      "Đường,",
+      "Dầu thực vật,",
+      "Chà bông gà",
+      "Shortening,",
+      "Mạch nha,",
+      "(10.4%),",
+      "Muối,",
+      "Cồn thực phẩm."
+    ],
+    "additives": [
+      "làm ẩm (420(ii), 422),",
+      "Chất nhũ hóa",
+      "Chất 6305V, Pentacake gel 8100, Excelsponge 900, 322(i)),",
+      "Chất tạo xốp (Pentacake powder B202, 500(ii)),",
+      "Chất bảo quản (202, 282),",
+      "Chất điều chỉnh",
+      "(Blend baking",
+      "Chất tạo màu tổng hợp (160a(i)),",
+      "độ acid (330),"
+    ],
+    "warnings": [
+      "Bên trong có khí Nitơ để bảo quản.",
+      "Không sử dụng sản phẩm đã hết hạn.",
+      "Sản phẩm có thể chứa sữa, mè, hạnh nhân, dừa, động vật giáp xác."
+    ],
+    "nutrition_value": {}
+  }
+}

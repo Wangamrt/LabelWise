@@ -1,0 +1,78 @@
+{
+  "id": "0382",
+  "image": "0382.jpeg",
+  "meta": {
+    "token_count": 340,
+    "entity_counts": {
+      "ADDITIVE": 13,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "AN NƯỚNG Gạo BÁNH NƯỚNG TẢNG VỊ SƯỜN",
+    "net_weight": "105.8",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "30.01.26",
+    "expiry_date": "",
+    "ingredients": [
+      "JAPONICA 47,2%,",
+      "DẦU THỰC VẬT,",
+      "GẠO",
+      "(ĐƯỜNG;",
+      "MUỐI,",
+      "ĐƯỜNG,",
+      "NÀNH THỦY PHẦN;",
+      "ĐẠM ĐẬU",
+      "BỘT NƯỚC TƯƠNG;",
+      "MALTODEXTRIN,",
+      "BỘT SỮA",
+      "VÀ THỰC VẬT,",
+      "TINH BỘT KHOAI TÂY,",
+      "MUỐI I- ỐT;",
+      "SHORTENING",
+      "TỪ ĐỘNG",
+      "(MUỐI, VẬT"
+    ],
+    "additives": [
+      "CHẤT LÀM Dày",
+      "CHẤT ĐIỀU 1420 Vị",
+      "HƯƠNG LIỆU GIỐNG tự Nhiên (621) 627, 631),",
+      "CHẤT CHỐNG đóng VÓN TỰ NHIÊN),",
+      "CHẤT ĐIỀU CHÍNH ĐỘ ACID (330),",
+      "CHẤT TẠO MÀU TỰ NHIÊN (551);",
+      "CHẤT CHỐNG OXY HÓA (307c); (160c(i))",
+      "CHẤT TẠO NGỌT TỔNG HỢP (951);",
+      "CHẤT ĐIỀU VỊ (621),",
+      "HƯƠNG LIỆU GIỐNG TỰ NHIÊN (Gạo RANG),",
+      "CHẤT TẠO MÀU TỰ NHIÊN (160c(i)"
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ THỂ CHỨA CÁC THÀNH PHẦN DỊ ỨNG SAU: SỮA; ĐẬU NÀNH, LÚA MÌ VÀ CÓ CHỨA CÁ, TÔM",
+      "BẢO QUẢN NƠI KHÔ RÁO; THOÁNG MÁT, TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT ĐỘ CAO."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "508 kcal",
+      "Chất đạm": "4,5g",
+      "Carbohydrat": "66,6 g",
+      "Đường tổng SỐ": "7,2 g",
+      "Chất béo": "24,7 g",
+      "Chất béo bão hoà": "11,0 g",
+      "Natri": "816 mg"
+    }
+  }
+}

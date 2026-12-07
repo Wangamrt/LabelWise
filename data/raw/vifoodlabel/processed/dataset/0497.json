@@ -1,0 +1,58 @@
+{
+  "id": "0497",
+  "image": "0497.jpeg",
+  "meta": {
+    "token_count": 182,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 3,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "320 ml. 10.8 fl oz (320 ml)",
+    "manufacturer": "CÔNG TY cổ PHẦN GOODY GROUP,",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước bão hòa C02,",
+      "nước ép táo 18%,",
+      "nước ép đào 14%,",
+      "kombucha,",
+      "nước ép cam 1%,",
+      "vitamin C,"
+    ],
+    "additives": [
+      "chất ổn định (440, 414, 445(iii)),",
+      "màu thực phẩm tự nhiên (160d (ii), 160a (ii)),",
+      "chất điều chỉnh độ acid (330),",
+      "chất bảo quản (211),",
+      "chất tạo ngọt được chiết xuất từ cây cỏ ngọt tự nhiên (960a),",
+      "hương liệu giống tự nhiên."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm quá hạn."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "19 kcal",
+      "Chất đạm": "0g",
+      "Chất béo": "0g",
+      "Carbohydrat": "4.6g",
+      "Đường tổng số": "4.5g",
+      "Natri": "8.2mg",
+      "Vitamin C": "15.2mg"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "0449",
+  "image": "0449.jpeg",
+  "meta": {
+    "token_count": 416,
+    "entity_counts": {
+      "ADDITIVE": 16,
+      "INGREDIENT": 28,
+      "MANUFACTURER": 18,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 11
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SNACK RONG BIỂN CUỘN BÁNH Hương",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH NHÁNH CJ FOODS VIỆT - CHI HIỆP PHƯỚC Lô EA2-7, Khu công nghiệp Hiệp Phước (Giai đoan 2), Xã Hiệp Phước, Thành phố Hồ Chí Minh, Việt Nam. CÔNG TY TNHH CJ FOODS VIỆT NAM - CHI NHÁNH LONG AN PG-1 + P1-1, Đường 1A, Khu xưởng KIZUNA 3 Mở rộng, Khu K1, Khu công nghiệp Tân Kim Mở rộng, Xã Cần Giuộc, Tỉnh Tây Ninh, Việt Nam",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bánh gạo bắp",
+      "42,7%",
+      "(bắp)",
+      "gao",
+      "đầu cọ)",
+      "đường",
+      "làm bánh",
+      "(đường tinh luyện",
+      "bột",
+      "bắp),",
+      "rong biển 17,8%,",
+      "dầu cọ,",
+      "gia",
+      "vị hương mực nướng cay 5,4%",
+      "[đường,",
+      "bột hải sản",
+      "(bột cá mối",
+      "vạch,",
+      "bột tôm),",
+      "muối,",
+      "bột gia vị",
+      "(bột me,",
+      "bột tỏi,",
+      "bột ớt),",
+      "hương liệu mực",
+      "nướng giống tự nhiên,",
+      "nhựa dầu ớt,",
+      "muối,"
+    ],
+    "additives": [
+      "chất điều vị (621, 640, 635),",
+      "maltodextrin,",
+      "chất chống đông vón (551, 341(iii)),",
+      "phẩm màu tự nhiên (16Oc(i)),",
+      "chất điều chỉnh độ acid (330),",
+      "chất tạo ngọt tổng hợp (951, 955)],",
+      "dextrose,",
+      "chất điều vị (621),",
+      "hỗn hợp calci lactat và calci gluconat 0,01%."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm khi đã hết hạn sử dụng hoặc dị ứng với các thành phần trên.",
+      "Có chứa cá, tôm.",
+      "Được sản xuất chung dây chuyền sản xuất các sản phẩm có chứa đậu nành, lúa mì, sữa.",
+      "Bảo quản ở nhiệt độ phòng, nơi *Theo dữ liệu của Bộ Nông Nghiệp trong khô ráo và thoáng mát; tránh Hoa Kỳ năm 2024 về chất xơ, protein ánh nắng trực tiếp rong biển khô."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "28 kcal",
+      "Carbohydrat:": "4.66 g",
+      "Chất béo bão hòa:": "0,23 g",
+      "Chất đạm:": "0,74 gv",
+      "Đường tổng số:": "2.47 g",
+      "Natri:": "35,4 mg",
+      "Chất béo:": "0,58 g"
+    }
+  }
+}

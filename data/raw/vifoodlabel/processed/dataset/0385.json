@@ -1,0 +1,92 @@
+{
+  "id": "0385",
+  "image": "0385.jpeg",
+  "meta": {
+    "token_count": 469,
+    "entity_counts": {
+      "ADDITIVE": 13,
+      "INGREDIENT": 29,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 5,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "OMACHI QUÁN XÁ CHÂU Á - MÌ BÒ Mì Bò Đài LOAN",
+    "net_weight": "g 95",
+    "manufacturer": "Masan consumer Công ty TNHH Một thành viên Công nghiệp Phường Masan Dĩ An, Thành Lô 06, khu công nghiệp Tân Đông Hiệp A, phố Hồ Chí Minh, Việt Nam.",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "tinh bột bột khoai tây,",
+      "bột gluten lúa mì,",
+      "muối,",
+      "dầu hướng dương,",
+      "bột tỏi,",
+      "bột nghệ,",
+      "Viên súp bò sấy thăng hoa 157,8 g/kg, cọ,",
+      "mỡ bò tinh chế 24,3 g/kg,",
+      "hành tím,",
+      "tỏi tây,",
+      "tinh cốt thịt bò 15,5 g/kg,",
+      "tương hột,",
+      "tương hột ớt,",
+      "nước tương,",
+      "bột thịt bò hầm 11 g/kg,",
+      "nước cốt xương thịt gà, tỏi,",
+      "chiết xuất nấm men,",
+      "nước cốt bò 7,2 g/kg,",
+      "xirô fructose-glucose,",
+      "gừng,",
+      "đường,",
+      "gia lên men rượu nấu ăn,",
+      "muối",
+      "cốt bò gia vị 2,2 g/kg,",
+      "bột ớt,",
+      "bột tiêu,",
+      "bột hồi,",
+      "bột quế,"
+    ],
+    "additives": [
+      "chất làm dày (1420, 412),",
+      "chất nhũ",
+      "hóa (322(i)),",
+      "chất điều vị (621),",
+      "chất ổn định (401),",
+      "chất điều chỉnh độ (500(i)),",
+      "chất làm ẩm (452(i)),",
+      "chất tạo màu (164) tự nhiên,",
+      "chất chống oxy hóa (320, 321)",
+      "chất điều vị (621, 635),",
+      "chất tạo màu ((150a) tự nhiên, (150d) tổng hợp),",
+      "hương liệu tổng hợp,",
+      "chất chống oxy hóa (320, 321)"
+    ],
+    "warnings": [
+      "Sản phẩm chứa các liệu có nguồn gốc từ lúa mì, đậu nành.",
+      "Bảo quản nơi khô ráo, thoáng mát, Tránh tránh để ánh nắng trực tiếp. Nên pha chế ngay sau khi mở bao bì.",
+      "gần hóa chất và sản phẩm có mùi mạnh"
+    ],
+    "nutrition_value": {
+      "Năng": "344,0 kcal",
+      "Chất đạm/ lượng/ Protein Energy": "11,8",
+      "Natri/ Sodium": "1775 g mg",
+      "Carbohydrat/ Carbohydrate": "55,3g",
+      "Đường tổng số/ Total Sugars": "3,2g",
+      "Chất béo/ Total Fat": "8,4g",
+      "Chất béo bão hòa/ Saturated Fat": "3,v3g"
+    }
+  }
+}

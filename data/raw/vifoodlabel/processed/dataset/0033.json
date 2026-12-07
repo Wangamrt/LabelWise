@@ -1,0 +1,54 @@
+{
+  "id": "0033",
+  "image": "0033.jpeg",
+  "meta": {
+    "token_count": 194,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "INGREDIENT": 11,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 2,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BOOM DẺO KẸO NHO VỊ",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "ĐƯỜNG,",
+      "MẠCH NHA MALTOSE,",
+      "GELATIN,",
+      "NƯỚC ÉP NHO CÔ ĐẶC (5,0%),",
+      "NƯỚC ÉP CÀ RỐT ĐEN CÔ ĐẶC",
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1200, 1442, 440),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ TỔNG ACID (330, 334, 296),",
+      "HƯƠNG LIỆU TỔNG HỢP (NHO),",
+      "CHẤT LÀM BÓNG (903, 901)."
+    ],
+    "warnings": [
+      "TRẺ EM CẦN CÓ SỰ GIÁM SÁT CỦA NGƯỜI LỚN KHI ĂN."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "90 kcal",
+      "Tổng Carbohydrate": "20 g 7%",
+      "Đường tổng": "17 g",
+      "Đường thêm vào": "17 g 34%",
+      "Tổng chất béo": "0 g 0%",
+      "Natri": "0 mg 0%",
+      "Chất đạm": "2 g"
+    }
+  }
+}

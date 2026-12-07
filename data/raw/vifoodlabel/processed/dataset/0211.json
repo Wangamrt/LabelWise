@@ -1,0 +1,68 @@
+{
+  "id": "0211",
+  "image": "0211.jpeg",
+  "meta": {
+    "token_count": 269,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 12,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 12,
+      "WARNING": 6
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(thịt gà,",
+      "thịt heo 5%),",
+      "nước đá,",
+      "mỡ heo,",
+      "tinh bột bắp,",
+      "đạm đậu nành,",
+      "đường,",
+      "bột whey,",
+      "muối hồng Himalaya (0.6%),",
+      "chất xơ từ lúa mì,",
+      "bột lòng trắng trứng,",
+      "nước ướp thịt,"
+    ],
+    "additives": [
+      "chất ổn định (1420, 420(i), 1200),",
+      "chất nhũ hóa (451(i), 450(i), 407),",
+      "chất bảo quản (262(i), 250),",
+      "chất điều vị (621),",
+      "hương dầu (hành, tỏi) tự nhiên",
+      "chất chống oxy hóa (316),",
+      "hương thịt tổng hợp,",
+      "phẩm màu tổng hợp (erythrosin (127))."
+    ],
+    "warnings": [
+      "Nếu sản phẩm đã bỏ vỏ ngoài phải sử dụng ngay.",
+      "Khi vỏ ngoài cây xúc xích bị thủng hoặc rách thì tuyệt đối không được sử dụng.",
+      "Sản phẩm bảo quản ở nhiệt độ thường, tại nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.",
+      "Tránh để sản phẩm gần nơi có chuột, bọ và côn trùng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "174",
+      "Carbohydrate": "10.4",
+      "Đường tổng số": "0.70",
+      "Lipid": "9.67",
+      "Chất béo bão hòa": "3.59",
+      "Natri": "428",
+      "Xơ tổng số": "0.48",
+      "Canxi": "25.1"
+    }
+  }
+}

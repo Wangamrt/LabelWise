@@ -1,0 +1,68 @@
+{
+  "id": "0089",
+  "image": "0089.jpeg",
+  "meta": {
+    "token_count": 276,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 5,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 2,
+      "WARNING": 4
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Việt Nam. Công Ty CP Products Sữa JSC. Vietnam Dairy",
+    "origin": "Vietnam. Việt Nam/",
+    "mfg_date": "",
+    "expiry_date": "M16 050626 01 17:36 số:",
+    "ingredients": [
+      "Sữa (92,1%)",
+      "(nước,",
+      "sữa bột,",
+      "sữa tươi chuẩn hóa,",
+      "chất béo sữa/ Milk (92.1%)",
+      "(water,",
+      "milk powder,",
+      "standardized fresh milk,",
+      "milk fat),",
+      "đường",
+      "dầu thực vật,",
+      "bột cacao (0,4%),",
+      "vitamin (A, D3)."
+    ],
+    "additives": [
+      "chất ổn định (471, 407, 412),",
+      "chất xơ hòa tan (inulin)",
+      "hương liệu tổng hợp dùng cho thực phẩm,"
+    ],
+    "warnings": [
+      "Có chứa sữa/ Contains milk.",
+      "Không dùng cho trẻ dưới 1 tuổi",
+      "Dùng hết sau khi mở/ Consume once."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "82,4 kcal",
+      "CHẤT ĐẠM/ PROTEIN": "2,9 g",
+      "CHẤT BÉO/ TOTAL FAT": "3,1 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "10,7 g",
+      "ĐƯỜNG TỔNG SỐ/ TOTAL SUGARS": "10,6 g",
+      "CHẤT XƠ HOÀ DIETARY TAN/ FIBER": "140 mg",
+      "NATRI/ SODIUM": "40 mg",
+      "CALCI/ CALCIUM": "100 mg",
+      "VITAMIN A": "150 IU",
+      "VITAMIN D3": "30 IU"
+    }
+  }
+}

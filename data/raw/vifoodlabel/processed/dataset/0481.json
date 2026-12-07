@@ -1,0 +1,58 @@
+{
+  "id": "0481",
+  "image": "0481.jpeg",
+  "meta": {
+    "token_count": 294,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 10,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 8
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "blue",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "108 g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "010426A4IA",
+    "expiry_date": "6 tháng kể từ ngày sản xuất.",
+    "ingredients": [
+      "Khoai Tây (68.7%),",
+      "Đường,",
+      "Maltodextrin,",
+      "Gia Vị Nguyên Bản (1.3%),",
+      "Chiết Xuất Nấm",
+      "Men,",
+      "Bột Whey,",
+      "Muối I-ốt,",
+      "Đạm Thực Vật Thủy Phân."
+    ],
+    "additives": [
+      "Dầu Ăn (với Chất Chống Oxy Hóa (320, 321)),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa Lúa Mì, Yến Mạch, Đậu Nành và Sữa. Trứng, Hải Sản, và Đậu Phộng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "150",
+      "Chất béo": "8 g 14%",
+      "Chất béo bão hòa": "3",
+      "Natri": "105",
+      "Carbohydrat": "17",
+      "Chất xơ": "2g g g 5%",
+      "Đường tổng số": "ít hơn 1 g",
+      "Chất đạm": "3"
+    }
+  }
+}

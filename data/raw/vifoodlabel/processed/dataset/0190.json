@@ -1,0 +1,68 @@
+{
+  "id": "0190",
+  "image": "0190.jpeg",
+  "meta": {
+    "token_count": 320,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 2,
+      "NUTRITION_VALUE": 2,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 2,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SỮA ĐẬU NÀNH ĐEN NO BRAND",
+    "net_weight": "190 ml",
+    "manufacturer": "Yonsei University Yonsei Dairy",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "hàm lượng đậu nành 7%),",
+      "nước tinh khiết",
+      "đường fructose,",
+      "sữa gạo lứt",
+      "muối tinh",
+      "polysaccharide đậu nành",
+      "bột vừng",
+      "(đường sucrose",
+      "tinh bột ngô.",
+      "dầu dừa MCT",
+      "vitaminh D3 (Cholecalciferol)"
+    ],
+    "additives": [
+      "chiết xuất đậu đen 0,5% (Hàm lượng rắn 2%),",
+      "(Calci carbonat,",
+      "chất nhũ hóa: INS 471,",
+      "chất ổn định: INS 407,",
+      "(hương vani, ",
+      "hương tanco,)",
+      "chất làm dày: INS 414",
+      "chất chống oxy hóa: INS 307b,",
+      "chất chống đông vón INS 551)"
+    ],
+    "warnings": [
+      "Chứa đậu nành",
+      "Ở nơi khô ráo, thoáng mát, tránh ánh nắng trực đếp. Bảo quản lạnh sau khi mở hộp.",
+      "Không dùng sản phẩm khi đã hết hạn sử dụng",
+      "Sản phẩm này được sản xuất theo dây chuyền với các sản phẩm có sử dụng từ sữa, trứng đậu phộng lúa mạch, quả đào, cà chua, quả óc chó. kiều mạch, axit lưu huỳnh hạt thông",
+      "Không sử dụng nếu sản phẩm bị biến dạng hoặc hư hỏng",
+      "Nếu muốn hâm nóng lại hãy đổ ra cốc."
+    ],
+    "nutrition_value": {
+      "Calci (Calci carbonat)": "230mg",
+      "vitamin D3 (Cholecalciferol)": "1,4μg"
+    }
+  }
+}

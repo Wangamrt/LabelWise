@@ -1,0 +1,64 @@
+{
+  "id": "0336",
+  "image": "0336.jpeg",
+  "meta": {
+    "token_count": 427,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 12,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "XỐT HOÀN CHỈNH LẦU BÒ",
+    "net_weight": "",
+    "manufacturer": "CầuTre THUẦN PHONG MỸ VI NAM - CHI NHÁNH HIỆP đoạn PHƯỚC 2), CÔNG TY TNHH CJ CJFOODS VIỆT Hiệp Phước (GiaIH Việt Nam Lô EA2-7, Khu công nghiệp Thành phố Hồ Chí Minh, Xã Hiệp Phước, Huyện Nhà Bè, LONG AN CJ FOODS VIỆT NAM - CHI Kizuna NHÁNH 3 Mở Giuộc rộng, CÔNG TY PG-1% TNHH + P1-1, Đường 1A, Khu xưởng Thị Trấn Cần Khu K1, Khu công nghiệp Tần Kim An, Việt MỞ rộng, Nam Huyện Cần Giuộc, Tỉnh Long",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "đường,",
+      "muối,",
+      "sả,",
+      "hành tây,",
+      "nước",
+      "mắm,",
+      "nước tương,",
+      "tỏi,",
+      "hỗn hợp gia vị dạng sệt chứa chiết xuất bò 2%,",
+      "gừng,",
+      "bột gia vị ngũ vị hương 0,4%,",
+      "bột ớt,"
+    ],
+    "additives": [
+      "chất làm dày(1422) (1422),",
+      "chất điều vị (621, 631, 627),",
+      "hương liệu bò tự nhiên (950)",
+      "chất bảo quản (202),",
+      "chất tạo ngọt tổng hợp"
+    ],
+    "warnings": [
+      "Có chứa cá, đậu nành, lúa mì (gluten). Được sản xuất chung dây chuyển sản xuất các sản phẩm thể chứa sữa, trứng, giáp xác, động vật thân mềm, đậu phộng, hạt cây."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "106 kcal",
+      "Chất đàm": "2,11g g",
+      "Natri béo": "5960 mg",
+      "Chất tổng số": "1,28 g",
+      "Đường": "14,6 g",
+      "Carbohydrat": "20,7g g"
+    }
+  }
+}

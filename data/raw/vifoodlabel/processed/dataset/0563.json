@@ -1,0 +1,45 @@
+{
+  "id": "0563",
+  "image": "0563.jpeg",
+  "meta": {
+    "token_count": 173,
+    "entity_counts": {
+      "INGREDIENT": 1,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Rong Biển WAKAME",
+    "net_weight": "20 g",
+    "manufacturer": "WORLD Công ty TNHH GREEN",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Rong biển: 100 % nguyên chất"
+    ],
+    "additives": [],
+    "warnings": [
+      "Không dùng sản phẩm khi đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "205 kcal",
+      "Chất đạm": "22.2 g",
+      "Chất béo": "3.74 g",
+      "Carbohydrat": "0.00 g",
+      "Natri (Na)": "7180 mg"
+    }
+  }
+}

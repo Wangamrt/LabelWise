@@ -1,0 +1,62 @@
+{
+  "id": "0195",
+  "image": "0195.jpeg",
+  "meta": {
+    "token_count": 298,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 9
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Chocolatechip BÁNH MINI HÌNH TRÁI TIM CHOCOCHIP NO BRAND",
+    "net_weight": "252 g",
+    "manufacturer": "Orion Co.; Ltd",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì (lúa mì)",
+      "đường trắng",
+      "choco chip 15% (đường trắng, dầu thực vật,",
+      "nguyên liệu cacao: bột cacao)",
+      "chất béo sữa khan.",
+      "shortening (mỡ bò, dầu cọ),",
+      "trứng",
+      "mạch nha,",
+      "sữa đặc;",
+      "muối,",
+      "bột phô mai,",
+    ],
+    "additives": [
+      "chất tạo màu tổng hợp INS150a","
+    ],
+    "warnings": [
+      "Sản phẩm có chứa lúa mì, sữa trứng gà, thịt bò",
+      "Ở nơi thoáng mát, tránh ánh sáng trực tiếp, nhiệt độ cao và ẩm ướt Nên sử dụng ngay sau khi mở bao bì",
+      "Sản phẩm này được sản xuất theo dây chuyền với các sản phẩm có sử dụng từ cua, thịt heo, thịt gà, quả đào, tôm, mực ống động vật có vỏ (con hào, con trai) cà chua, quả óc chó, đậu phộng"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "214",
+      "Natri:": "130 mg.",
+      "carbohydrat:": "28 g",
+      "đường tổng số": "12 g",
+      "chất béo": "10",
+      "chất béo bão hòa": "5",
+      "chất đạm": "3 g"
+    }
+  }
+}

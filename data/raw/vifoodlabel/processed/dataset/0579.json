@@ -1,0 +1,73 @@
+{
+  "id": "0579",
+  "image": "0579.jpeg",
+  "meta": {
+    "token_count": 416,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 27,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 14,
+      "WARNING": 9
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Thai Glico Co., Ltd",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường,",
+      "dầu thực vật hydro hóa toàn phần(dầu nhân cọ, dầu cọ, dầu hạt cải)",
+      "(đậu nành),",
+      "bột ca cao 8 %,",
+      "sữa bột gầy 3 %,",
+      "bột mì nguyên cám 2 %,",
+      "(lúa mì,",
+      "lúa mạch,",
+      "lúa mạch đen,",
+      "yến mạch),",
+      "ca cao nguyên chất 1 %,",
+      "men,",
+      "bơ",
+      "(sữa),",
+      "muối,",
+      "(sắt,",
+      "vitamin B3,",
+      "vitamin B1,",
+      "vitamin B2,",
+      "acid folic).",
+      "Chứa kem hương vị sôcôla 53 %."
+    ],
+    "additives": [
+      "chất nhũ hóa (este của propylen glycol với acid béo),",
+      "chất chống oxy hóa (tocopherol concentrat (dạng hỗn hợp))),",
+      "chất nhũ hóa (lecithin) (đậu nành),",
+      "hương liệu tổng hợp,"
+    ],
+    "warnings": [
+      "Sản phẩm chứa các nguyên liệu có nguồn gốc từ lúa mì, gluten, sữa, đậu nành lúa mạch, lúa mạch đen, yến mạch.",
+      "Được sản xuất tại cơ sở có sử dụng đậu phộng, hạnh nhân.",
+      "người từ 4 tuổi trở lên Sử dụng theo nhu cầu, khuyến nghị 2 gói/ngày (Trẻ em 4-6 tuổi: 1 gói/ngày)"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "182 kcal",
+      "Chất đạm": "3,5 g",
+      "Chất béo": "7,4 g",
+      "Chất béo bão hòa": "5,9 g",
+      "Carbohydrat": "25,6 g",
+      "Đường tổng số": "13,2 g",
+      "Natri": "100 mg"
+    }
+  }
+}

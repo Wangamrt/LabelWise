@@ -1,0 +1,80 @@
+{
+  "id": "0303",
+  "image": "0303.jpeg",
+  "meta": {
+    "token_count": 305,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 18,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 15,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 15,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "RICHY KENJU NOUGAT CREAM CRACKER",
+    "net_weight": "279 g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Wheat flour,",
+      "vegetable oil,",
+      "sugar,",
+      "glucose syrup",
+      "whole milk powder (5.4%)",
+      "glucose,",
+      "non - dairy creamer",
+      "vegetable",
+      "butter",
+      "salt",
+      "gelatin,",
+      "corn starch",
+      "starch (0.2%)",
+      "potato",
+      "vegetable fat",
+      "yeast,",
+      "dried spring onion (0.16%)",
+      "powder"
+    ],
+    "additives": [
+      "humectant (INS 420(ii))",
+      "leavening agents (INS 503(ii) INS 500(ii) INS",
+      "yeast extract, 450(i)) 322(i)",
+      "emulsifier (INS",
+      "(onion,",
+      "vanilla);",
+      "enhancers (INS",
+      "antioxidant (INS 223)",
+      "flavour 627, INS 631)"
+    ],
+    "warnings": [
+    ],
+    "nutrition_value": {
+      "Calories Năng lượng": "430",
+      "Total Fat/ Tổng chất béo": "15g 19%",
+      "Saturated Fat Chất béo bão hòa": "7g 35%",
+      "Trans Fat Chất béo chuyển hóa": "0g",
+      "Cholesterol": "5mg 1%",
+      "Sodium/ Natri": "600mg 26%",
+      "Total Carbohydrate/ Tổng Carbohydrate": "65g 24%",
+      "Dietary Fiber/ Chất xơ": "2g 7%",
+      "Total Sugars Đường tổng": "21g",
+      "Added Sugar/ Đường thêm vào": "12g 24%",
+      "Protein/ Chất đạm": "10g",
+      "Vitamin D": "0mcg 0%",
+      "Calcium/ Canxi": "110mg 8%",
+      "Iron/ Sắt": "0.7mg 4%",
+      "Potassium/ Kali": "240mg 6%"
+    }
+  }
+}

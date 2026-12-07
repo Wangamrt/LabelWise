@@ -1,0 +1,78 @@
+{
+  "id": "0387",
+  "image": "0387.jpeg",
+  "meta": {
+    "token_count": 539,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 19,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THƯƠNG MẠI DỊCH vụ VÀ SẢN XUẤT TRÍ VIỆT PHÁT",
+    "origin": "Việt Nam",
+    "mfg_date": "02/02/2026",
+    "expiry_date": "02/02/2027",
+    "ingredients": [
+      "ớt,",
+      "xuyên tiêu (8%)",
+      "muối",
+      "bột mì,",
+      "mè trắng",
+      "bột gạo",
+      "tinh bột bắp,",
+      "hành tây",
+      "tỏi,",
+      "tiêu đen",
+      "gia vị hỗn hợp (1%),",
+      "bột gia vị cà ri (0,5%).",
+      "bột nguyên trứng.",
+      "Nước,",
+      "đường.",
+      "nước ép quýt,",
+      "ớt, tỏi,",
+      "muối,",
+      "nước mắm"
+    ],
+    "additives": [
+      "Chất làm dày (INS 1422)",
+      "chất điều vị (INS 621 INS 635).",
+      "chiết xuất nấm men",
+      "chất tạo xốp (INS 500(ii))",
+      "(hương gà).",
+      "chất làm dày",
+      "(INS1422) INS 415),",
+      "chất điều vị (INS 621)",
+      "chiết xuất nấm men,",
+      "chất điều chỉnh độ acid (INS 514(ii), INS 260)"
+    ],
+    "warnings": [
+      "Bảo quản kín, nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm hết hạn.",
+      "Sản phẩm có chứa thành phần từ lúa mì, trứng. đậu nành, mè, cá"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "288 kcal",
+      "Chất đạm": "7,20 g",
+      "Carbohydrat": "47,2 g",
+      "Đường tổng số": "17,1 g",
+      "Chất béo": "6,09 g",
+      "Natri": "2790 mg"
+    }
+  }
+}

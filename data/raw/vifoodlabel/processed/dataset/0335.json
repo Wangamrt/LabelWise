@@ -1,0 +1,53 @@
+{
+  "id": "0335",
+  "image": "0335.jpeg",
+  "meta": {
+    "token_count": 91,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 14,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Vẩy khoai tây (48%),",
+      "dầu thực vật (cọ),",
+      "bột gia",
+      "phô mai,",
+      "tinh bột khoai tây,",
+      "tinh bột bắp,",
+      "đường,",
+      "muối.",
+      "Potator flakes (48%),",
+      "vegetable oil (palm), ese seasoning,",
+      "potato starch,",
+      "corn starch,",
+      "sugar",
+      "salt."
+    ],
+    "additives": [
+      "chất làm dày 412),",
+      "chất nhũ hóa (471),",
+      "thickener 2),",
+      "emulsifiers (471),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa. phẩm cỏ thể chứa đậu nành, mè, lúa mì, cá, giáp xác",
+      "Contains: Milk. crustacean. Contain: Soy, sesame seed, wheat fish"
+    ],
+    "nutrition_value": {}
+  }
+}

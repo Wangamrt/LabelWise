@@ -1,0 +1,71 @@
+{
+  "id": "0189",
+  "image": "0189.jpeg",
+  "meta": {
+    "token_count": 328,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 16,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SỮA ĐẬU NÀNH ĐEN VÀ 9 LOẠI NGŨ CỐC 5K PRICE",
+    "net_weight": "3,04 L",
+    "manufacturer": "Hanmi Science Co. Ltd",
+    "origin": "Hàn Quốc",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(chất rắn đậu nành 7% trở lên",
+      "đậu nành)",
+      "nước tinh khiết,",
+      "đường trắng",
+      "(lúa mạch đen 30%,",
+      "gạo đen 29,5%,",
+      "gạo nếp cẩm 29,2%,",
+      "đậu đen hạt nhỏ 10%",
+      "đậu đen xanh lòng 0,5%",
+      "đậu đen hạt to 0,5%,",
+      "đậu adzuki đen 0,1%",
+      "mạch đắng 0,1%",
+      "hạt mè đen 0,1%)",
+      "muối tinh luyện",
+      "[bột đậu đen 25% (đậu đen)],"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (INS 170(i)),",
+      "chất nhũ hóa (INS 322(i)),",
+      "hương liệu tổng hợp",
+      "chất làm dày (INS 407)"
+    ],
+    "warnings": [
+      "Có chứa đậu nành, kiều mạch",
+      "Bảo quản trong nhiệt độ phòng, nơi thoáng mát, tránh ánh nắng trực tiếp",
+      "Bảo quản lạnh (0-10°C) sau khi mở hoặc nhanh chóng dùng hết",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng",
+      "Không sử dụng trong trường hợp bao bì"
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "87 Kcal,",
+      "natri:": "130 mg.",
+      "carbohydrat": "12 g",
+      "đường": "7 g",
+      "chất béo:": "2.6 g",
+      "chất béo bão hòa": "0,5 g",
+      "chất đạm": "4 g"
+    }
+  }
+}

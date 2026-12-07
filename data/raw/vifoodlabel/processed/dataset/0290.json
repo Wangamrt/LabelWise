@@ -1,0 +1,58 @@
+{
+  "id": "0290",
+  "image": "0290.jpeg",
+  "meta": {
+    "token_count": 324,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 7,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "XỐT MUỐI ỚT XANH",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "nước cốt chanh 126 g/kg,",
+      "nước,",
+      "muối 100 g/kg",
+      "ớt xiêm xanh 68 g/kg,",
+      "dextrose,",
+      "lá chanh 800 mg/kg,"
+    ],
+    "additives": [
+      "chất điều vị (621),",
+      "chất ổn định (1442, 440),",
+      "chất điều chỉnh độ acid (330)",
+      "hương liệu tự nhiên",
+      "chất tạo màu (102, 133) tổng hợp"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Đậy nắp kín bảo quản lạnh và nên dùng hết trong vòng 2 tháng kể từ ngày mở nắp.",
+      "Sản phẩm chứa nguyên liệu có nguồn gốc từ sữa, đậu nành"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "223,5 kcal",
+      "Chất đạm": "0,9-4,9g",
+      "Carbohydrat": "51,1g",
+      "Đường tổng số": "49,4g",
+      "Chất béo": "0,1-2,3g",
+      "Natri": "4544mg"
+    }
+  }
+}

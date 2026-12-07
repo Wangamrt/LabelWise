@@ -1,0 +1,60 @@
+{
+  "id": "0427",
+  "image": "0427.jpeg",
+  "meta": {
+    "token_count": 235,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 2
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "yellow",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "Cholimex TƯƠNG ỚT HOT CHILI SAUCE",
+    "net_weight": "250g 250g",
+    "manufacturer": "CÔNG TY CỔ PHẦN THỰC PHẨM CHOLIMEX",
+    "origin": "Việt Nam",
+    "mfg_date": "24122025",
+    "expiry_date": "21A22026",
+    "ingredients": [
+      "Nước,",
+      "đường,",
+      "ớt (25%),",
+      "muối iod",
+      "(NaCI, K103),",
+      "cà chua,",
+      "tỏi,"
+    ],
+    "additives": [
+      "chất ổn định (1422),",
+      "chất bảo quản (211)",
+      "chất điêu vị (621),",
+      "chất điều chỉnh độ acid (260),",
+      "phẩm màu tổng hợp (110)."
+    ],
+    "warnings": [
+      "Người dị ứng với các thành phần trên cần lưu ý khi sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "97,5 kcal",
+      "Chất đạm (Protein)": "0,94 g",
+      "Carbohydrat": "22,8 g",
+      "Chất béo (Total (Carbohydrate)": "0,286 g",
+      "Natri Fat)": "1811 mg"
+    }
+  }
+}

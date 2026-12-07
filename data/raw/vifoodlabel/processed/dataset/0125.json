@@ -1,0 +1,57 @@
+{
+  "id": "0125",
+  "image": "0125.jpeg",
+  "meta": {
+    "token_count": 200,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 5
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "M01 030926",
+    "ingredients": [
+      "Sữa từ 100% sữa tươi (97,3%)/ Fresh milk (97.3%);",
+      "đường (2,4%)"
+    ],
+    "additives": [
+      "chất ổn định (471, 460(i), 407, 466)",
+      "vitamin (A, D3),",
+      "natri selenit/ sodium selenite)"
+    ],
+    "warnings": [
+      "Có chứa sữa/ Contains milk",
+      "Không dùng cho trẻ dưới 1 tuổi",
+      "Dùng ngay khi mở/ Consume once.",
+      "Bảo quản nơi khô ráo và thoáng mát"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG /ENERGY": "67,7 kcal",
+      "CHẤT ĐẠM /PROTEIN": "3,0 g",
+      "CHẤT BÉO/ TOTAL FAT": "3,3 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "6,5 g",
+      "ĐƯỜNG TỔNG SỐ/ TOTAL SUGARS": "6,3 g",
+      "CALCI/ CALCIUM": "110 mg",
+      "PHOSPHO/ PHOSPHORUS": "80 mg",
+      "SELEN/ SELENIUM": "7,5 ug",
+      "NATRI/ SODIUM": "40 mg",
+      "VITAMINE A": "200 IU",
+      "VITAMIN D3": "60 IU"
+    }
+  }
+}

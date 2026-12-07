@@ -1,0 +1,56 @@
+{
+  "id": "0554",
+  "image": "0554.jpeg",
+  "meta": {
+    "token_count": 264,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 5,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "12/05/26",
+    "expiry_date": "12/05/27",
+    "ingredients": [
+      "(đường,",
+      "bột ca cao,",
+      "hạt hạnh nhân (15 %),",
+      "bơ ca",
+      "cao."
+    ],
+    "additives": [
+      "chất béo thực vật",
+      "(dầu cọ hoặc nhân cọ đã hydro hóa),",
+      "chất nhũ hóa (INS 492, INS 322(i)),",
+      "hương liệu tổng hợp (vani, sô cô la),"
+    ],
+    "warnings": [
+      "có thể chứa một lượng rất nhỏ thành phần sữa),",
+      "Không sử dụng sản phẩm nếu dị ứng với thành phần có trong sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "551 kcal",
+      "Chất đạm": "7,9 g",
+      "Carbohydrat": "44,1 g",
+      "Đường tổng số": "43,9 g",
+      "Chất béo": "38,1g",
+      "Natri": "24,7 mg"
+    }
+  }
+}

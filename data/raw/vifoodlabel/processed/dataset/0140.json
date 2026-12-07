@@ -1,0 +1,76 @@
+{
+  "id": "0140",
+  "image": "0140.jpeg",
+  "meta": {
+    "token_count": 218,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 24,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 3,
+      "NUTRITION_VALUE": 3,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 3,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SỮA VITADAIRY VIỆT NAM Tầng 5, Số 37 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Sữa bột gầy (7,5%),",
+      "Đường,",
+      "Dầu thực vật,",
+      "Chất béo sữa,",
+      "(Vitamin A,",
+      "D3,",
+      "E,",
+      "B1,",
+      "B2,",
+      "B6,",
+      "Niacin,",
+      "Canxi - D - Pantothenat",
+      "Axit Folic,",
+      "Biotin,",
+      "Magie Oxid,",
+      "Sắt (III) Pyrophotphaty",
+      "Kẽm Oxid,",
+      "Đồng Sulphat Monohydrat,",
+      "Kali Iodic,",
+      "Mangan Sulphat,",
+      "Natri Selenit)",
+      "2'-Fucosyllactose (2'-FL HMO),",
+      "Vitamin K2 MK-7,"
+    ],
+    "additives": [
+      "Maltodextrin,",
+      "Chất xơ hòa tan (FOS/Inulin),",
+      "L-Lysine ???",
+      "Chất ổn định (460(i), 466, ??? 339(ii)),",
+      "Chất nhũ hóa (471),",
+      "Hương liệu tổng hợp dùng cho thực phẩm,",
+      "Chất chống oxy hóa (307b)."
+    ],
+    "warnings": [
+      "Có chứa sữa, đậu nành, dầu cá.",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Một số thành phân có thế bi kết lắng nhưng không làm thay đổi chất lượng sản phẩm. Lưu Ý lắc kĩ trước khi sử dụng",
+      "Bảo quản nơi khô ráo và thoáng mát, tránh ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {
+      "Bột béo MCT": "(528 mg/L),",
+      "Bột béo DHA": "(116 mg/L),",
+      "Sữa non ColosIgG 24h": "(105 mg/L),"
+    }
+  }
+}

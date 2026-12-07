@@ -1,0 +1,67 @@
+{
+  "id": "0601",
+  "image": "0601.jpeg",
+  "meta": {
+    "token_count": 385,
+    "entity_counts": {
+      "INGREDIENT": 24,
+      "MANUFACTURER": 5,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "XUẤT THƯƠNG MAI - DỊCH VỤ HIỀN THẢO CÔNG TY TNHH SẢN - HIỀN THẢO TNHH SẢN XUẤT - THƯƠNG MAI - DỊCH VỤ CHI NHÁNH CÔNG TY",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(",
+      "Bột mì 59.3%,",
+      "nước,",
+      "trứng khô",
+      "gà,",
+      "đường,",
+      "bơ thực vật - BOS,",
+      "dầu thực vật,",
+      "muối,",
+      "men 22.9%,",
+      "( Saccharomyces cerevisiae)),",
+      "phô mai - Pizza topping",
+      "cà rốt,",
+      "cà",
+      "phô mai kem 7.3%,",
+      "cà chua, sữa tươi không đường,",
+      "tỏi,",
+      "dầu thực vật,",
+      "chua dạng sệt,",
+      "hành tây,",
+      "đường muối,",
+      "bột sữa,",
+      "lá kinh giới - oregano."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm khi có dấu hiệu hư hỏng hoặc hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "266 Kcal",
+      "Chất đạm": "11.5 g",
+      "Carbohydrat": "35.2 g",
+      "Đường tổng số": "4.1 g",
+      "Chất béo": "8.8 g",
+      "Chất béo bão hòa": "3.7 g",
+      "Natri": "312 mg"
+    }
+  }
+}

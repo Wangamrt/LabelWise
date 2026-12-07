@@ -1,0 +1,52 @@
+{
+  "id": "0135",
+  "image": "0135.jpeg",
+  "meta": {
+    "token_count": 219,
+    "entity_counts": {
+      "INGREDIENT": 1,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 2,
+      "WARNING": 6
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty CP Sữa Việt Nam. Vietnam Dairy Products JSC. 10 Tân Trào, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh.",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa tươi hữu cơ (100%) Organic fresh milk (100%)."
+    ],
+    "additives": [],
+    "warnings": [
+      "CÁC VITAMIN VÀ KHOÁNG CHẤT CÓ SẴN TRONG SỮA TƯƠI/ VITAMINS AND MINERALS ARE PRESENT IN FRESH MILK.",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Sau khi mở, đậy kín và bảo quản lạnh (6?C 8?C), dùng hết trong 3 ngày/ After opening, refrigerate at 6?C 8?C in a sealed container for up to 3 days.",
+      "** Hàm lượng vitamin và khoáng chất không thấp hơn 80% giá trị trên nhãn.",
+      "*** Không bổ sung đường sacaroza."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "62,8 kcal",
+      "CHẤT BÉO TOTAL FAT": "3,6 g",
+      "CHẤT ĐẠM/ PROTEIN": "3,1 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "4,5 g",
+      "CALCI/ CALCIUM": "110 mg",
+      "PHOSPHO/ PHOSPHORUS": "90 mg",
+      "NATRI/ SODIUM": "40 mg",
+      "VITAMIN B2": "110 ?g",
+      "VITAMIN B12": "0,2 ?g"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "0509",
+  "image": "0509.jpeg",
+  "meta": {
+    "token_count": 290,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 6,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "WARNING": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH CJ FOODS VIỆT NAM - CHI NHÁNH HIỆP PHƯỚC CÔNG TY TNHH CJ FOODS VIỆT NAM - CHI NHÁNH LONG AN",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(bắp,",
+      "gao,",
+      "dầu cọ),",
+      "(đường tinh",
+      "bốt",
+      "bắp),",
+      "rong biển 17,8%,",
+      "dầu cọ,",
+      "dextrose,",
+      "maltodextring,",
+      "muối,"
+    ],
+    "additives": [
+      "hương liệu nước tương giống tư nhiên,",
+      "chất điều vị (621),",
+      "hỗn hợp calci",
+      "lactat và calci gluconat 0.01%."
+    ],
+    "warnings": [
+      "Có chứa đậu nành, lúa mì (gluten), tôm.",
+      "Được sản xuất chung dây chuyền sản xuất các sản phẩm có chứa cá, sữa.",
+      "Không sử dụng sản phẩm khi đã hết hạn sử dụng hoặc dị ứng với các thành phần trên."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "28 kcal",
+      "Carbohydrate:": "4,49 g",
+      "Chất béo bão hoà:": "0,28 g g",
+      "Chất đạm": "0,7 g",
+      "Đương tổng số:": "1,88 g",
+      "Natri:": "37 mg",
+      "Chất béo:": "0.7"
+    }
+  }
+}

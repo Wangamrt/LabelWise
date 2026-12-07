@@ -1,0 +1,79 @@
+{
+  "id": "0444",
+  "image": "0444.jpeg",
+  "meta": {
+    "token_count": 257,
+    "entity_counts": {
+      "ADDITIVE": 17,
+      "INGREDIENT": 22,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 5,
+      "WARNING": 10
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "XÀO A-ONE THỊT LY VỊ (MÌ HƯƠNG",
+    "net_weight": "65G)",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "tinh bột sắn biến tính,",
+      "muối i-ốt,",
+      "đường,",
+      "Vắt mì:",
+      "Bột mì (55%),",
+      "dầu cọ tinh luyện",
+      "olein,",
+      "củ",
+      "Dầu xào (3.2%)",
+      "(dầu sấy khô",
+      "(bột ớt,",
+      "bột tỏi,",
+      "bột tiêu),",
+      "rau",
+      "muối i-ốt,",
+      "đường,",
+      "(0.18 %),",
+      "hành), cải,",
+      "cà rốt,",
+      "hành lá),",
+      "bột gia vị hương thịt",
+      "(bắp"
+    ],
+    "additives": [
+      "kim loại: 451(i);",
+      "chất ổn định: 160a(i),",
+      "chất làm dày: (466, 412);",
+      "[Beta-Caroten tổng hợp",
+      "chất điều vị: 621; 500(i);",
+      "chất chống oxy hóa: 307b;",
+      "chất tạo xốp: tự nhiên chiết xuất từ thực vật 160a(ii)].",
+      "Beta-Caroten",
+      "chất điều vị: (621,640),",
+      "bột gia vị TE20:",
+      "[đạm thực phân,",
+      "chất điều vị: (627, 631)]."
+    ],
+    "warnings": [
+    ],
+    "nutrition_value": {
+      "Năng lượng": "305 Kcal",
+      "Chất béo": "14.5 g",
+      "Chất béo bão hòa": "8.3g",
+      "Carbohydrate": "37.3",
+      "Đường tổng số": "3.1g g",
+      "Chất đạm": "6.2g",
+      "Natri": "1523 mg"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "0453",
+  "image": "0453.jpeg",
+  "meta": {
+    "token_count": 474,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Tàu Hũ Cá Phô Mai",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Thương Mại Thoại An",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt cá tra (50%)",
+      "sữa đậu",
+      "nành (27 %)",
+      "phô mai (7%).",
+      "dầu đậu nành,",
+      "đạm",
+      "đậu nành,",
+      "đường,",
+      "muối,",
+      "dextrose."
+    ],
+    "additives": [
+      "chất làm dày",
+      "[407] 460(ii); 1412],",
+      "chất điều vị",
+      "(621; 635),",
+      "chất nhũ hóa [450(i); 450(iii)",
+      "450(V) 451(i) 452(i). 452(ii))",
+      "chất điều",
+      "chỉnh độ acid [262(i), 263, 300, 330],",
+      "chất",
+      "chống oxy hóa (316),"
+    ],
+    "warnings": [
+      "Bảo quản ở nhiệt độ ≤ -18℃ hoặc trong ngăn đông tủ lạnh.",
+      "Không dùng sản phẩm khi đã hết hạn sử dụng hoặc có dấu hiệu hư hỏng.",
+      "Sử dụng sản phẩm trong vòng 24 giờ sau khi mở bao gói và bảo quản sản phẩm Ở nhiệt độ 0℃ đến 5℃ hoặc trong ngăn mát tủ lạnh.",
+      "Không dùng cho người mẫn cảm với các thành phần trên"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "273 kcal",
+      "Chất đạm": "9.16 g",
+      "Carbohydrat": "6.75 g",
+      "Đường tổng số": "3.71 g",
+      "Chất béo": "22.8 g",
+      "Chất béo bão hòa": "10.7 g",
+      "Natri": "534 mg"
+    }
+  }
+}

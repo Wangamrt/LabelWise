@@ -88,6 +88,15 @@ class Config:
     # top-1 khớp tên kém nhưng một SP khác trong top-3 khớp tên >= 0,8 -> chọn SP đó thay vì từ chối
     # (dev: cứu 2 câu, 0 chọn nhầm; ngưỡng 0,6 làm 2 câu ngoài kho bị trả lời nhầm)
     name_rescue: bool = False
+    # vòng 2 (thử trên dev trước khi dùng): #1 câu dinh dưỡng mà số LLM khác key fact của SP top-1 -> câu dựng từ
+    # key fact; #2 reranker (tên trong configs/models.yaml); #3 VLM đọc dạng bao bì; #4 mâu thuẫn theo số VLM đọc
+    fact_num: bool = False
+    ce_model: str = "cross_encoder"
+    vlm_pack: bool = False
+    vlm_conflict: bool = False
+    # app: câu nối tiếp đã biết SP từ lượt trước -> chỉ dùng bằng chứng của đúng SP đó (thử app: "Còn năng lượng
+    # thì sao?" trộn số của Coca-Cola, Coca-Cola Zero…). Không bật trong đánh giá.
+    ctx_only: bool = False
     # từ chối khi ĐỘ PHỦ TÊN của top-1 < ngưỡng (0 = tắt): tỉ lệ từ trong tên SP (không kể hãng) có mặt trong câu hỏi
     # (so mờ >= 85). Chọn trên dev (dev_B4_v3): mọi ngưỡng 0,6–0,8 chặn 12/12 câu ngoài kho, 0/67 câu top-1 đúng;
     # lấy 0,6 (thấp nhất) để chịu được người dùng viết tắt tên. Cách cũ (token_set_ratio cả câu, 0,65) chặn nhầm 2/67.
@@ -95,7 +104,7 @@ class Config:
     check_conflict: bool = True
     postcheck: bool = True
     abstain: bool = True             # từ chối theo ngưỡng / ngoài phạm vi / mâu thuẫn / hậu kiểm
-    abstain_threshold: float = 0.01  # xác suất cross-encoder top-1; giữ 95% câu đúng trên tập dev (A10 quét đủ)
+    abstain_threshold: float = 0.0   # cross-encoder top-1 gần 0 cả với SP đúng; dev: 0,01 chặn nhầm 5 câu (A10)
     strict_prompt: bool = True
     llm: str = "qwen2.5-1.5b"
     retrieval_only: bool = False     # B1: trả lời bằng metadata của sản phẩm top-1, không LLM
@@ -112,11 +121,14 @@ def preset(name: str, **kw) -> Config:
         "B0": Config(name="B0", use_retrieval=False, **{**off, "use_caption": False, "use_metadata": False}),
         "B1": Config(name="B1", retrieval_only=True, **off),
         "B2": Config(name="B2", use_text=False, w_clip=1.0, w_text=0.0, strict_prompt=False, **off),
-        "B3": Config(name="B3", strict_prompt=False,
+        "B3": Config(name="B3", strict_prompt=False, name_cands=5,
                      **{**off, "use_itm": True, "use_ce": True, "use_name": True}),
-        "B4": Config(name="B4", strict_prompt=False, check_conflict=False, postcheck=False, abstain=False),
-        "B5": Config(name="B5"),
-        "Oracle": Config(name="Oracle"),
+        "B4": Config(name="B4", strict_prompt=False, check_conflict=False, postcheck=False, abstain=False,
+                     name_cands=5),
+        # cấu hình cuối, chọn trên dev (ghi chú mục 30–37, vòng 2: mục 49–50). Tái hiện vòng 1: --set vlm_pack=false
+        # và LABELWISE_VLM=0
+        "B5": Config(name="B5", name_cands=5, fact_answer=True, name_rescue=True, guard=True, vlm_pack=True),
+        "Oracle": Config(name="Oracle", fact_answer=True, guard=True, vlm_pack=True),
     }
     return replace(presets[name], **kw)
 
@@ -167,8 +179,8 @@ def _looks_english(s: str, q: str = "") -> bool:
     (tên SP tiếng Việt chép từ câu hỏi không tính). Câu chỉ có số "5,4 g [IMG-0001]" không bị coi là tiếng Anh."""
     body = re.sub(r"\[?IMG-\d{4}\]?", " ", s)
     en = sum(w in _EN_WORDS for w in re.findall(r"[a-z]+", body.lower()))
-    qw = set(re.findall(r"\w+", q.lower()))
-    vi = sum(_fold(w) != w for w in re.findall(r"\w+", body.lower()) if w not in qw)
+    qw = {_fold(w) for w in re.findall(r"\w+", q.lower())}
+    vi = sum(_fold(w) != w for w in re.findall(r"\w+", body.lower()) if _fold(w) not in qw)
     return en >= 3 and vi < 2
 
 
@@ -230,6 +242,31 @@ def has_kw(text: str, kws: list[str]) -> bool:
     if "duong" in kws:
         f = re.sub(r"bot duong", " ", f)
     return any(re.search(rf"\b{re.escape(k)}", f) for k in kws)
+
+
+def _other_kw_pos(line: str, key: str) -> int | None:
+    """Vị trí (trên chuỗi gốc) của tên chất đầu tiên KHÁC `key` trong dòng, hoặc None. Bỏ dấu từng ký tự để giữ
+    nguyên độ dài, nên vị trí trên chuỗi bỏ dấu dùng được cho chuỗi gốc."""
+    f = "".join((_fold(c) or " ")[:1] for c in line)
+    f = re.sub(r"dinh duong", " " * 10, f)
+    pos = [m.start() for k, kws, _ in NUTRIENTS if k != key and not (key == "saturated_fat" and k == "fat")
+           for kw in kws for m in [re.search(rf"\b{re.escape(kw)}", f)] if m]
+    return min(pos) if pos else None
+
+
+_HDR_KW = sorted([(kw, k) for k, kws, _ in NUTRIENTS for kw in kws]
+                 + [("chat beo bao hoa", "saturated_fat"), ("saturates", "saturated_fat"),
+                    ("saturated fat", "saturated_fat"), ("bot duong", "carbohydrates")],
+                 key=lambda t: -len(t[0]))
+_HDR_RE = re.compile(r"\b(" + "|".join(re.escape(kw) for kw, _ in _HDR_KW) + ")")
+_HDR_MAP = dict(_HDR_KW)
+
+
+def _header_keys(line: str) -> list[str]:
+    """Các chất được nêu tên trong dòng, theo thứ tự xuất hiện: "CHẤT BÉO CHẤT BÉO BÃO HÒA NATRI" ->
+    [fat, saturated_fat, sodium] ("chất béo bão hòa" là một tên, không phải "béo" + "bão hòa")."""
+    f = re.sub(r"dinh duong", " " * 10, _fold(line))
+    return [_HDR_MAP[m.group(1)] for m in _HDR_RE.finditer(f)]
 
 
 CUES = ["how much", "how many", "bao nhieu", "what is the", "what's the", "luong"]
@@ -304,15 +341,23 @@ class Pipeline:
             from src.offline.ocr_postfix import fix_text
             self.meta["ocr_text"] = self.meta.ocr_text.map(
                 lambda t: fix_text(t, edit1=True, context=True, g9=True, min_len=3))
-        if os.environ.get("LABELWISE_VLM") == "1":  # O2: dòng "[VLM] ..." (src/offline/vlm_extract) lên đầu ocr_text
+        # O2: dòng "[VLM] ..." (src/offline/vlm_extract). "1" = luôn đặt lên đầu ocr_text; "fallback" = chỉ dùng cho SP
+        # thiếu dữ liệu cấu trúc mà câu hỏi cần (dev: VLM làm giảm 96,0 -> 89,3% khi có metadata, nhưng tăng
+        # 46,8 -> 64,5% khi không có) — xem build_evidence
+        self._vlm_mode = os.environ.get("LABELWISE_VLM", "0")
+        if self._vlm_mode in ("1", "fallback"):
             from src.offline.vlm_extract import OUT as VLM_DIR, parse_json, to_lines
             files = sorted(VLM_DIR.glob("*.parquet"))
+            lines = {}
             if files:
                 v = pd.concat([pd.read_parquet(f) for f in files]).drop_duplicates("img_id", keep="last")
                 lines = {r.img_id: to_lines(parse_json(r.raw)) for r in v.itertuples()}
+            if self._vlm_mode == "1":
                 self.meta["ocr_text"] = [
                     (lines[i] + "\n" + (t if isinstance(t, str) else "")).strip() if lines.get(i) else t
                     for i, t in zip(self.meta.img_id, self.meta.ocr_text)]
+            else:
+                self.meta["vlm_text"] = [lines.get(i, "") for i in self.meta.img_id]
         self._indexes = None
         self._vqa_cache: dict[tuple[str, str], str] = {}
         self._tr_cache: dict[str, str] = {}
@@ -373,8 +418,8 @@ class Pipeline:
             logits = m.model(**inp, use_itm_head=True).itm_score
         return torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
 
-    def cross_encoder(self, q: str, texts: list[str]) -> np.ndarray:
-        m = self.reg.get("cross_encoder")
+    def cross_encoder(self, q: str, texts: list[str], name: str = "cross_encoder") -> np.ndarray:
+        m = self.reg.get(name)
         inp = m.proc([q] * len(texts), texts, return_tensors="pt", padding=True, truncation=True,
                      max_length=320).to(m.device)
         with torch.no_grad():
@@ -399,6 +444,7 @@ class Pipeline:
         if self.reg.specs[llm]["kind"] == "causal":
             msgs = [{"role": "user", "content": prompt}]
             ids = m.proc.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt",
+                                             enable_thinking=False,
                                              return_dict=True).to(m.device)
             with torch.no_grad():
                 out = m.model.generate(**ids, max_new_tokens=max_new_tokens, do_sample=False)
@@ -500,8 +546,12 @@ class Pipeline:
                     self._labels = (pids, [_fold(self.product_label(x)) for x in pids])
                 hits = process.extract(_fold(q), self._labels[1], scorer=fuzz.token_set_ratio, limit=cfg.name_cands)
                 named = [self._labels[0][h[2]] for h in hits if h[1] >= 60]
+                full = [p for p in self.names_in_query(q) if p not in named]  # tên riêng nằm trọn trong câu hỏi
+                named += full
                 cands += named
                 info["top"] = [{"product_id": self._labels[0][h[2]], "name": round(h[1] / 100, 2)} for h in hits[:5]]
+                if full:
+                    info["name_in_query"] = full
         prod = pd.DataFrame({"product_id": list(dict.fromkeys(cands))})
         prod["namecand"] = prod.product_id.isin(named)
         score = np.zeros(len(prod))
@@ -526,7 +576,8 @@ class Pipeline:
                 from rapidfuzz import fuzz
                 with Timer(trace, "rerank_name_match") as info:
                     fq = _fold(q)
-                    prod["name"] = [fuzz.token_set_ratio(fq, _fold(self.product_label(p))) / 100
+                    full = set(self.names_in_query(q, limit=10))
+                    prod["name"] = [1.0 if str(p) in full else fuzz.token_set_ratio(fq, _fold(self.product_label(p))) / 100
                                     for p in prod.product_id]
                     info["top"] = prod["name"].round(2).head(5).tolist()
                 final = final + cfg.w_name * prod["name"].to_numpy()  # điểm tuyệt đối 0..1, không min-max
@@ -537,7 +588,7 @@ class Pipeline:
                 final = final + cfg.w_itm * _minmax(prod.itm.to_numpy())
             if cfg.use_ce:
                 with Timer(trace, "rerank_cross_encoder") as info:
-                    prod["ce"] = self.cross_encoder(q, [self.product_text(p) for p in prod.product_id])
+                    prod["ce"] = self.cross_encoder(q, [self.product_text(p) for p in prod.product_id], cfg.ce_model)
                     info["n"] = len(prod)
                 final = final + cfg.w_ce * _minmax(prod.ce.to_numpy())
             prod["final"] = final
@@ -555,6 +606,9 @@ class Pipeline:
         kws = list(nut[1]) if nut else []
         if qtype == "ingredients":
             kws += ["thanh phan", "ingredient", "chua", "contain", "di ung", "allerg"]
+        if qtype == "general":  # nhà sản xuất / khối lượng tịnh / xuất xứ thường in cuối nhãn
+            kws += ["san xuat", "manufactur", "product of", "produced", "cong ty", "company", "co., ltd", "khoi luong",
+                    "net weight", "net wt", "trong luong", "xuat xu", "origin", "made in", "phan phoi", "distribut"]
         kws += [w for w in _fold(q).split() if len(w) >= 4]
         hits = [i for i, ln in enumerate(lines) if any(k in _fold(ln) for k in kws)]
         if not hits:
@@ -614,7 +668,11 @@ class Pipeline:
                     if cfg.use_caption:
                         e["caption"] = _s(r.caption)
                     if cfg.use_ocr and r.image_type != "front":
-                        e["ocr"] = self.ocr_snippet(r.ocr_text, q, qtype)
+                        text = r.ocr_text
+                        vt = getattr(r, "vlm_text", "") if getattr(self, "_vlm_mode", "0") == "fallback" else ""
+                        if vt and (pid in self._blind or not self.meta_covers(pid, q, qtype)):
+                            text = (vt + "\n" + (text if isinstance(text, str) else "")).strip()
+                        e["ocr"] = self.ocr_snippet(text, q, qtype)
                     if cfg.use_metadata and not meta_done:  # metadata gắn vào ảnh đầu của sản phẩm
                         e["metadata"] = self.metadata_text(pd.Series(r._asdict()), qtype)
                         meta_done = True
@@ -628,7 +686,7 @@ class Pipeline:
                 info["n"] = sum(1 for e in ev if e["vqa"])
         return ev
 
-    def conflicts(self, q: str, qtype: str, ev: list[dict]) -> list[str]:
+    def conflicts(self, q: str, qtype: str, ev: list[dict], use_vlm: bool = False) -> list[str]:
         """Metadata (trên 100 g) lệch với số OCR đọc được ở dòng cùng tên chất, khi nhãn có ghi 'per 100'."""
         if qtype != "nutrition":
             return []
@@ -645,20 +703,62 @@ class Pipeline:
                 continue
             if nut[0] == "sodium":
                 val = val * 1000  # nhãn ghi mg
+            if use_vlm:  # số VLM đọc trên nhãn (cột 100 g/ml) lệch metadata, và không dòng OCR nào ủng hộ metadata
+                v = self._vlm_value(rows, nut)
+                tol = max(0.05 * abs(val), 0.5)
+                if v is not None and nut[0] == "energy" and abs(v[0] / 4.184 - val) <= tol:
+                    v = None  # VLM chép số kJ nhưng ghi đơn vị kcal (dev: 81 ≈ 19 kcal × 4,184) -> không phải mâu thuẫn
+                if v is not None and abs(v[0] - val) > tol:
+                    ocr_ok = any(abs(x.value - val) <= max(0.05 * abs(val), 0.5)
+                                 for r in rows.itertuples() if _s(r.ocr_text)
+                                 for ln in r.ocr_text.split("\n") if has_kw(ln, nut[1]) and not ln.startswith("[VLM]")
+                                 for x in numbers_in_text(ln))
+                    if not ocr_ok:
+                        out.append(f"{v[1]}: metadata {nut[0]}={val:g} nhưng VLM đọc trên nhãn {v[0]:g} (per 100)")
+                        continue
             for r in rows[rows.image_type.isin(["nutrition", "label", "barcode"])].itertuples():
-                if not _s(r.ocr_text) or (r.ocr_conf or 0) < 0.6 or "100" not in r.ocr_text:
+                if (not _s(r.ocr_text) or (r.ocr_conf or 0) < 0.6
+                        or not re.search(r"100\s*(g|ml|gr|gam)\b", r.ocr_text, re.I)):
                     continue
                 lines = r.ocr_text.split("\n")
                 for i, ln in enumerate(lines):
                     if not has_kw(ln, nut[1]):
                         continue
+                    if ln.startswith("[VLM]") and "(per" in ln and not re.search(r"per 100\s*(g|ml)", ln, re.I):
+                        continue  # VLM đọc theo khẩu phần (30 g, 1 gói): không so với số /100 g của metadata
                     # dòng danh sách thành phần ("Thành phần: Đường, nước, nước cốt chanh 12%") không phải dòng
                     # giá trị dinh dưỡng — OCR tốt hơn (VietOCR) đọc đúng chữ "Đường" nên trước đây bị báo mâu thuẫn nhầm
                     fl = _fold(ln)
                     if re.search(r"thanh phan|ingredient", fl) or ln.count(",") >= 2:
                         continue
-                    window = " ".join(lines[i:i + 3])
-                    nums = numbers_in_text(window)  # gồm cả cách đọc đã sửa lỗi OCR ("<05g" -> 0.5)
+                    keys = _header_keys(ln)
+                    if len(keys) >= 2 and nut[0] in keys and \
+                            len([x for x in numbers_in_text(ln) if x.kind == "exact"]) < len(keys):
+                        # bảng in theo cột: dòng tên nhiều chất, số nằm ở dòng dưới theo cùng thứ tự
+                        # ("CHẤT BÉO CHẤT BÉO BÃO HÒA NATRI" / "37g 17g 530mg" -> natri = 530mg). Không có dòng số
+                        # đủ cột thì không biết số nào của chất nào -> không so (Monster Ultra: "... BÃO HÒA 33")
+                        col = None
+                        for nx in lines[i + 1:i + 3]:
+                            ex = [x for x in numbers_in_text(nx) if x.kind == "exact"]
+                            if len(ex) == len(keys):
+                                col = ex[keys.index(nut[0])]
+                                window = f"{ln} / {nx}"
+                                nums = [x for x in numbers_in_text(nx) if x.raw == col.raw]
+                                break
+                        if col is None:
+                            break
+                    else:
+                        # gom thêm tối đa 2 dòng sau (số hay rớt xuống dòng dưới) nhưng dừng ở tên chất khác, để
+                        # không lấy số của chất béo cho đường ("Energy 812kJ," / "193kcal Fat 3.3g" -> giữ "193kcal")
+                        win = [ln]
+                        for nx in lines[i + 1:i + 3]:
+                            cut = _other_kw_pos(nx, nut[0])
+                            if cut is not None:
+                                win.append(nx[:cut])
+                                break
+                            win.append(nx)
+                        window = " ".join(win)
+                        nums = numbers_in_text(window)  # gồm cả cách đọc đã sửa lỗi OCR ("<05g" -> 0.5)
                     # bỏ số mang đơn vị không phải của chất này ("Fat 3,8 g ... Cholesterol 103 mg" -> bỏ 103 mg)
                     want = {"energy": {"kcal", "cal", "kj"}, "sodium": {"mg", "g"}}.get(nut[0], {"g", "mg"})
                     bad = {"mg", "g", "kcal", "cal", "kj", "%", "ml", "l", "kg", "mcg"} - want
@@ -666,6 +766,9 @@ class Pipeline:
                         bad |= {"mg"}
                     nums = [x for x in nums
                             if (re.search(r"[a-zµ%]+$", x.raw.strip().lower()) or [""])[0] not in bad]
+                    if nut[0] == "energy":  # số trần trên dòng năng lượng hay là %DV / số dòng khác (dev ND040, ND045)
+                        nums = [x for x in nums if (re.search(r"[a-z]+$", x.raw.strip().lower()) or [""])[0]
+                                in ("kcal", "cal", "kj")]
                     # dung sai 5%: nhãn và metadata hay lệch do làm tròn / quy đổi kJ-kcal (346 vs 347)
                     if any(x.kind == "exact" for x in nums) and not any(
                             abs(x.value - val) <= max(0.05 * abs(val), 0.5) for x in nums):
@@ -674,17 +777,52 @@ class Pipeline:
                     break
         return out
 
-    def key_facts(self, q: str, qtype: str, ev: list[dict]) -> list[str]:
+    def _vlm_value(self, rows: pd.DataFrame, nut) -> tuple[float, str] | None:
+        """Giá trị VLM đọc cho chất `nut` (đổi về đơn vị của metadata: sodium mg, năng lượng kcal), chỉ khi VLM ghi
+        khẩu phần 100 g/ml. Trả (giá trị, img_id) hoặc None."""
+        js = self.vlm_json()
+        for r in rows.itertuples():
+            d = js.get(r.img_id)
+            if not d or not re.search(r"100\s*(g|ml)", str(d.get("nutrition_basis", "")), re.I):
+                continue
+            for n in d.get("nutrients") or []:
+                if not isinstance(n, dict) or not has_kw(str(n.get("name", "")), nut[1]):
+                    continue
+                m = re.search(r"\d+(?:[.,]\d+)?", str(n.get("value", "")))
+                if not m:
+                    continue
+                x, u = float(m.group(0).replace(",", ".")), str(n.get("unit", "")).lower()
+                if nut[0] == "sodium" and u.strip() == "g":
+                    x *= 1000
+                if nut[0] == "energy" and "kj" in u:
+                    continue
+                return x, r.img_id
+        return None
+
+    def key_facts(self, q: str, qtype: str, ev: list[dict], pack: bool = False) -> list[str]:
         """Bước 5 (trích bằng chứng có mục tiêu): với câu dinh dưỡng, lấy giá trị của đúng chất được hỏi cho từng
         sản phẩm trong context, kèm dòng OCR trên nhãn. Tránh để LLM nhỏ tự dò và lấy nhầm dòng."""
         if qtype == "ingredients":
             return self.ingredient_facts(q, ev)
+        if pack and qtype == "general" and re.search(r"dong goi|bao bi|packag|come in|kind of contain", _fold(q)):
+            from src.offline.vlm_extract import PACK_VI
+            self._fstruct, facts = {}, []
+            for pid in dict.fromkeys(e["product_id"] for e in ev):
+                front = self.rep_image(pid)
+                lab = self.vlm_pack().get(front.img_id)
+                if lab:
+                    facts.append(f"[{front.img_id}] {self.product_label(pid)} — packaging seen on the front photo: "
+                                 f"{lab} ({PACK_VI[lab]})")
+                    self._fstruct[pid] = {"kind": "pack", "lab": lab, "cite": front.img_id,
+                                          "name": self.product_label(pid)}
+            return facts
         nut = asked_nutrient(q) if qtype == "nutrition" else None
         if not nut:
             return []
         key, kws, col = nut
         unit = {"energy": "kcal", "sodium": "mg"}.get(key, "g")
         facts = []
+        self._fstruct = {}
         for pid in dict.fromkeys(e["product_id"] for e in ev):
             pev = [e for e in ev if e["product_id"] == pid]
             cite = next((e["img_id"] for e in pev if e["image_type"] in ("nutrition", "label", "barcode")),
@@ -703,6 +841,11 @@ class Pipeline:
                         val = f"{_num(v)}{u}" + (f" per {basis}" if basis else " (as printed on label)")
                         break
             line = self.nutrient_text([e for e in pev if e["ocr"]], kws)[:120]
+            num = re.search(r"\d+(?:[.,]\d+)?", val or "")
+            if num:
+                self._fstruct[pid] = {"kind": "nutrient", "key": key, "num": float(num.group(0).replace(",", ".")),
+                                      "text": re.sub(r"\s*\((metadata|as printed on label)\)", "", val),
+                                      "name": self.product_label(pid), "cite": cite}
             if val or line:
                 facts.append(f"[{cite}] {self.product_label(pid)} — {key}: {val or 'n/a'}"
                              + (f"; label text: '{line}'" if line else ""))
@@ -742,13 +885,32 @@ class Pipeline:
                     facts.append(f"[{cite}] {name} — allergens: {', '.join(tags) or 'none listed'}"
                                  + (f"; may contain traces of: {', '.join(traces)}" if traces else ""))
                 else:
-                    facts.append(f"[{cite}] {name} — no allergen warning recorded for this product")
+                    # metadata trống hoặc bị ẩn: đọc cảnh báo từ ảnh (dòng VLM trước, rồi dòng OCR); không đọc được
+                    # thì KHÔNG khẳng định "không có cảnh báo" (trước đây câu này xúi LLM trả lời sai)
+                    vl, ol = self._label_lines(pev, r"\[vlm\] canh bao di ung", r"di ung|allerg|co chua|contains|may contain|co the chua")
+                    if vl:
+                        facts.append(f"[{vl[0]}] {name} — allergen warning read from the label image: \"{vl[1]}\"")
+                        self._fstruct[pid] = {"kind": "warning", "text": vl[1], "cite": vl[0], "name": name}
+                    elif ol:
+                        facts.append(f"[{ol[0]}] {name} — label text about allergens (OCR, may contain errors): "
+                                     f"\"{ol[1][:200]}\"")
+                    elif pid not in self._blind:
+                        facts.append(f"[{cite}] {name} — no allergen warning recorded for this product")
                 continue
             if first:
+                src_cite, from_vlm = cite, False
+                if not ing:  # metadata trống/bị ẩn: danh sách thành phần đọc từ ảnh (VLM trước, rồi OCR)
+                    vl, ol = self._label_lines(pev, r"\[vlm\] thanh phan", r"thanh phan|ingredient")
+                    if vl:
+                        src_cite, ing, from_vlm = vl[0], vl[1], True
+                    elif ol:
+                        src_cite, ing = ol[0], re.split(r":\s*", ol[1], maxsplit=1)[-1]
                 if ing:
                     item = re.split(r"[,;]\s*(?![^()]*\))", ing)[0].strip().rstrip(".")
-                    facts.append(f"[{cite}] {name} — first listed ingredient: {item}")
-                    self._fstruct[pid] = {"kind": "first", "item": item, "cite": cite, "name": name}
+                    facts.append(f"[{src_cite}] {name} — first listed ingredient: {item}"
+                                 + (" (read from the label image)" if src_cite != cite or from_vlm else ""))
+                    if src_cite == cite or from_vlm:  # chỉ dựng câu trả lời mẫu từ metadata hoặc VLM, không từ OCR
+                        self._fstruct[pid] = {"kind": "first", "item": item, "cite": src_cite, "name": name}
                 continue
             ocr = " ".join(e["ocr"] for e in pev if e["ocr"])
             src = list(dict.fromkeys(find_sources(al, ing) + find_sources(al, ocr)))
@@ -772,10 +934,28 @@ class Pipeline:
                                   "contains": True if (src or tags) else "traces" if traces else False if ing else None}
         return facts
 
+    @staticmethod
+    def _label_lines(pev: list[dict], vlm_pat: str, ocr_pat: str) -> tuple:
+        """Tìm dòng trên ảnh: (img_id, nội dung sau dấu ':') của dòng [VLM] khớp vlm_pat, và (img_id, dòng) của dòng
+        OCR khớp ocr_pat. Trả (vlm | None, ocr | None)."""
+        vl = ol = None
+        for e in pev:
+            for ln in (e.get("ocr") or "").split(" / "):
+                f = _fold(ln)
+                if vl is None and re.search(vlm_pat, f):
+                    vl = (e["img_id"], ln.split(":", 1)[-1].strip())
+                elif ol is None and not f.startswith("[vlm]") and re.search(ocr_pat, f):
+                    ol = (e["img_id"], ln.strip())
+        return vl, ol
+
     AL_VI = {"gluten": "gluten", "milk": "sữa", "soybeans": "đậu nành", "peanuts": "đậu phộng", "nuts": "các loại hạt",
              "eggs": "trứng", "fish": "cá", "crustaceans": "giáp xác (tôm, cua)", "sesame": "mè (vừng)"}
 
-    def fact_answer(self, q: str, lang: str, answer: str, pid: str) -> tuple[str, str] | None:
+    NUT_VI = {"energy": "năng lượng", "sugars": "đường", "fat": "chất béo", "saturated_fat": "chất béo bão hòa",
+              "carbohydrates": "carbohydrate", "proteins": "chất đạm", "sodium": "natri", "salt": "muối",
+              "fiber": "chất xơ"}
+
+    def fact_answer(self, q: str, lang: str, answer: str, pid: str, allow_num: bool = False) -> tuple[str, str] | None:
         """Câu trả lời dựng từ kết luận key fact khi câu của LLM trái với nó. Trả (câu, ảnh trích dẫn) hoặc None."""
         from rapidfuzz import fuzz
         st = getattr(self, "_fstruct", {}).get(pid)
@@ -783,6 +963,23 @@ class Pipeline:
             return None
         vi, fa, fq = lang == "vi", _fold(answer), _fold(q)
         name, cite = st["name"], st["cite"]
+        if st["kind"] == "nutrient":
+            if not allow_num:
+                return None
+            nums = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", re.sub(r"IMG-\d{4}", " ", answer))]
+            if any(abs(x - st["num"]) <= max(0.01 * abs(st["num"]), 0.005) for x in nums):
+                return None  # LLM đã nêu đúng giá trị
+            return ((f"Theo nhãn, {name} có {self.NUT_VI.get(st['key'], st['key'])}: {st['text']} [{cite}]." if vi
+                     else f"According to the label, {name} has {st['key']}: {st['text']} [{cite}]."), cite)
+        if st["kind"] == "pack":
+            from src.offline.vlm_extract import PACK_VI, PACK_MAP
+            a2 = re.sub(r"đóng gói|packaged|packaging", " ", answer.lower())  # "đóng gói" là động từ, không phải "gói"
+            said = {PACK_MAP[w] for w in re.findall(r"\w+", a2) if w in PACK_MAP}
+            said |= {w for w in ("can", "bottle", "box", "bag", "jar", "cup", "tray") if re.search(rf"\b{w}\b", fa)}
+            if said == {st["lab"]}:
+                return None
+            return ((f"{name} được đóng gói dạng {PACK_VI[st['lab']]} [{cite}]." if vi
+                     else f"{name} comes in a {st['lab']} [{cite}]."), cite)
         if st["kind"] == "warning":
             if fuzz.partial_ratio(_fold(st["text"]), fa) >= 85:
                 return None
@@ -798,7 +995,8 @@ class Pipeline:
             return None
         al = st["al"]
         alv = self.AL_VI.get(al, al) if vi else al
-        words = ", ".join(f"'{w}'" for w in st["words"])
+        from src.pipeline.allergens import words_vi
+        words = words_vi(st["words"]) if vi else ", ".join(f"'{w}'" for w in st["words"])
         # câu hỏi khẳng định là KHÔNG chứa ("không chứa gluten phải không?", "is it gluten-free, right?")
         premise_neg = bool(re.search(r"phai khong|dung khong|right\??\s*$|correct\??\s*$|\bisn.?t it\b", fq)) and \
             bool(re.search(r"khong (chua|co)|free|does ?n.?o?t contain|without", fq))
@@ -820,6 +1018,79 @@ class Pipeline:
                     f"{'Right' if premise_neg else 'No'}. No {alv} source is listed in the ingredients of {name} "
                     f"[{cite}].")
         return text, cite
+
+    def pid_by_name(self, name: str) -> str | None:
+        """SP có nhãn hiển thị (product_label) hoặc tên đúng bằng `name` — dùng cho ngữ cảnh hội thoại."""
+        if not name:
+            return None
+        cache = getattr(self, "_name2pid", None)
+        if cache is None:
+            cache = {}
+            for pid in dict.fromkeys(self.meta.product_id):
+                r0 = self.product_rows(pid).iloc[0]
+                for k in (self.product_label(pid), _s(r0.product_name)):
+                    if k:
+                        cache.setdefault(_fold(k).strip(), str(pid))
+            self._name2pid = cache
+        return cache.get(_fold(name).strip())
+
+    def vlm_json(self) -> dict:
+        """img_id -> JSON VLM đã đọc (cache/vlm/*.parquet), nạp lười."""
+        if getattr(self, "_vlm_json", None) is None:
+            from src.offline.vlm_extract import OUT as VD, parse_json
+            fs = sorted(VD.glob("*.parquet"))
+            v = pd.concat([pd.read_parquet(f) for f in fs]).drop_duplicates("img_id", keep="last") if fs else None
+            self._vlm_json = {r.img_id: parse_json(r.raw) for r in v.itertuples()} if v is not None else {}
+        return self._vlm_json
+
+    def vlm_pack(self) -> dict:
+        """img_id (ảnh mặt trước) -> loại bao bì VLM đọc (cache/vlm_pack/pack.parquet), nạp lười."""
+        if getattr(self, "_vlm_pack", None) is None:
+            from src.offline.vlm_extract import PACK_OUT, pack_label
+            f = PACK_OUT / "pack.parquet"
+            self._vlm_pack = ({r.img_id: pack_label(r.raw) for r in pd.read_parquet(f).itertuples()}
+                              if f.exists() else {})
+        return self._vlm_pack
+
+    def _name_tokens(self) -> tuple[dict[str, set[str]], dict[str, int]]:
+        """product_id -> tập từ (bỏ dấu, >= 2 ký tự) của TÊN SP (không kèm hãng); và số SP có mỗi từ trong tên."""
+        if getattr(self, "_ntok", None) is None:
+            ntok: dict[str, set[str]] = {}
+            for pid in dict.fromkeys(self.meta.product_id):
+                name = _s(self.product_rows(pid).iloc[0].product_name)
+                ntok[str(pid)] = {t for t in re.findall(r"\w+", _fold(name)) if len(t) > 1}
+            df: dict[str, int] = {}
+            for toks in ntok.values():
+                for t in toks:
+                    df[t] = df.get(t, 0) + 1
+            self._ntok, self._ndf = ntok, df
+        return self._ntok, self._ndf
+
+    def names_in_query(self, q: str, limit: int = 3) -> list[str]:
+        """SP mà TOÀN BỘ tên riêng (không kèm hãng) nằm trong câu hỏi và tên có ít nhất một từ hiếm (<= 3 SP).
+        Tên ngắn kèm hãng ("Cosy (KINH DO)") bị khớp mờ chấm thấp khi câu hỏi không nêu hãng (web W078)."""
+        ntok, df = self._name_tokens()
+        qt = {t for t in re.findall(r"\w+", _fold(q)) if len(t) > 1}
+        hits = [(min(df[t] for t in toks), pid) for pid, toks in ntok.items()
+                if toks and toks <= qt and min(df[t] for t in toks) <= 3]
+        return [pid for _, pid in sorted(hits)[:limit]]
+
+    def name_unique(self, q: str, pid: str) -> bool:
+        """Câu hỏi nêu tên ngắn hơn tên trong kho ("Bánh trứng Tipo" so với "Bánh trứng caramel & sữa chua chanh
+        leo Tipo", web W033): mọi từ mang tên trong câu hỏi đều có trong tên SP, có ít nhất 2 từ khớp, và chỉ đúng
+        một SP trong kho có đủ các từ khớp đó. Biến thể không có trong kho ("Oreo trà xanh") còn từ thừa -> False."""
+        from src.pipeline import guard as G
+        ntok, _ = self._name_tokens()
+        toks = ntok.get(str(pid), set())
+        if not toks:
+            return False
+        qt = {t for t in re.findall(r"\w+", _fold(q)) if len(t) > 1}
+        if any(t not in toks for t in G.content_tokens(q)):
+            return False
+        matched = qt & toks
+        if len(matched) < 2:
+            return False
+        return sum(matched <= other for other in ntok.values()) == 1
 
     def name_coverage(self, q: str, pid: str) -> float:
         """Tỉ lệ từ trong tên SP (bỏ dấu, >= 2 ký tự) xuất hiện trong câu hỏi, so mờ >= 85 cho lỗi gõ."""
@@ -923,6 +1194,8 @@ class Pipeline:
         with Timer(trace, "preprocess") as info:
             lang = route.lang if route else detect_lang(q)  # guard nhận ra cả tiếng Việt không dấu
             qtype = classify(q)
+            if route and route.intent == "health_fact" and qtype == "out_of_scope":
+                qtype = classify(re.sub(r"(?i)ti[ểe]u đường|tieu duong|gi[ảa]m c[âa]n|giam can|diabetes|diet", " ", q))
             info.update(lang=lang, qtype=qtype)
             if route:
                 info["intent"] = route.intent
@@ -963,6 +1236,14 @@ class Pipeline:
             prod = self.retrieve(q, q_en, cfg, trace)
             res.products_pre = prod.product_id.head(20).tolist()
             prod = self.rerank(q, q_en, prod, cfg, trace)
+            ctx_pid = self.pid_by_name(route.context) if route and route.context else None
+            if ctx_pid:  # câu nối tiếp: đã biết SP từ lượt trước -> đưa lên đầu
+                rest = prod[prod.product_id.astype(str) != ctx_pid]
+                prod = pd.concat([pd.DataFrame({"product_id": [ctx_pid], "final": [1.0], "conf": [1.0]}), rest],
+                                 ignore_index=True)
+                if cfg.ctx_only:
+                    prod = prod.head(1)
+                trace.append({"step": "context_product", "ms": 0.0, "product_id": ctx_pid})
         def set_products(prod: pd.DataFrame) -> pd.DataFrame:
             res.products = [{k: (round(float(v), 4) if isinstance(v, (float, np.floating)) else v)
                              for k, v in r.items()} for r in prod.head(10).to_dict("records")]
@@ -989,7 +1270,8 @@ class Pipeline:
                     res.reason = f"[{intent}] " + res.reason
             return finish(res)
 
-        if cfg.abstain and cfg.name_abstain > 0 and not cfg.oracle_ids and len(top):
+        if (cfg.abstain and cfg.name_abstain > 0 and not cfg.oracle_ids and len(top)
+                and not (route and route.context and self.pid_by_name(route.context))):
             cov = self.name_coverage(q, str(top.product_id.iloc[0]))
             trace.append({"step": "name_coverage", "ms": 0.0, "coverage": round(cov, 2)})
             if cov < cfg.name_abstain and cfg.name_rescue:
@@ -1002,6 +1284,9 @@ class Pipeline:
                     top = set_products(prod)
                     trace.append({"step": "name_rescue", "ms": 0.0, "from_rank": b + 1, "coverage": round(covs[b], 2)})
                     cov = covs[b]
+            if cov < cfg.name_abstain and self.name_unique(q, str(top.product_id.iloc[0])):
+                trace.append({"step": "name_unique", "ms": 0.0, "coverage": round(cov, 2)})
+                cov = cfg.name_abstain
             if cov < cfg.name_abstain:
                 res.answer, res.abstained = abstain_text, True
                 res.reason = (f"tên sản phẩm không khớp (độ phủ tên {cov:.2f} < {cfg.name_abstain}): "
@@ -1021,7 +1306,7 @@ class Pipeline:
         # 7: mâu thuẫn
         if cfg.check_conflict:
             with Timer(trace, "conflict_check") as info:
-                res.conflicts = self.conflicts(q, qtype, res.evidence)
+                res.conflicts = self.conflicts(q, qtype, res.evidence, use_vlm=cfg.vlm_conflict)
                 info["n"] = len(res.conflicts)
         # 8: sinh
         facts = []
@@ -1030,7 +1315,7 @@ class Pipeline:
                 fev = res.evidence
                 if cfg.facts_top1 and fev:
                     fev = [e for e in fev if e["product_id"] == fev[0]["product_id"]]
-                facts = self.key_facts(q, qtype, fev)
+                facts = self.key_facts(q, qtype, fev, pack=cfg.vlm_pack)
                 info["facts"] = facts
         res.prompt = self.build_prompt(q, lang, res.evidence, cfg, facts)
         with Timer(trace, "llm") as info:
@@ -1047,8 +1332,10 @@ class Pipeline:
         res.answer = re.sub(r"\[(?!IMG-\d{4}\])[^\]\n]{1,40}\]", " ", res.raw_answer)
         res.answer = re.sub(r"[ \t]+", " ", res.answer).strip()
         res.citations = res.llm_citations
-        if cfg.fact_answer and facts and res.evidence:
-            fx = self.fact_answer(q, lang, res.answer, res.evidence[0]["product_id"])
+        if (cfg.fact_answer or cfg.fact_num) and facts and res.evidence:
+            fx = self.fact_answer(q, lang, res.answer, res.evidence[0]["product_id"], allow_num=cfg.fact_num)
+            if fx and not cfg.fact_answer and not fx[0].startswith(("Theo nhãn,", "According to the label,")):
+                fx = None  # chỉ bật fact_num: không thay câu dị ứng / cảnh báo / thành phần
             if fx:
                 res.answer, res.citations = fx[0], [fx[1]]
                 trace.append({"step": "fact_answer", "ms": 0.0, "replaced": True})
@@ -1101,7 +1388,9 @@ class Pipeline:
         ev_text = {e["img_id"]: " ".join([e["ocr"], e["metadata"], e["caption"], e["vqa"]]) for e in res.evidence}
         all_text = " ".join(ev_text.values())
         # bỏ số chỉ khẩu phần ("100 ml", "per 100 g") — không phải giá trị được hỏi
-        nums = [r for r in numbers_in_text(body) if r.kind == "exact" and r.value != 100]
+        qnums = {round(x.value, 4) for x in numbers_in_text(res.question)}  # LLM nhắc lại số trong câu hỏi
+        nums = [r for r in numbers_in_text(body) if r.kind == "exact" and r.value != 100
+                and round(r.value, 4) not in qnums]
         unsupported = [r.raw.strip() for r in nums if not find_value(r.value, all_text)]
         if unsupported:
             problems.append(f"số không có trong bằng chứng: {unsupported[:3]}")

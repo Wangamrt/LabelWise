@@ -1,0 +1,54 @@
+{
+  "id": "0380",
+  "image": "0380.jpeg",
+  "meta": {
+    "token_count": 177,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Trail Mix 4 nuts 4 loại hạt",
+    "net_weight": "150 g",
+    "manufacturer": "CÔNG TY TNHH KASH FINE FOOD",
+    "origin": "Việt Nam",
+    "mfg_date": "11/02/2026",
+    "expiry_date": "11/02/2027",
+    "ingredients": [
+      "Hạt điều (43%)",
+      "hạnh nhân (24%)",
+      "óc chó (18%).",
+      "mắc ca (15%)"
+    ],
+    "additives": [],
+    "warnings": [
+      "Bảo quản: Nơi khô ráo thoáng mát; tránh ánh nắng trực tiếp",
+      "Bảo quản sản phẩm trong bao bì kín",
+      "Sản phẩm có chứa hạt và có thể chứa đạm lúa mì.",
+      "Không dùng sản phẩm đã hết hạn sử dụng, hoặc có dấu hiệu hư hỏng."
+    ],
+    "nutrition_value": {
+      "Năng": "665 kcal,",
+      "Chất đạm": "17,8g",
+      "Carbohydrate": "12,4g",
+      "Đường tổng": "6,28 g",
+      "Chất béo": "59,1g",
+      "Natri": "8,32 mg"
+    }
+  }
+}

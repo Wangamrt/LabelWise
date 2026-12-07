@@ -1,0 +1,64 @@
+{
+  "id": "0325",
+  "image": "0325.jpeg",
+  "meta": {
+    "token_count": 379,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 9
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "275g.",
+    "manufacturer": "CÔNG TY CỔ PHẦN THỰC PHẨM RICHY MIỀN NAM (G) CÔNG TY CỔ PHẦN THỰC PHẨM RICHY MIỀN BẮC (B)",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì",
+      "Đường",
+      "Bơ thực vật",
+      "Muối,",
+      "Men,",
+      "Tinh bột khoai tây (0.8%)",
+      "Trứng",
+      "Gluten từ lúa mì",
+      "Bột sữa béo,"
+    ],
+    "additives": [
+      "Chất nhũ hóa (471) 1400),",
+      "Hương liệu tổng hợp (Sữa),",
+      "Chất bảo quản (282)",
+      "Chất xử lý bột 1100(i) 1100(iii)",
+      "Chất chống oxy hóa (300)"
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm đã hết hạn",
+      "Thành phần sản phẩm có chứa: Bột mì, trứng.",
+      "Sản phẩm có thể chứa hạnh nhân mè, cá dừa, động vật giáp xác",
+      "Bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp",
+      "Buộc kín và chỉ sử dụng trong vòng 2 ngày đối với túi đã mở ra"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "306 kcal 15%",
+      "Chất đạm/ Protein": "10.4g 21%",
+      "Carbohydrat/ Carbohydrate": "57.0g 18%",
+      "Đường tổng số Total Sugars": "30.4g",
+      "Chất béo/ Total Fat": "3.54g 6%",
+      "Chất béo bão hòa/ Saturated Fat": "1.57g 8%",
+      "Natri/ Sodium": "416 mg 21%"
+    }
+  }
+}

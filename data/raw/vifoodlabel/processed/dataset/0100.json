@@ -1,0 +1,62 @@
+{
+  "id": "0100",
+  "image": "0100.jpeg",
+  "meta": {
+    "token_count": 362,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "YẾN MẠCH QUAKER HƯƠNG SÔ CÔ LA BÁNH QUY",
+    "net_weight": "250g (10 gói x 25g)",
+    "manufacturer": "PepsiCo (Malaysla) SDN. BHD.",
+    "origin": "Malaysia.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Yến mạch 23%,",
+      "bột mì 21%,",
+      "đường,",
+      "dầu cọ,",
+      "hạt sô cô la 12%,",
+      "bột whey,",
+      "bột cocoa,",
+      "trứng,",
+      "muối l-ốt,"
+    ],
+    "additives": [
+      "chất tạo xốp (500(ii), 503(ii), 450(i)),",
+      "inulin,",
+      "hương liệu tự nhiên,",
+      "chất nhũ hóa 322(i). "
+    ],
+    "warnings": [
+      "Sản phẩm có chứa yến mạch, lúa mì, sữa, trứng và đậu nành. Có thể có chứa đậu phộng và hạnh nhân.",
+      "Sử dụng sản phẩm trước ngày hết hạn."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "121 Kcal 6,1 %",
+      "Chất đạm (Protein)": "1,7 g 3,4 %",
+      "Carbohydrat (Carbohydrate)": "15,5 g 4,8 %",
+      "Đường tổng số (Total Sugars)": "7,6 f",
+      "Chất béo (Total Fat)": "5,6 g 10,0 %",
+      "Chất béo bão hòa (Saturated Fat)": "2,8 g 14,0 %",
+      "Natri (Sodium)": "126 mg 6,3 %"
+    }
+  }
+}

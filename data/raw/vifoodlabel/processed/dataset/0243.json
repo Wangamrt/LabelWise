@@ -1,0 +1,69 @@
+{
+  "id": "0243",
+  "image": "0243.jpeg",
+  "meta": {
+    "token_count": 207,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 22,
+      "NUTRITION_VALUE": 19
+    },
+    "num_relations": 19,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa dừa (58.5%),",
+      "Nước dừa (35%),",
+      "Đường,",
+      "Bột ca cao (1.5%),",
+      "Fresh coconut milk (58.5%),",
+      "Coconut water (35%),",
+      "Sugar",
+      "Cocoa powder (1.5%)"
+    ],
+    "additives": [
+      "Chất ổn định (460(i), 466, 415),",
+      "Hương sô cô la tự nhiên,",
+      "Chất nhũ hóa (435),",
+      "Chất điều chỉnh độ acid (500(ii),",
+      "Stabilizers (460(i), 466, 415).",
+      "Natural chocolate flavor,",
+      "Emulsifier (435),",
+      "Acidity Regulator (500(ii))."
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Polyphenol lauric": "201mg",
+      "Acid": "6.0g",
+      "Magnesium": "50mg 10%",
+      "Phosphorus": "70mg 10% 6%",
+      "Potassium": "470mg",
+      "Iron": "0.7mg 4%",
+      "Calcium": "20mg 2%",
+      "Vitamin D": "0mcg 0%",
+      "Protein": "2g",
+      "đường bổ sung": "32%",
+      "Đường /Sugars": "21g",
+      "Chất xơ Dietary fiber": "0g 0%",
+      "Carbohydrate": "29g 11%",
+      "Sodium": "135mg 6%",
+      "Cholesterol": "0mg 0%",
+      "Chất béo dạng trans": "0g",
+      "Chất béo bão hòa": "12g 60%",
+      "Béo tổng /Total fat": "12g 15%",
+      "Năng Lượng/ Calories": "230"
+    }
+  }
+}

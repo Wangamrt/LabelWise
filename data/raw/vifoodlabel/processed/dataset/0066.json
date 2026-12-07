@@ -1,0 +1,46 @@
+{
+  "id": "0066",
+  "image": "0066.jpeg",
+  "meta": {
+    "token_count": 196,
+    "entity_counts": {
+      "INGREDIENT": 2,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI DỊCH VỤ NÔNG SẢN THỰC PHẨM HẠT VIỆT",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Hạt điều (99,9 %),",
+      "dầu thực vật."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không dùng sản phẩm hết hạn sử dụng.",
+      "Không sử dụng đối với người có khả năng mẫn cảm hoặc dị ứng với các thành phần trong sản phẩm."
+    ],
+    "nutrition_value": {
+      "Nằng lượng": "616 kcal",
+      "Chất béo": "46 g",
+      "Carbohydrate": "31 g",
+      "Chất đạm": "20 g",
+      "Chất béo bão hòa": "10 g",
+      "Natri": "20 mg"
+    }
+  }
+}

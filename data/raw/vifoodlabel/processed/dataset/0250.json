@@ -1,0 +1,46 @@
+{
+  "id": "0250",
+  "image": "0250.jpeg",
+  "meta": {
+    "token_count": 123,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 4,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "maltodextrin", 
+      "chiết xuất hibiscus (2 %),",
+      "bột cốt dâu tầm,",
+      "muối"
+    ],
+    "additives": [
+      "chất điều chỉnh độ acid (330),",
+      "chất tạo ngọt tổng hợp (950),",
+      "(hương trái cây)",
+      "chiết xuất trà xanh (0.2 %),",
+      "(hương chanh) tự nhiên."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp",
+      "Không dùng cho người dị ứng với các thành phần của sản phẩm, không sử dụng sản phẩm đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {}
+  }
+}

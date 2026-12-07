@@ -1,0 +1,63 @@
+{
+  "id": "0561",
+  "image": "0561.jpeg",
+  "meta": {
+    "token_count": 299,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 1,
+      "WARNING": 5
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN DAESANG ĐỨC VIỆT",
+    "origin": "Việt Nam.",
+    "mfg_date": "14/05/2026-203 -203",
+    "expiry_date": "14/07/2026",
+    "ingredients": [
+      "Củ cải (80%),",
+      "tỏi,",
+      "hành lá,",
+      "xiro ngô",
+      "fructose,",
+      "nước sạch,",
+      "bột ớt,",
+      "nước măm",
+      "(bột gạo 60%,",
+      "glucose,",
+      "bột tỏi,",
+      "bột củ cải),"
+    ],
+    "additives": [
+      "chất điều vị (621),",
+      "chất tạo ngọt tổng hợp (420(i)),",
+      "chất ổn định (415),",
+      "chất điều chinh độ acid (327)."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm sau ngày hết hạn, có hiện tượng hư hỏng hoặc khi dị ứng với bất kì thành phần nào của sản phẩm.",
+      "Sản phẩm có chứa: Nước mắm."
+    ],
+    "nutrition_value": {
+      "Năng lượng (kcal):": "35;",
+      "Protein (g):": "1.96;",
+      "Đường tổng": "2.77;",
+      "Carbohydrate (g):": "4.6;",
+      "Natri (mg):": "847."
+    }
+  }
+}

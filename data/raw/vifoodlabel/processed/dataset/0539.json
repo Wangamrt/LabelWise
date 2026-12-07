@@ -1,0 +1,68 @@
+{
+  "id": "0539",
+  "image": "0539.jpeg",
+  "meta": {
+    "token_count": 316,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH NƯỚNG GIÒN C'EST BON BAGUE BƠ TỎI ĐÚT LÒ VỊ",
+    "net_weight": "108 g",
+    "manufacturer": "KHU CÔNG NGHIỆP MỸ PHƯỚC 2, PHƯỜNG BẾN CÁT, CÔNG TY TNHH THỰC PHẨM ORION VINA. (M) LÔ E-13-CN ĐƯỜNG NA3, BẮC NINH, VIỆT NAM. Ký HIỆU (M), (M) XEM BÊN THÀNH PHỐ Hổ CHÍ MINH, VIÊT NAM. (Y) KHU CÔNG NGHIỆP YÊN PHONG, XÃ YÊN TRUNG, TỈNH CẠNH NGÀY SẢN XUẤT.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "BỘT Mì,",
+      "ĐƯỜNG,",
+      "SHORTENING THỰC VẬT VÀ ĐỘNG VẬT,",
+      "DẦU THỰC VẬT,",
+      "BƠ LẠT 2,5%,",
+      "TRỨNG,",
+      "MUỐI I-ỐT,",
+      "MẠCH NHA GLUCOSE,",
+      "GLUTEN LÚA MÌ,",
+      "TỎI PHI 0,7%",
+      "BỘT CHIẾT XUẤT NẤM MEN,",
+      "(BƠ),",
+      "GELATIN,",
+      "VÀY RAU MÙI TÂY,"
+    ],
+    "additives": [
+      "CHẤT TẠO XỐP (503(ii), 500(ii); 341(I)).",
+      "HƯƠNG LIỆU (GIỐNG TỰ NHIÊN, TỔNG HỢP)",
+      "CHẤT XỬ LÝ BỘT (223, 1100(i)),",
+      "HƯƠNG LIÊU GIỐNG TỰ NHIÊN (HƯƠNG BÁNH MÌ),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (296),",
+      "CHẤT TẠO XỐP MÀU TỔNG HỢP (160a(i))."
+    ],
+    "warnings": [
+      "CÓ THỂ CHỨA LÚA Mì, SỮA, ĐẬU NÀNH, TRỨNG VÀ TÔM, CÁ."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG": "156 Kcal",
+      "NATRI": "258 mg",
+      "CHẤT BÉO": "4,3 g",
+      "CHẤT BÃO HOÀ BÉO": "2,0 g",
+      "CARBOHYDRATE": "26,3 g",
+      "ĐƯỜNG TỔNG SỐ": "8,4 g",
+      "CHẤT ĐẠM": "2,9 g"
+    }
+  }
+}

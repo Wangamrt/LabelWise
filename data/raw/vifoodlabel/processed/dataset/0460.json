@@ -1,0 +1,61 @@
+{
+  "id": "0460",
+  "image": "0460.jpeg",
+  "meta": {
+    "token_count": 308,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 11,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Cá tra 85%",
+      "đường",
+      "gluten lúa mì,",
+      "hành tím",
+      "muối;",
+      "cá đồng,",
+      "cá mối).",
+      "tỏi,",
+      "bột gia",
+      "vị thịt heo",
+      "D-xylose."
+    ],
+    "additives": [
+      "chất Ổn định [1412] 450(iii))",
+      "chất điều vị (621. 635)",
+      "chất bảo quản (200)"
+    ],
+    "warnings": [
+      "Có chứa cá, lúa mì (gluten) trứng, đậu nành, sữa.",
+      "Được sản xuất chung dây chuyền sản xuất các sản phẩm có chứa giáp xác động vật thân mềm",
+      "Sau khi mở bao bì phải được lưu trữ trong ngăn mát tủ lạnh Thời gian tối đa không quá 24 giờ.",
+      "Bảo quản Ở nhiệt độ ≤-18℃"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "190 kcal",
+      "Chất đạm": "11,9 g",
+      "Carbohydrat": "6,8g",
+      "Đường tổng số": "2.15g",
+      "Chất béo": "12.4g",
+      "Natri": "700 mg"
+    }
+  }
+}

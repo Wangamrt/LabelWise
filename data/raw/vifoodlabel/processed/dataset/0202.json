@@ -1,0 +1,58 @@
+{
+  "id": "0202",
+  "image": "0202.jpeg",
+  "meta": {
+    "token_count": 234,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "THANH SOCOLA NO BRAND",
+    "net_weight": "220 g",
+    "manufacturer": "NATRA ONATI S.A",
+    "origin": "Tây Ban Nha",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "[đường",
+      "bơ cacao",
+      "sữa không kem",
+      "cacao nghiền,",
+      "bột whey,",
+      "bơ",
+      "[bột lúa mì,",
+      "dầu thực vật (dầu cọ)",
+      "đường",
+      "bột whey,",
+      "sữa bột không béo,",
+      "bột cacao,",
+      "muối tinh,"
+    ],
+    "additives": [
+      "chất nhũ hoá INS322(i)",
+      "hương vani tổng hợp]",
+      "chất điều chỉnh độ axit INS500(ii)",
+      "chất nhũ hoá INS322(ii))"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa, bột lúa mì",
+      "Nơi thoáng mát và tránh ánh nắng trực tiếp, bảo quản ở nhiệt độ phòng",
+      "Không sử dụng sản phẩm khi hết hạn sử dụng.",
+      "Sản phẩm này được sản xuất theo dây chuyền với các sản phẩm có sử dụng từ trứng, đậu phộng, đậu nành, lưu huỳnh dioxit, quả óc chó."
+    ],
+    "nutrition_value": {}
+  }
+}

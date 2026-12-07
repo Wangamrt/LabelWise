@@ -1,0 +1,59 @@
+{
+  "id": "0461",
+  "image": "0461.jpeg",
+  "meta": {
+    "token_count": 317,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 5,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SA THƯƠNG MẠI PHAN NAM MON TE RO",
+    "origin": "Việt Nam",
+    "mfg_date": "17/05/2026",
+    "expiry_date": "17/05/2028",
+    "ingredients": [
+      "Nước,",
+      "nước cốt dừa (30%)",
+      "đường,",
+      "sữa bột béo",
+      "mạch nha,",
+      "chất thay thế",
+      "bột sữa,",
+      "bột whey."
+    ],
+    "additives": [
+      "[chất ổn định và nhũ hóa: Mono và diglycerid của các acid béo (INS471)",
+      "carrageenan (INS) 407)",
+      "hương liệu dừa tổng hợp"
+    ],
+    "warnings": [
+      "Bảo quản Ở điều kiện nhiệt độ ≤ - 18℃",
+      "Không sử dụng cho người mẫn cảm với các thành phần trên"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "138 - 207 kcal",
+      "Chất đạm": "2,1 - 3.2 g",
+      "Chất béo": "7,2 - 10.8 g",
+      "Carbohydrat": "16,2 - 24.4 g",
+      "Đường tổng SỐ": "15,4 - 23,2 g",
+      "Natri": "28,2 - 42,4 mg"
+    }
+  }
+}

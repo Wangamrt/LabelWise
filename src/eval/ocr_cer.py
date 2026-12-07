@@ -26,6 +26,7 @@ như nhau (chữ trong logo, hoa văn...); dùng để so tương đối giữa 
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
 import time
@@ -61,7 +62,12 @@ def load_gt(split: str) -> dict[str, list[tuple[float, float, float, float, str]
     """file ảnh -> danh sách từ (x0, y0, x1, y1, text) theo pixel của ảnh gốc."""
     splits = pd.read_parquet(ROOT / "data" / "processed" / "vifoodlabel.parquet",
                              columns=["file", "split"]).set_index("file").split
-    tasks = json.loads(GT_JSON.read_text(encoding="utf-8"))
+    # git chỉ giữ bản nén .json.gz (bản gốc 151 MB vượt giới hạn 100 MB/file của GitHub)
+    if GT_JSON.exists():
+        tasks = json.loads(GT_JSON.read_text(encoding="utf-8"))
+    else:
+        with gzip.open(GT_JSON.with_suffix(".json.gz"), "rt", encoding="utf-8") as f:
+            tasks = json.load(f)
     out = {}
     for t in tasks:
         file = Path(t["data"]["image"]).name
@@ -127,6 +133,7 @@ def page_metrics(gt_text: str, pred_text: str) -> dict:
         "edits_nocase": Levenshtein.distance(p.lower(), g.lower()),
         "gt_words": len(gw), "pred_words": len(pw),
         "match": bag_match(gw, pw), "match_nd": bag_match(gwn, pwn),
+        "wedits": Levenshtein.distance(pw, gw),  # WER: khoảng cách sửa theo chuỗi từ (phụ thuộc thứ tự đọc)
     }
 
 
@@ -347,6 +354,7 @@ def report(split: str) -> pd.DataFrame:
             "mode": "e2e", "system": s, "n_images": len(pred),
             "CER": m.edits.sum() / m.gt_chars.sum(),
             "CER_nocase": m.edits_nocase.sum() / m.gt_chars.sum(),
+            "WER": m.wedits.sum() / m.gt_words.sum(),
             "word_R": m.match.sum() / m.gt_words.sum(),
             "word_P": m.match.sum() / max(1, m.pred_words.sum()),
             "word_R_nd": m.match_nd.sum() / m.gt_words.sum(),
@@ -366,6 +374,7 @@ def report(split: str) -> pd.DataFrame:
             "mode": "rec", "system": s, "n_images": r.file.nunique(), "n_words": len(r),
             "CER": sum(edits) / g.str.len().sum(),
             "CER_nocase": sum(edits_nc) / g.str.len().sum(),
+            "WER": 1 - float(np.mean(pr.values == g.values)),  # từng từ đơn lẻ: WER = 1 − word_acc
             "word_acc": float(np.mean(pr.values == g.values)),
             "word_acc_nocase": float(np.mean(pr.str.lower().values == g.str.lower().values)),
             "word_acc_nd": float(np.mean(nd)),

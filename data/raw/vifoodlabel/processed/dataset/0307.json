@@ -1,0 +1,71 @@
+{
+  "id": "0307",
+  "image": "0307.jpeg",
+  "meta": {
+    "token_count": 308,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 19,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH GOUTE Mè GIÒN TAN",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "CƠM",
+      "BỘT Mì,",
+      "ĐƯỜNG,",
+      "DẦU DỪA;",
+      "SỮA",
+      "SHORTENING BỘT NGUYÊN KEM,",
+      "DỪA SẤY",
+      "HẠT Mè TRẮNG (2,9%);",
+      "BỘT",
+      "WHEY",
+      "CHẤT BÉO THỰC VẬT",
+      "ĐƯỜNG",
+      "DEXTROSE",
+      "GIA VỊ MUỐI",
+      "BỘT",
+      "MUỐI I-ỐT",
+      "HỖN HỢP BỘT NGŨ cốc",
+      "PHÔ MAI"
+    ],
+    "additives": [
+      "CHẤT TẠO XỐP (503(ii)",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (260);",
+      "CHẤT TẠO MÀU TỰ NHIÊN (500(ii));",
+      "CHẤT ĐIỀU VỊ (621)",
+      "HƯƠNG LIỆU TỔNG HỢP",
+      "CHẤT HỢP XỬ LÝ (DỪA BỘT (223)",
+      "CHẤT ỔN ĐỊNH (339(ii)).",
+    ],
+    "warnings": [
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI CÁC THÀNH PHẦN SAU: LÚA Mì, SỮA; SULFIT VÀ CÓ THỂ CHỨA ĐẬU NÀNH, YẾN MẠCH."
+    ],
+    "nutrition_value": {
+      "Năng": "512 kcal",
+      "Chất đạm": "7,3 g",
+      "Carbohydrat": "62,9 g",
+      "Đường tổng số": "29,7 g",
+      "Chất béo": "25,1 g",
+      "Natri": "320 mg"
+    }
+  }
+}

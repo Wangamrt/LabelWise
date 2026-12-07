@@ -1,0 +1,83 @@
+{
+  "id": "0417",
+  "image": "0417.jpeg",
+  "meta": {
+    "token_count": 248,
+    "entity_counts": {
+      "ADDITIVE": 26,
+      "INGREDIENT": 18,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 2,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BẢN RED VELVET BÁNH NHUNG ĐỎ) BÁNH SOCOLA OREON PIE PHIÊN",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "bột mì",
+      "mạch nha;",
+      "(dầu cọ)",
+      "trứng",
+      "bột cacao (4,2%)",
+      "dextroza",
+      "gelatin,",
+      "muối i ốt",
+      "Sugar,",
+      "wheat flour",
+      "maltose syrup",
+      "(palm)",
+      "egg",
+      "cocoa powder (4,2%)",
+      "dextrose",
+      "gelatine,",
+      "iodized salt"
+    ],
+    "additives": [
+      "chất làm ẩm (422, 420(ii) 420(i)",
+      "chất nhũ hóa (475 322(i) 471 492 1520, 491, 470(i)",
+      "hương liệu tổng hợp",
+      "chất tạo xốp (450(i) 500(ii))",
+      "chất ổn định (1442 415)",
+      "chất tạo màu tổng hợp (150c) 129)",
+      "chất điều chỉnh độ acid (330)",
+      "chất bảo quản (202)",
+      "chất điều vị (1104)",
+      "humectants (422) 420(ii) 420(i)",
+      "emulsifiers (475 322(i) 471, 492 1520 491 470(i),",
+      "artificial (1442)",
+      "flavors",
+      "raising agents (450(i) 500(ii))",
+      "stabilizers 415)",
+      "artificial colors (150c 129)",
+      "acidity regulator (330),",
+      "preservative (202)",
+      "flavor enhancer (1104)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: lúa mì, trứng sữa đậu nành",
+      "Contains: wheat, egg milk soy"
+    ],
+    "nutrition_value": {
+      "Energy Năng lượng:": "428 kcal 21%",
+      "Protein/ Chất đạm:": "5g 10%",
+      "Carbohydrate/ Carbohydrat:": "60,7 g 19%",
+      "Total Sugars/ Đường tổng số:": "35,5g",
+      "Total Fat/ Chất béo:": "18,4g 33%",
+      "Saturated Fat/ Chất béo bão hòa:": "13,1g 66%",
+      "Sodium/ Natri:": "206 mg 10%"
+    }
+  }
+}

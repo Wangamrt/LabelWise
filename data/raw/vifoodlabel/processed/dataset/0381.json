@@ -1,0 +1,83 @@
+{
+  "id": "0381",
+  "image": "0381.jpeg",
+  "meta": {
+    "token_count": 450,
+    "entity_counts": {
+      "ADDITIVE": 13,
+      "INGREDIENT": 22,
+      "MANUFACTURER": 6,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 2,
+      "WARNING": 17
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Bánh bơ Danisa quy",
+    "net_weight": "72 g",
+    "manufacturer": "PT MAYORA INDAH Tbk., PO Box 6138, Jakarta 11840, Indonesia. JI. Daan Mogot, Km. 18, Cengkareng, Jakarta 11840, Indonesia. CÔNG TY TNHH MAYORA VIỆT NAM, Số 9, đường Đinh Tiên Hoàng, phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam. DANISH SPECIALITY FOODS COPENHAGEN DENMARK APS. Strandvejen 203, 2900 Hellerup, Đan Mạch.",
+    "origin": "Indonesia/ Indonesia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Wheat Flour",
+      "Sugar;",
+      "Butter (17.16%),",
+      "Vegetable Oil",
+      "[Coconut Oil-contains",
+      "Glucose Syrup,",
+      "Eggs,",
+      "Desiccated Coconut,",
+      "Seedless Raisins,",
+      "Skim Milk Powder,",
+      "Salt,",
+      "Dầu",
+      "Bột Lúa Mì,",
+      "Đường,",
+      "Bơ (Từ Sữa) (17,16%), Thực",
+      "Vật (Dầu Dừa-chứa",
+      "Si rô Glucose,",
+      "Trừng,",
+      "Dừa Sấy,",
+      "Nho Khô Không Hạt,",
+      "Bột Sữa Tách Béo,",
+      "Muối,"
+    ],
+    "additives": [
+      "Antioxidant (INS307b)),",
+      "Raising Agent (INS503(ii)),",
+      "Vanillin (Artificial Flavor).",
+      "Chất Chống Oxv Hóa (INS307b)),",
+      "Chất Tạo Xốp (INS503(ii)),",
+      "Hương Liệu Nhân Tạo (Vani)."
+    ],
+    "warnings": [
+      "Contains Wheat, Eggs, Milk.",
+      "Keep in dry and cool place",
+      "Bảo quản ở nơi khô mát, tránh ánh nắng trực tiếp",
+      "Sản phẩm có chứa Lúa Mì, Trứng và Sữa.",
+      "Sử dụng cho trẻ trên 3 tuổi và người lớn. Không khuyến khích sử dụng cho người bị tiểu đường và dị ứng với thành phần sản phẩm."
+    ],
+    "nutrition_value": {
+      "Energy/ Năng Lượng": "507 kcal 152 kcal 8%",
+      "Fat/ Chất Béo": "24 g 7 g 13% 30%",
+      "Saturated Fat/ Fat/ Chất Chất Béo Béo Dạng Bão Trans Hòa": "20",
+      "Trans": "0 g g 6 0 g g",
+      "Cholesterol/": "30",
+      "Protein/ Chất Cholesterol Đạm": "6 mg g 9 2 mg g 4%",
+      "Carbohydrate/": "66",
+      "Dietary Fiber/": "0 g g 20 0 g g 6%",
+      "Total Sugars/ Natri Đường Tổng Số": "21 g mg 60 6 g mg 3%",
+      "Sodium/": "200"
+    }
+  }
+}

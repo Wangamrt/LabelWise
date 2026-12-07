@@ -1,0 +1,74 @@
+{
+  "id": "0365",
+  "image": "0365.jpeg",
+  "meta": {
+    "token_count": 346,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 20,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 2,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH GẠO RONG BIỂN WANT WANT Vị CÁ NGỪ BONITO",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH WANT WANT VIETNAM",
+    "origin": "",
+    "mfg_date": "21012026",
+    "expiry_date": "20102026",
+    "ingredients": [
+      "Gạo (59,0%)",
+      "Dầu cọ",
+      "Đường,",
+      "[Bột gia vị hải sản",
+      "Muối,",
+      "Bột nếp",
+      "Tinh bột",
+      "sắn",
+      "Nước",
+      "Đậu nành",
+      "Lúa mì",
+      "Muối]",
+      "(Gia vị cá ngừ Bonito,",
+      "Rượu Mirin,",
+      "Siro Maltose,",
+      "Nước tương",
+      "Giấm),",
+      "Rong biển (0,9%,",
+      "Muối;",
+      "Rượu nấu ăn"
+    ],
+    "additives": [
+      "chất chống oxy hóa (319),",
+      "Chiết xuất nấm men",
+      "Chất làm dày 1440",
+      "Tinh bột khoai tây",
+      "Chất làm dày (466))"
+    ],
+    "warnings": [
+      "Sản phẩm này có chứa các thành phần làm từ đậu nành, lúa mì cá ngừ và cá mòi.",
+      "Để nơi khô ráo thoáng mát. Tránh nơi ẩm ánh ướt sáng và nhiệt mặt độ trời cao chiếu trực tiếp"
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "498 kcal",
+      "Chất đạm (Protein)": "5,7 g",
+      "Carbohydrate": "68.4 g",
+      "Đường tổng số (Total Sugars)": "9,2 g",
+      "Chất béo Fat": "22,4 g",
+      "Chất béo bão hòa (Saturated Fat)": "10.0 g",
+      "Natri (Sodium)": "699 mg"
+    }
+  }
+}

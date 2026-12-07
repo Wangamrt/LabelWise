@@ -1,0 +1,90 @@
+{
+  "id": "0366",
+  "image": "0366.jpeg",
+  "meta": {
+    "token_count": 456,
+    "entity_counts": {
+      "ADDITIVE": 19,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 10,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 4,
+      "WARNING": 10
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "SỮA TRÀ KẸO POPiT! KẸO TRÀ SỮA CANDY ORIGINAL TASTE POPIT VỊ NGUYÊN BẢN / MILK ITEAL POPIT",
+    "net_weight": "",
+    "manufacturer": "PHẠM NGUYÊN NGUYÊN PHẨM & BÁNH KẸO Chí PHẠM Minh, Việt Nam CÔNG TY TNHH CHẾ BIẾN 20 THỰC Xã Tân Nhựt, TP. Hồ 613 Trần Đại Nghĩa, Ấp BIẾN THỰC TY TNHH CHẾ MIỀN NAM - CÔNG NGUYÊN Nam. CHI NHÁNH KẸO PHẠM Tây Ninh, Việt PHẨM 8 BÁNH Hòa, Tỉnh 126A, Ấp 2, Xã Đức",
+    "origin": "Việt Nam. Vietnam.",
+    "mfg_date": "180326",
+    "expiry_date": "180127",
+    "ingredients": [
+      "chiết",
+      "sữa béo",
+      "Mạch (1,6%), nha (IMO),",
+      "đường,",
+      "chất béo thực vật (cọ),",
+      "sữa gầy,",
+      "bột sữa whey,",
+      "đường lactose,",
+      "xuất",
+      "trà đen (0,2%),",
+      "bột ca cao,",
+      "whey powder,",
+      "lactose,",
+      "1s0 malto oligo",
+      "(IMO),",
+      "sugar,",
+      "vegetable fat (palm),",
+      "skimmed milk powder,",
+      "whole milk powder (1.6 %)",
+      "cocoa powder,",
+      "black tea extract (0.2 %),"
+    ],
+    "additives": [
+      "tinh bột biến tính alpha,",
+      "dextrose,",
+      "chất nhú hóa [322(i), 476],",
+      "chất tạo gel (407),",
+      "chất ổn định (508),",
+      "phẩm màu tổng hợp (150c), nhiên (trà đen).",
+      "hương liệu tổng hợp (sữa, vanillin),",
+      "hương liệu tự nhiên và giống tự",
+      "dextrose monohydrate,",
+      "synthetic food colour (150c),",
+      "pregelatinized starch,",
+      "agent (407),",
+      "stabilizer (508), nature-identical flavour",
+      "(black",
+      "emulsifiers tea). [322(i),",
+      "gelling (milk, vanillin),",
+      "natural and",
+      "476],",
+      "artificial flavours"
+    ],
+    "warnings": [
+      "Thành phần có chứa sữa, lecithin (có nguồn gốc từ đậu nành), lactose.",
+      "Contains milk, lecithin (derived from soybean), lactose.",
+      "Bảo quản nơi khô mát, tránh ánh nắng mặt trời"
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "338 kcal 17%",
+      "Chất đạm (Protein)": "2,56 g 5%",
+      "Carbohydrate": "47,7 g 15%",
+      "Đường tổng số (Total Sugars)": "34,4 g",
+      "Chất béo (Fat)": "15,0 g 27%",
+      "Natri (Sodium)": "52,9 mg 3%"
+    }
+  }
+}

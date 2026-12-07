@@ -1,0 +1,64 @@
+{
+  "id": "0523",
+  "image": "0523.jpeg",
+  "meta": {
+    "token_count": 271,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "green",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "TNHH Chế biến Công Thực ty phẩm Đồng Nai",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt heo,",
+      "da heo (20 %),",
+      "nước,",
+      "ớt xiêm xanh (2,5 %),",
+      "đường,",
+      "nước mắm,",
+      "maltodextrin,",
+      "tiêu,",
+      "muối,",
+      "đạm chiết xuất từ heo,",
+      "chất xơ từ lúa mì,",
+      "chiết xuất nấm men,",
+      "hương liệu giống tự nhiên."
+    ],
+    "additives": [
+      "chất ổn định (1412),",
+      "chất điều chỉnh độ acid (262(i), 325, 260),",
+      "chất làm dày (508, 407, 425),",
+      "chất điều vị (621),",
+      "chất nhũ hóa (450(iii), 451(i), 452(i), 450(i)),",
+      "chất chống oxy hóa (316),"
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm hết hạn.",
+      "Không sử dụng sản phẩm có dấu hiệu hư hỏng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "220 kcal",
+      "Chất đạm": "14,8 g",
+      "Carbohydrat": "6,0 g",
+      "Đường tổng số": "3,0 g",
+      "Chất béo": "15,3",
+      "Natri": "739 mg"
+    }
+  }
+}

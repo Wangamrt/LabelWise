@@ -1,0 +1,69 @@
+{
+  "id": "0199",
+  "image": "0199.jpeg",
+  "meta": {
+    "token_count": 305,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "SESAME With COCONUT BÁNH MÈ GIÒN NO BRAND 216G",
+    "net_weight": "216 g",
+    "manufacturer": "PT Gloria Bisco",
+    "origin": "In-đô-nê-xi-a",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "đường",
+      "dầu cọ",
+      "dừa khô 3.11%",
+      "mè 2.89 %",
+      "sữa bột tách béo,",
+      "đường,",
+      "muối,"
+      "",
+
+    ],
+    "additives": [
+      "sắt khử 0.00005%,",
+      "kẽm oxit 0.00003%,",
+      "axit folic 0.000002%,",
+      "Vitamin B1 0.0000025 %",
+      "Vitamin B2 0.000004%",
+      "chất điều chinh độ axit (INS5O3 (ii), INS500(ii)),",
+      "hương liệu tổng hợp (hương dừa, sữa, vani),",
+      "chất nhũ hoá INS322(i),",
+      "chất xử lý bột INS1101 (i)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa lúa mì, đậu nành, trứng, sữa.",
+      "Ở nơi khô ráo thoáng mát tránh ánh nắng trực tiếp",
+      "Sản phẩm này được sản xuất theo dây chuyền với các sản phẩm có sử dụng từ sữa, đậu phộng, axit sunfurơ"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "180 kcal,",
+      "natri:": "180 mg,",
+      "carbohydrat:": "24 3.",
+      "đường tổng số": "8 g",
+      "chất béo:": "8 g",
+      "chất béo bão hòa:": "4 g",
+      "chất đạm:": "3 g"
+    }
+  }
+}

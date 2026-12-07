@@ -1,0 +1,65 @@
+{
+  "id": "0212",
+  "image": "0212.jpeg",
+  "meta": {
+    "token_count": 285,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 9
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "CHÂN GÀ RÚT XƯƠNG VỊ CAY NGỌT ALACO",
+    "net_weight": "26",
+    "manufacturer": "CÔNG TY CỔ PHẦN THỰC PHẨM ĂN VẶT NGON SẢN XUẤT TẠI VIỆT NAM",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Chân gà rút xương (95%),",
+      "nước,",
+      "muối,",
+      "đường,",
+      "cao thịt gà,",
+      "quế,",
+      "hồi)"
+    ],
+    "additives": [
+      "chất điều vị (621),",
+      "chiết xuất ớt (160c(i)),",
+      "màu thực phẩm tổng hợp (150c),",
+      "chất điều chỉnh độ axit (330, 260)",
+      "chất bảo quản(234 211),",
+      "hương thịt tổng hợp",
+    ],
+    "warnings": [
+      "Bảo quản ở nhiệt độ thường",
+      "Bảo quản nơi khô ráo, thoáng mát.",
+      "Tránh ánh nắng chiếu trực tiếp",
+      "Không sử dụng sản phẩm quá hạn sử dụng, có mùi vị lạ, bị phồng hoặc bao bì không còn nguyên vẹn.",
+      "Trong quá trình vận chuyển và lưu thông, bao bì sản phẩm có thể bị rách hoặc thủng, dẫn đến sản phẩm bị lỗi.",
+      "Khi phát hiện sản phẩm lỗi, quý khách vui lòng mang sản phẩm đến nơi mua hàng để được hỗ trợ đổi trả theo quy định."
+    ],
+    "nutrition_value": {
+      "Tổng lượng": "133 kcal",
+      "Chất đạm/ Protein": "17,3 g",
+      "Chất béo Total Fat": "6,81 g",
+      "Carbohydat/ Carbohydrate": "<2,0 g",
+      "Đường tổng Total sugars": "<1,2",
+      "Natri Sodium": "934 mg"
+    }
+  }
+}

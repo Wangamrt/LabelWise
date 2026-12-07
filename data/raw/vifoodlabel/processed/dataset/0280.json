@@ -1,0 +1,67 @@
+{
+  "id": "0280",
+  "image": "0280.jpeg",
+  "meta": {
+    "token_count": 223,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 12,
+      "WARNING": 3
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Wheat Flour,",
+      "Sugar,",
+      "Vegetable Oil",
+      "Milk Solids),",
+      "Cheese Powder (1%)",
+      "Milk Powder,",
+      "Cheese Solids),",
+      "Salt,"
+    ],
+    "additives": [
+      "Antioxidant TBHQ (E319)),",
+      "Whey Powder,",
+      "Maltodextrin,",
+      "Synthetic Milk Flavour",
+      "Emulsifier Soy Lecithin (E322),",
+      "Synthetic Strawberry Flavour,",
+      "Sodium Bicarbonate (E500ii),",
+      "Acidity Regulator Lactid Acid (E270),",
+      "Natural Colour Carmine (E120)."
+    ],
+    "warnings": [
+      "For allergens, see ingredients in bold. May also contain Egg, Hazelnut and Peanut.",
+      "STORE IN COOL, HYGIENIC AND DRY PLACE. Keep away from direct sunlights.",
+      "DO NOT ACCEPT IF PACKAGING IS DAMAGED."
+    ],
+    "nutrition_value": {
+      "Calories/ Năng lượng": "50",
+      "Total Fat/ Tổng chất béo": "3g g 5%",
+      "Sat. Fat/ Chất béo bão hòa": "1.5 g 7%",
+      "Trans Fat/ Chất béo chuyến hóa": "0 g",
+      "Cholesterol": "0 mg 0%",
+      "Sodium/ Natri": "35 mg 2%",
+      "Total Carbohydrate/ Tổng Carbohydrat": "11 g 4%",
+      "Total Sugars/ Tổng đường": "4 g",
+      "Added Sugars": "4 g",
+      "đường": "4 g",
+      "Protein less than/ Chất đam ft hơn": "1 g"
+    }
+  }
+}

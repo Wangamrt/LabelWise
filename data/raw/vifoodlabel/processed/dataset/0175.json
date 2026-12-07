@@ -1,0 +1,45 @@
+{
+  "id": "0175",
+  "image": "0175.jpeg",
+  "meta": {
+    "token_count": 173,
+    "entity_counts": {
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "WARNING": 3
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "Không dành cho người nhạy cảm với sữa.",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Không sử dụng sản phẩm khi hết hạn hoặc bao bì bị hở, phồng;"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "137",
+      "Chất đạm": "5,07",
+      "Chất béo": "6,64",
+      "Carbohydrat": "14,3",
+      "Đường tổng SỐ": "14,3",
+      "Vitamin B2": "213",
+      "Axit pantothenic": "376",
+      "Natri": "56,3",
+      "Canxi": "180",
+      "Phốt pho": "123"
+    }
+  }
+}

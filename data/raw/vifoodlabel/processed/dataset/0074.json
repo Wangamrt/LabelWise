@@ -1,0 +1,42 @@
+kl,{
+  "id": "0074",
+  "image": "0074.jpeg",
+  "meta": {
+    "token_count": 280,
+    "entity_counts": {
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN THIÊN HÀ KAMEDA",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [
+      "Đậu nành, lúa mì.",
+      "Trong xưởng sản xuất sản phẩm này có sản xuất các sản phẩm có liên quan đến: Sữa, tôm, cá."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "577 kcal/100g",
+      "Chất béo": "38.5g",
+      "Chất béo bão hòa": "17.5g 68.8%",
+      "Carbohydrat": "53.0g 16.3%",
+      "Đường tổng số": "10.3g",
+      "Chất đạm": "4.5g 9.0%",
+      "Natri": "426mg 21.3%"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "0308",
+  "image": "0308.jpeg",
+  "meta": {
+    "token_count": 257,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 10,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "siro glucose,",
+      "dầu nhân cọ,",
+      "(whey protein,",
+      "caseinat),",
+      "natri",
+      "đường,",
+      "cà phê hòa tan (13 %)",
+      "đường dextrose,",
+      "ăn,",
+      "muối"
+    ],
+    "additives": [
+      "chất ổn định (340(ii) 451(i).",
+      "chất nhũ hóa (471; 481(i)",
+      "chất chống đông vón (551),",
+      "chất tạo màu tổng hợp Beta-caroten 160a(i)",
+      "chất tạo màu tự nhiên Caramen nhóm I (150a)",
+      "hương liệu tổng hợp,",
+      "bột cà phê rang xay (0,35 %)",
+      "chất điều chỉnh độ acid 500(ii); tạo ngọt tổng hợp Acesulfam kali (950)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa",
+      "(contains) milk)",
+      "Không dùng cho người dị ứng với các thành phần của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "133 kcal 7%",
+      "Chất đạm": "1,19g 2%",
+      "Carbohydrat": "20,2 g 6%",
+      "Đường tổng số": "20,0g",
+      "Chất béo": "5,05g 9%",
+      "Natri": "106 mg 5%"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "0037",
+  "image": "0037.jpeg",
+  "meta": {
+    "token_count": 419,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 32,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 26,
+      "NUTRITION_VALUE": 68,
+      "WARNING": 5
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "25g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Cereal Grains",
+      "[Wholegrain Wheat (Gluten) (34.0%),",
+      "Wheat Flour (Gluten) (32.0%),",
+      "Com Semolina],",
+      "Sugar,",
+      "Extract of Malt Barley and Starch (Gluten),",
+      "Fat-reduced Cocoa Powder,",
+      "Minerals (Calcium Carbonate, Reduced lron),",
+      "Palm Oil,",
+      "lodized Salt (Sodium Chloride, Potassium lodate),",
+      "Vitamins (B3, B5, B6, B2, B9),",
+      "Ngũ cốc (68,4%)",
+      "[lúa mì nguyên cám (34%) - có chứa glutten",
+      "bột lúa mì (32%)  - có chứa glutten",
+      "bột ngô],",
+      "đường,",
+      "chiết xuất mạch nha lúa mạch - có chứa glutten",
+      "tinh bột sắn,",
+      "bột cacao giảm béo,",
+      "các khoáng chất (calci carbonat,",
+      "sắt nguyên tố (khử hydogen)),",
+      "dầu cọ",
+      "muối i-ốt (natri clorid",
+      "kali iodat),",
+      "đậu nành",
+      "các vitamin (B3, B5, B6, B2, B9)."
+    ],
+    "additives": [
+      "Stabilizer [Trisodium Phosphate INS339(iii)],",
+      "Natural Flavouring,",
+      "Antioxidant [Mixed Tocopherol Concentrate (Soya)],",
+      "Stabilizer,",
+      "Antioxidant",
+      "chất ổn định trinatri phosphat,",
+      "hương liệu tự nhiên,",
+      "chất chống oxy hóa 370b"
+    ],
+    "warnings": [
+      "Contains Gluten And Soya.",
+      "May Contain: Milk And Tree Nuts.",
+      "Sản phẩm có chứa gluten, đậu nành và có thể chứa sữa và các hạt",
+      "Không sử dụng cho người dị ứng với các thành phần của sản phẩm.",
+      "Thích hợp dùng cho trẻ từ 4 tuổi trở lên và người lớn với 1 hoặc 2 khẩu phần/ ngày."
+    ],
+    "nutrition_value": {}
+  }
+}

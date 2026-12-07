@@ -1,0 +1,68 @@
+{
+  "id": "0376",
+  "image": "0376.jpeg",
+  "meta": {
+    "token_count": 469,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 13,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "JELLY KẸO THẠCH ZOO HƯƠNG SODA TRÁI CÂY",
+    "net_weight": "",
+    "manufacturer": "Bibica Bibica Bibica CORPORATION A AMEMBER OF THE EPANO GROUP 443 Lý Thường Kiệt, Phường Tân Hòa, TP Hồ Chí Minh, Việt Nam. 443 Ly Thuong Kiet Street, Tan Hoa Ward, Ho Chi Minh City, Vietnam. T: CÔNG TY TNHH MỘT THÀNH VIÊN BIBICA MIỀN TÂY T: WEST BIBICA ONE MEMBER Loc COMPANY 2 Industrial Zone, My Yen Lô A1/1-3, Đường VL 4, KCN Vĩnh Lộc 2, Xã Mỹ Yên, Tỉnh Tây Ninh, Lot A1/1-3, VL4 Road, Province, Vinh Vietnam. Việt Nam. Commune, Tay Ninh GOODS DISTRIBUTION JOINT STOCK Lô CÔNG A1/1-9 TY Đường CỔ PHẦN VL 3, PHÂN KCN PHỐI Vĩnh Lộc HÀNG 2, Xã TIÊU Mỹ Yên, DÙNG Tỉnh PAN Tây Ninh, PAN COMPANY CONSUMER (PANCG) Loc 2 Industrial Zone, My Yen Việt Nam. Lot A1/1-9, VL3 Road, Province, Vinh Vietnam. Commune, Tay Ninh",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "120327 031",
+    "ingredients": [
+      "Nước",
+      "đường",
+      "muối,",
+      "Water",
+      "sugar,",
+      "salt,"
+    ],
+    "additives": [
+      "chất làm dày (407, 508, 425, 410),H",
+      "chất điều chỉnh độ axít (330, 331(iii)),",
+      "hương liệu (cam, dâu, me, khoai môn, soda) tổng hợp,",
+      "chất bảo quản (211, 202),",
+      "chất tạo ngọt tổng hợp (950, 955),",
+      "màu thực phẩm tổng hợp (129, 110, 133, 150d).",
+      "thickening agents (407, 508, 425, 410),",
+      "acidity regulator (330, 331(iii)),",
+      "artificial flavor (orange, strawberry tamarind, taro; soda),",
+      "preservative (211, 202),",
+      "artificial sweetener (950, 955),",
+      "artificial food Icolor (129, 110, 133, 150d)."
+    ],
+    "warnings": [
+      "Bảo quản hoặc trưng bày ở nơi khô ráo, thoáng mát. Tránh ánh nắng trực tiếp.",
+      "Không sử dụng sản phẩm khi đã hết hạn sử dụng.",
+      "Do not tuse expired products.",
+      "Keep in cool and dry place. Avoid direct sunlight."
+    ],
+    "nutrition_value": {
+      "Calories/ Năng lượng": "26 kcal",
+      "Carbohydrate/ Carbohydrate": "6,5 g",
+      "Sodium/ Natri": "21,5 mg",
+      "Total Fat/ Chất bẻo": "0 g",
+      "Total Sugars/ Đường tổng số": "6,5 g",
+      "Protein/ Chất": "Og g"
+    }
+  }
+}

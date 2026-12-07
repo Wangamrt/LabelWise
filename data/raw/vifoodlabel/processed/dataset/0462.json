@@ -1,0 +1,75 @@
+{
+  "id": "0462",
+  "image": "0462.jpeg",
+  "meta": {
+    "token_count": 418,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 19,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "PIZZA BẰM PHÔ BÒ MAI",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(Bột mì,",
+      "nước,",
+      "shortening",
+      "muối,",
+      "men Saccharomyces cerevisiae),",
+      "xúc xích,",
+      "phô mai (100 g/kg)",
+      "thịt bò (80 g/kg)",
+      "thịt heo",
+      "hành tây",
+      "ớt chuông",
+      "nước,",
+      "cà chua cô đặc,",
+      "bột hành tây,",
+      "bột tỏi,",
+      "muối,",
+      "đường,",
+      "tiêu,",
+      "lá húng quế;"
+    ],
+    "additives": [
+      "chất làm dày (1422) 415)",
+      "chất điều chỉnh độ acid (330);",
+      "chất chống oxy hóa (316),",
+      "chất tạo ngọt tổng hợp (955),",
+      "màu thực phẩm tổng hợp (129)"
+    ],
+    "warnings": [
+      "Thời gian làm nóng và nướng bánh có thể thay đổi theo từng loại lò nướng",
+      "bảo quản liên tục ở",
+      "nhiệt độ ≤ -18 ℃ và còn nguyên bao bì gốc",
+      "Sản phẩm có chứa thành phần: Gluten (Bột mì); sữa",
+      "(phô mai) đậu nành trứng cá sữa cần tây (xúc xích).",
+      "Không sử dụng khi bao bì bị rách, gói sản phẩm bị phồng, hư hỏng, có mùi lạ,",
+      "khi đã hết hạn sử dụng"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "257.0 Kcal",
+      "Chất đạm": "9.3 g",
+      "Carbohydrat": "31.1 g",
+      "Chất béo": "10.0 g",
+      "Đường tổng số": "4.5 g",
+      "Natri": "434.0 mg"
+    }
+  }
+}

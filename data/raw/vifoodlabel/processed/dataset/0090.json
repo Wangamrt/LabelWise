@@ -1,0 +1,55 @@
+{
+  "id": "0090",
+  "image": "0090.jpeg",
+  "meta": {
+    "token_count": 192,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "NÀNH VIỆT NAM NHÀ MÁY SỮA ĐẬU VINASOY",
+    "origin": "Việt Nam",
+    "mfg_date": "17:39",
+    "expiry_date": "06 06 25",
+    "ingredients": [
+      "Dịch trích từ đậu nành hạt. (50%),",
+      "nước,",
+      "đường (5,8%),",
+      "muối ăn."
+    ],
+    "additives": [
+      "chất ổn định (471, 407, 500(ii)),",
+      "hương liệu giống tự nhiên dùng cho thực phẩm,"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa đậu nành."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "50 kcal",
+      "Chất đạm": "2,5 g",
+      "Chất béo": "1,4 g",
+      "Cholesterol": "0 mg",
+      "Carbohydrat": "6,7 g",
+      "Đường tổng số": "6,5 g",
+      "Chất xơ": "220 mg",
+      "Natri": "28 mg"
+    }
+  }
+}

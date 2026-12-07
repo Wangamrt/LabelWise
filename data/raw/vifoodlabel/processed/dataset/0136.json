@@ -1,0 +1,61 @@
+{
+  "id": "0136",
+  "image": "0136.jpeg",
+  "meta": {
+    "token_count": 267,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 12,
+      "NUTRITION_VALUE": 12,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Sữa bò hữu cơ nguyên kem Koita 1L",
+    "net_weight": "1L",
+    "manufacturer": "Centrale del Latte d'Italia S.p.A",
+    "origin": "Ý",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa bò hữu cơ nguyên kem",
+      "chất béo sữa",
+      "sữa khô tách béo"
+    ],
+    "additives": [
+      "vitamin A",
+      "vitamin D3."
+    ],
+    "warnings": [
+      "Có chứa sữa",
+      "Không thích hợp cho trẻ so sinh trừ khi có chỉ định của bác sỹ",
+      "Có thể bảo quản ở nhiệt độ phòng",
+      "Sau khi mở, bảo quản tủ lạnh (nhiệt độ dưới 4°C) và sử dụng trong vòng 3-4 ngày"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "67 calories (3%),",
+      "tổng chất béo": "3,7g (5%),",
+      "chất béo bão hòa": "2,5g (13%),",
+      "chất béo chuyển hóa": "0,1g",
+      "cholesterol": "11,7mg (4%)",
+      "natri": "52mg (2%)",
+      "carbohydrate": "4,9g (2%),",
+      "tổng đường": "4,9g",
+      "chất đạm": "3,5g (7%)",
+      "canxi": "120mg (12%);",
+      "vitamin A": "60ug (8%),",
+      "vitamin D3": "0,88ug (18%)"
+    }
+  }
+}

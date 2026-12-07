@@ -1,0 +1,55 @@
+{
+  "id": "0222",
+  "image": "0222.jpeg",
+  "meta": {
+    "token_count": 136,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 11,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Cháo tươi cá hồi & phô mai",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "gạo (7%),",
+      "cá hồi (6,66%),",
+      "bột phô mai (1,5%)",
+      "gạo ST25 (1,5%),",
+      "bột nước tương,",
+      "đường,",
+      "muối,",
+      "tỏi,",
+      "bột nguyên trứng."
+    ],
+    "additives": [
+      "chất làm dày (1442, 1422),"
+    ],
+    "warnings": [
+      "Không dùng cho người bị dị ứng với các thành phần của sản phẩm. Không dùng sản phẩm khi đã hết hạn sử dụng hoặc gói phồng to bất thường.",
+    ],
+    "nutrition_value": {
+      "Năng lượng": "61 kcal",
+      "Chất béo": "1,12 g",
+      "Carbohydrate": "9,76 g",
+      "Chất đạm": "2,64 g",
+      "Natri": "223 mg",
+      "Đường tổng": "1,14 g"
+    }
+  }
+}

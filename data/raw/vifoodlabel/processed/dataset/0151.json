@@ -1,0 +1,61 @@
+{
+  "id": "0151",
+  "image": "0151.jpeg",
+  "meta": {
+    "token_count": 126,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 10,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Star",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "070926",
+    "ingredients": [
+      "Sữa (93,6%)",
+      "(nước,",
+      "sữa bột;",
+      "sữa tươi chuẩn hóa)/",
+      "Milk (93.6%)",
+      "(water,",
+      "milk powder,",
+      "standardized fresh milk),",
+      "đường (3,4%),",
+      "dầu thực vật,"
+    ],
+    "additives": [
+      "chất ổn định (471,407,412),",
+      "hương liệu tổng hợp dùng cho thực phẩm,",
+      "vitamin (A, D3)."
+    ],
+    "warnings": [
+      "Có chứa sữa/ Contains milk."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "68,6 kcal",
+      "Chất đạm/ Protein": "2,9 g",
+      "Chất béo/Total Fat": "3,0 g",
+      "Carbohydrat/ Carbohydrate": "7,5 g",
+      "Đường tổng số/ Total Sugars": "7,2 g",
+      "Natri/ Sodium": "36 mg",
+      "Calci/ Calcium": "100 mg",
+      "Vitamin A": "150 IU",
+      "Vitamin D3": "30 IU"
+    }
+  }
+}

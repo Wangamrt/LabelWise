@@ -1,0 +1,55 @@
+{
+  "id": "0023",
+  "image": "0023.jpeg",
+  "meta": {
+    "token_count": 204,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "NUTRI MALT",
+    "net_weight": "",
+    "manufacturer": "Công Ty Cổ Phần Sữa Chuyên Nghiệp Việt Nam",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa 50% (nước, sữa bột, chất béo sữa),",
+      "nước,",
+      "đường,",
+      "chiết xuất từ mầm lúa mạch 1,5%,",
+      "dầu thực vật,",
+      "bột ca cao 0,4%,",
+      "hỗn hợp vitamin và khoáng chất (E, C, B3, B5, B1, B6, A, B2, B9, K1, biotin D3,",
+      "kali clorid,",
+      "sắt (III) pyrophosphat kèm oxyd,",
+      "natri selenit,",
+      "kali iodid,",
+      "mangan sulfat),"
+    ],
+    "additives": [
+      "chất ổn định (460(i) 407, 466),",
+      "chất nhũ hóa (471),",
+      "hương liệu (tổng hợp, giống tự nhiên) dùng cho thực phẩm,",
+      "chất tạo ngọt tổng hợp (950, 955)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa và gluten.",
+      "Không dùng cho trẻ dưới 1 tuổi Sản phẩm cho 1 lần sử dụng.",
+      "Không sử dụng cho người dị ứng với các thành phần của sản phẩm."
+    ],
+    "nutrition_value": {}
+  }
+}

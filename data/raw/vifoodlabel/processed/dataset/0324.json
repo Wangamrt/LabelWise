@@ -1,0 +1,87 @@
+{
+  "id": "0324",
+  "image": "0324.jpeg",
+  "meta": {
+    "token_count": 449,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 20,
+      "MANUFACTURER": 17,
+      "NET_WEIGHT": 3,
+      "NUTRITION_NAME": 21,
+      "NUTRITION_VALUE": 22,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 4,
+      "WARNING": 15
+    },
+    "num_relations": 21,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "OKIES ATE CHIP CHIP BÁNH QUY SÔ CÔ LA YẾN MẠCH - OAT CHOCOLATE COOKIES",
+    "net_weight": "150 g (10 g x 15 gói)",
+    "manufacturer": "Narana EVER DELICIOUS FOOD INDUSTRIES SDN. BHD. (316016-T) Lot728, Jalan Seri Emas 50, Kawasan Perindustrian Telok Mas, 75460 Melaka, Malaysia. EVER (316016-T) 75460 Lot 728, Jalan DELICIOUS Seri SFOOD INDUSTRIES SDN BHD Telok Mas, Melaka, Malaysia. Emas 50, Kawasan Perindustrian CÔNG PHẨM HOÀN MỸ. thành 64B đường TY TNHH THƯƠNG MẠI THỰC Thành, quận 12, phố Hồ Chi Nguyễn Thị Tràng, phường Hiệp Minh, Việt Nam. interfoody do the BEST",
+    "origin": "Malaysia",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Oat,",
+      "Wheat Flour,",
+      "Shortening",
+      "Rolled (From Palm Oil)",
+      "Sugar,",
+      "Chocolate Palm Chip, Oil),",
+      "Margarine (From",
+      "Chocolate Powder, Sugar",
+      "Salt, Syrup,",
+      "Caramelised",
+      "đường,",
+      "SÔ cô",
+      "Yến mạch cán dẹp (25,29 %),",
+      "bột mì,",
+      "shortening (dầu cọ),",
+      "muối ăn,",
+      "si rô la viên (9.2 %),",
+      "bơ thực vật (từ dầu cọ),",
+      "bột sô cổ la (1,23 %),",
+      "đường caramen,"
+    ],
+    "additives": [
+      "Ammonium Bicarbonate",
+      "(Raising Agent),",
+      "Butter Flavour.",
+      "chất tạo xốp (INS503(i)),",
+      "hương bơ tổng"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {
+      "Calories": "50",
+      "Total Fat": "3g 4%",
+      "Saturated Fat": "1g 5%",
+      "Trans Fat": "Og",
+      "Cholesterol": "Omg 0%",
+      "Sodium": "20mg",
+      "Total Carbohydrate": "6g",
+      "Dietary Fiber": "0g 0%",
+      "Total Sugars": "2g",
+      "Added Sugars": "2g",
+      "Protein": "1g",
+      "Vitamin D": "Omcg 0%",
+      "Calcium": "Omg 0%",
+      "Iron": "0.4mg 2%",
+      "Potassium": "20mg 0%",
+      "Carbohydrate": "47 - 79 g,",
+      "chất béo": "20 - 33g,",
+      "chất đạm": "5-8",
+      "năng lượng": "400 - 666 kcal,",
+      "natri": "200 - 333 mg,",
+      "độ ẩm": "<= 5% g,"
+    }
+  }
+}

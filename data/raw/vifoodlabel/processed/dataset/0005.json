@@ -1,0 +1,60 @@
+{
+  "id": "0005",
+  "image": "0005.jpeg",
+  "meta": {
+    "token_count": 242,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SẢN XUẤT- THƯƠNG MẠI TÀI TÀI",
+    "origin": "Việt Nam.",
+    "mfg_date": "Xem trên bao bì.",
+    "expiry_date": "",
+    "ingredients": [
+      "Đậu phộng (60%),",
+      "bột mì,",
+      "bột bắp,",
+      "tinh bột bắp biến tính,",
+      "đường,",
+      "muối,",
+      "tỏi (1%),",
+      "ớt (1%),",
+      "tinh bột sắn,",
+      "dầu olein tinh luyện."
+    ],
+    "additives": [
+      "chất điều vị (INS 621),"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp.",
+      "Sử dụng ngay sau khi mở bao bì.",
+      "Sản phẩm có chứa đậu phộng, bột mì.",
+      "Sử dụng sản phẩm trước hạn sử dụng, không sử dụng khi bao bì không còn nguyên vẹn."
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "541",
+      "Chất đạm/ Protein": "11,84",
+      "Carbohydrat/ Carbohydrate": "43,92",
+      "Chất béo bão hòa/ Saturated fat": "13,2",
+      "Đường tổng số/ Total sugars": "14,61",
+      "Natri/ Sodium": "515"
+    }
+  }
+}

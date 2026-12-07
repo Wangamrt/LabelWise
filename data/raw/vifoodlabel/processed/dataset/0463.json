@@ -1,0 +1,53 @@
+{
+  "id": "0463",
+  "image": "0463.jpeg",
+  "meta": {
+    "token_count": 241,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 14,
+      "MANUFACTURER": 1,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 15
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BÁNH GẠO SỮA VỊ MATCHA (MILK) RICE SNACK matcha)",
+    "net_weight": "",
+    "manufacturer": "Henan Haoyi Foods Co., Ltd.",
+    "origin": "Quốc Trung",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "mì,",
+      "tinh bột bắp,",
+      "gia vị matcha 4,9%",
+      "sữa bột nguyên",
+      "Bột gạo 56%",
+      "dầu cọ",
+      "bột bắp,",
+      "bột",
+      "chất 2,1%",
+      "whey bột,",
+      "đường.",
+      "glucose",
+      "khan,",
+      "muối,"
+    ],
+    "additives": [
+      "chất ổn định [170(i))"
+    ],
+    "warnings": [
+      "Được sản xuất chung dây chuyền sản xuất các sản phẩm có chứa trứng, sữa.",
+      "Có chứa lúa mì (gluten)."
+    ],
+    "nutrition_value": {}
+  }
+}

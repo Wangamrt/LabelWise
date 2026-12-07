@@ -1,0 +1,57 @@
+{
+  "id": "0130",
+  "image": "0130.jpeg",
+  "meta": {
+    "token_count": 213,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 2,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 2,
+      "WARNING": 8
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Tetra Pak Công ty CP Sữa Việt Nam. Vietnam Dairy Products JSC. 10 Tân Trào, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh.",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa tươi (97,7%)/ Fresh milk (97.7%),",
+      "đường (2,1%),"
+    ],
+    "additives": [
+      "chất Ốn định (471,407,412)."
+    ],
+    "warnings": [
+      "CÁC VITAMIN VÀ KHOÁNG CHẤT có SẴN TRONG SỮA TƯƠI/",
+      "VITAMINS AND MINERALS ARE PRESENT IN FRESH MILK.",
+      "Có chứa sữa/ Contains milk.",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Bảo quản khô ráo và thoáng mát.",
+      "Dùng hết sau khi mở./ Consume once.",
+      "* Hàm lượng khoáng chất không thấp hơn 80% giá trị trên nhãn.",
+      "(#) Giảm khoảng 25% lượng đường so với sản phẩm Sữa tươi tiệt trùng it đường Green Farm."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "71 kcal",
+      "CHẤT BÉO/TOTAL FAT": "3,8 g",
+      "CHẤT ĐẠM/PROTEIN": "3,0 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "6,2 g",
+      "ĐƯỜNG TỔNG": "6,2 g",
+      "NATRI/SODIUM": "38 mg",
+      "CALCI/CALCIUM": "110 mg",
+      "PHOSPHO/ PHOSPHORUS": "80 mg"
+    }
+  }
+}

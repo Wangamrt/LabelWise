@@ -1,0 +1,63 @@
+{
+  "id": "0296",
+  "image": "0296.jpeg",
+  "meta": {
+    "token_count": 234,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 11,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "180 ml",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Dầu đậu nành,",
+      "Nước tương,",
+      "Giấm,",
+      "Mè (3.65%),",
+      "Muối thực phẩm,",
+      "Đường,",
+      "Sirô fructose bắp,",
+      "Dầu mè (0.6%),",
+      "Lòng đỏ trứng gà,"
+    ],
+    "additives": [
+      "Chất điều vị (621, 635),",
+      "Chất làm dày (415),",
+      "Hương liệu mè giống tự nhiên,",
+      "Chất tạo ngọt nhân tạo (955),",
+      "Chất chống oxy hóa (385),",
+      "Chiết xuất hạt mù tạt"
+    ],
+    "warnings": [
+      "Sản phẩm này sử dụng nguyên liệu chứa các thành phần có thể gây dị ứng: Đậu nành, Lúa mì, Mè, Trứng.",
+      "Bảo quản nơi khô ráo, thoáng mát.",
+      "Không làm đông lạnh"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "164 kcal",
+      "Chất đạm": "2,1g",
+      "Carbohydrat": "4.4g",
+      "Đường tổng số": "4.4g",
+      "Chất béo": "15.1g",
+      "Natri (Na)": "1765mg"
+    }
+  }
+}

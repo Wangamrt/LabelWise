@@ -1,0 +1,56 @@
+{
+  "id": "0505",
+  "image": "0505.jpeg",
+  "meta": {
+    "token_count": 307,
+    "entity_counts": {
+      "INGREDIENT": 9,
+      "MANUFACTURER": 4,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 5
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH TRÁNG PHÔ MAI CAY MIXED RICE PAPER SPICY CHEESE",
+    "net_weight": "40 g",
+    "manufacturer": "CHI NHÁNH CÔNG TY BATRAFOCO TNHH SẢN XUẤT - THƯƠNG MẠI - DỊCH VỤ",
+    "origin": "Việt Nam",
+    "mfg_date": "25/12/2025",
+    "expiry_date": "",
+    "ingredients": [
+      "Bánh tráng (67%),",
+      "bột phô",
+      "mai (3.5%),",
+      "khô gà,",
+      "ớt,",
+      "muối tôm,",
+      "(olein,",
+      "đậu nành tinh luyện),",
+      "dầu điều."
+    ],
+    "additives": [],
+    "warnings": [
+      "Thông tin cảnh báo: Không sử dụng sản phẩm quá hạn sử dụng hoặc sản phẩm có dấu hiệu hư hỏng."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "391 kcal",
+      "Chất đạm (Protein)": "1,96 g 20%",
+      "Carbohydrate": "74,2 g 23% 4%",
+      "Đường tổng số (Total Sugars)": "- g -",
+      "Chất béo (Fat)": "9,56 g 17%",
+      "Chất béo bão hòa": "- g -",
+      "Natri (Sodium)": "896,1 mg 45%"
+    }
+  }
+}

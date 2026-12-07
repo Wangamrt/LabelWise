@@ -1,0 +1,62 @@
+{
+  "id": "0373",
+  "image": "0373.jpeg",
+  "meta": {
+    "token_count": 272,
+    "entity_counts": {
+      "INGREDIENT": 14,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "WARNING": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "yellow",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "380g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước;",
+      "sữa bột",
+      "chất béo sữa",
+      "whey bột,",
+      "sữa tươi)",
+      "đường (44,2%)",
+      "lactoza/",
+      "(water,",
+      "milk powder",
+      "milk fat;",
+      "whey powder,",
+      "fresh milk),",
+      "sugar (44.2%)",
+      "lactose."
+    ],
+    "additives": [],
+    "warnings": [
+      "Có chứa sữa.",
+      "Contains milk",
+      "Bảo quản nơi khô ráo và thoáng mát",
+      "Store in a cool and dry place",
+      "Không dùng cho người dị ứng với các thành phần sản phẩm",
+      "Do not use for people who are allergic to the ingredients of the product,"
+    ],
+    "nutrition_value": {
+      "Năng lượng/ Energy": "325 kcal",
+      "Chất đạm/ Protein": "7.1g",
+      "Chất béo/ Total Fat": "8,0g",
+      "Carbohydrat/ Carbohydrate": "56,2g",
+      "Đường tổng số Total Sugars": "55,4g",
+      "Natri/ Sodium": "53,2 mg",
+      "Calci/ Calcium": "260 mg"
+    }
+  }
+}

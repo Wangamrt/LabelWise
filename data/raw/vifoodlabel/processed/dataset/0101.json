@@ -1,0 +1,82 @@
+{
+  "id": "0101",
+  "image": "0101.jpeg",
+  "meta": {
+    "token_count": 399,
+    "entity_counts": {
+      "ADDITIVE": 24,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 16,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH XỐP KEM PHÔ MAI DÂU/ NABATI STRAWBERRY CHEESECAKE FLAVOURED WAFER",
+    "net_weight": "50g",
+    "manufacturer": "PT Kaldu Sari Nabati",
+    "origin": "Indonesia.",
+    "mfg_date": "13/12/2025 2 UG SMD",
+    "expiry_date": "13/12/2026",
+    "ingredients": [
+      "Wheat Flour,",
+      "Sugar,",
+      "Vegetable Oil",
+      "Whey Powder,",
+      "Cheese Powder (1%)",
+      "Milk",
+      "Powder,",
+      "Cheese Solids),",
+      "Salt,",
+      "Muối",
+      "Bột mì,",
+      "Đường,",
+      "Dầu thực vật",
+      "Bột whey,",
+      "Bột phô mai (1%)"
+    ],
+    "additives": [
+      "Maltodextrin,",
+      "Synthetic Milk Flavour",
+      "Milk Solids),",
+      "Antioxidant TBHQ (E319)),",
+      "Emulsifier Soy Lecithin (E322),",
+      "Acidity Regulator Lactid Acid",
+      "Synthetic Strawberry Flavour (E270),",
+      "Sodium Biarbonate (E500ii)",
+      "Natural Colour Carmihe (E120)",
+      "chống oxy hóa TBHQ (INS 319)),",
+      "Maltodextrin,",
+      "Hương liệu sữa tổng hợp (chứa chất rắn sữa),",
+      "Chất nhũ hóa Lecithin đậu nành (INS 322(i)),",
+      "Hương liệu dâu tổng hợp,",
+      "Chất tạo xốp Natri hydro carbonat (INS 500(ii)),",
+      "Chất điều chỉnh độ acid Acid Lactid (INS",
+      "(INS 120)",	
+    ],
+    "warnings": [
+      "For allergens, see ingredients in bold. May also contain Egg, Hazelnut and Peanut.",
+      "Sản phẩm có chứa bột mì, bột whey, sữa, phô mai, đậu nành. Sản phẩm có thể chứa trứng, hạt phỉ và đậu phộng"
+    ],
+    "nutrition_value": {
+      "Calories/": "50 calo",
+      "Sodium/ Natri": "35mg (2% DV),",
+      "Total Carb./ Chất béo chuyển hóa": "11g (4% DV),",
+      "Total Sugars/ Tổng đường": "4g (Incl. 4g",
+      "Protein": "Less than 1g/",
+      "Chất đạm": "ít hơn 1g"
+    }
+  }
+}

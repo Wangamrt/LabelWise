@@ -1,0 +1,75 @@
+{
+  "id": "0279",
+  "image": "0279.jpeg",
+  "meta": {
+    "token_count": 270,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "INGREDIENT": 9,
+      "NUTRITION_NAME": 15,
+      "NUTRITION_VALUE": 15,
+      "WARNING": 3
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Wheat Flour,",
+      "Sugar,",
+      "Vegetable Oil",
+      "Whey Powder,",
+      "Cheese Powder",
+      "Corn Starch,",
+      "Synthetic Milk Flavour",
+      "Milk Solids),",
+      "Salt,"
+    ],
+    "additives": [
+      "Antioxidant TBHQ (E319)),",
+      "Flavour Enhancer (Monosodium L-Glutamate (E621)	",
+      "Disodiums 5'-ribonucleotides (E635)),",
+      "Synthetic Colour (Ponceau 4R (E124)",
+      "Sunset Yellow FCF (E110),",
+      "Antioxidant Tocopherol (E307a)),",
+      "Maltodextrin,",
+      "Emulsifier Soy Lecithin (E322),",
+      "Raising Agent Sodium Bicarbonate (E500(ii)),",
+      "Vitamin (A, B1, B2, B6, B12),",
+      "Antioxidant Ascorbic Acid (E300),",
+      "Flavour Enhancer Monosodium L-Glutamates (E621),",
+      "Synthetic Colour Sunset Yellow FCF (E110),",
+      "Acidity Regulator (E330)."
+    ],
+    "warnings": [
+      "For allergens, see ingredients in bold. May also contain : Egg, Hazelnut, and Peanut.",
+      "STORE IN COOL, HYGIENIC, AND DRY PLACE. Keep away from direct sunlight. DO NOT ACCEPT IF PACKAGING IS DAMAGED."
+    ],
+    "nutrition_value": {
+      "Caloriesl/ Năng lượng": "70",
+      "Total Fat/ Tổng chất béo": "2.5 g",
+      "Sat. Fat/ Chất béo bão hòa": "1 g 6%",
+      "Trans Fat/ Chất béo chuyển hóa": "0 g",
+      "Cholesterol": "0 mg 0%",
+      "Sodium/ Natri": "65 mg 3%",
+      "Total Carbohydrate/ Tổng Carbohydrat": "11 g 4%",
+      "Total Sugars/ Tổng đường": "4 g",
+      "Added Sugars": "2 g",
+      "đường thêm": "2 g",
+      "Protein less than/ Chất đạm": "1 g",
+      "Vit. A/ Vitamin A": "220 mcg 25%",
+      "Vit. B2/ Vitamin B2": "0.33 mg 25%",
+      "Vit. B1/ Vitamin B1": "0.29 mg 25%"
+    }
+  }
+}

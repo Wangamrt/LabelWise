@@ -1,0 +1,47 @@
+{
+  "id": "0058",
+  "image": "0058.jpeg",
+  "meta": {
+    "token_count": 187,
+    "entity_counts": {
+      "INGREDIENT": 2,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 11,
+      "WARNING": 1
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Hạt dưa (99%),",
+      "muối ăn (1%)."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Calo/ Calories": "582",
+      "Béo tổng/ Total Fat": "41,2 g 5,4%",
+      "Glucid/ Carbohydrate": "14,8 g 76%",
+      "Protein/ Protein": "38 g 13%",
+      "Vitamin B1": "0,15 mg 792%",
+      "Vitamin B2": "10,3 mg 4%",
+      "Vitamin PP": "0,58 mg 3,1%",
+      "Canxi/ Calcium": "40,7 mg 37%",
+      "Sắt/ Iron": "6,6 mg 65%",
+      "Phospho/ Phosphorus": "817 mg"
+    }
+  }
+}

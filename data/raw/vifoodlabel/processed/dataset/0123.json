@@ -1,0 +1,40 @@
+{
+  "id": "0123",
+  "image": "0123.jpeg",
+  "meta": {
+    "token_count": 131,
+    "entity_counts": {
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Bánh ăn dặm BẮP NGỌT",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH MĂMMY",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng (kcal)": "380",
+      "Chất đạm (g)": "8.24",
+      "Chất béo (g)": "1.14",
+      "Chất xơ (g)": "0.99",
+      "Carbohydrate (g)": "84.2",
+      "Natri (mg)": "1.91",
+      "Calci (mg)": "50.3"
+    }
+  }
+}

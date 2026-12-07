@@ -1,0 +1,64 @@
+{
+  "id": "0018",
+  "image": "0018.jpeg",
+  "meta": {
+    "token_count": 229,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "RONG BIỂN NƯỚNG GENKAI VỊ BBQ",
+    "net_weight": "15 g (6 gói X 2,5g)",
+    "manufacturer": "CÔNG TY TNHH SẢN XUẤT GENKAI",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "RONG BIỂN (32%),",
+      "ĐƯỜNG,",
+      "BỘT GIA VỊ THỊT NƯỚNG (5%)",
+      "(ĐƯỜNG,",
+      "GIA VỊ",
+      "(HÀNH TÂY,",
+      "TỎI,",
+      "ỚT,",
+      "TIÊU ĐEN),",
+      "MUỐI,"
+    ],
+    "additives": [
+      "HƯƠNG VỊ THỊT NƯỚNG (HƯƠNG VỊ TỔNG HỢP),",
+      "BỘT NGỌT (INS 621),",
+      "MALTODEXTRIN,",
+      "BỘT NƯỚC TƯƠNG,",
+      "ACID CITRIC (INS 330),",
+      "HƯƠNG VỊ THỊT HUN KHÓI (HƯƠNG VỊ GIỐNG TỰ NHIÊN)),"
+    ],
+    "warnings": [
+      "KHÔNG SỬ DỤNG SẢN PHẨM HẾT HẠN SỬ DỤNG HOẶC BỊ XÌ HƠI.",
+      "KHÔNG SỬ DỤNG NẾU DỊ ỨNG HOẶC MẪN CẢM VỚI BẤT KÌ THÀNH PHẦN NÀO CỦA SẢN PHẨM."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG": "309 kcal",
+      "CHẤT ĐẠM": "18,1 g",
+      "CARBOHYDRAT": "53,6 g",
+      "CHẤT BÉO TỔNG": "2,5 g",
+      "ĐƯỜNG TỔNG": "51,9 g",
+      "NATRI": "1374 mg"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "0038",
+  "image": "0038.jpeg",
+  "meta": {
+    "token_count": 157,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 3,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Sữa Yến Mạch Vị Nguyên Bản OATSIDE",
+    "net_weight": "",
+    "manufacturer": "OATSIDE (THAILAND) LIMITED.",
+    "origin": "Thai Lan.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa yến mạch 96.7%",
+      "[nước,", 
+      "yến mạch],",
+      "dầu hạt cải,",
+      "muối,",
+      "hỗn hợp vitamin (E, B3, B1, B6, B12),",
+      "vitamin D."
+    ],
+    "additives": [
+      "phosphat INS 340(ii),",
+      "khoáng chất calci",
+      "chất điều chỉnh độ acid dikali hydro carbonat,"
+    ],
+    "warnings": [
+      "Sản phẩm có thể chứa gluten. Được sản xuất trên thiết bị chế biến đậu nành, các loại hạt, sản phẩm sữa."
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "0524",
+  "image": "0524.jpeg",
+  "meta": {
+    "token_count": 503,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 5,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Nui Nơ CÁ HỒI XỐT RAU Farfalle pasta salmon vegetables sauce",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SÀI GÒN FOOD - CHI NHÁNH VĨNH LỘC",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "hành tây: 5%,",
+      "cá hồi: 3,5%,",
+      "cà rốt: 3%,",
+      "khoai tây:",
+      "Nước,",
+      "nui nơ: 24,2%,",
+      "dầu thực vật,",
+      "cà chua cô đặc: 2,5%,",
+      "bắp: 2%,",
+      "bơ lạt,",
+      "đường tinh luyện,",
+      "lá kinh giới.",
+      "kem sữa tươi,",
+      "tỏi,",
+      "hạt nêm,",
+      "muối I-ốt,"
+    ],
+    "additives": [
+      "chất ổn định (INS 415),"
+    ],
+    "warnings": [
+    ],
+    "nutrition_value": {
+      "Năng": "135 - 251 kcal",
+      "Chất đạm lượng": "4.6 - 8,6 g",
+      "Carbohydrat": "13,5 - 25,0 g",
+      "Chất béo": "7,0 - 13,0 g g",
+      "Đường tổng số": "5,6 - 10,3 mg",
+      "Natri": "454 - 842"
+    }
+  }
+}

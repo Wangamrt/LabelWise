@@ -1,0 +1,75 @@
+{
+  "id": "0474",
+  "image": "0474.jpeg",
+  "meta": {
+    "token_count": 420,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 18,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 15
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "XÚC XÍCH PHG MA CHEESY",
+    "net_weight": "250 g",
+    "manufacturer": "TY CỔ PHẦN CÔNG DAESANG ĐỨC VIỆT",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(thịt heo,",
+      "thịt gà),",
+      "nước đá,",
+      "phô mai 10%(*),",
+      "VỎ bọc bằng",
+      "tinh bột bắp,",
+      "đạm đậu nành,",
+      "(muối,",
+      "đường,",
+      "tiêu),",
+      "ruột collagen",
+      "ruột tự nhiên),",
+      "bột phô mai 0.5%,",
+      "chiết xuất nấm men,",
+      "hương phô mai tổng",
+      "hợp,",
+      "hương thịt tổng hợp,",
+      "màu thực phầm tự nhiên chiết xuất từ ớt,"
+    ],
+    "additives": [
+      "chất ổn định (1414, 420(i)),",
+      "chất nhũ hóa (450(i)),",
+      "chất điều vị (621),",
+      "chất điều chỉnh độ acid (262(i). 331(iii)),",
+      "chất chống oxy hóa (316),",
+      "chất giữ màu (250)."
+    ],
+    "warnings": [
+      "Nếu sản phẩm đã cắt túi nên sử dụng hết ngay, nếu không hết phải dán kín lại bảo quản trong tủ lạnh và sử dụng hết trong vòng 1 - 2 ngày",
+      "Không sử dụng thành sản phẩm sau ngày hết hạn,"
+    ],
+    "nutrition_value": {
+      "Năng lượng (kcal)": "240",
+      "Protein (g)": "14.5",
+      "Carbohydrate (g)": "6.91",
+      "Đường tổng số (g)": "2.46",
+      "Lipid (g)": "16.9",
+      "Chất béo bão hòa (g)": "6.56",
+      "Natri (mg)": "621",
+      "Xơ dinh dưỡng (g)": "1.23",
+      "Canxi (mg)": "30.5"
+    }
+  }
+}

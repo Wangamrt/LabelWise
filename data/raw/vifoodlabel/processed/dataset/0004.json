@@ -1,0 +1,70 @@
+{
+  "id": "0004",
+  "image": "0004.jpeg",
+  "meta": {
+    "token_count": 310,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công Ty CP Sữa Việt Nam. Vietnam Dairy Products JSC.",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "Xem trên hộp/",
+    "ingredients": [
+      "Sữa chiết từ đậu nành nguyên hạt (52,3%),",
+      "nuớc,",
+      "đường (5%),",
+      "mè đen nghiền (16 g/l),",
+      "dầu thực vật",
+      "muối ăn,",
+      "water,",
+      "sugar (5%),",
+      "black sesame paste (16 g/l),",
+      "vegetable oil,",
+      "salt, nature identical flavour,"
+    ],
+    "additives": [
+      "chất nhũ hóa (471, 460(i), 466) có nguồn gốc từ thực vật,",
+      "hương liệu giống tự nhiên dùng cho thực phẩm,",
+      "vitamin (E, B3, A, D3, Biotin),",
+      "chất điều chỉnh độ acid (500(il))/ Whole soybean base (52.3%),",
+      "emulsifiers (471, 460(i), 466) from plant source,",
+      "vitamins (E, B3, A, D3, Biotin),",
+      "acidity regulator (500(ii))."
+    ],
+    "warnings": [
+      "Có chứa đậu nành, mè/ Contains soy, sesame.",
+      "Dùng cho người trên 4 tuổi không dị ứng với thành phần của sản phẩm."
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG ENERGY": "53,1 kcal",
+      "CHẤT ĐẠM/ PROTEIN": "1,2 g",
+      "CHẤT BÉO/ TOTAL FAT": "2,7 g",
+      "CARBOHYDRAT/ CARBOHYDRATE": "6,0 g",
+      "ĐƯỜNG TỔNG SỐ/ TOTAL SUGARS": "5,5 g",
+      "NATRI/ SODIUM": "32 MG",
+      "VITAMIN A": "175 IU",
+      "VITAMIN D3": "60 IU",
+      "VITAMIN E": "1,0 mg",
+      "NIACIN (VITAMIN B3)": "1,0 mg",
+      "BIOTIN": "9,0 μg"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "0476",
+  "image": "0476.jpeg",
+  "meta": {
+    "token_count": 312,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 20,
+      "MANUFACTURER": 2,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công biến Thực ty TNHH Chế phẩm Đồng Nai",
+    "origin": "Việt Nam",
+    "mfg_date": "15/03/2026",
+    "expiry_date": "15/09/2026",
+    "ingredients": [
+      "muối,",
+      "đạm",
+      "đạm đậu",
+      "nành,",
+      "Thịt heo,",
+      "thịt gà,",
+      "vỏ bọc collagen,",
+      "đường,",
+      "nước,",
+      "chiết xuất từ heo,",
+      "rượu nếp,",
+      "chất xơ từ lúa mì,",
+      "tiêu,",
+      "rượu Mai Quế Lộ,",
+      "cọ olein tinh luyện,",
+      "dầu đại hồi,"
+    ],
+    "additives": [
+      "chất nhũ hóa (450(iii),",
+      "chất chỉnh độ acid",
+      "chất điều vị 451(i), 452(i), 450(i)),",
+      "chất chống oxy hóa (307b),",
+      "phẩm màu tổng hợp (129),",
+      "chất bảo  quản (250)."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm hết hạn, hư hỏng hoặc khi dị ứng với bất kì thành phần nào của sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "535 kcal",
+      "Chất đạm": "16,3 g",
+      "Carbohydrat": "23,2 g",
+      "Đường tổng số": "23,1 g",
+      "Chất béo": "41,9 g",
+      "Natri": "1112 mg"
+    }
+  }
+}

@@ -40,3 +40,13 @@ qwen2.5-3b:
   checkpoint: Qwen/Qwen2.5-3B-Instruct
   kind: causal
   dtype: fp16
+
+# vòng 2 (tải về models/ trên ổ D — scripts/download_models.py)
+bge_reranker:
+  checkpoint: models/bge-reranker-v2-m3
+  kind: cross_encoder
+  dtype: fp16
+qwen3-1.7b:
+  checkpoint: models/qwen3-1.7b
+  kind: causal
+  dtype: bf16

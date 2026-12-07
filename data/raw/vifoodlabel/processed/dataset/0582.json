@@ -1,0 +1,61 @@
+{
+  "id": "0582",
+  "image": "0582.jpeg",
+  "meta": {
+    "token_count": 358,
+    "entity_counts": {
+      "INGREDIENT": 18,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 3,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Sốt Tokpokki truyền thống Hàn Quốc",
+    "net_weight": "",
+    "manufacturer": "NAM CHI NHÁNH CÔNG TY TNHH DAESANG VIỆT TẠI Hải DƯƠNG",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "đường ngô (HFCS),",
+      "tương ớt Gochujang,",
+      "tỏi,",
+      "cà chua cô đặc,",
+      "muối,",
+      "cồn thực phẩm,",
+      "vừng,",
+      "chiết xuất hải sản (mực, tôm, cá),",
+      "chiết xuất hành,",
+      "bột vi khuẩn lactic lên men,",
+      "maltodextrin",
+      "chiết xuất Yucca."
+    ],
+    "additives": [
+      "chất điều VỊ (INS621, INS631) INS627),",
+      "chất làm dày (INS1422, INS415),",
+      "chất tạo màu tự nhiên (INS160c(i)),",
+      "chất điều chỉnh độ acid (INS330),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa hải sản, tinh bột, đường."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "213,6 ~ 320.4 kcal",
+      "Carbohydrat:": "48,3 ~ 72,48 g",
+      "Chất đạm:": "2,9 ~ 4,5 g",
+      "Chất béo:": "0,8 ~ 1,5 g",
+      "Natri (Na):": "<2500 mg",
+      "Đường tổng số": "38,4 ~ 57,6 g"
+    }
+  }
+}

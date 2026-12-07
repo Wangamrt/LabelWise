@@ -1,0 +1,60 @@
+{
+  "id": "0477",
+  "image": "0477.jpeg",
+  "meta": {
+    "token_count": 202,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 6,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "DẺO KING HẢI TẶC KẸO HƯƠNG HỖN HỢP",
+    "net_weight": "",
+    "manufacturer": "lượng tổng số béo đạm",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "ĐƯỜNG,",
+      "MẠCH",
+      "NHA",
+      "GELATIN, MALTOSE,",
+      "ĐƯỜNG TREHALOSE,",
+      "NƯỚC CỐT DỪA,"
+    ],
+    "additives": [
+      "CHẤT LÀM DÀY (1200, 440, 407),",
+      "NƯỚC ÉP TRÁI CÂY CÔ ĐẶC (TÁO, CHANH) 1442, (4,2%),",
+      "CHẤT LÀM ẨM (420(ii)),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330, 296, 331(iii)),",
+      "HƯƠNG LIỆU (TỔNG HỢP, GIỐNG TỰ NHIÊN),",
+      "CHẤT TẠO MÀU TỰ NHIÊN (150a, 171, 164, 141(ii), 100(i)),",
+      "NƯỚC ÉP CÀ RỐT ĐEN CÔ ĐẶC,",
+      "CHẤT LÀM BÓNG (903, 901)."
+    ],
+    "warnings": [
+      "DÙNG NGAY SAU KHI MỞ GÓI.",
+      "TRẺ EM CẦN CÓ SỰ GIÁM SÁT CỦA NGƯỜI LỚN KHI ĂN."
+    ],
+    "nutrition_value": {
+      "Năng": "320 kcal",
+      "Carbohydrat": "74,9 g",
+      "Đường": "53,3 g",
+      "Chất": "0,3 g",
+      "Natri": "62 mg"
+    }
+  }
+}

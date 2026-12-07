@@ -1,0 +1,84 @@
+{
+  "id": "0359",
+  "image": "0359.jpeg",
+  "meta": {
+    "token_count": 434,
+    "entity_counts": {
+      "ADDITIVE": 24,
+      "INGREDIENT": 16,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Mì ly ăn liền",
+    "net_weight": "65 g",
+    "manufacturer": "ASIA FOODS CORPORATION CÔNG TY cổ PHẦN THỰC PHẨM Á CHÂU ASIAFOODS đường ĐT 743, khu phố 1B, phường An Phú, thành phố Hồ Chí Minh, Việt Nam. Số 9/2",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "mì,",
+      "dầu thực vật tinh luyện,",
+      "muối,",
+      "đường,",
+      "Bột",
+      "Protein",
+      "đậu nành,",
+      "muối,",
+      "dầu thực vật tinh luyện,",
+      "bột tôm (19 g/ 1000 g),",
+      "ớt,",
+      "dịch đạm tôm,",
+      "bắp sấy,",
+      "hành lá sấy,",
+      "ruốc sấy,",
+      "đường,"
+    ],
+    "additives": [
+      "chất làm dày (INS 1420, INS 451(i)),",
+      "chất tạo xốp (INS 452(i), INS 500(i), INS 500(ii)),",
+      "chất điều ổn định vị (INS 466, INS 405, INS 501(i)),",
+      "chất nhũ hóa (INS 322(i), INS 471, INS 475),",
+      "phẩm màu tự nhiên (INS 160b(i), INS 101(iii),",
+      "chất chống oxy hóa (INS 320, INS 321),",
+      "chất điều chỉnh độ acid (INS 330).",
+      "chất điều vị (INS 621, INS 627, INS 631, INS 364(ii)),",
+      "hương liệu tổng hợp (hương tiêu),",
+      "chất điều chỉnh độ acid (INS 330, INS 296, INS 260),",
+      "hương liệu tổng hơp (hương chanh),",
+      "bột béo thực vật,",
+      "hương liệu tổng hợp (hương rau),",
+      "hương liệu tổng hợp (hương hành),",
+      "chống chất đông vón (INS 551),",
+      "phẩm màu tự nhiên (INS 160c(i)),",
+      "chất tạo ngọt tổng hợp (INS 951),",
+      "chất chống oxy hóa (INS 321)."
+    ],
+    "warnings": [
+      "- Sản phẩm chứa các nguyên liệu có nguồn gốc từ lúa mì, đậu nành, thủy sản, sữa.",
+      "- Không dùng sản phẩm hết hạn sử dụng. Không sử dụng đối với người có khả năng mẫn cảm hoặc di ứng với các thành phần trong sản phẩm.",
+      "Bảo quản ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Không để gần hóa chất hoặc sản phẩm có mùi mạnh."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "411,0 Kcal",
+      "Chất đạm": "11,5 g",
+      "Carbohydrat": "59,3 g",
+      "Đường tổng số": "1,5 g",
+      "Chất béo": "13,2 g",
+      "Chất béo bão hòa": "7,3 g",
+      "Natri": "2800 mg"
+    }
+  }
+}

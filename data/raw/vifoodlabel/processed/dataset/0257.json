@@ -1,0 +1,85 @@
+{
+  "id": "0257",
+  "image": "0257.jpeg",
+  "meta": {
+    "token_count": 259,
+    "entity_counts": {
+      "ADDITIVE": 20,
+      "INGREDIENT": 23,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 8,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THỰC PHẨM BỔ SUNG: SOLITE BÁNH BÔNG LAN TẦNG KEM PHÔ MAI",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Trứng (21,7%)",
+      "bột mì,",
+      "(dầu nành,",
+      "dầu cọ)",
+      "đường",
+      "mạch nha,",
+      "shortening,",
+      "bột phô mai (3,6%),",
+      "tinh bột bắp,",
+      "sữa tươi,",
+      "muối i-ốt.",
+      "Eggs (21,7%),",
+      "wheat flour,",
+      "(soya,",
+      "palm),",
+      "sugar,",
+      "maltose syrup,",
+      "shortening,",
+      "cheese powder (3,6%),",
+      "corn starch,",
+      "fresh milk,",
+      "iodized salt."
+    ],
+    "additives": [
+      "chất làm ẩm (420(ii), 422, 420(i))",
+      "chất nhũ hóa (471, 477, 475, 322(i), 1520, 491, 470(i))",
+      "chất ổn định (1422, 466, 415),",
+      "chất tạo xốp (450(i), 500(ii), 503(ii)),",
+      "chất điều chỉnh độ acid (575, 330),",
+      "calci carbonat,",
+      "chất bảo quản (281 202),",
+      "hương liệu tự nhiên,",
+      "humectants (420(ii), 422, 420(i))",
+      "emulsifiers (471, 477, 475, 322(i), 1520, 491, 470(i))",
+      "stabilizers (1422 ,466, 415)",
+      "raising agents (450(i), 500(ii), 503(ii)),",
+      "acidity regulators (575, 330),",
+      "calcium carbonate",
+      "preservatives (281, 202),",
+      "natural flavor"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa lúa mì, trứng, sữa, đậu nành",
+      "Contains wheat, egg, milk, soy."
+    ],
+    "nutrition_value": {
+      "Energy Năng lượng:": "420 kcal 21%",
+      "Protein/ Chất đạm:": "4.8g 10%",
+      "Carbohydrate/ Carbohydrat": "41,6g",
+      "Total Fat/ Sugars/ Chất Đường béo: tổng số": "21,5g 13%",
+      "Total": "26 g 46%",
+      "Saturated Fat/ Chất béo bão hòa:": "10,5g 53%",
+      "Sodium/ Natri:": "420 mg 21%",
+      "Calcium/ Canxi:": "200 mg 29%"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "0368",
+  "image": "0368.jpeg",
+  "meta": {
+    "token_count": 310,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH NƯỚNG GIÒN C'EST BON BAGUETTE BƠ TỎI ĐÚT LÒ VỊ",
+    "net_weight": "180 g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "BỘT Mì,",
+      "ĐƯỜNG,",
+      "SHORTENING THỰC VẬY VÀ ĐỘNG VẬT,",
+      "DẦU THỰC VẬT,",
+      "BƠ LẠT 2,5%,",
+      "TRỨNG,",
+      "MUỐI I-ỐT;",
+      "MẠCH NHA GLUCOSE",
+      "GLUTEN LÚA MÌ",
+      "TỎI PHI 0,7%,",
+      "GELATIN,",
+      "VẢY RAU MÙI TÂY,"
+    ],
+    "additives": [
+      "CHẤT TẠO XỐP (503(ii); 500(ii). 341(i))",
+      "BỘT CHIẾT XUẤT NẤM MEN,",
+      "HƯƠNG LIỆU (GIỐNG TỰ NHIÊN TỔNG HỢP) BƠ",
+      "CHẤT XỬ LÝ BỘT (223) 1100(i);",
+      "(HƯƠNG BÁNH Mì)",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (296).",
+      "CHẤT TẠO MÀU TỔNG HỢP (160a(i)-"
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ CHỨA CÁC THÀNH PHẦN DỊ ỨNG SAU: LÚA Mì, SỮA; ĐẬU NÀNH, TRỨNG SULFIT VÀ có THỂ CHỨA TÔM, CÁ",
+      "BẢO QUẢN NƠI KHÔ RÁO THOÁNG MÁT; TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT ĐỘ CAO"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG": "156 Kcal",
+      "NATRI": "258 mg",
+      "CHẤT BÉO": "4,3 g",
+      "CHẤT BÃO HOÀ BÉO": "2,0 g",
+      "CARBOHYDRATE": "26,3 g",
+      "ĐƯỜNG TỔNG SỐ": "8,4g"
+    }
+  }
+}

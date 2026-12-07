@@ -1,0 +1,74 @@
+{
+  "id": "0475",
+  "image": "0475.jpeg",
+  "meta": {
+    "token_count": 521,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "INGREDIENT": 22,
+      "MANUFACTURER": 3,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 2,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "CÁ VIÊN NHÂN TRỨNG CÁ FISH ROE STUFFED FISH BALL",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SÀI GÒN FOOD CÔNG TY CỔ PHẦN SÀI GÒN FOOD - CHI NHÁNH VĨNH LỘC",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt cá (36,9%),",
+      "nước,",
+      "trứng cá (8,1%),",
+      "đường,",
+      "dầu thực vật,",
+      "muối I-ốt,",
+      "tinh bột bắp,",
+      "xốt mayonnaise,",
+      "đạm đậu nành,",
+      "chất xơ từ lúa mì,",
+      "đạm gluten của lúa mì,",
+      "bột",
+      "lòng trắng trứng,",
+      "hành tím,",
+      "tỏi,",
+      "bột gia vị",
+      "Fish Sauce Plus,",
+      "Transglutaminase,",
+      "D-xylose,",
+      "hương thịt,",
+      "bột gia vị thịt heo,",
+      "bột giấm"
+    ],
+    "additives": [
+      "chất ổn định (INS 1414, INS 450(i), INS 450(iii), INS 451(i), INS 170(ii),",
+      "chất làm dày (INS 420(ii),",
+      "INS 425, INS 415, INS 407),",
+      "chất điều vị (INS 621),",
+      "phẩm màu tổng",
+      "hợp (INS 110),",
+      "chất điều chỉnh độ acid (INS 500(i))."
+    ],
+    "warnings": [
+      "Không sử dụng nếu thấy sản phẩm bị rách bao bì, biến dạng,"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "90 kcal",
+      "Chất đạm": "8,7 g",
+      "Carbohydrat": "5,0 g",
+      "Chất béo": "3,8 g",
+      "Đường tổng số": "2,1 g",
+      "Natri": "611 mg"
+    }
+  }
+}

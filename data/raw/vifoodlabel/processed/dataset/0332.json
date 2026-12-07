@@ -1,0 +1,64 @@
+{
+  "id": "0332",
+  "image": "0332.jpeg",
+  "meta": {
+    "token_count": 350,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 7,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Sốt spaghetti Bolognese(*) Thịt bằm ?????? Bolognese Sauce",
+    "net_weight": "",
+    "manufacturer": "Phố CÔNG TY TNHH DAESANG VIỆT Sông Thao, CHI phường Thọ Sơn, thành phố Việt NAM Trì, tỉnh Phú Thọ, Việt Nam Lô huyện 10.1 đường SỐ NHÁNH 1, khu CÔNG TY TNHH DAESANG VIỆT NAM TẠI HẢI DƯƠNG Cẩm Giàng, tỉnh Hải công nghiệp Cẩm Điền - Lương Điền, xã Lương Điền, Dương, Việt Nam O?Food",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "cà chua tươi (26%),",
+      "thịt heo bằm (10%),",
+      "cà chua cô đặc (8,5%),",
+      "đường,",
+      "hành tây,",
+      "bột nêm thịt bò,",
+      "dầu cọ,",
+      "muối,",
+      "tiêu đen,",
+      "lá basil,",
+      "lá oregano,",
+      "hưong liệu: hương bò và hương tỏi tổng hợp."
+    ],
+    "additives": [
+      "chất làm dày (INS1422),",
+      "chất điều vị (INS621),",
+      "chất nhũ hoá (INS471),",
+      "chất tạo màu tự nhiên (INS 160c(i)),"
+    ],
+    "warnings": [
+      "Bảo quản nơi khổ ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng cho người dị ứng với các thành trực phần tiếp."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "70 ~ 106",
+      "Carbohydrat": "9,1 ~ 13,7",
+      "Chất đạm": "2,9 ~ 4,4",
+      "Chất béo": "2,5 ~ 3,8",
+      "Natri (Na)": "< 900",
+      "Đường tổng số": "6,6 ~ 10,0"
+    }
+  }
+}

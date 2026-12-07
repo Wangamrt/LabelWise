@@ -1,0 +1,56 @@
+{
+  "id": "0003",
+  "image": "0003.jpeg",
+  "meta": {
+    "token_count": 183,
+    "entity_counts": {
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 9,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "Trail Mix Việt quất",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH KASH FINE FOOD",
+    "origin": "Việt Nam",
+    "mfg_date": "18/11/2025",
+    "expiry_date": "18/11/2026",
+    "ingredients": [
+      "(Hạnh nhân lát,",
+      "óc chó,",
+      "hạt điều,",
+      "bí xanh),",
+      "nam việt",
+      "quất (3.3%),",
+      "việt quâts (2,5%),",
+      "nho vàng,",
+      "nho đen"
+    ],
+    "additives": [],
+    "warnings": [
+      "Sản phẩm có chứa hạt và có thể chứa đạm lúa mì.",
+      "Không dùng sản phẩm đã hết hạn sử dụng, hoặc có dấu hiệu hư hỏng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "550kcal",
+      "Chất đạm": "18,4g",
+      "Carbohydrate tổng": "27,4g",
+      "Đường tổng": "20,79",
+      "Natri": "3,7mg"
+    }
+  }
+}

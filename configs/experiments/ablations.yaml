@@ -1,0 +1,108 @@
+base: B5 vòng 1 (LABELWISE_VLM=0, vlm_pack=false)
+note: 'mỗi mục: tag lần chạy -> các cờ đổi so với B5; A3–A6 retrieval_only (không
+  gọi LLM)'
+ablations:
+  A1:
+    A1_no_ocr:
+      use_ocr: false
+  A2:
+    A2_images_only:
+      use_metadata: false
+    A2_metadata_only:
+      use_ocr: false
+      use_caption: false
+      use_vqa: false
+  A3:
+    A3_clip_only:
+      use_text: false
+      w_clip: 1.0
+      w_text: 0.0
+      retrieval_only: true
+    A3_text_only:
+      use_clip: false
+      w_clip: 0.0
+      w_text: 1.0
+      retrieval_only: true
+    A3_hybrid:
+      retrieval_only: true
+  A4:
+    A4_topn10:
+      top_n: 10
+      retrieval_only: true
+    A4_topn20:
+      top_n: 20
+      retrieval_only: true
+    A4_topn50:
+      top_n: 50
+      retrieval_only: true
+  A5:
+    A5_ret1.0_itm0.0:
+      w_ret: 1.0
+      w_itm: 0.0
+      use_ce: false
+      retrieval_only: true
+    A5_ret0.7_itm0.3:
+      w_ret: 0.7
+      w_itm: 0.3
+      use_ce: false
+      retrieval_only: true
+    A5_ret0.5_itm0.5:
+      w_ret: 0.5
+      w_itm: 0.5
+      use_ce: false
+      retrieval_only: true
+    A5_ret0.3_itm0.7:
+      w_ret: 0.3
+      w_itm: 0.7
+      use_ce: false
+      retrieval_only: true
+  A6:
+    A6_no_ce:
+      use_ce: false
+      retrieval_only: true
+    A6_ce:
+      retrieval_only: true
+  A7:
+    A7_k1:
+      top_k: 1
+    A7_k3:
+      top_k: 3
+    A7_k5:
+      top_k: 5
+  A8:
+    A8_plain_prompt:
+      strict_prompt: false
+  A9:
+    A9_no_postcheck:
+      postcheck: false
+  A10:
+    A10_base:
+      abstain_threshold: 0.0
+  A11:
+    A11_flan_t5_base:
+      llm: flan-t5-base
+    A11_flan_t5_large:
+      llm: flan-t5-large
+    A11_qwen2.5_3b:
+      llm: qwen2.5-3b
+  A12:
+    A12_no_translate:
+      translate: false
+  A14:
+    A14_no_key_facts:
+      key_facts: false
+  A15:
+    A15_no_name_match:
+      use_name: false
+  A16:
+    A16_no_fact_answer:
+      fact_answer: false
+  A17:
+    A17_no_name_cands:
+      name_cands: 0
+  A18:
+    A18_no_name_rescue:
+      name_rescue: false
+  A19:
+    A19_no_guard:
+      guard: false

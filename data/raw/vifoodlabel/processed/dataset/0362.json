@@ -1,0 +1,60 @@
+{
+  "id": "0362",
+  "image": "0362.jpeg",
+  "meta": {
+    "token_count": 271,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 7,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 10
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Bakery Pizza Phô Mai CHEESE PIZZA",
+    "net_weight": "",
+    "manufacturer": "LIÊN HIỆP HỢP TÁC XÃ THƯƠNG MẠI TP. HỒ CHÍ MINH (SAIGON CO-OP) CÔNG TY CỔ PHẦN THỰC PHẨM GN P.02B Đường Trung Tâm, Khu Công Nghiệp Long Hậu mở rộng, Xã Cần Giuộc, Tỉnh Tây Ninh, Việt Nam",
+    "origin": "Việt Nam",
+    "mfg_date": "02.02.2026",
+    "expiry_date": "02.02.2026",
+    "ingredients": [
+      "(bột mì,",
+      "nước,",
+      "dầu",
+      "hạt cải,",
+      "muối,",
+      "men (Saccharomyces",
+      "cerevisiae)),",
+      "(sữa bò,",
+      "muối,",
+      "enzyme đông sữa,",
+      "khuẩn",
+      "sữa,"
+    ],
+    "additives": [
+      "phẩm màu tổng hợp (INS 160a(i)))."
+    ],
+    "warnings": [
+    ],
+    "nutrition_value": {
+      "Năng lượng": "273 kcal",
+      "Chất béo": "10.5 g",
+      "Carbohydrat": "30.3 g",
+      "Chất đạm": "14.3 g",
+      "Đường tổng số": "1.6 g",
+      "Natri": "545 mg"
+    }
+  }
+}

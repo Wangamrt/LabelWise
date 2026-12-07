@@ -1,0 +1,53 @@
+{
+  "id": "0171",
+  "image": "0171.jpeg",
+  "meta": {
+    "token_count": 203,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 3,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 3,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Vietnam Nam Việt",
+    "mfg_date": "20:44 17 02 26",
+    "expiry_date": "P2 14 10 26",
+    "ingredients": [
+      "Sữa hoàn toàn từ sữa bò tươi (99,8%)",
+      "Fresh cow milk (99.8%)"
+    ],
+    "additives": [
+      "chất ổn định (471, 407, 412)",
+      "stabilizers (471, 407, 412)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Store in a cool and dry place.",
+      "Sản phẩm có chứa sữa.",
+      "Contains milk."
+    ],
+    "nutrition_value": {
+      "Năng lượng Energy": "64.6 kcal",
+      "Chất đạm Protein": "3,1 g",
+      "Carbohydrat Carbohydrate": "4,5 g",
+      "Chất béo Total Fat": "3,8 g",
+      "Natri Calcium": "40 mg",
+      "Calci": "109 mg"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "0233",
+  "image": "0233.jpeg",
+  "meta": {
+    "token_count": 230,
+    "entity_counts": {
+      "INGREDIENT": 10,
+      "NUTRITION_NAME": 18,
+      "NUTRITION_VALUE": 16
+    },
+    "num_relations": 16,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước",
+      "quả ổi (27%),",
+      "đường mía",
+      "chanh (3%),",
+      "sơ ri (2%).",
+      "Water,",
+      "pink guava (27%),",
+      "cane sugar,",
+      "lime (3%),",
+      "acerola cherry (2%)"
+    ],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Vitamin C": "70%",
+      "Sắt /Iron": "0.00mg 0%",
+      "Ka-li /Potassium": "100mg 2%",
+      "Can-xi /Caicium": "5.10mg 0%",
+      "Vitamin D": "0mcg 0%",
+      "Chất đạm Added Sugars Protein": "0g",
+      "Đường thêm vào Total Sugars": "12g 24%",
+      "Đường tổng Dietary Fiber": "24g",
+      "Chất xơ Carbohydrate": "0g 0%",
+      "Carbohydrate Sodium": "25g 9%",
+      "Na-tri Cholesterol": "0mg 0%",
+      "Cholesterol": "0mg 0%",
+      "Chất béo trans Trans Fat": "0g",
+      "Chất béo bão hòa Saturated Fat": "0g 0%",
+      "Chất béo toàn phần Total Fat": "0g 0%",
+      "Năng lượng Calories": "100"
+    }
+  }
+}

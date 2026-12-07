@@ -1,0 +1,58 @@
+{
+  "id": "0451",
+  "image": "0451.jpeg",
+  "meta": {
+    "token_count": 268,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 5,
+      "NUTRITION_VALUE": 5,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 5,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "(nước,",
+      "sữa bột nguyên kem,",
+      "sữa bột tách béo),",
+      "nước ép táo hoàn nguyên (10%),",
+      "đường,",
+      "calcium lactate pentahydrate,",
+      "zinc gluconate,"
+    ],
+    "additives": [
+      "chất ổn định (466),",
+      "chất điều chỉnh độ acid (388, 331(iii)),",
+      "hương liệu tổng hợp (hương bánh quy kem),",
+      "chất tạo ngọt tổng hợp (950; 955)",
+      "hợp hợp vitamin (B3, E)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa Không dùng cho người có dị ứng với thành phần này của sản phẩm.",
+      "Dành cho người từ 4 tuổi trở lên.",
+      "Không sử dụng sản phẩm quá hạn."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "135,4 kcal Natri ≤211 mg",
+      "Chất đạm": "1,56 g Vitamin B3 ≥2,7 mg",
+      "Chất béo": "1,36 g Vitamin E ≥2,1 mg",
+      "Carbohydrat": "29 g Canxi ≥119 mg",
+      "Đường tổng số": "25 g Kẽm ≥1,2 mg"
+    }
+  }
+}

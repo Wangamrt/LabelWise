@@ -1,0 +1,56 @@
+{
+  "id": "0546",
+  "image": "0546.jpeg",
+  "meta": {
+    "token_count": 169,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY AJINOMOTO VIỆT NAM, KCN Biên Hòa I, P. Trấn Biên, Nhà máy Long Thành, KCN Long Thành, X. An Phước, T. Đồng Nai",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "bột kem không sữa,",
+      "maltodextrin,",
+      "sữa bột gầy 10 %,",
+      "bột trà 6% (trà xanh Thái Nguyên 3 %)",
+      "muối,",
+      "dầu cọ,"
+    ],
+    "additives": [
+      "(hương trà,",
+      "hương sữa),",
+      "chất chống đông vón (Dioxyd silic vô định hình),",
+      "chất tạo ngọt tổng hợp (Acesulfam) kali)."
+    ],
+    "warnings": [
+      "Sản phẩm không dành cho người nhạy cảm với sữa và gluten."
+    ],
+    "nutrition_value": {
+      "Năng lượng (kcal)": "57 ~ 99",
+      "Chất đạm (g)": "≥ 0.5",
+      "Chất béo (g)": "≤ 2,5",
+      "Carbohydrat (g)": "< 18",
+      "Đường tổng số (g)": "≤ 15,5",
+      "Natri (mg)": "≤ 75"
+    }
+  }
+}

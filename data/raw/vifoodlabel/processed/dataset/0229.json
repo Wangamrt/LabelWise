@@ -1,0 +1,44 @@
+{
+  "id": "0229",
+  "image": "0229.jpeg",
+  "meta": {
+    "token_count": 293,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "NƯỚC ÉP VITAMINKA HỖN HỢP TÁO, CÀ RỐT, ĐÀO - VITAMINKAN APPLE CARROT, PEACH JUICE",
+    "net_weight": "",
+    "manufacturer": "Hortex Sp. z o.o",
+    "origin": "Ba Lan",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước ép táo (34%) từ cô đặc,",
+      "các loại trái cây nghiên cà rốt (25%); táo (11%), đào (10%) từ cô đặc;",
+      "nước,"
+    ],
+    "additives": [
+      "hương liệu tổng hợp.",
+      "vitamin C 16 mg/ 100 ml 20% RNI và vitamin E 1,8 mg/ 100 ml 15% RNI."
+    ],
+    "warnings": [
+      "Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp. Bảo quản lạnh sau khi mở bao bì và sử dụng trong vòng 2 ngày",
+      "Không sử dụng khi sản phẩm đã hết hạn sử dụng",
+      "Sản phẩm có thể có lắng đọng tự nhiên từ trái cây, hoàn toàn không ảnh hưởng chất lượng sản phẩm"
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "0320",
+  "image": "0320.jpeg",
+  "meta": {
+    "token_count": 298,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 19,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Xốt Spaghetti Rose Thịt Cua Crab Rose Spaghetti Sauce",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "19.01.2026 16:03",
+    "expiry_date": "19.01.2027",
+    "ingredients": [
+      "Nước;",
+      "cà chua cắt hạt lựu (21%);",
+      "cà chua CÔ đặc (9%);",
+      "kem sữa béo,",
+      "hành tây,",
+      "cà rốt",
+      "bột kem không sữa,",
+      "đường,",
+      "bột sữa,",
+      "thịt cua (2%);",
+      "bột phô mai,",
+      "dầu nành,",
+      "muối i-ốt,",
+      "bột tỏi,",
+      "bột",
+      "nguyên trứng",
+      "gia vị bò,",
+      "húng quế,",
+      "nguyệt quế."
+    ],
+    "additives": [
+      "chiết xuất gà",
+      "các chất làm dày (1422) 415),",
+      "các chất điều vị (621; 627, 631),",
+      "hương liệu cua tổng hợp",
+      "chiết xuất nấm men,",
+      "bột chiết xuất hến;",
+      "các chất bảo quản (211; 202),",
+      "chiết xuất ớt,"
+    ],
+    "warnings": [
+      "Không dùng cho người bị dị ứng với các thành phần của sản phẩm.",
+      "Không dùng sản phẩm khi đã hết hạn sử dụng hoặc gói phồng to bất thường",
+      "Sau khi mở thoáng bao bì mát, nên tránh sử ánh nắng trực tiếp lại cần bảo quản lạnh và dụng sử dụng hết 1 lần, nếu còn Để Ở nhiệt độ phòng nơi khô ráo"
+    ],
+    "nutrition_value": {
+      "Năng béo": "109 kcal,",
+      "carbohydrate": "10,4 g,",
+      "chất": "6,2 g",
+      "chất đạm": "2,8",
+      "natri": "665 mg,",
+      "đường tổng": "6,2g g,"
+    }
+  }
+}

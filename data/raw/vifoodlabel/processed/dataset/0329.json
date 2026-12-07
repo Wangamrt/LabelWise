@@ -1,0 +1,59 @@
+{
+  "id": "0329",
+  "image": "0329.jpeg",
+  "meta": {
+    "token_count": 205,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH NEW CHOICE FOODS",
+    "origin": "Việt Nam",
+    "mfg_date": "08.01.26",
+    "expiry_date": "08.01.27",
+    "ingredients": [
+      "Nước",
+      "Đường",
+      "Đường HFCS"
+    ],
+    "additives": [
+      "Chất làm dày INS 407 INS 425 INS 415",
+      "Chất ổn định: INS 331(iii) INS 340(i))",
+      "Chất điều chỉnh độ acid: INS 296 INS 330 INS 327",
+      "Chất chống tạo bọt INS 900a",
+      "hương vải"
+    ],
+    "warnings": [
+      "Dùng cho trẻ từ 3 tuổi trở lên",
+      "Không ăn sau khi đông lạnh vì sau khi đông lạnh thạch Sẽ cứng lại và gây khó nuốt",
+      "Vui lòng không chơi đùa khi đang ăn.",
+      "Không dùng sản phẩm khi hết hạn sử dụng",
+      "Bảo quản nơi khô ráo thoáng mát tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "88 kcal",
+      "Chất đạm": "0g",
+      "Carbohydrat": "21g",
+      "Đường tổng số": "20.8 g",
+      "Chất béo": "0g",
+      "Natri": "79,5 mg"
+    }
+  }
+}

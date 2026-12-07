@@ -1,0 +1,90 @@
+{
+  "id": "0344",
+  "image": "0344.jpeg",
+  "meta": {
+    "token_count": 620,
+    "entity_counts": {
+      "ADDITIVE": 14,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 29,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THƯƠNG MẠI DỊCH vụ VÀ SẢN XUẤT TRÍ VIỆT PHÁT",
+    "origin": "Việt Nam",
+    "mfg_date": "28/02/2026",
+    "expiry_date": "28/02/2027",
+    "ingredients": [
+      "Dầu thực vật,",
+      "đường",
+      "muối,",
+      "nước,",
+      "đạm thực vật thủy phân,",
+      "bột thịt gà (8%)",
+      "gia vị hỗn hợp (4,9%)",
+      "bột gia vị",
+      "cà ri (1,2%);",
+      "bột mì,",
+      "bột gạo,",
+      "muối,",
+      "hành tây,",
+      "tỏi,",
+      "tiêu đen,",
+      "bột gia vị cà ri (1%),",
+      "bột",
+      "nguyên trứng",
+      "gia vị hỗn hợp (0,7%).",
+      "Nước,",
+      "đường",
+      "nước mắm",
+      "dầu thực vật",
+      "ớt",
+      "mơ,",
+      "tỏi,",
+      "muối,",
+      "giấm,",
+      "bột điều màu,"
+    ],
+    "additives": [
+      "chất điều vị (INS 621),",
+      "chiết xuất nấm men,",
+      "(hương) gà)",
+      "chiết xuất thanh lương trà,",
+      "chiết xuất quả dành dành",
+      "Chất làm dày (INS 1422, INS 1412, INS 1420).",
+      "chất điều vị (INS 621, INS 635),",
+      "chiết xuất nấm men,",
+      "chất tạo xốp (INS 500(ii))",
+      "chất điều vị (INS 621, INS 635),",
+      "chiết xuất thanh lương trà,",
+      "chiết xuất hào"
+    ],
+    "warnings": [
+      "Bảo quản kín nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp.",
+      "Không sử dụng sản phẩm hết hạn",
+      "Sản phẩm có chứa thành phần đậu nành lúa mì, trứng. hào cá."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "294 kcal",
+      "Chất đạm": "4,59 g",
+      "Carbohydrat": "43,5 g",
+      "Đường tổng số": "14,7 g",
+      "Chất béo": "11,0 g",
+      "Natri": "3570 mg"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "0464",
+  "image": "0464.jpeg",
+  "meta": {
+    "token_count": 231,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 11,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "other",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "VIỆT NAM/ VIETNAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "NƯỚC,",
+      "ĐƯỜNG",
+      "CHẤT BÉO THỰC VẬT,",
+      "MẠCH NHA,",
+      "SỮA BỘT,",
+      "NƯỚC CỐT DÂU (1%)",
+      "WATER, SUGAR",
+      "VEGETABLE FAT,",
+      "GLUCOSE SYRUP",
+      "MILK POWDER,",
+      "STRAWBERRY FRUIT COMPOUND (1%)"
+    ],
+    "additives": [
+      "CHẤT NHŨ HÓA (471 412, 466, 407, 322(i),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330)",
+      "MÀU TỰ NHIÊN (120)",
+      "HƯƠNG LIỆU TỔNG HỢP DÙNG CHO THỰC PHẨM/",
+      "EMULSIFIERS (471, 412, 466, 407, 322(i))",
+      "ACIDITY REGULATOR (330)",
+      "NATURAL COLOUR (120)",
+      "ARTIFICIAL FLAVOUR."
+    ],
+    "warnings": [
+      "CÓ CHỨA SỮA/",
+      "CONTAINS MILK.",
+      "LUÔN BẢO QUẢN Ở NHIỆT Độ DƯỚI -18 ℃"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "165 kcal",
+      "CHẤT ĐẠM/ PROTEIN": "2,1 g",
+      "CHẤT BÉO/ TOTAL FAT": "8,0 g",
+      "CARBOHYDRAT CARBOHYDRATE": "21,2 g",
+      "ĐƯỜNG TỔNG SỐ TOTAL SUGARS": "18,0 g",
+      "NATRI/ SODIUM": "24,4 mg"
+    }
+  }
+}

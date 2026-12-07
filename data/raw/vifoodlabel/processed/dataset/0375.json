@@ -1,0 +1,63 @@
+{
+  "id": "0375",
+  "image": "0375.jpeg",
+  "meta": {
+    "token_count": 523,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 12,
+      "MANUFACTURER": 12,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Má Bảy CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ VÀ SẢN XUẤT TRÍ VIỆT PHÁT Số 81, Đường Tân Hòa 2, KP. 24, P. Tăng Nhơn Phú, TP. Hồ Chí Minh, Việt Nam. CHI NHÁNH CÔNG TY TNHH PHÁT THƯƠNG MẠI DỊCH vụ VÀ SẢN XUẤT TRÍ VIỆT Số 206/14B, Đường Long Thuận, Nam. KP. 14, P. Long Phước, TP. Hồ Chi Minh, Việt TRI VIET PHAT FOODS",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "26/01/2027 26/01/2026M4",
+    "ingredients": [
+      "tỏi,",
+      "Dầu thực vật,",
+      "đường,",
+      "nước mắm,",
+      "nước mía,",
+      "thịt tôm (10%),",
+      "chiết",
+      "hành tím,",
+      "nước màu dừa,",
+      "ớt,",
+      "tiêu,",
+      "xuất nấm men,"
+    ],
+    "additives": [
+      "chất điều vị INS acid 621), (INS",
+      "chất điều chính độ 514(ii)),",
+      "chất ổn định (INS 1422)."
+    ],
+    "warnings": [
+      "Bảo quản kín, nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp.",
+      "Không sử dụng sản phẩm hết hạn.",
+      "Sản phẩm có chứa thành phần từ tôm, cá."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "334 kcal",
+      "Chất đạm": "7,06 g",
+      "Carbohydrat": "28,2 g",
+      "Đường tổng số": "27,3 g",
+      "Chất béo": "21,1 g",
+      "Natri": "3260 mg"
+    }
+  }
+}

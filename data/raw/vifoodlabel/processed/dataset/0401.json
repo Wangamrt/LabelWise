@@ -1,0 +1,58 @@
+{
+  "id": "0401",
+  "image": "0401.jpeg",
+  "meta": {
+    "token_count": 321,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 8,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 3,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "red",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Fruit 4D GUMMY KẸO DẺO VỊ ĐÀO KẸO DẺO RICHY 4D VỊ ĐÀO",
+    "net_weight": "246 g (8,68 oz).",
+    "manufacturer": "CÔNG Việt Nam. Tầng TY CỔ PHẦN RICHY GROUP Yên Hòa, Thành phố Hà Nội, RICHY 15, tòa nhà Richy, số 5 phố Nguyễn Xuân Nham, Phường Vietnam. 15th GROUP JOINT STOCK COMPANY Ward, Hanoi City, Floor, Richy Tower, No.5 Nguyen Xuan Nham, Yen Hoa CÔNG TY CỔ RICHY MIỀN BẮC Cụm công PHẦN THỰC Phùng, PHẨM xã Đan Phượng, Thành phố Hà Nội, Việt Nam. RICKY FOOD nghiệp thị trấn JOINT COMPANY",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Mạch nha,",
+      "Đường,",
+      "Gelatin,",
+      "Nước ép đào cò đặc (3.3%),",
+      "Dầu thực vật),"
+    ],
+    "additives": [
+      "Chất làm hợp chất làm ẩm (420(ii),422),",
+      "Chất điều chỉnh độ acid (330, 331(iii)),",
+      "Chất ổn định (440, 337, 452(i)),",
+      "Hỗn liệu giống tự bóng (903, 901,",
+      "Chất tạo màu tự nhiên (162, 160a(ii), 171),",
+      "Hương nhiên (Đào),",
+      "Chất tạo màu tổng hợp (133)."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, nhiệt độ bảo quản tránh ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "306 kcal 15%",
+      "Chất đạm": "8,81 g 13%",
+      "Carbohydrat": "89,42 g 21%",
+      "Đường tổng số": "64,4 g 0%",
+      "Chất béo": "0 g",
+      "Natri": "47,2 mg 2%"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0218",
+  "image": "0218.jpeg",
+  "meta": {
+    "token_count": 229,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 13,
+      "WARNING": 9
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước,",
+      "xương cá hồi),",
+      "gạo tấm 10%,",
+      "thịt tôm 6%,",
+      "rau ngót 1%,",
+      "trứng gà 1%,",
+      "dầu thực vật,",
+      "hành lá,",
+      "gấc,",
+      "muối,",
+      "đường,",
+      "chất xơ hòa tan dạng FOS 0,2%"
+    ],
+    "additives": [
+      "Calcium carbonate,",
+      "Vitamin B1 (Thiamine Mononitrate),",
+      "Vitamin B6 (Pyridoxine Hydrochloride),",
+      "Folic Acid (N-Pteroyl -L-glutamic Acid),",
+      "DHA (Docosahexaenoic Acid) 0,025%"
+    ],
+    "warnings": [
+      "SẢN PHẨM CÓ CHỨA TRỨNG, TÔM VÀ CHỨA CÁC NGUYÊN LIỆU CÓ NGUỒN GỐC TỪ SỮA, ĐẬU NÀNH, CÁ",
+      "Không đưa trực tiếp sản phẩm còn nguyên bao bì vào lò vi sóng. Không sử dụng sản phẩm nếu bao bì có dấu hiệu bị rách hoặc bị phồng",
+      "Sản phẩm này phù hợp cho trẻ từ 7 tháng tuổi trở lên và người lớn",
+      "\"Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ\"",
+      "Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {}
+  }
+}

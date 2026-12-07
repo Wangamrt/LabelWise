@@ -1,0 +1,48 @@
+{
+  "id": "0522",
+  "image": "0522.jpeg",
+  "meta": {
+    "token_count": 242,
+    "entity_counts": {
+      "INGREDIENT": 1,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "SỮA TƯƠI THANH TRÙNG",
+    "net_weight": "",
+    "manufacturer": "Công ty Cổ Phần GOOD FOOD FOR LIFE",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "100% sữa bò tươi."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không dùng sản phẩm hết hạn sử dụng hoặc bị hư"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "69 kcal",
+      "Chất đạm": "3,4 g",
+      "Carbohydrate": "4,47 g",
+      "Đường tổng số": "4.46 g",
+      "Chất béo": "4,14 g",
+      "Natri": "40 mg",
+      "Canxi": "118 mg",
+      "Kali": "162 mg",
+      "Acid béo không bão hòa": "1,37 g",
+      "Lactoses": "4,46 g"
+    }
+  }
+}

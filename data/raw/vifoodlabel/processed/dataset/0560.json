@@ -1,0 +1,74 @@
+{
+  "id": "0560",
+  "image": "0560.jpeg",
+  "meta": {
+    "token_count": 307,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 24,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 3,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THANH GRANOLA PHÚ QUÝ",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CP THỰC PHẨM DÂN ÔN - CHI NHÁNH MỸ PHƯỚC 3",
+    "origin": "Việt Nam Việt Nam Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Hạt bí,",
+      "đậu phộng",
+      "yến mạch,",
+      "mạch nha,",
+      "đường,",
+      "mè,",
+      "hạt hướng dương,",
+      "nho khô,",
+      "mơ khô,",
+      "gạo,",
+      "dầu canola,",
+      "muối.",
+      "Pumpkin seeds,",
+      "peanuts,",
+      "oats,",
+      "glucose syrup,",
+      "sugar",
+      "sesame seeds,",
+      "sunflower seeds,",
+      "raisins,",
+      "apricots,",
+      "rice,",
+      "canola oil,",
+      "salt."
+    ],
+    "additives": [
+      "chất xơ hòa tan,",
+      "soluble fiber,"
+    ],
+    "warnings": [
+      "Sản phẩm có thể chứa vết các hạt khác, đậu nành, lúa mì và mù tạt.",
+      "May contain traces of other nuts, soy, wheat and mustard."
+    ],
+    "nutrition_value": {
+      "Tổng chất béo/ Total Fat": "7 g 9 %",
+      "Chất béo bão hoà/ Saturated": "1.5 g 8 %",
+      "Natri/ Sodium": "70 mg 3 %",
+      "Tổng Carbohydrate/ Total Carbohydrate": "16 g 6 %",
+      "Chất xơ/ Fiber": "2 g 7 %",
+      "Đường/ Sugar": "5 g",
+      "Chất Đạm/ Protein": "5 g"
+    }
+  }
+}

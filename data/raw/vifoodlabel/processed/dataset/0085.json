@@ -1,0 +1,42 @@
+{
+  "id": "0085",
+  "image": "0085.jpeg",
+  "meta": {
+    "token_count": 120,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 4,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "other",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "KẸO SUPER POPPING CANDY",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH SẢN XUẤT LALA",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường,",
+      "lactose,",
+      "đường mạch nha,"
+    ],
+    "additives": [
+      "chất điều vị (621)."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm hết hạn.",
+      "Trẻ em dưới 3 tuổi phải có sự giám sát của 1 người lớn khi ăn và chơi"
+    ],
+    "nutrition_value": {}
+  }
+}

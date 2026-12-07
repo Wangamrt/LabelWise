@@ -1,0 +1,40 @@
+{
+  "id": "0121",
+  "image": "0121.jpeg",
+  "meta": {
+    "token_count": 57,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 6,
+      "PRODUCT_NAME": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH GẠO Cà Rốt Bí Đỏ",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột gạo (74%)",
+      "Tinh bột khoai tây sáp,",
+      "Tinh bột khoai tây",
+      "Đường",
+      "Bột bí đỏ (0,6%)",
+      "Bột cà rốt (0,6%)"
+    ],
+    "additives": [
+      "Vitamin A (0,02%)",
+      "Vitamin B1 (0,0008%)"
+    ],
+    "warnings": [],
+    "nutrition_value": {}
+  }
+}

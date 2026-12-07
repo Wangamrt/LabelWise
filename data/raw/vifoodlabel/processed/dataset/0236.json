@@ -1,0 +1,65 @@
+{
+  "id": "0236",
+  "image": "0236.jpeg",
+  "meta": {
+    "token_count": 335,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 12,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 3,
+      "WARNING": 3
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam/ Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "nước,",
+      "nước ép đào cô đặc,",
+      "nước ép cam cô đặc)",
+      "nước ép táo từ nước táo cô đặc 12,7%",
+      "nước",
+      "collagen thủy phân",
+      "water",
+      "(peach juice concentrate",
+      "orange juice concentrate)",
+      "apple juice from apple juice concentrate (12.7%)",
+      "water,",
+      "hydrolyzed collagen"
+    ],
+    "additives": [
+      "hương liệu giống tự nhiên và tự nhiên dùng cho thực phẩm",
+      "vitamin C",
+      "nature identical and natural flavours",
+      "Vitamin C."
+    ],
+    "warnings": [
+      "Dùng cho người từ 15 tuổi trở lên muốn bổ sung collagen.",
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Sau khi mở, đậy kín và bảo quản lạnh 6°C -8°C, dùng hết trong ngày"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "31,6 kcal",
+      "CARBOHYDRAT/ CARBOHYDRATE": "7,9 g",
+      "ĐƯỜNG TỔNG SỐ TOTAL SUGARS": "7.7 g",
+      "ĐƯỜNG Bổ SUNG THÊM/ SUGARS ADDED": "0 g",
+      "CHẤT ĐẠM/ PROTEIN": "<1 g",
+      "CHẤT BÉO/ TOTAL FAT": "<0,5 g",
+      "NATRI SODIUM": "2,6 mg",
+      "VITAMIN C": "18 mg",
+      "COLLAGEN": "182 mg"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "0420",
+  "image": "0420.jpeg",
+  "meta": {
+    "token_count": 262,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "INGREDIENT": 18,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 9,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH CRACKER AFC DINH DƯỠNG vị Cốm NON MỎNG GIÒN",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì",
+      "(dầu cọ)",
+      "đường,",
+      "chất XƠ yến mạch",
+      "gluten (yến mạch)).",
+      "mạch nha,",
+      "muối,",
+      "men",
+      "Wheat flour",
+      "(palm)",
+      "sugar",
+      "oat fiber",
+      "gluten (oat))",
+      "maltose syrup,",
+      "salt",
+      "yeast"
+    ],
+    "additives": [
+      "hương liệu tổng hợp (bánh cốm)",
+      "chất tạo xốp (503(ii) 500(ii) 450(i))",
+      "calci carbonat,",
+      "chất xử lý bột (1101(i) 223)",
+      "chất tạo màu tổng hợp (102 133)",
+      "artificial flavor (young rice cake).",
+      "raising agents (503(ii) 500(ii) 450(i),",
+      "calcium carbonate,",
+      "flour",
+      "treatment agents (1101(i)) 223),",
+      "artificial colors (102) 133)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: sữa lúa mì.",
+      "Sản phẩm có thể chứa đậu nành",
+      "Contains: milk wheat.",
+      "May contain soy"
+    ],
+    "nutrition_value": {
+      "Energy Năng lượng:": "480 kcal 24%",
+      "Protein/ Chất đạm:": "6,4g 13%",
+      "Carbohydrate/ Carbohydrat:": "60,6g 19%",
+      "Total Sugars/ Đường tổng số": "8,7g",
+      "Dietary béo;": "6,1g",
+      "Total": "23,5 g 42%",
+      "Saturated Fat/ Chất Fat/ Chất béo bão hòa:": "10.4g 52%",
+      "Sodium/ Natri:": "419 mg 21%",
+      "Calcium/ Canxi:": "260 mg 37%"
+    }
+  }
+}

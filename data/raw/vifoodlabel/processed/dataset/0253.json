@@ -1,0 +1,78 @@
+{
+  "id": "0253",
+  "image": "0253.jpeg",
+  "meta": {
+    "token_count": 165,
+    "entity_counts": {
+      "ADDITIVE": 21,
+      "INGREDIENT": 23,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7
+    },
+    "num_relations": 6,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì",
+      "19% trứng (gà)",
+      "Shortening",
+      "dầu olein tinh luyện)",
+      "đường.",
+      "mạch nha,",
+      "sữa tách béo,",
+      "tinh bột bắp,",
+      "nước",
+      "muối",
+      "vanilla",
+      "Wheat flour,",
+      "19% eggs",
+      "shortening",
+      "refined palm olein),",
+      "sugar",
+      "glucose syrup,",
+      "skimmed milk powder",
+      "corn starch",
+      "water,",
+      "salt",
+      "Vanilla"
+    ],
+    "additives": [
+      "chất giữ ẩm (422, 420(i))",
+      "chất nhũ hóa (475)",
+      "chất tạo xốp (500(ii))",
+      "chất làm dày (415),",
+      "chất điều chỉnh độ acid (330, 270),",
+      "chất bảo quản (202),",
+      "hương liệu (cốm, sữa, chanh, bơ) tổng hợp",
+      "phẩm màu tổng hợp (160a(i), 133).",
+      "emulsifier (475)",
+      "humectant (422, 420(i)),",
+      "leavening agents (500(ii)),",
+      "thickener (415),",
+      "acidity regulator (330, 270),",
+      "artificial food color (160a(i), 133).",
+      "preservative (202)",
+      "artificial (pandan, milk, lemon, butter) flavor",
+    ],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng Energy": "461 kcal",
+      "carbohydrat Carbohydrate": "48",
+      "Chất béo Total Fat": "28 g",
+      "Đường tổng số total Sugars": "22 g",
+      "Chất đạm Protein": "5.4 g",
+      "Natri Sodium": "223 mg"
+    }
+  }
+}

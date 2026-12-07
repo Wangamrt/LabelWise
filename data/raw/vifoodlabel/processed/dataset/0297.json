@@ -1,0 +1,69 @@
+{
+  "id": "0297",
+  "image": "0297.jpeg",
+  "meta": {
+    "token_count": 302,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 8,
+      "NUTRITION_NAME": 26,
+      "NUTRITION_VALUE": 27,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 25,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "CÁ XỐT",
+    "net_weight": "",
+    "manufacturer": "ROYAL FOODS ??? ??? ??? Cty TNHH ROYAL FOODS VIỆT NAM LÔ 19-20 KCN Mỹ Tho, Xã Trung An, Tp. Mỹ Tho, Tỉnh Tiền Giang, Việt Nam Cty TNHH ROYAL FOODS NGHỆ AN Khu B, KCN Nam Cấm, KKT Đông Nam, Huyện Nghi Lộc Tỉnh Nghệ An Việt Nam",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",	
+    "ingredients": [
+      "Mackerel Cá 60 %",
+      "Tomato Sauce Xốt cà chua 35 %",
+      "Soybean oil (Dầu nành);",
+      "Sugar (Đường) 5 %",
+      "Iodized Salt (Muối i-ốt);"
+    ],
+    "additives": [
+      "Thickener (Chất làm dày) (1442, 1414, 412);",
+      "Flavour enhancer (Chất điều vị) (621);",
+      "Coloring agent (Màu thực phẩm Lycopen tổng hợp) (160d(i))"
+    ],
+    "warnings": [
+      "NƠI THOÁNG MÁT NHIỆT ĐỘ BÌNH THƯỜNG"
+    ],
+    "nutrition_value": {
+      "Calories-kcal:": "69",
+      "Calories from Fat:": "23",
+      "Total Fat": "2.3 g",
+      "Saturated Fat": "1g g 4% 4%",
+      "Cholesterol": "46 mg 15%",
+      "Sodium": "339 g mg 14%",
+      "Total Carbohydrate": "2g",
+      "Dietary Fiber": "1 g 3% 1%",
+      "Total Sugars": "1 g",
+      "Protein": "11 g",
+      "Vitamin": "0%",
+      "Vitamin B2": "0%",
+      "Calcium": "19%",
+      "Vitamin B1": "0%",
+      "Iron": "3%",
+      "Calories-kcal": "2000 65 g 2500 80 g",
+      "Total": "Less",
+      "Sat Fat Fat": "Less than than",
+      "": "Less than than 300 20 mg g 300 25 mg g",
+      "Dietary Carbohydrate Fiber": "25 g 30 g",
+      "Fat": "9",
+      "Carbohydrate": "4"
+    }
+  }
+}

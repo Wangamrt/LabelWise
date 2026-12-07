@@ -1,0 +1,53 @@
+{
+  "id": "0231",
+  "image": "0231.jpeg",
+  "meta": {
+    "token_count": 243,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 4,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam/ Vietnam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước",
+      "nước ép cam cô đặc (18%)),",
+      "(water,",
+      "orange juice concentrate (18%)),"
+    ],
+    "additives": [
+      "hương liệu giống tự nhiên dùng cho thực phẩm/",
+      "nature identical flavour."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát",
+      "Sau khi mở, đậy kín và bảo quản lạnh (6 °C - 8 °C) dùng hết trong 3 ngày"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "37,2 kcal",
+      "CARBOHYDRAT CARBOHYDRATE": "9,3 g",
+      "ĐƯỜNG TỔNG SỐ TOTAL SUGARS": "5,5 g",
+      "ĐƯỜNG Bổ SUNG THÊM/ SUGARS ADDED": "0 g",
+      "CHẤT ĐẠM/ PROTEIN": "<1 g",
+      "CHẤT BÉO TOTAL FAT": "<0,5 g",
+      "NATRI/ SODIUM": "1,2 mg",
+      "VITAMIN C": "12 mg"
+    }
+  }
+}

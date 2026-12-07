@@ -1,0 +1,64 @@
+{
+  "id": "0456",
+  "image": "0456.jpeg",
+  "meta": {
+    "token_count": 300,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 6
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "green",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "100g",
+    "manufacturer": "CÔNG TY TNHH TRADING PERFECT PARTNER",
+    "origin": "",
+    "mfg_date": "08/12/2025",
+    "expiry_date": "08/09/2026",
+    "ingredients": [
+      "27% Hạt điều,",
+      "21% Bí xanh",
+      "16% Gạo lứt nổ,",
+      "8% Nước,",
+      "6% Hạt óc chó,",
+      "5.6% Đường cát,",
+      "5% Mật ong,",
+      "4.3% Mè trắng",
+      "3% Lá rong biển,",
+      "Nước tương,",
+      "Mạch nha,",
+      "Dầu mè,",
+      "Muối ăn,"
+    ],
+    "additives": [
+      "Chất bảo quản INS 282,",
+      "Chất điều chỉnh độ acid INS 330."
+    ],
+    "warnings": [
+      "Trước khi mở seal của bao bì: bảo quản nơi khô ráo thoáng mát,",
+      "SAU KHI MỞ SEAL BAO Bì: bảo quản trong ngăn mát tủ lạnh.",
+      "Không dùng sản phẩm khi hết hạn, không ăn túi hút ẩm, hút oxy (nếu có) trong sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng Energy": "529",
+      "Chất đạm Protein": "18 g 36%",
+      "Carbohydrat Carbohydrate": "41 g 13%",
+      "Đường tổng Sugars": "18 g",
+      "Chất béo Total Fat": "32 g 58%",
+      "Natri Sodium": "216 mg 11%"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "0278",
+  "image": "0278.jpeg",
+  "meta": {
+    "token_count": 70,
+    "entity_counts": {
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6
+    },
+    "num_relations": 6,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng:": "476 kcal 24%",
+      "Chất đạm:": "5,6g 11%",
+      "Carbohydrat": "66,9g 21%",
+      "Đường tổng số;": "36.6g",
+      "Chất béo;": "20.6g 37%",
+      "Natri": "483 mg 24%"
+    }
+  }
+}

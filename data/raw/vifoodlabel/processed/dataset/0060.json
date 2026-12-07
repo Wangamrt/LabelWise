@@ -1,0 +1,74 @@
+{
+  "id": "0060",
+  "image": "0060.jpeg",
+  "meta": {
+    "token_count": 277,
+    "entity_counts": {
+      "ADDITIVE": 15,
+      "INGREDIENT": 21,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "PRODUCT_NAME": 2,
+      "WARNING": 11
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "THỰC PHẨM BỔ SUNG: BÁNH CRACKER AFC DINH DƯỠNG VỊ CỐM NON MỎNG GIÒN",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "dầu thực vật (dầu cọ),",
+      "đường,",
+      "chất xơ yến mạch ((3,8%),",
+      "gluten (yến mạch))),",
+      "mạch nha,",
+      "muối",
+      "men,",
+      "Wheat flour,",
+      "vegetable oil (palm),",
+      "sugar,",
+      "oat fiber ((3,8%),",
+      "gluten (oat))),",
+      "maltose syrup,",
+      "salt,",
+      "yeast,"
+    ],
+    "additives": [
+      "hương liệu tổng hợp (bánh cốm),",
+      "chất tạo xốp (503(ii), 500(ii), 450(i)),",
+      "calci carbonat,",
+      "chất xử lý bột (1101(i), 223),",
+      "chất tạo màu tổng hợp (102, 133).",
+      "artificial flavor (young rice cake),",
+      "raising agents (503(ii), 500(ii), 450(i)),",
+      "calcium carbonate,",
+      "flour treatment agents (1101(i), 223),",
+      "artificial colors (102, 133)."
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: sữa, lúa mì. Sản phẩm có thể chứa đậu nành.",
+      "Contains: milk, wheat. May contain soy."
+    ],
+    "nutrition_value": {
+      "Energy/ Năng lượng:": "480 kcal 24%",
+      "Protein/ Chất đạm:": "6,4 g 13%",
+      "Carbohydrate/ Carbohydrat:": "60,6 g 19%",
+      "Total Sugars/ Đường tổng số:": "8,7 g",
+      "Dietary fibre/ Xơ thực phẩm:": "6,1 g",
+      "Total Fat/ Chất béo:": "23,5 g 42% 52%",
+      "Saturated Fat/ Chất béo bão hòa:": "10,4 g 21%",
+      "Sodium/ Natri:": "419 mg",
+      "Calcium/": "260 mg"
+    }
+  }
+}

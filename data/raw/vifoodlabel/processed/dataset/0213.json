@@ -1,0 +1,65 @@
+{
+  "id": "0213",
+  "image": "0213.jpeg",
+  "meta": {
+    "token_count": 170,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 12,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "XÚC XÍCH HEO CAO BỒI NHÂN PHÔ MAI VỊ BẮP",
+    "net_weight": "384 g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(thịt gà,",
+      "thịt heo),",
+      "nước",
+      "phô mai vị bắp (130,4 g/kg),",
+      "đường",
+      "đạm đậu nành",
+      "muối,",
+      "bột chiên xù,",
+      "bột gia vị Maiswurst",
+      "bột sữa gầy,",
+      "bột tỏi",
+      "hạt nêm",
+      "bột lòng đỏ trứng",
+      "bột cần tây (0,2 g /kg)"
+    ],
+    "additives": [
+      "chất ổn định (1414, 451(i), 407a),",
+      "hương liệu tổng hợp",
+      "chất điều vị (621)",
+      "chiết xuất nấm men,",
+      "chất chống oxy hóa (316),",
+      "phẩm màu tổng hợp (127)"
+    ],
+    "warnings": [
+      "Sản phẩm chứa các nguyên liệu có nguồn gốc từ sữa, đậu nành cần tây, thuỷ sản gluten của ngũ cốc và lúa mì, trứng.",
+    ],
+    "nutrition_value": {
+      "Chất đạm/ Protein": "9,5",
+      "Chất béo/ Total fat": "14,4",
+      "Carbohydrat/ Carbohydrate": "12",
+      "Đường tổng số Total sugars": "2.8",
+      "Natri Sodium": "540,7",
+      "Năng lượng Energy": "217"
+    }
+  }
+}

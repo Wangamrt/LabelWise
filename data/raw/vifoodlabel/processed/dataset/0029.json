@@ -1,0 +1,78 @@
+{
+  "id": "0029",
+  "image": "0029.jpeg",
+  "meta": {
+    "token_count": 277,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 22,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 2
+    },
+    "num_relations": 8,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "KẸO SÔ CÔ LA ĐẬU PHỘNG M&M'S (M&M'S PEANUT CHOCOLATE)",
+    "net_weight": "180 g",
+    "manufacturer": "Mars Foods (China) Co., Ltd.,",
+    "origin": "Trung Quốc.",
+    "mfg_date": "",
+    "expiry_date": "16/09/2026",
+    "ingredients": [
+      "sô cô la sữa",
+      "(30% ca cao rắn,",
+      "21% sữa đặc (3,8% chất béo sữa)).",
+      "24% đậu phộng):",
+      "Sô cô la sữa 47%",
+      "[đường,",
+      "ca cao khối,",
+      "sữa bột tách kem,",
+      "lactose,",
+      "bơ ca cao,",
+      "chất béo thực vật",
+      "(cọ, ",
+      "hạt mỡ hướng dương),",
+      "chất béo sữa,",
+      "muối,",
+      "đường,",
+      "đậu phộng (24%),",
+      "tinh bột bắp",
+      "dầu cọ,",
+      "si rô glucose,"
+    ],
+    "additives": [
+      "chất nhũ hóa (INS 322(i)),",
+      "hương liệu tự nhiên (hương bơ)],",
+      "chất làm dày (INS 414),",
+      "chất nhũ hóa (INS 1400),",
+      "chất làm bóng (INS 903),",
+      "màu thực phẩm nhân tạo (INS 110, INS 129, INS 102, INS 133, INS 170(i)),",
+      "chất điều chỉnh độ acid (INS 500(ii))."
+    ],
+    "warnings": [
+      "Có chứa sữa, đậu nành và đậu phộng.",
+      "Có thể chứa các hạt cây."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "186 kcal;",
+      "Đường tổng số:": "19,2 g;",
+      "Chất béo:": "9,7 g;",
+      "Chất béo bão hòa:": "3,8 g;",
+      "Natri:": "14 mg;",
+      "Chất béo chuyển hóa:": "0 g;",
+      "Cholesterol:": "2 mg;",
+      "Chất xơ:": "1,6 g."
+    }
+  }
+}

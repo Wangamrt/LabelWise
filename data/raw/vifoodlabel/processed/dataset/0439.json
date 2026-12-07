@@ -1,0 +1,53 @@
+{
+  "id": "0439",
+  "image": "0439.jpeg",
+  "meta": {
+    "token_count": 353,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 7,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 11
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "SASCO CÔNG TY TNHH PHU QUỐC Khu phố 11, Đặc Số 47 Nguyễn Huệ, Việt Nam Khu Phú Quốc Tỉnh An Giang TY CỔ PHẦN DỊCH HÀNG AN CHI NHÁNH CÔNG TÂN SƠN NHẤT TẠI LONG KHÔNG SÂN BAY công nghiệp Long Lô Q-1B Khu Giuộc Tỉnh Tây Hậu mở rộng. xã Cần Ninh Việt Nam",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Tinh cốt cá cơm 95%",
+      "(cá cơm,",
+      "muối),",
+      "nước,",
+      "đường"
+    ],
+    "additives": [
+      "chất điều vị (Disodium 5'- guanylat (INS627), Disodium 5'- inosinat (INS631),",
+      "chất tạo ngọt tổng hợp (INSE950),",
+      "chất điều chỉnh độ Acid (INS330)."
+    ],
+    "warnings": [
+      "Không sử dụng nếu dị của ứng sản với thành phần của sản phẩm"
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "63 kcal 3%",
+      "Chất đạm (Protein)": "15.7 g 31%",
+      "Carbohydrat": "0 g 0%",
+      "Đường tổng số (Total Sugars)": "0 g",
+      "Chất béo (Fat)": "0 g 0%",
+      "Natri (Sodium)": "9830 mg 492%"
+    }
+  }
+}

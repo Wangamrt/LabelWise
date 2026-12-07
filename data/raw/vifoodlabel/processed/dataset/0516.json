@@ -1,0 +1,84 @@
+{
+  "id": "0516",
+  "image": "0516.jpeg",
+  "meta": {
+    "token_count": 521,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 16,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 9,
+      "NUTRITION_VALUE": 9,
+      "PRODUCT_NAME": 2,
+      "WARNING": 11
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Tipo Bánh Cookies Matcha Tipo Matcha Cookies",
+    "net_weight": "",
+    "manufacturer": "Chi nhánh công ty cổ phần thực phẩm Hữu Nghị tại miền Bắc Huu Nghi food joint stock company, Northern branch",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "Đường,",
+      "Bơ,",
+      "Shortening,",
+      "Trứng gà,",
+      "Maltodextrin,",
+      "Bột trà xanh matcha (0,49%),",
+      "Muối,",
+      "Wheat flour,",
+      "Sugar,",
+      "Butter,",
+      "Shortening,",
+      "Egg,",
+      "Maltodextrin,",
+      "Matcha green tea powder (0.49%),",
+      "Salt,"
+    ],
+    "additives": [
+      "Chất tạo xốp (450(i), 500(ii), 341(i)),",
+      "Chất nhũ hóa (322(i)),",
+      "Hương liệu tổng hợp (Vani, Trà),",
+      "Chiết xuất trái dành dành,",
+      "Chất tạo màu tổng hợp (133).",
+      "Raising agents (450(i), 500(ii), 341(i)),",
+      "Emulsifier (322(i)),",
+      "Artificial flavours (Vanilla, Tea),",
+      "Gardenia extract",
+      "Artificial color (133)."
+    ],
+    "warnings": [
+      "Lúa mì,",
+      "Sữa,",
+      "Trứng,",
+      "Đậu nành.",
+      "Wheat,",
+      "Milk,",
+      "Egg,",
+      "Soy",
+      "bean",
+      "Không sử dụng sản phẩm khi hết hạn sử dụng.",
+      "Do not use expired product"
+    ],
+    "nutrition_value": {
+      "Tổng calo (Calories)": "517",
+      "Calo từ chất béo (Calories from Fat)": "240",
+      "Tổng chất béo (Total Fat)": "27 g 41%",
+      "Chất béo bão hòa (Saturated Fat)": "15g g 76%",
+      "Natri (Sodium)": "287 mg 12%",
+      "Tổng Carbohydrate (Total Carbohydrate)": "62 g 21%",
+      "Đường (Sugars)": "22 g",
+      "Chất đạm (Protein)": "7,6 g",
+      "Lượng dinh dưỡng được tính trên (Serving Size):": "100 g"
+    }
+  }
+}

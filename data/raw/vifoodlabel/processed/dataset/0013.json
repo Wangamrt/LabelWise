@@ -1,0 +1,47 @@
+{
+  "id": "0013",
+  "image": "0013.jpeg",
+  "meta": {
+    "token_count": 167,
+    "entity_counts": {
+      "ADDITIVE": 11,
+      "INGREDIENT": 4,
+      "NET_WEIGHT": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "HƯƠNG SỮA CHUA THẠCH",
+    "net_weight": "420 g/túi",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước, đường, sữa bột,",
+      "bột cốt dừa,",
+      "thạch dừa (2%),",
+      "bột rau câu (1%),"
+    ],
+    "additives": [
+      "Chất làm dày (E407),",
+      "Chất điều chỉnh độ acid (E330, E331(iii)),",
+      "phẩm màu tổng hợp (E171, E124, E101(i), E160a(i), E110, E133),",
+      "Chất bảo quản (E211, E202),",
+      "Chất tạo ngọt tổng hợp (E950, E951),",
+      "Hương tổng hợp (sữa, sữa chua, vani, dâu, dứa, chuối, xoài, dưa tây, dừa, táo, mít, nho, ổi, chanh dây, mãng cầu),",
+      "hương cam tự nhiên."
+    ],
+    "warnings": [
+      "Không dùng sản phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {}
+  }
+}

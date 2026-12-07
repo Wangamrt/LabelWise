@@ -1,0 +1,55 @@
+{
+  "id": "0271",
+  "image": "0271.jpeg",
+  "meta": {
+    "token_count": 251,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "INGREDIENT": 11,
+      "MANUFACTURER": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH CHOCOPIE",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "BỘT MÌ,",
+      "ĐƯỜNG,",
+      "MẠCH NHA GLUCOSE,",
+      "BỘT CACAO (2,8%),",
+      "SỮA BỘT NGUYÊN KEM TRỨNG,",
+      "ĐƯỜNG DEXTROSE,",
+      "GELATIN,",
+      "MUỐI,",
+      "HỒN HỢP BỘT CACAO VÀ BƠ CACAO (0,2%),",
+      "MUỐI I-ỐT,",
+      "PROTEIN SỮA,"
+    ],
+    "additives": [
+      "CHẤT TẠO XỐP (500(ii), 503(ii)),",
+      "CHẤT ỔN ĐỊNH (1442, 415)",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (341(i))",
+      "HƯƠNG LIỆU TỔNG HỢP (VANI)",
+      "CHẤT NHŨ HÓA (322(i), 476)"
+    ],
+    "warnings": [
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI CÁC THÀNH PHẦN SAU: SỮA, LÚA Mì, TRỨNG VÀ ĐẬU NÀNH",
+      "BẢO QUẢN NƠI KHÔ RÁO THOÁNG MÁT TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NHIỆT ĐỘ CAO",
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC CÓ DẤU HIỆU MỐC HAY HƯ HỎNG"
+    ],
+    "nutrition_value": {}
+  }
+}

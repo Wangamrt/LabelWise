@@ -1,0 +1,46 @@
+{
+  "id": "0105",
+  "image": "0105.jpeg",
+  "meta": {
+    "token_count": 291,
+    "entity_counts": {
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 14,
+      "NUTRITION_VALUE": 16,
+      "ORIGIN": 1
+    },
+    "num_relations": 15,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Nestle Việt Nam",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "408 kcal 90kcal",
+      "Chất đạm": "10,2g 22",
+      "Chất béo": "8,4g 1,8g",
+      "Đường tổng số": "46,7g 44mg 10.3g",
+      "Natri": "198mg",
+      "Calc": "680mg",
+      "Phốt pho": "660mg",
+      "Gát": "10,6mg",
+      "Vitamin C": "55.0mg",
+      "Vitamin D": "190IU",
+      "Vitamin B2": "1,10mg",
+      "Vitamin Bó": "1,50mg",
+      "Vitamin B12": "2,60mcg",
+      "Vitamin 83": "17,0mg"
+    }
+  }
+}

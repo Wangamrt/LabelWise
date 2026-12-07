@@ -1,0 +1,58 @@
+{
+  "id": "0025",
+  "image": "0025.jpeg",
+  "meta": {
+    "token_count": 179,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "INGREDIENT": 5,
+      "NUTRITION_NAME": 12,
+      "NUTRITION_VALUE": 15,
+      "WARNING": 2
+    },
+    "num_relations": 12,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước sữa bò tươi (144 g/l),",
+      "đường,",
+      "xirô fructoza,",
+      "nước ép dâu cô đặc (2,8g/l),",
+      "vitamin (B1, B3, B5, B6, A, D3)."
+    ],
+    "additives": [
+      "chất ổn định (466, 418(i)),",
+      "chất điều chỉnh độ acid (270, 330),",
+      "hương liệu giống tự nhiên,"
+    ],
+    "warnings": [
+      "Có chứa sữa.",
+      "Không sử dụng cho người mẫn cảm với thành phần sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "kcal 0,50",
+      "Chất đạm": "g 0,50",
+      "Chất béo": "g 15,8",
+      "Carbohydrat": "g",
+      "Đường tổng số": "g 14,8",
+      "Vitamin B3": "µg",
+      "Vitamin D3": "IU",
+      "Vitamin B1": "µg 130",
+      "Vitamin B5": "µg 630",
+      "Vitamin B6": "µg 165",
+      "Vitamin A": "IU 250",
+      "Natri": "mg 31"
+    }
+  }
+}

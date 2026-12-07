@@ -1,0 +1,75 @@
+{
+  "id": "0388",
+  "image": "0388.jpeg",
+  "meta": {
+    "token_count": 348,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 24,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Donut Hotteok Phổi mai Mozzarella",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột trộn sẵn bánh hotteok 38,1%",
+      "[bột mì,",
+      "dầu nành,",
+      "bột gạo,",
+      "đường",
+      "muối,",
+      "bột sữa,",
+      "bột béo thực vật,",
+      "đường dextrose,",
+      "mai",
+      "nhân phô mai mozzarella 29,9%",
+      "(phô",
+      "bột mozzarella 60%,",
+      "nước,",
+      "đường",
+      "sữa bột béo,",
+      "khoai lang,",
+      "tinh khoai tây,",
+      "muối,",
+      "nước,",
+      "bột nếp,",
+      "đường,",
+      "men khô,",
+      "dầu nành."
+    ],
+    "additives": [
+      "chất làm dày (1440, 1420),",
+      "chất tạo xốp (575, 500(ii), 450(i), 341(i),",
+      "phẩm màu tổng hợp (160a(i))],",
+      "hương liệu phô mai tổng hợp),",
+      "shortening,"
+    ],
+    "warnings": [
+      "Có chứa lúa mì (gluten), các đậu nành, sữa. Được sản xuất chung xác, dây chuyền sản xuất sản phẩm có chứa trứng, cá, giáp động vật thân mềm."
+    ],
+    "nutrition_value": {
+      "Năng lượng:": "313",
+      "Chất đạm:": "8,56 g",
+      "Carbohydrat:": "34,1 g",
+      "Đường tổng số:": "8,55 g",
+      "Chất béo:": "15,4g g",
+      "Natri:": "386 mg",
+      "Chất béo bão hòa:": "5,19 g"
+    }
+  }
+}

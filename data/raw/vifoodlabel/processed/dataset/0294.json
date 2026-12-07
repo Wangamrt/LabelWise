@@ -1,0 +1,57 @@
+{
+  "id": "0294",
+  "image": "0294.jpeg",
+  "meta": {
+    "token_count": 201,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 5,
+      "MANUFACTURER": 2,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "Tea break",
+    "net_weight": "",
+    "manufacturer": "Công ty TNHH Nước Giải Khát Kirin Việt Nam",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "đường,",
+      "Sữa bột nguyên kem (17g/l),",
+      "lá trà đen (7,4g/l),",
+      "muối"
+    ],
+    "additives": [
+      "(hương trà giống tự nhiên,",
+      "hương sữa tổng hợp),",
+      "chất nhũ hóa (471, 481(i)),",
+      "chất điều chỉnh độ acid (500(ii)),",
+      "chất chống oxy hóa (300),",
+      "chất tạo ngọt tổng hợp (950, 955)."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô mát tránh nắng",
+      "Sản phẩm có chứa sữa"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "34 kcal",
+      "Carbohydrat": "7g",
+      "Chất đạm": "0.4g",
+      "Chất béo": "0,5g",
+      "Đường tổng SỐ": "6,3g",
+      "Natri": "31 mg"
+    }
+  }
+}

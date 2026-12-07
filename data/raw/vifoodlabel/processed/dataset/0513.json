@@ -1,0 +1,55 @@
+{
+  "id": "0513",
+  "image": "0513.jpeg",
+  "meta": {
+    "token_count": 132,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 6,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "18 tháng kể từ ngày sản xuất.",
+    "ingredients": [
+      "Nước cốt dừa XIM (92.9%)",
+      "Nước,",
+      "Dầu dừa tinh luyện,",
+      "Đường,",
+      "Xơ thực vật,",
+      "Muối,"
+    ],
+    "additives": [
+      "Chất ổn định (1400, 1442, 415),",
+      "Hương liệu dừa tổng hợp,",
+      "Hương liệu dừa giống tự nhiên,",
+      "Chất nhũ hóa (435),",
+      "Chất điều chỉnh độ acid (500(ii))."
+    ],
+    "warnings": [
+      "Không sử dụng sản phẩm hết hạn sử dụng, hoặc có dấu hiệu hư hỏng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "137 kcal",
+      "Chất đạm": "1,2g",
+      "Carbohydrat": "3,6g",
+      "Đường tổng số": "3,6g",
+      "Chất béo": "13,1g",
+      "Natri": "37mg"
+    }
+  }
+}

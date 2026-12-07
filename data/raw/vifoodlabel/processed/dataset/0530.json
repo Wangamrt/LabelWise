@@ -1,0 +1,64 @@
+{
+  "id": "0530",
+  "image": "0530.jpeg",
+  "meta": {
+    "token_count": 436,
+    "entity_counts": {
+      "INGREDIENT": 23,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 3,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH TRỨNG SÔ-CÔ-LA Chocolate Tart",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN THƯƠNG MẠI HI-FOODS CÔNG TY CỔ PHẦN THỰC PHẨM GN Hi-Foods Trading Joint Stock Company GN Foods Joint Stock Company",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(bột mì,",
+      "bơ thực vật,",
+      "nước,",
+      "trứng gà",
+      "sô cô la 2%,",
+      "muối,",
+      "đường),",
+      "kem sữa tươi,",
+      "đường,",
+      "(wheat flour,",
+      "margarine,",
+      "water,",
+      "chicken eggs 3%,",
+      "chocolate 2%,",
+      "salt,",
+      "sugar),",
+      "cream milk,",
+      "sugar,",
+      "chicken eggs 5%,",
+      "chocolate 3%."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không phù hợp cho người bị dị ứng với các thành phần trên.",
+      "Not suitable for allergy sufferers with ingredients of product."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "407 kcal",
+      "Chất đạm (Protein)": "6.23 g",
+      "Carbohydrate (Carbohydrate)": "37.2 g",
+      "Đường tổng số (Total) Sugars)": "13.6 g",
+      "Chất béo (Total Fat)": "25.9 g",
+      "Natri (Sodium)": "205 mg"
+    }
+  }
+}

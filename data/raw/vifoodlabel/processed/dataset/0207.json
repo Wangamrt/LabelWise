@@ -1,0 +1,44 @@
+{
+  "id": "0207",
+  "image": "0207.jpeg",
+  "meta": {
+    "token_count": 251,
+    "entity_counts": {
+      "ADDITIVE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 7
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "ỐNG KẸO HÚT SỮA ĐỔI VỊ HƯƠNG BÁNH QUY CA CAO NO BRAND",
+    "net_weight": "78 g",
+    "manufacturer": "Felfoldi Edesseggyarto Kft",
+    "origin": "Hungary",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "si rô glucose,",
+      "bột cacao 4%,"
+    ],
+    "additives": [
+      "hương liệu tự nhiên (hương bánh quy) 0,5%"
+    ],
+    "warnings": [
+      "Bảo quản nơi thoáng mát, tránh ánh nắng trực tiếp",
+      "Không sử dụng sản phẩm đã hết hạn sử dụng.",
+      "Ống hút có thể chọc vào mắt hoặc cổ do đó trẻ em cần sự trông chừng của người lớn. Tốt nhất nên dùng ngay trong vòng 5 phút sau khi bóc. Sản phẩm bên trong có thể tan chảy và làm tắc ống. Nếu nhai phần đầu ống hút có thể làm hư hại răng, do đó cần phải lưu ý. Phần mép túi rất sắc cần lưu ý.",
+    ],
+    "nutrition_value": {}
+  }
+}

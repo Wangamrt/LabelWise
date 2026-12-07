@@ -1,0 +1,75 @@
+{
+  "id": "0146",
+  "image": "0146.jpeg",
+  "meta": {
+    "token_count": 226,
+    "entity_counts": {
+      "ADDITIVE": 31,
+      "INGREDIENT": 7,
+      "MANUFACTURER": 4,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "SỮA DINH DƯỠNG PHA SẴN METACARE OPTI",
+    "net_weight": "",
+    "manufacturer": "Công ty CP Dinh dưỡng Nutricare, Số 8, Khu A-TT2 Him Lam, Phường Hà Đông, Thành phố Hà Nội. Việt Nam. Chi nhánh Công ty CP Dinh dưỡng Nutricare, Nhà máy 2: Lô V.11, Lô V.12, Khu công nghiệp Thuận Thành 3, Phường Trí Quả, Tỉnh Bắc Ninh, Việt Nam.",  
+    "origin": "Việt Nam.", 
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa (93%)",
+      "(Nước)",
+      "Sữa bột,",
+      "Chất béo sữa,",
+      "Sữa Non Colos 24h (46 mg/l),",
+      "Hỗn hợp canxi và khoáng từ sữa),",
+      "Béo thực vật,"
+    ],
+    "additives": [
+      "Sucrose,",
+      "Maltodextrin,",
+      "Chất xơ hòa tan (FOS/Inulin),",
+      "Chất ổn định (466, 460(i), 407,471),",
+      "(Kali iodid, Magiê oxit,",
+      "Kẽm sulfat,",
+      "Đồng sulfat,",
+      "Mangan sulfat,",
+      "Natri selenit,",
+      "Crôm clorid",
+      "Natri molybdat,",
+      "Retinyl acetat,",
+      "Cholecalciferol",
+      "DL-alpha-tocophery acetat,",
+      "Vitamin K1,",
+      "Vitamin K2,",
+      "Natri-L-ascorbat,",
+      "Thiamin mononitrat,",
+      "Riboflavin,",
+      "Nicotinamid,",
+      "Canxi-D-pantothenat,",
+      "Pyridoxin hydroclorid,",
+      "Axit folic,",
+      "Cyanocobalamin,",
+      "D-Biotin),",
+      "Hương liệu tổng hợp dùng trong thực phẩm,",
+      "Taurin,",
+      "DHA, HMO (2'-FL),",
+      "Chất chống oxi hóa (Hỗn hợp Tocopherol),",
+      "Nucleotit,",
+      "Postbiotic (Lợi khuẩn Lactococcus lactis)."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
+    ],
+    "nutrition_value": {}
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "0580",
+  "image": "0580.jpeg",
+  "meta": {
+    "token_count": 468,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 28,
+      "MANUFACTURER": 5,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "Công Cổ phần Masan JinJu ty",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(thịt heo,",
+      "thịt gà) 510,6 g/kg,",
+      "nước,",
+      "đường,",
+      "nước mắm,",
+      "lạp xưởng,",
+      "muối,",
+      "tiêu,",
+      "bột tỏi,",
+      "dầu olein cọ tinh",
+      "luyện,",
+      "Nước,",
+      "thịt heo (47,3 g/kg),",
+      "hành tây,",
+      "nước mắm,",
+      "đường,",
+      "dầu hành,",
+      "dầu tỏi,",
+      "hành lát phi,",
+      "bột hành tây,",
+      "tiêu,",
+      "tỏi lát phi,",
+      "hành tím,",
+      "muối,",
+      "nước màu,",
+      "nấm hương,",
+      "bột lòng trắng trứng,",
+      "bột lòng đỏ trứng,"
+    ],
+    "additives": [
+      "chất ổn định (1414, 415(i)),",
+      "chất điều vị (621, 635),",
+      "chất chống oxy hóa (316, 320, 321),",
+      "chất giữ màu (250).",
+      "chất ổn định (1414, 415),",
+      "chất điều vị (621, 635),",
+      "chiết xuất nấm men,",
+      "hương liệu giống tự nhiên",
+      "phẩm màu tự nhiên (150a),",
+      "chất chống oxy hóa (321, 320)."
+    ],
+    "warnings": [
+      "KHÔNG BỎ TRỰC TIẾP TÚI SẢN PHẨM VÀO LÒ VI SÓNG",
+      "Sản phẩm chứa các nguyên liệu có nguồn gốc từ đậu nành, trứng, thủy sản."
+    ],
+    "nutrition_value": {
+      "Chất đạm/ Protein (g):": "9,7",
+      "Carbohydrat/ Carbohydrate (g):": "8,4",
+      "Đường tổng số/ Total sugars (g):": "3,3",
+      "Chất béo/ Total fat (g):": "8,9",
+      "Chất béo bão hòa/ Saturated fat (g):": "3,1",
+      "Natri/ Sodium (mg):": "599",
+      "Năng lượng/ Energy (kcal)": "152,8"
+    }
+  }
+}

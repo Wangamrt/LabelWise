@@ -1,0 +1,81 @@
+{
+  "id": "0275",
+  "image": "0275.jpeg",
+  "meta": {
+    "token_count": 247,
+    "entity_counts": {
+      "ADDITIVE": 18,
+      "INGREDIENT": 18,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "PRODUCT_NAME": 2,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 4032,
+    "image_height": 3024,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "BÁNH SOCOLA PIE OREO OREO CHOCOLATE PIE",
+    "net_weight": "168 g 168 g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Đường",
+      "mạch nha,",
+      "bột mì,",
+      "(dầu cọ),",
+      "trứng gà,",
+      "bột cacao (6,3%),",
+      "dextroza,",
+      "gelatin,",
+      "muối,",
+      "Sugar,",
+      "maltose syrup,",
+      "wheat flour,",
+      "(palm).",
+      "egg,",
+      "cocoa powder (6,3%),",
+      "dextrose,",
+      "gelatin,",
+      "salt,"
+    ],
+    "additives": [
+      "chất làm ẩm (422, 420(ii), 420(i)),",
+      "chất nhũ hóa (475, 322(i), 471, 492, 1520, 491, 470(i)),",
+      "chất tạo xốp (450(i), 500(ii)),",
+      "chất ổn định (1442, 415),",
+      "hương liệu tổng hợp,",
+      "chất điều chỉnh độ acid (330),",
+      "chất bảo quản (202),",
+      "chất điều vị (1104),",
+      "humectants (422, 420(ii), 420(i),",
+      "emulsifiers (475, 322(i), 471, 492, 1520, 491, 470(i)),",
+      "raising agents (450(i), 500(ii)),",
+      "stabilizers (1442, 415),",
+      "artificial flavors,",
+      "acidity regulator (330),",
+      "preservative (202),",
+      "flavor enhancer (1104),"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: lúa mì, trứng, sữa, đậu nành",
+      "Contains: wheat, egg, milk, soy"
+    ],
+    "nutrition_value": {
+      "Sodium/ Natri:": "261 mg 13%",
+      "Saturated Fat/ Chất béo bão hòa:": "13,5g 67%",
+      "Total Fat Chất béo;": "18g 32%",
+      "Total Sugars/ Đường tổng số": "32,8g",
+      "Carbohydrate/ Carbohydrat;": "58,3g 18%",
+      "Protein/ Chất đạm:": "5,8g 12%",
+      "Energy/ Năng lượng:": "418 kcal 21%"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "0510",
+  "image": "0510.jpeg",
+  "meta": {
+    "token_count": 382,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "INGREDIENT": 25,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 2,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 1,
+      "WARNING": 12
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "green",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "BÁNH C'EST BON PHỦ MOCHI CỐM DỪA",
+    "net_weight": "137,5 g",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "VIỆT NAM.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "DẦU THỰC VẬT,",
+      "ĐƯỜNG,",
+      "BỘT MÌ,",
+      "TRỨNG,",
+      "MALTODEXTRIN,",
+      "BỘT KEM SỮA,",
+      "CƠM DỪA SẤY KHÔ 1,9%,",
+      "MẠCH NHA GLUCOSE,",
+      "GLUTEN LÚA MÌ,",
+      "CỐM DẠNG BỘT 1%,",
+      "CỒN THỰC PHẨM,",
+      "MẠCH NHA ISOMALTO OLIGO,",
+      "BỘT LÒNG TRẮNG TRỨNG,",
+      "BỘT SỮA DỪA 0,7%,",
+      "BỘT SỮA NGUYÊN KEM,",
+      "SHORTENING THỰC VẬT,",
+      "MẠCH NHA MALTOSE,",
+      "HƯƠNG LIỆU NHÂN TẠO (LÁ DỨA, DỪA SỮA, CỐM),",
+      "MUỐI,",
+      "TINH BỘT BẮP,",
+      "MUỐI I- ỐT,",
+      "TINH BỘT GẠO,"
+    ],
+    "additives": [
+      "CHẤT BÉO THỰC VẬT",
+      "CHẤT LÀM ẨM (420(ii), 422, 1520),",
+      "CHẤT ỔN ĐỊNH (1442, 1440, 415, 170(i), 401),",
+      "CHẤT NHŨ HÓA (1450, 477, 471, 475, 473, 322(i), 491, 470(i)),",
+      "CHẤT TẠO XỐP (575, 500(ii)),",
+      "CHẤT XỬ LÝ BỘT (1100(iii)),",
+      "CHẤT CHỐNG OXY HÓA (307b),",
+      "CHẤT TẠO MÀU TỰ NHIÊN (141(ii)),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (330),",
+      "CHẤT TẠO MÀU TỔNG HỢP (160a(i))."
+    ],
+    "warnings": [
+      "(CÓ CHỨA CHẤT NHŨ HÓA 322(i)),",
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC CÓ DẤU HIỆU MỐC HAY HƯ HỎNG.",
+      "SẢN PHẨM CÓ CHỨA CÁC THÀNH PHẦN DỊ ỨNG: LÚA MÌ, TRỨNG, SỮA, ĐẬU NÀNH VÀ CÓ THỂ CHỨA HẠT PHỈ,"
+    ],
+    "nutrition_value": {
+      "Năng": "473 kcal",
+      "Chất đạm": "4,7g",
+      "Carbohydrat": "42,8g",
+      "Đường tổng số": "21,7g",
+      "Chất béo": "31,4g",
+      "Natri": "217,2mg"
+    }
+  }
+}

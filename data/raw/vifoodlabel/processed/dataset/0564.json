@@ -1,0 +1,65 @@
+{
+  "id": "0564",
+  "image": "0564.jpeg",
+  "meta": {
+    "token_count": 465,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 21,
+      "MANUFACTURER": 4,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY CỔ PHẦN SÀI GÒN FOOD CÔNG TY CỔ PHẦN SÀI GÒN FOOD - CHI NHÁNH VĨNH LỘC",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(mỳ Ý Spaghetti: 97,4%,",
+      "dầu thực vật,",
+      "muối hồi:",
+      "I-ốt),",
+      "(nước,",
+      "xốt mayonnaise,",
+      "đường cát tinh",
+      "kem sữa tươi: 4,9%,",
+      "bơ lạt,",
+      "dầu thực vật",
+      "phô mai,",
+      "tỏi,",
+      "muối I-ốt,",
+      "tiêu,",
+      "lá kinh giới,",
+      "lá xạ hương)",
+      "hạt nêm,"
+    ],
+    "additives": [
+      "(chất ổn định (INS 1414, INS 415),",
+      "hương phô mai tổng hợp,",
+      "hương sữa giống tự nhiên),"
+    ],
+    "warnings": [
+      "Không dùng sản phẩm hết hạn sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "245 - 455 kcal",
+      "Chất đạm": "7,0 - 13,0",
+      "Carbohydrate": "21,7 - 40,3",
+      "Chất béo": "13,2 g",
+      "Đường tổng số": "3.0 - 5,5",
+      "Natri": "475 - 881 mg"
+    }
+  }
+}

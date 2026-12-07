@@ -1,0 +1,76 @@
+{
+  "id": "0506",
+  "image": "0506.jpeg",
+  "meta": {
+    "token_count": 488,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "INGREDIENT": 25,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 14
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "HÁ CẢO MINI",
+    "net_weight": "1,5 kg",
+    "manufacturer": "CÔNG TY CỔ PHẦN THỰC PHẨM CJ CẦU TRE - CHI NHÁNH LONG AN",
+    "origin": "Việt Nam.",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "[nước,",
+      "tinh bột khoai tây,",
+      "tinh bột lúa mì,",
+      "dầu cọ,",
+      "trehalose,",
+      "muối],",
+      "(thịt heo,",
+      "thịt gà),",
+      "củ sắn,",
+      "đạm đậu nành,",
+      "cá tra,",
+      "tinh bột bắp,",
+      "cà rốt,",
+      "đường, bột hương thịt,",
+      "hành tím,",
+      "muối,",
+      "dầu mè,",
+      "tỏi,",
+      "dextrose monohydrate,",
+      "gluten lúa mì,",
+      "tiêu,",
+      "nước mắm,",
+      "hương liệu hải sản tự nhiên và giống tự nhiên."
+    ],
+    "additives": [
+      "chất điều vị (621, 631, 627),",
+      "chất làm dày (1414),",
+      "chất làm ẩm (452i, 451i),"
+    ],
+    "warnings": [
+      "Có chứa lúa mì (gluten), đậu nành, cá.",
+      "Được sản xuất chung dây chuyền sản xuất các sản phẩm có chứa trứng, sữa, giáp xác, động vật thân mềm.",
+      "Thông tin cảnh báo: Nên chế biến ngay sau khi mở bao bì, không tái đông sản phẩm.",
+      "Không sử dụng cho người dị ứng hoặc mẫn cảm với các thành phần trong sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "213 kcal",
+      "Chất đạm": "5,27 g",
+      "Carbohydrat": "27,1 g",
+      "Đường tổng số": "3,6 g",
+      "Chất béo": "8,59 g",
+      "Natri": "423 mg"
+    }
+  }
+}

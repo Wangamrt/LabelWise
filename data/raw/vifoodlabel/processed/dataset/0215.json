@@ -1,0 +1,52 @@
+{
+  "id": "0215",
+  "image": "0215.jpeg",
+  "meta": {
+    "token_count": 197,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 13,
+      "WARNING": 6
+    },
+    "num_relations": 0,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "red",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nạc heo (87 %),",
+      "đường,", 
+      "nước mắm,",
+      "(dầu olein,",
+      "dầu đậu nành,",
+      "dầu hạt cải tinh luyện)",
+      "Pork (87 %),",
+      "sugar,",
+      "fish sauce",
+      "cooking oil",
+      "(Olein oil,",
+      "soya oil,",
+      "canola oil)"
+    ],
+    "additives": [
+      "chất điều vị (621),",
+      "flavor enhancer (621),"
+    ],
+    "warnings": [
+      "Để nơi khô ráo thoáng mát tránh ánh nắng trực tiếp",
+      "Keep in cool and dry place, avoid direct sunlight",
+      "Không sử dụng sản phẩm có dấu hiệu hư hỏng, bất thường. Không sử dụng cho người dị ứng hoặc mẫn cảm với những thành phần có trong sản phẩm",
+      "Do not use product that shows signs of damage or abnormality. Do not use for people who are allergic or sensitive to the ingredients in the product"
+    ],
+    "nutrition_value": {}
+  }
+}

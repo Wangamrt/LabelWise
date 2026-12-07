@@ -1,0 +1,49 @@
+{
+  "id": "0104",
+  "image": "0104.jpeg",
+  "meta": {
+    "token_count": 198,
+    "entity_counts": {
+      "ADDITIVE": 7,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 3,
+      "MANUFACTURER": 1,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 0,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "other",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "30 g",
+    "manufacturer": "CÔNG TY TNHH MAGISEAN",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "301226",
+    "ingredients": [
+      "Nước,",
+      "đường",
+      "fructose,"
+    ],
+    "additives": [
+      "chất làm dày (425) 407 410, 418 401),",
+      "chất tạo màu tự nhiên Caramen nhóm i (150a)",
+      "chất ổn định (332(ii) 508),",
+      "hương liệu tổng hợp,",
+      "chất điều chinhs độ acid (327, 330, 296, 331(iii)",
+      "chất bảo quản (202),",
+      "chất tạo ngọt tổng hợp Acesulfam kali (950)"
+    ],
+    "warnings": [
+      "Nhai kỹ trước khi nuốt.",
+      "Trẻ em dưới 11 tuổi nên ăn dưới sự giám sát của người lớn."
+    ],
+    "nutrition_value": {}
+  }
+}

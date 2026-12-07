@@ -1,0 +1,67 @@
+{
+  "id": "0084",
+  "image": "0084.jpeg",
+  "meta": {
+    "token_count": 198,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 13,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 1,
+      "WARNING": 3
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "red",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH CHOCOPIE",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY TNHH THỰC PHẨM ORION VINA.",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "BỘT Mì,",
+      "ĐƯỜNG,",
+      "MẠCH NHA GLUCOSE,",
+      "SHORTENING THỰC VẬT",
+      "BỘT CACAO (2,8%),",
+      "SỮA BỘT NGUYÊN KEM,",
+      "TRỨNG,",
+      "ĐƯỜNG DEXTROSE,",
+      "GELATIN,",
+      "MUỐI",
+      "HỖN HỢP BỘT CACAO VÀ BƠ CACAO (0,2%),",
+      "MUỐI I-ỐT,",
+      "PROTEIN SỮA."
+    ],
+    "additives": [
+      "CHẤT NHŨ HÓA (471)),",
+      "CHẤT BÉO THỰC VẬT",
+      "CHẤT NHŨ HÓA (492, 322(i))),",
+      "CHẤT TẠO XỐP (500(ii), 503(ii)),",
+      "CHẤT ỔN ĐỊNH (1442, 415),",
+      "CHẤT ĐIỀU CHỈNH ĐỘ ACID (341(i)),",
+      "HƯƠNG LIỆU TỔNG HỢP (VANI),",
+      "CHẤT NHŨ HÓA (322(i), 476),"
+    ],
+    "warnings": [
+      "SẢN PHẨM KHÔNG DÙNG CHO NGƯỜI DỊ ỨNG VỚI CÁC THÀNH PHẦN SAU: SỮA, LÚA MÌ, TRỨNG, ĐẬU NÀNH.",
+      "KHÔNG SỬ DỤNG SẢN PHẨM KHI ĐÃ HẾT HẠN HOẶC CÓ DẤU HIỆU MỐC HAY HƯ HỎNG."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "160 kcal",
+      "Chất béo": "6 g",
+      "Natri": "110 mg",
+      "Carbohydrat": "24 g",
+      "Đường tổng số": "12 g",
+      "Chất đạm": "2 g"
+    }
+  }
+}

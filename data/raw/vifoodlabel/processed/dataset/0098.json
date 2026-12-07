@@ -1,0 +1,71 @@
+{
+  "id": "0098",
+  "image": "0098.jpeg",
+  "meta": {
+    "token_count": 173,
+    "entity_counts": {
+      "ADDITIVE": 12,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 11,
+      "NUTRITION_VALUE": 11,
+      "PRODUCT_NAME": 1,
+      "WARNING": 1
+    },
+    "num_relations": 11,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "candy",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "AMOS The World's Candy lnnovator",
+    "net_weight": "",
+    "manufacturer": "AMOS FOOD (GUANGDONG) CO., LTD.",
+    "origin": "",
+    "mfg_date": "23/11/2025",
+    "expiry_date": "22/05/2027",
+    "ingredients": [
+      "Glucose Syrup,",
+      "Sugar,",
+      "Water,",
+      "Concentrated Mango Juice,",
+      "Concentrated Apple Juice,",
+      "Gelatin,",
+      "Palm oil,"
+    ],
+    "additives": [
+      "Humectant E422(Glycerol),",
+      "Trehalose,",
+      "Acidity Regulators E330 (Citric Acid),",
+      "Thickener E440 (Pectin),",
+      "Artificial flavour (Mango flavor),",
+      "Acidity Regulators E296 (Malic Acid),",
+      "Acidity Regulators E331 (iii) (Sodium Citrate),",
+      "Maltitol,",
+      "Glazing Agent E903 (Carnauba Wax),",
+      "Thickener E406 (Agar),",
+      "Acidity Regulators E452i (Sodium Polyphosphate),",
+      "Artificial colors: Yellow. E171 Titanium Dioxide, E102 Tartrazine, E110 Sunset"
+    ],
+    "warnings": [
+      "may contain milk, soy and sulphites. WARNING: Choking Hazard."
+    ],
+    "nutrition_value": {
+      "Calories": "92kcal",
+      "Calories from Fat": "0kcal",
+      "Total Fat": "0g",
+      "Saturated fat": "0g",
+      "Trans Fat": "0g",
+      "Cholesterol": "0mg",
+      "Sodium": "9mg",
+      "Total Carbohydrates": "22g",
+      "Dietary Fiber": "0g",
+      "Sugar": "16g",
+      "Total Protein": "1g"
+    }
+  }
+}

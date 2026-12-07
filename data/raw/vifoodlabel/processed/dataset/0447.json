@@ -1,0 +1,63 @@
+{
+  "id": "0447",
+  "image": "0447.jpeg",
+  "meta": {
+    "token_count": 223,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 10,
+      "MANUFACTURER": 1,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 9,
+      "ORIGIN": 2,
+      "WARNING": 4
+    },
+    "num_relations": 9,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "fat",
+    "origin": "Việt Nam Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa dừa (85%),",
+      "nước dừa",
+      "(10%),",
+      "đường,",
+      "bột ca cao (1%),",
+      "Coconut skim milk (85%),",
+      "coconut waters (10%),",
+      "sugar,",
+      "cocoa powder",
+      "(1%),"
+    ],
+    "additives": [
+      "maltodextrin",
+      "maltodextrin"
+    ],
+    "warnings": [
+      "Sữa dừa là thức uống có nguồn gốc tự nhiên. Màu sắc của sản phẩm có thể thay đổi theo lô nguyên liệu nhưng không ảnh hưởng đến chất lượng sản phẩm.",
+      "Không dùng cho trẻ dưới 1 tuổi.",
+      "Bảo quản nơi khô ráo, thoáng mát.",
+      "Store in a cool and dry place."
+    ],
+    "nutrition_value": {
+      "Năng lượng Energy": "60 kcal",
+      "Chất béo Total Fat": "2,88 g",
+      "Chất béo chuyển hóa/ Trans fat fat": "0 g",
+      "Chất béo bão hòa/Saturated": "2,425 g",
+      "Chất đạm/ Protein": "0,45",
+      "Carbohydrat/ Carbohydrate": "8,5g",
+      "Đường tổng số/ Total Sugars": "8",
+      "Natri/ Sodium": "7,9 mg",
+      "Acid lauric": "1,16 g"
+    }
+  }
+}

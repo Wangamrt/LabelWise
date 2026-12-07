@@ -1,0 +1,50 @@
+{
+  "id": "0024",
+  "image": "0024.jpeg",
+  "meta": {
+    "token_count": 118,
+    "entity_counts": {
+      "NUTRITION_NAME": 20,
+      "NUTRITION_VALUE": 20
+    },
+    "num_relations": 20,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "green",
+    "material": "other"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [],
+    "additives": [],
+    "warnings": [],
+    "nutrition_value": {
+      "Năng lượng": "112,3 kcal",
+      "Chất đạm": "2,9 g",
+      "Chất béo": "4,3 g",
+      "Carbohydrat": "15,5 g",
+      "Đường tổng số": "15,3 g",
+      "Omega 6": "155,6 mg",
+      "Vitamin A": "450 IU",
+      "Vitamin D3": "90 IU",
+      "Vitamin B1": "216 μg",
+      "Vitamin B2": "324 μg",
+      "Vitamin B3": "2250 μg",
+      "Vitamin B6": "252 μg",
+      "Biotin": "8,1 μg",
+      "Natri": "54 mg",
+      "Kali": "198 mg",
+      "Canxi": "108 mg",
+      "Phốt pho": "108 mg",
+      "Magiê": "18 mg",
+      "Sắt": "1,3 mg",
+      "Kẽm": "0,9 mg"
+    }
+  }
+}

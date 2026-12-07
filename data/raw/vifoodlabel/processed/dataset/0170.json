@@ -1,0 +1,67 @@
+{
+  "id": "0170",
+  "image": "0170.jpeg",
+  "meta": {
+    "token_count": 291,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 8,
+      "NUTRITION_NAME": 10,
+      "NUTRITION_VALUE": 10,
+      "ORIGIN": 1,
+      "WARNING": 4
+    },
+    "num_relations": 10,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Sữa hoàn toàn từ sữa bò tươi (51%)",
+      "nước",
+      "đường,",
+      "men Streptococcus thermophilus và Lactobacillus bulgaricus",
+      "Fresh cow milk (51%);",
+      "water",
+      "sucrose",
+      "Streptococcus thermophilus and Lactobacillus bulgaricus."
+    ],
+    "additives": [
+      "chất ổn định (440),",
+      "(hương dâu - chuối - lúa mạch),",
+      "màu tự nhiên (160b(ii), 120)",
+      "vitamin (B6, B12, acid folic),",
+      "khoáng chất (calci carbonat),",
+      "stabilizer (440);",
+      "(strawberry - banana - malt),",
+      "natural colorings (160b(ii), 120),",
+      "vitamins (B6, B12, folic acid)",
+      "mineral (calcium carbonate);"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Sản phẩm có chứa sữa."
+    ],
+    "nutrition_value": {
+      "Năng lượng /Energy": "68.4 kcal",
+      "Chất đạm /Protein": "1,5 g",
+      "Carbohydrat/ Carbohydrate": "12 g",
+      "Đường tổng số /Total Sugars": "11,7 g",
+      "Chất béo /Total Fat": "1,6 g",
+      "Natri /Sodium": "24 mg",
+      "Vitamin B6": "110 µg",
+      "Vitamin B12": "0,16 µg",
+      "Calci /Calcium": "55 mg",
+      "Acid Folic /Folic Acid": "26 µg"
+    }
+  }
+}

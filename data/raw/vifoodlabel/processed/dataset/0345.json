@@ -1,0 +1,84 @@
+{
+  "id": "0345",
+  "image": "0345.jpeg",
+  "meta": {
+    "token_count": 286,
+    "entity_counts": {
+      "ADDITIVE": 18,
+      "INGREDIENT": 23,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 8,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "VIỆT NAM",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mì,",
+      "dầu cọ",
+      "tinh bột khoai mì",
+      "tinh bột khoai tây (10 g/kg)",
+      "muối",
+      "bột trứng (0,5 g/kg)",
+      "bột",
+      "Dầu Cọ",
+      "nước",
+      "hành,",
+      "muối,",
+      "(bột hành,",
+      "nước tỏi,",
+      "bột tiêu)",
+      "đường,",
+      "mắm",
+      "cốt nước tương",
+      "bột gia vị",
+      "(hành lá,",
+      "cà rốt,",
+      "nấm;",
+      "Giả thịt (từ đậu nành)",
+      "hành tây)"
+    ],
+    "additives": [
+      "chất điều vị (621, 631, 627)",
+      "chất ổn định (1210) 451(i) 405)",
+      "chất điều chỉnh độ acid (330 260)",
+      "chất tạo xốp (500(ii), 452(i)",
+      "(màu tổng hợp (101(iii)",
+      "màu tự nhiên (164)",
+      "chất chống oxy hóa (320) 307b)",
+      "chất điều vị (621) 631 627 364(ii))",
+      "(hương thịt",
+      "hương nấm)",
+      "màu tự nhiên (160c(i))",
+      "chiết xuất nấm men tổng hợp quản 202 211)",
+      "chất làm dày (415)",
+      "chất tạo ngọt 950)",
+      "chất chống OXY hóa 319"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa: trứng gluten lúa mì đậu nành, cá",
+      "Không sử dụng sản phẩm quá hạn hoặc bao bì không còn nguyên Vẹn"
+    ],
+    "nutrition_value": {
+      "năng lượng:": "295,75 kcal",
+      "Chất béo": "11,63",
+      "Chất béo bão hòa:": "6,46g",
+      "Carbohydrat": "40,94 g",
+      "Chất đạm:": "5,8g",
+      "Đường tổng số": "1,98g",
+      "Natri:": "1384 mg"
+    }
+  }
+}

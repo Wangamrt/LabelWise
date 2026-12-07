@@ -1,0 +1,75 @@
+{
+  "id": "0326",
+  "image": "0326.jpeg",
+  "meta": {
+    "token_count": 404,
+    "entity_counts": {
+      "ADDITIVE": 6,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 1,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 1,
+      "WARNING": 9
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "CẦU TRE XỐT ƯỚP THỊT NƯỚNG NGŨ VỊ",
+    "net_weight": "80 g",
+    "manufacturer": "CÔNG TY TNHH CJ FOODS VIỆT NAM",
+    "origin": "Việt Nam",
+    "mfg_date": "28 . 02 . 26",
+    "expiry_date": "14:44 28.11.26",
+    "ingredients": [
+      "Nước,",
+      "xi rô bắp cao fructose",
+      "đường,",
+      "(nước;",
+      "đậu nành khử béo",
+      "lúa mì;",
+      "muối),",
+      "hành tây,",
+      "tỏi,",
+      "dầu hào,",
+      "muối,",
+      "mật ong,",
+      "gia vị ớt đỏ",
+      "nước mắm",
+      "bột gia vị ngũ vị hương 2%,",
+      "nước lê cô đặc,",
+      "tiêu,"
+    ],
+    "additives": [
+      "chất làm dày (1422) 415),",
+      "chất điều vị (621),",
+      "chất điều chỉnh độ acid (330),",
+      "phẩm màu tự nhiên [160c(i)],",
+      "chất bảo quản (202),",
+      "phẩm màu tổng hợp (150a)"
+    ],
+    "warnings": [
+      "Có chứa đậu nành; lúa mì hào; cá",
+      "Có thể chứa sữa trứng giáp xác; đậu phộng hạt cây.",
+      "Không dùng sản phẩm khi đã hết hạn sử dụng hoặc có dấu hiệu hư hỏng",
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp"
+    ],
+    "nutrition_value": {
+      "Năng lượng": "147 kcal",
+      "Chất đạm": "2,72 g",
+      "Carbohydrat": "31,8",
+      "Đường tổng số": "30,2 g",
+      "Chất béo": "0,41 g",
+      "Natri": "2660 mg"
+    }
+  }
+}

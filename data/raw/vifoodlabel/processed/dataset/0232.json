@@ -1,0 +1,52 @@
+{
+  "id": "0232",
+  "image": "0232.jpeg",
+  "meta": {
+    "token_count": 238,
+    "entity_counts": {
+      "ADDITIVE": 2,
+      "INGREDIENT": 4,
+      "NUTRITION_NAME": 7,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 2
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "red",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam/ Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(nước,",
+      "nước ép nho cô đặc (24,8%)),",
+      "(water,",
+      "grape juice concentrate (24.8%)),"
+    ],
+    "additives": [
+      "hương liệu giống tự nhiên dùng cho thực phẩm/",
+      "nature identical flavour."
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát",
+      "Sau khi mở, đậy kín và bảo quản lạnh (6 °C -8 °C) dùng hết trong 3 ngày"
+    ],
+    "nutrition_value": {
+      "NĂNG LƯỢNG/ ENERGY": "66 kcal",
+      "CARBOHYDRAT/ CARBOHYDRATE": "16.5 g",
+      "ĐƯỜNG TỔNG SỐ TOTAL SUGARS": "12 g",
+      "ĐƯỜNG Bổ SUNG THÊM/ SUGARS ADDED": "0 g",
+      "CHẤT ĐẠM/ PROTEIN": "<0,5 g",
+      "CHẤT BÉO TOTAL FAT": "<0,5 g",
+      "NATRI/ SODIUM": "1,7 mg"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "0346",
+  "image": "0346.jpeg",
+  "meta": {
+    "token_count": 305,
+    "entity_counts": {
+      "ADDITIVE": 13,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 9,
+      "MFG_DATE": 1,
+      "NUTRITION_NAME": 14,
+      "NUTRITION_VALUE": 14,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 14,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "yellow",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "Ahh Richeese",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "25/02/2026 MJL",
+    "expiry_date": "25/02/2027",
+    "ingredients": [
+      "Sugar,",
+      "Corn (30%),",
+      "Vegetable Fat,",
+      "Whey Powder,",
+      "Vegetable Oil",
+      "Powder",
+      "Wheat Flour,",
+      "Salt,",
+      "Milk Powder,"
+    ],
+    "additives": [
+      "Antioxidant TBHQ (E319)),",
+      "Cheese",
+      "Milk Solids,",
+      "Cheese Solids,",
+      "Flavour Enhancer (Monosodium Glutamate (E621) and Disodium 5'-Ribonucleotide (E635)),",
+      "Synthetic Colour (Ponceau 4R (E124) and Sunset Yellow FCF (E110))),",
+      "Maltodextrin,",
+      "Emulsifier Soy Lecithin (E322),",
+      "Raising Agent Sodium Bicarbonate (E500(ii)),",
+      "Natural Colour: Paprika Oleoresin,",
+      "Vitamin (A, B1, B2),",
+      "Flavour Enhancer Monosodium Glutamate (E621),",
+      "Synthetic Colour Sunset Yellow FCF (E110)."
+    ],
+    "warnings": [
+      "For allergens, see ingredients in bold. May also contain Egg. Hazelnut and Peanut."
+    ],
+    "nutrition_value": {
+      "Calories/ Năng lượng": "45",
+      "Total Fat/ Tổng chất béo": "2 g 3%",
+      "Sat. Fat/ Chất béo bão hòa": "1.5 g 7%",
+      "Trans Fat/ Chất béo chuyển hóa": "0 g",
+      "Cholesterol": "0 mg 0%",
+      "Sodium/ Natri": "35 mg 2%",
+      "Total Carbohydrate/ Tổng Carbohydrat": "6 g 2%",
+      "Total Sugars/ Tổng đường": "4 g",
+      "Added Sugars": "3 g",
+      "đường thêm 6%": "3 g",
+      "Protein/1 Chất đạm": "0 g",
+      "Vit. A/ Vitamin A": "110 mcg 15%",
+      "Vit. B1/ Vitamin B1": "0.23 mg 20%",
+      "Vit. B2/ Vitamin B2": "0.19 mg 15%"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "0415",
+  "image": "0415.jpeg",
+  "meta": {
+    "token_count": 214,
+    "entity_counts": {
+      "ADDITIVE": 9,
+      "INGREDIENT": 12,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 4,
+      "NUTRITION_VALUE": 4,
+      "PRODUCT_NAME": 1,
+      "WARNING": 4
+    },
+    "num_relations": 4,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "white",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "Xốt KEWPIE BÁNH Mì TIÊU SPREAD",
+    "net_weight": "80 g",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Nước,",
+      "Dầu đậu nành,",
+      "Đường,",
+      "Giấm,",
+      "Muối,",
+      "Lòng đỏ trứng gà,",
+      "Bột tiêu đen (1.7%).",
+      "Bột tỏi,",
+      "Bột hành tây,",
+      "Bột tiêu trắng (0.5%)",
+      "Nước mắm,",
+      "Hạt nêm thịt gà,"
+    ],
+    "additives": [
+      "Chất làm dày (1442) 415), (621,",
+      "Chất điều vị 631, 627).",
+      "Chất điều chỉnh độ acid (296);",
+      "Chiết xuất men,",
+      "Hương thịt nướng nhân tạo,",
+      "Chất bảo quản (202, 385).",
+      "Chất tạo ngọt nhân tạo (955),",
+      "Chiết xuất hạt mù tạt,",
+      "Hương tỏi tự nhiên"
+    ],
+    "warnings": [
+      "Sản phẩm này sử dụng nguyên liệu chứa các thành phần có thể gây dị ứng: Trứng, Đậu nành, Cá",
+      "Xốt có thể văng ra khi mở bao bì.",
+      "Bảo quản nơi khô ráo, thoáng mát.",
+      "Không làm đông lạnh."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "32 kcal",
+      "Chất đạm": "0.2 g",
+      "Chất béo": "2.9 g",
+      "Carbohydrat": "1.3 g"
+    }
+  }
+}

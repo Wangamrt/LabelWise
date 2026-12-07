@@ -1,0 +1,56 @@
+{
+  "id": "0172",
+  "image": "0172.jpeg",
+  "meta": {
+    "token_count": 214,
+    "entity_counts": {
+      "ADDITIVE": 5,
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 7,
+      "MFG_DATE": 2,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 7,
+      "ORIGIN": 2,
+      "WARNING": 8
+    },
+    "num_relations": 7,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "beverage",
+    "background_color": "white",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Viamam Việt Nam",
+    "mfg_date": "02:56 01 01 26",
+    "expiry_date": "P2 28 08 26",
+    "ingredients": [
+      "Sữa hoàn toàn từ sữa bò tươi (96%).",
+      "đường (3,7%)",
+      "Fresh cow milk (96%),",
+      "sucrose (3.7%)."
+    ],
+    "additives": [
+      "chất ổn định (471, 407, 412)",
+      "stabilizers (471, 407, 412)"
+    ],
+    "warnings": [
+      "Bảo quản nơi khô ráo và thoáng mát.",
+      "Store in a cool and dry place.",
+      "Sản phẩm có chứa sữa.",
+      "Contains milk"
+    ],
+    "nutrition_value": {
+      "Năng lượng /Energy": "78 kcal",
+      "Chất đạm /Protein": "3 g",
+      "Carbohydrat /Carbohydrate": "8.4 g",
+      "Đường tổng số /Total Sugars": "8.4 g",
+      "Chất béo/ Total Fat": "3,6 g",
+      "Natri /Sodium": "38 mg mg",
+      "Calci": "105"
+    }
+  }
+}

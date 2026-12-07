@@ -1,0 +1,48 @@
+{
+  "id": "0502",
+  "image": "0502.jpeg",
+  "meta": {
+    "token_count": 243,
+    "entity_counts": {
+      "EXPIRY_DATE": 2,
+      "INGREDIENT": 3,
+      "MFG_DATE": 1,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 8,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "WARNING": 2
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "70 g",
+    "manufacturer": "",
+    "origin": "Việt Nam.",
+    "mfg_date": "26/10/2025 226.J09",
+    "expiry_date": "26/10/2026 12 tháng kể từ ngày sản xuất.",
+    "ingredients": [
+      "Cá Bống 95%,",
+      "(đường,",
+      "muối) 5%."
+    ],
+    "additives": [],
+    "warnings": [
+      "Không sử dụng sản phẩm nếu dị ứng với các thành phần có trong sản phẩm."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "311 kcal",
+      "Chất đạm (Protein)": "39.5g",
+      "Carbohydrat": "35.9g",
+      "Chất béo (Fat)": "1.02g",
+      "Natri (Sodium)": "2193mg",
+      "Đường tổng số": "22.8g"
+    }
+  }
+}

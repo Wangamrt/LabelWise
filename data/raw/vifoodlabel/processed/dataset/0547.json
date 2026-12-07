@@ -1,0 +1,92 @@
+{
+  "id": "0547",
+  "image": "0547.jpeg",
+  "meta": {
+    "token_count": 516,
+    "entity_counts": {
+      "ADDITIVE": 13,
+      "INGREDIENT": 17,
+      "MANUFACTURER": 2,
+      "NET_WEIGHT": 3,
+      "NUTRITION_NAME": 22,
+      "NUTRITION_VALUE": 22,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 4,
+      "WARNING": 5
+    },
+    "num_relations": 21,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "snack",
+    "background_color": "other",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "BÁNH GẠO RICHY JINJU GOLD RICHY JINJU GOLD RICE VỊ BÒ NƯỚNG TIÊU MỘT NẮNG BBQ PEPPER STEAK",
+    "net_weight": "134.4 g 134.4 g",
+    "manufacturer": "CÔNG TY CỔ PHẦN RICHY GROUP CÔNG TY CỔ PHẦN THỰC PHẨM RICHY MIỀN BẮC",
+    "origin": "Việt Nam/",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Gạo (63.7%),",
+      "Dầu thực vật,",
+      "Đường,",
+      "Tinh bột",
+      "Rice (63.7%),",
+      "Vegetable oil",
+      "Sugar,",
+      "khoai tây,",
+      "Gia vị bò nướng starch,",
+      "Maltodextrin,",
+      "Muối,",
+      "Bột tiêu (0.32%),",
+      "Grill steak seasoning (2.25%),",
+      "Salt,",
+      "Pepper powder (0.32%),",
+      "Bột ớt,"
+    ],
+    "additives": [
+      "Chất làm dày (1420)",
+      "Thickener [Starch acetate",
+      "Mal",
+      "Chất điều chỉnh độ acid (330),",
+      "Hương liệu tổng hợp (Bò),",
+      "Acidity",
+      "Chất chống đông vón (551).",
+      "[Citric cacid (ins330)],",
+      "Artificial",
+      "Chili powder,",
+      "Anticaking agent",
+      "amorphous (ins551)]."
+    ],
+    "warnings": [
+      "Thành phần sản phẩm có chứa: Trứng.",
+      "Contains: Egg. May contain milk, wheat, sesame, almond, coconut, fish.",
+      "Sản phẩm có thể chứa sữa, đậu nành, lúa mì, mè, hạnh nhân, dừa, cá."
+    ],
+    "nutrition_value": {
+      "Total Fat": "6g",
+      "Saturated Fat": "2.5g 13%",
+      "Trans Fat": "0g",
+      "Cholesterol": "Omg 0%",
+      "Sodium": "200mg",
+      "Total Carbohydrate": "25g 9% 9%",
+      "Dietary Fiber": "0g 0%",
+      "Total": "4g Added Sugars 6%",
+      "Includes Sugars": "3g",
+      "Protein": "2g",
+      "Vitamin": "0mcg 0%",
+      "Calcium": "10mg 0% 0%",
+      "Iron": "0.1mg",
+      "Potassium": "0mg 0%",
+      "Năng lượng": "479 kcal 24%",
+      "Chất đạm": "5.03 g 10%",
+      "Carbohydrat": "72.17 g 22%",
+      "Đường tổng số": "12 g",
+      "Chất béo": "18.7 g 33%",
+      "Chất béo bão hòa": "8.18 g 41%",
+      "Natri": "582 mg 29%"
+    }
+  }
+}

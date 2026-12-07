@@ -1,0 +1,51 @@
+{
+  "id": "0109",
+  "image": "0109.jpeg",
+  "meta": {
+    "token_count": 207,
+    "entity_counts": {
+      "ADDITIVE": 3,
+      "EXPIRY_DATE": 1,
+      "INGREDIENT": 8,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 1,
+      "ORIGIN": 1,
+      "WARNING": 3
+    },
+    "num_relations": 0,
+    "image_width": 1920,
+    "image_height": 2560,
+    "product_category": "beverage",
+    "background_color": "yellow",
+    "material": "foil"
+  },
+  "kie": {
+    "product_name": "",
+    "net_weight": "22g",
+    "manufacturer": "CÔNG TY TNHH FES (VIỆT NAM)",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "15.07.27",
+    "ingredients": [
+      "Bột kem (54 %)",
+      "[siro glucose",
+      "dầu nhân cọ",
+      "nairi caseinate (2-3 %)",
+      "đường",
+      "bột trà (5 %)",
+      "bột cacao",
+      "muối ăn"
+    ],
+    "additives": [
+      "chất khô từ sữa (5,5-7%)",
+      "hương liệu tổng hợp",
+      "chất tạo ngọt Acesulfam kali tổng hợp (950)"
+    ],
+    "warnings": [
+      "Sản phẩm có chứa sữa (contains) milk)",
+      "Không dùng cho người đị ứng với các thành phần của sàn phẩm.",
+      "Bảo quản nơi khô ráo thoáng mát, tránh ánh sáng trực tiếp."
+    ],
+    "nutrition_value": {}
+  }
+}

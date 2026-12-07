@@ -1,0 +1,89 @@
+{
+  "id": "0494",
+  "image": "0494.jpeg",
+  "meta": {
+    "token_count": 448,
+    "entity_counts": {
+      "ADDITIVE": 4,
+      "INGREDIENT": 38,
+      "MANUFACTURER": 6,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 2,
+      "PRODUCT_NAME": 3,
+      "WARNING": 7
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "PIZZA GẬP NHÂN PHÔ MAI CÀ CHUA Calzone Cheese & Tomato Pizza",
+    "net_weight": "",
+    "manufacturer": "CÔNG TY cổ PHẦN THỰC PHẨM GN GN Foods Joint Stock Company",
+    "origin": "VIỆT NAM Vietnam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "(bột mì,",
+      "nước,",
+      "muối",
+      "men)",
+      "cà chua 21%",
+      "(sữa bò,",
+      "muối,",
+      "khuẩn sữa),",
+      "nước,",
+      "đường",
+      "bột mì,",
+      "muối",
+      "dầu oliu,",
+      "bột tỏi,",
+      "lá quế tây",
+      "lá kinh giới,",
+      "tiêu",
+      "flour",
+      "water",
+      "salt",
+      "yeast),",
+      "tomato",
+      "(wheat)",
+      "(cow's milk",
+      "salt",
+      "21%",
+      "dairy culture)",
+      "water",
+      "sugar",
+      "wheat flour",
+      "salt,",
+      "olive",
+      "oil,",
+      "garlic",
+      "powder",
+      "basil leaves",
+      "oregano,",
+      "pepper"
+    ],
+    "additives": [
+      "enzyme đông sữa,",
+      "chiết xuất men,",
+      "rennet enzyme",
+      "yeast extract,"
+    ],
+    "warnings": [
+      "Không phù hợp cho người bị dị ứng với các thành phần trên",
+      "Not suitable for allergy sufferers with ingredients of product."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "231 kcal",
+      "Chất đạm (Protein)": "11.5 g",
+      "Carbohydrat (Carbohydrate)": "28.7 g",
+      "Đường tổng số (Total) Sugars)": "2.7 g",
+      "Chất béo (Total Fat)": "7.7 g",
+      "Natri (Sodium)": "531 mg"
+    }
+  }
+}

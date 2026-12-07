@@ -1,0 +1,78 @@
+{
+  "id": "0347",
+  "image": "0347.jpeg",
+  "meta": {
+    "token_count": 280,
+    "entity_counts": {
+      "ADDITIVE": 10,
+      "INGREDIENT": 17,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 2,
+      "WARNING": 8
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "dried_food",
+    "background_color": "yellow",
+    "material": "plastic"
+  },
+  "kie": {
+    "product_name": "XƯỞNG LẠP TÔM",
+    "net_weight": "",
+    "manufacturer": "",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Thịt tôm (50 %)",
+      "chả cá,",
+      "nạc heo",
+      "nạc gà,",
+      "mỡ heo,",
+      "ruột collagen,",
+      "đường",
+      "muối,",
+      "rượu Mai Quế Lộ",
+      "Shrimp (50%),",
+      "surimi,",
+      "pork,",
+      "chicken",
+      "pork fat,",
+      "collagen casing,",
+      "salt",
+      "Mei Kuei Lu wine,"
+    ],
+    "additives": [
+      "chất điều vị (621; 627, 631),",
+      "chất điều chỉnh độ acid (262i),",
+      "chất chống oxy hóa (320) ,321),",
+      "phẩm màu tổng hợp (129);",
+      "hương tôm tự nhiên",
+      "flavor enhancers (621) 627, 631),",
+      "acidity regulator (262i)",
+      "antioxidant agents (320) 321),",
+      "artificial food coloring 129",
+      "natural shrimp flavor"
+    ],
+    "warnings": [
+      "Nơi thoáng mát, tránh ánh nắng trực tiếp.",
+      "Không sử dụng sản phẩm có dấu hiệu hư hỏng, bất thường.",
+      "Không sử dụng cho người dị ứng hoặc mẫn cảm với những thành phần có trong sản phẩm",
+      "Keep in cool and dry place, avoid sunlight.",
+      "Do not use product that shows signs of",
+      "damage or abnormality or sensitive to the ingredients in",
+      "Do not use for people who are allergic the product."
+    ],
+    "nutrition_value": {
+      "Năng lượng": "540 kcal",
+      "Chất béo": "41,2g",
+      "Chất đạm": "22,1g",
+      "Carbohydrat": "20,3g",
+      "Đường tổng số": "19,7g",
+      "Natri": "1502 mg"
+    }
+  }
+}

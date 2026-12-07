@@ -1,0 +1,63 @@
+{
+  "id": "0349",
+  "image": "0349.jpeg",
+  "meta": {
+    "token_count": 126,
+    "entity_counts": {
+      "ADDITIVE": 8,
+      "INGREDIENT": 12,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "PRODUCT_NAME": 2,
+      "WARNING": 1
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "seasoning",
+    "background_color": "other",
+    "material": "can_bottle"
+  },
+  "kie": {
+    "product_name": "TƯƠNG ỚT SIÊU CAY",
+    "net_weight": "330",
+    "manufacturer": "",
+    "origin": "",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Ớt (60%),",
+      "nước",
+      "đường",
+      "muối iod (NaCl, KIO3),",
+      "dấm",
+      "tỏi,",
+      "Chili (60%),",
+      "water,",
+      "sugar,",
+      "iodized salt (NaCl,",
+      "vinegar,",
+      "garlic,"
+    ],
+    "additives": [
+      "chất ổn định (1422, 415),",
+      "chất điều chỉnh độ acid (260),",
+      "chất điều vị (621).",
+      "stabilizers (1422, 415),",
+      "acidity regulator (260),",
+      "flavor enhancer (621)."
+    ],
+    "warnings": [
+      "Người dị ứng với các thành phần trên cần lưu ý khi sử dụng."
+    ],
+    "nutrition_value": {
+      "Năng lượng (Energy)": "98 kcal",
+      "Chất đạm (Protein)": "1,4g g",
+      "Carbohydrat (Carbohydrate)": "20,8 g",
+      "Chất béo (Total fat)": "1,03",
+      "Natri (Sodium)": "2060 g mg",
+      "Đường tổng số (Total sugars)": "17,4 g"
+    }
+  }
+}

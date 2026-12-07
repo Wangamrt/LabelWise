@@ -1,0 +1,65 @@
+{
+  "id": "0597",
+  "image": "0597.jpeg",
+  "meta": {
+    "token_count": 375,
+    "entity_counts": {
+      "INGREDIENT": 20,
+      "MANUFACTURER": 3,
+      "NET_WEIGHT": 1,
+      "NUTRITION_NAME": 6,
+      "NUTRITION_VALUE": 6,
+      "ORIGIN": 1,
+      "PRODUCT_NAME": 3,
+      "WARNING": 5
+    },
+    "num_relations": 6,
+    "image_width": 3024,
+    "image_height": 4032,
+    "product_category": "cake",
+    "background_color": "blue",
+    "material": "paper"
+  },
+  "kie": {
+    "product_name": "KEM PHÔ MAI BÁNH MỲ BÁNH MỲ KEM PHÔ MAI - 2 BÁNH",
+    "net_weight": "150 g",
+    "manufacturer": "béo béo bão hòa CÔNG TY TNH PULMUONE VIỆT NAM",
+    "origin": "Việt Nam",
+    "mfg_date": "",
+    "expiry_date": "",
+    "ingredients": [
+      "Bột mỳ 33.69%,",
+      "kem thực vật 19.44%,",
+      "kem động vật 8.33%,",
+      "nước",
+      "7.57%,",
+      "trứng 7.01%,",
+      "đường kính trắng 6.91%,",
+      "bột kem phô mai",
+      "5.56%,",
+      "bơ lạt 3.37%;",
+      "(nước, bánh",
+      "đường mạch nha,",
+      "dầu thực vật,",
+      "đường),",
+      "sữa bột tách tươi kem 1.75%, 1.01%,",
+      "men",
+      "muối.",
+      "mỳ 1.35%,",
+      "kem tươi động vật 1.04%,",
+      "sữa"
+    ],
+    "additives": [],
+    "warnings": [
+      "không sử khi bị dị ứng với các thành phần trên hoặc khi sản phẩm có dấu hiệu hỏng",
+      "Sản phẩm này không chứa các loại hạt và đậu"
+    ],
+    "nutrition_value": {
+      "Carbohydrate": "37.87g g",
+      "Chất": "17.2g g",
+      "Protein/Eluzy": "7.80g g",
+      "Natri/Lies": "315 mg",
+      "Đường/": "12.27 g"
+    }
+  }
+}
