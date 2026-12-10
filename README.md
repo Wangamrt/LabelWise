@@ -60,6 +60,7 @@ python -m venv .venv-paddle
 | Việc | Lệnh |
 |---|---|
 | App Gradio | `python -m app.app` (http://127.0.0.1:7860) |
+| Luồng input → output (tab **Luồng xử lý** trong app: phễu dữ liệu + waterfall thời gian từng bước, tự cập nhật theo câu vừa hỏi) | có sẵn trong `python -m app.app`; tạo lại ví dụ chạy sẵn: `python -m app.flow_view --build-examples` → `app/flow/examples.json` |
 | App: LLM phụ Gemini (tùy chọn) | chép `.env.example` thành `.env`, điền `GEMINI_API_KEY`, chọn "gemini" trong *Cài đặt hệ thống*. Cần mạng; câu hỏi và bằng chứng được gửi tới Google. Không dùng trong đánh giá: mọi số liệu đo trên Qwen2.5-1.5B |
 | Sinh nháp câu hỏi | `python -m src.eval.make_questions` → `eval/questions_draft.jsonl` |
 | Duyệt câu hỏi bằng Excel | `python -m src.eval.review_questions export` → sửa `eval/questions_review.xlsx` → `... import` → `eval/questions.jsonl` |

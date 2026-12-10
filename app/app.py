@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 import html
-import json
+import os
 import re
 import sys
 import time
@@ -20,7 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 # cấu hình dữ liệu cuối (configs/final.env, vd LABELWISE_VLM=fallback) — nạp TRƯỚC khi tạo Pipeline
-import os  # noqa: E402
 # .env (không đưa lên git): khóa API cho lựa chọn phụ Gemini, vd GEMINI_API_KEY=..., GEMINI_MODEL=gemini-2.5-flash
 for _ENV in (ROOT / "configs" / "final.env", ROOT / ".env"):
     if _ENV.exists():
@@ -29,8 +28,10 @@ for _ENV in (ROOT / "configs" / "final.env", ROOT / ".env"):
                 _k, _v = _ln.split("=", 1)
                 os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
-from src.pipeline.rag import Pipeline, preset  # noqa: E402
-from src.pipeline.registry import REGISTRY  # noqa: E402
+from src.pipeline.rag import Pipeline, preset
+from src.pipeline.registry import REGISTRY
+
+from app import flow_view as FV
 
 CONFIGS = ["B5", "B4", "B3", "B2", "B1", "B0"]
 LLMS = ["qwen2.5-1.5b", "flan-t5-large", "flan-t5-base"]
@@ -225,13 +226,15 @@ def ask(question, cfg_name, top_k, threshold, llm, use_guard, history, ctx):
     history = history or []
     question = (question or "").strip()
     if not question:
-        return (history, gr.skip(), gr.skip(), gr.skip(), gr.skip(), gr.skip(), "", ctx, ctx_html(ctx))
+        return (history, gr.skip(), gr.skip(), "", ctx, ctx_html(ctx), gr.skip())
     cfg = preset(cfg_name, top_k=int(top_k), abstain_threshold=float(threshold), llm=llm, guard=bool(use_guard),
                  ctx_only=True, app_fixes=True)
     # ngữ cảnh hội thoại: sản phẩm của lượt trước, dùng khi câu nối tiếp không nêu tên ("Còn chất béo thì sao?")
     t0 = time.perf_counter()
-    res = pipe().answer(question, cfg, context=ctx if use_guard else None)
+    ctx_in = ctx if use_guard else None
+    res = pipe().answer(question, cfg, context=ctx_in)
     secs = time.perf_counter() - t0
+    flow = FV.render(FV.result_dict(pipe(), res, secs, cfg.llm, cfg.top_k, cfg.guard, ctx_in), *n_kb())
     if res.products and not res.abstained:
         ctx = res.products[0].get("product_name") or ctx
 
@@ -251,13 +254,20 @@ def ask(question, cfg_name, top_k, threshold, llm, use_guard, history, ctx):
         "caption / VQA": " | ".join(x for x in (e["caption"], e["vqa"]) if x),
         "OCR (trích)": e["ocr"][:200], "metadata": e["metadata"][:200], "nguồn": e["source"]}
         for e in res.evidence]) if res.evidence else pd.DataFrame(columns=["ID"])
-    tr = pd.DataFrame([{"bước": s["step"], "ms": s["ms"],
-                        "chi tiết": json.dumps({k: v for k, v in s.items() if k not in ("step", "ms")},
-                                               ensure_ascii=False, default=str)[:300]} for s in res.trace])
-    prods = pd.DataFrame(res.products)[[c for c in ("product_id", "product_name", "source", "ret", "itm", "ce", "final")
-                                        if res.products and c in res.products[0]]] if res.products else pd.DataFrame()
-    return (history, gr.update(value=gallery, visible=bool(gallery)), ev, tr, prods, res.prompt or "(không gọi LLM)",
-            "", ctx, ctx_html(ctx))
+    return (history, gr.update(value=gallery, visible=bool(gallery)), ev, "", ctx, ctx_html(ctx), flow)
+
+
+def n_kb() -> tuple[int, int]:
+    m = pipe().meta
+    return int(len(m)), int(m.product_id.nunique())
+
+
+FLOW_EXAMPLES = FV.load_examples()
+
+
+def show_example(label):
+    d = next((x["result"] for x in FLOW_EXAMPLES if f'{x["id"]} · {x["label"]}' == label), None)
+    return FV.render(d, *n_kb())
 
 
 def build() -> gr.Blocks:
@@ -294,18 +304,21 @@ def build() -> gr.Blocks:
                 gallery = gr.Gallery(columns=6, height=250, show_label=False, object_fit="cover", preview=False,
                                      visible=False)
                 ev = gr.Dataframe(label="Bảng bằng chứng", wrap=True)
-            with gr.Tab("Trace: từng bước, thời gian, Top-N"):
-                tr = gr.Dataframe(label="Các bước xử lý (ms)")
-                prods = gr.Dataframe(label="Sản phẩm ứng viên sau rerank")
-                prompt = gr.Textbox(label="Prompt gửi LLM", lines=8)
+            with gr.Tab("Luồng xử lý"):
+                gr.Markdown("Dữ liệu chảy qua pipeline cho **câu vừa hỏi** ở khung chat. Muốn xem nhanh các tình huống "
+                            "khác (từ chối, hỏi lại, hỏi nối tiếp…), chọn một ví dụ chạy sẵn.")
+                ex = gr.Dropdown([f'{x["id"]} · {x["label"]}' for x in FLOW_EXAMPLES], value=None,
+                                 label="Ví dụ chạy sẵn", container=True, elem_id="lw-flow-ex")
+                flow = gr.HTML(FV.render(None), elem_id="lw-flow")
         gr.HTML(f'<div class="lw-footer">{FOOTER}</div>')
 
         ctx = gr.State(None)  # sản phẩm đang nói tới trong hội thoại
-        outs = [chat, gallery, ev, tr, prods, prompt, q, ctx, ctx_md]
+        outs = [chat, gallery, ev, q, ctx, ctx_md, flow]
+        ex.change(show_example, ex, flow)
         ins = [q, cfg, top_k, thr, llm, use_guard, chat, ctx]
         send.click(ask, ins, outs)
         q.submit(ask, ins, outs)
-        clear.click(lambda: ([], gr.update(value=[], visible=False), None, None, None, "", "", None, ctx_html(None)),
+        clear.click(lambda: ([], gr.update(value=[], visible=False), None, "", None, ctx_html(None), FV.render(None)),
                     None, outs)
     return demo
 
@@ -318,7 +331,7 @@ def main() -> None:
     if not a.no_warmup:
         print(warmup(), flush=True)
     build().queue(max_size=16).launch(server_port=a.port, allowed_paths=[str(ROOT / "data" / "raw")],
-                                      theme=THEME, css=CSS, js=JS_LIGHT)
+                                      theme=THEME, css=CSS + FV.CSS, js=JS_LIGHT)
 
 
 if __name__ == "__main__":

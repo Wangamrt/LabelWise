@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "LabelWise: chạy app demo",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "app.app",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "env": {"PYTHONIOENCODING": "utf-8"},
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "LabelWise: tạo lại ví dụ tab Luồng xử lý",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "app.flow_view",
+            "args": ["--build-examples"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "env": {"PYTHONIOENCODING": "utf-8"},
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "LabelWise: chạy app (bỏ chạy thử lúc khởi động)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "app.app",
+            "args": ["--no-warmup"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "env": {"PYTHONIOENCODING": "utf-8"},
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
