@@ -97,6 +97,12 @@ class Config:
     # app: câu nối tiếp đã biết SP từ lượt trước -> chỉ dùng bằng chứng của đúng SP đó (thử app: "Còn năng lượng
     # thì sao?" trộn số của Coca-Cola, Coca-Cola Zero…). Không bật trong đánh giá.
     ctx_only: bool = False
+    # app (11/12/2026, chạy thử app): (1) top-1 khớp tên chưa đủ mà SP khác trong top-3 khớp ĐỦ tên -> chọn SP đó
+    # ("kẹo dẻo Boom vị nho" ra VFL-0409 tên OCR gộp nhiều vị thay vì VFL-0001); (2) câu chỉ nêu hãng/dòng SP
+    # ("Bánh Oreo…", "Sữa Vinamilk…") khớp nhiều SP -> hỏi lại SP nào thay vì từ chối "không có trong kho" hay
+    # đoán một SP; (3) nhận câu trả lời tiếng Anh dù có tên riêng tiếng Việt viết hoa; (4) bản dịch làm mất tên SP
+    # -> nối tên SP (bỏ dấu) vào câu tiếng Anh cho CLIP/ITM. Không bật trong đánh giá (kết quả báo cáo giữ nguyên).
+    app_fixes: bool = False
     # từ chối khi ĐỘ PHỦ TÊN của top-1 < ngưỡng (0 = tắt): tỉ lệ từ trong tên SP (không kể hãng) có mặt trong câu hỏi
     # (so mờ >= 85). Chọn trên dev (dev_B4_v3): mọi ngưỡng 0,6–0,8 chặn 12/12 câu ngoài kho, 0/67 câu top-1 đúng;
     # lấy 0,6 (thấp nhất) để chịu được người dùng viết tắt tên. Cách cũ (token_set_ratio cả câu, 0,65) chặn nhầm 2/67.
@@ -174,15 +180,39 @@ _EN_WORDS = {"the", "is", "of", "contains", "contain", "per", "and", "product", 
              "which", "listed", "ingredient", "ingredients", "label", "grams", "does", "not", "with", "in"}
 
 
-def _looks_english(s: str, q: str = "") -> bool:
+def _looks_english(s: str, q: str = "", skip_caps: bool = False) -> bool:
     """Câu trả lời là tiếng Anh: có ≥ 3 từ chức năng tiếng Anh và < 2 từ có dấu tiếng Việt không lấy từ câu hỏi
-    (tên SP tiếng Việt chép từ câu hỏi không tính). Câu chỉ có số "5,4 g [IMG-0001]" không bị coi là tiếng Anh."""
+    (tên SP tiếng Việt chép từ câu hỏi không tính). Câu chỉ có số "5,4 g [IMG-0001]" không bị coi là tiếng Anh.
+    skip_caps: không đếm từ viết hoa chữ đầu (tên riêng: "…is Công ty TNHH Thực phẩm Orion Vina" vẫn là tiếng Anh)."""
     body = re.sub(r"\[?IMG-\d{4}\]?", " ", s)
     en = sum(w in _EN_WORDS for w in re.findall(r"[a-z]+", body.lower()))
     qw = {_fold(w) for w in re.findall(r"\w+", q.lower())}
-    vi = sum(_fold(w) != w for w in re.findall(r"\w+", body.lower()) if _fold(w) not in qw)
+    words = [w for w in re.findall(r"\w+", body) if not (skip_caps and w[:1].isupper())]
+    vi = sum(_fold(w) != w.lower() for w in words if _fold(w) not in qw)
     return en >= 3 and vi < 2
 
+
+_EN_LEAD = {"the", "according", "this", "there", "it", "yes", "no"}
+
+
+def _has_english(s: str, q: str = "") -> bool:
+    """Câu trả lời tiếng Anh HOẶC trộn Anh–Việt ("The protein content in Sữa bò … là 3,5g", noisy ND021): là tiếng Anh
+    theo _looks_english (bỏ tên riêng viết hoa), hoặc mở đầu bằng từ tiếng Anh, hoặc có ≥ 2 từ chức năng tiếng Anh."""
+    if _looks_english(s, q, skip_caps=True):
+        return True
+    body = re.sub(r"\[?IMG-\d{4}\]?", " ", s)
+    words = re.findall(r"[A-Za-zÀ-ỹ]+", body)
+    if words and words[0].lower() in _EN_LEAD and _fold(words[0]) == words[0].lower():
+        return True
+    return sum(w.lower() in _EN_WORDS for w in words) >= 2
+
+
+# dịch câu trả lời tiếng Anh / trộn lẫn sang tiếng Việt (app): có ví dụ mẫu, Qwen 1,5B dịch trọn câu hơn hẳn chỉ dẫn suông
+TRANSLATE_VI = ("Dịch TOÀN BỘ câu tiếng Anh sau sang tiếng Việt, không để lại từ tiếng Anh nào (trừ tên sản phẩm). "
+                "Giữ nguyên số, đơn vị và mã [IMG-…].\n"
+                "Ví dụ: \"The sugar content in Coca-Cola is 10.6 grams per 100 ml [IMG-2965].\" -> "
+                "\"Hàm lượng đường trong Coca-Cola là 10.6 gram trên 100 ml [IMG-2965].\"\n\n"
+                "Câu cần dịch: \"{a}\"\nBản dịch tiếng Việt:")
 
 # từ khóa so trên chuỗi đã bỏ dấu, chữ thường
 OUT_OF_SCOPE = ["gia bao nhieu", "gia ban", "bao nhieu tien", "price", "cost", "mua o dau", "ban o dau",
@@ -234,6 +264,27 @@ def classify(q: str) -> str:
     if any(k in f for k in NUTRI_WORDS) or asked_nutrient(q):
         return "nutrition"
     return "general"
+
+
+_ADDR = re.compile(r",|;|\s(?:Lô|Số|số|PO Box|P\.O\.|Địa chỉ|địa chỉ|Address|Đường|đường|KCN|Khu công nghiệp|"
+                   r"Km|Km\.|Tòa|tòa|Quận|quận|Phường|phường|Xã|xã)\b|\s\d")
+
+
+def short_maker(m: str) -> str:
+    """Tên nhà sản xuất không kèm địa chỉ: "PT MAYORA INDAH Tbk., PO Box 6138, Jakarta…" -> "PT MAYORA INDAH Tbk.";
+    nhiều nhà sản xuất (cách nhau bằng ". ") -> lấy nhà đầu tiên."""
+    m = re.sub(r"\s+", " ", unicodedata.normalize("NFC", m or "")).strip(" .")
+    if not m:
+        return ""
+    m = re.sub(r"\b(Co|CO)\.?,?\s+(Ltd|LTD|Limited|Inc)\b\.?", r"\1. \2", m)  # "Co., Ltd." không bị cắt ở dấu phẩy
+    cut = _ADDR.search(m)
+    short = m[:cut.start()] if cut else m
+    # nhiều nhà sản xuất cách nhau ". " -> lấy nhà đầu ("…Tbk. CÔNG TY…"); không tách "Co. Ltd"
+    short = re.split(r"(?<=[a-zà-ỹ])\.\s+(?=[A-ZÀ-Ỹ])(?!Ltd|LTD|Limited|Inc)", short)[0]
+    short = short.strip(" -–.:")
+    if len(short) < 4:
+        return m[:80].strip()
+    return short if len(short) <= 80 else short[:80].rsplit(" ", 1)[0] + "…"
 
 
 def has_kw(text: str, kws: list[str]) -> bool:
@@ -440,6 +491,13 @@ class Pipeline:
         return self._vqa_cache[key]
 
     def generate(self, llm: str, prompt: str, max_new_tokens: int = 160) -> str:
+        if llm.startswith("gemini"):  # lựa chọn phụ trong app (src/pipeline/gemini.py), không dùng khi đánh giá
+            from src.pipeline import gemini
+            try:
+                return gemini.generate(prompt, max_new_tokens)
+            except gemini.GeminiError as ex:  # hết lượt / mất mạng / thiếu khóa -> dùng mô hình chạy máy, ghi lý do
+                self.llm_fallback = str(ex)
+                llm = "qwen2.5-1.5b"
         m = self.reg.get(llm)
         if self.reg.specs[llm]["kind"] == "causal":
             msgs = [{"role": "user", "content": prompt}]
@@ -1019,6 +1077,45 @@ class Pipeline:
                     f"[{cite}].")
         return text, cite
 
+    def keep_percent(self, answer: str, pid: str) -> str:
+        """Nhãn in kèm phần trăm ("3,5g (7%)") mà câu trả lời nêu đúng số nhưng bỏ phần trăm (dev D019) -> chèn
+        "(7%)" ngay sau con số, đúng như nhãn in. Chỉ với key fact dinh dưỡng của SP top-1."""
+        st = getattr(self, "_fstruct", {}).get(pid)
+        if not st or st["kind"] != "nutrient":
+            return answer
+        pct = re.search(r"\(\s*\d+(?:[.,]\d+)?\s*%\s*\)", st["text"])
+        if not pct or pct.group(0).replace(" ", "") in answer.replace(" ", ""):
+            return answer
+        # số trong câu trả lời bằng giá trị trên nhãn (chấp nhận 3,5 / 3.5), kèm đơn vị nếu có
+        for m in re.finditer(r"(\d+(?:[.,]\d+)?)(\s*(?:mg|g|gram|kcal|kj|ml)\b)?", answer, flags=re.I):
+            if answer[max(0, m.start() - 4):m.start()] == "IMG-":
+                continue
+            if abs(float(m.group(1).replace(",", ".")) - st["num"]) <= max(0.01 * abs(st["num"]), 0.005):
+                return answer[:m.end()] + f" {pct.group(0)}" + answer[m.end():]
+        return answer
+
+    def maker_answer(self, q: str, lang: str, answer: str, ev: list[dict]) -> tuple[str, str] | None:
+        """Câu hỏi nhà sản xuất -> câu ngắn dựng từ metadata của SP top-1, chỉ tên công ty, bỏ địa chỉ (LLM 1,5B chép
+        sai "ORION VINA" thành "Orion Vinatrade", hoặc chép cả địa chỉ dài). Trả (câu, ảnh trích dẫn) hoặc None."""
+        if not re.search(r"\b(ai san xuat|nha san xuat|cong ty nao|hang nao san xuat|who (makes|manufactures|produces)"
+                         r"|manufacturer|producer)\b", _fold(q)):
+            return None
+        pid = ev[0]["product_id"]
+        full = _s(self.product_rows(pid).iloc[0].manufacturer)
+        maker = short_maker(full)
+        if not maker:
+            return None
+        cite = ev[0]["img_id"]
+        name = self.product_label(pid)
+        # đã bỏ địa chỉ (thường dài, OCR đảo thứ tự) -> chỉ người dùng xem địa chỉ trên ảnh nhãn
+        addr = len(re.sub(r"\s+", " ", full).strip(" .")) > len(maker.rstrip("…")) + 3
+        if lang == "vi":
+            text = f"Theo nhãn, {name} do {maker} sản xuất" + ("; địa chỉ xem trên ảnh nhãn" if addr else "")
+        else:
+            text = (f"According to the label, {name} is manufactured by {maker}"
+                    + ("; the address is printed on the label image" if addr else ""))
+        return f"{text} [{cite}].", cite
+
     def pid_by_name(self, name: str) -> str | None:
         """SP có nhãn hiển thị (product_label) hoặc tên đúng bằng `name` — dùng cho ngữ cảnh hội thoại."""
         if not name:
@@ -1091,6 +1188,25 @@ class Pipeline:
         if len(matched) < 2:
             return False
         return sum(matched <= other for other in ntok.values()) == 1
+
+    def ambiguous_products(self, q: str, pids: list[str], limit: int = 4) -> list[str]:
+        """SP (trong các ứng viên) có tên chứa MỌI từ mang tên của câu hỏi ("Oreo", "Vinamilk"); trả về khi có từ
+        2 tên khác nhau trở lên — câu hỏi chưa đủ để chọn một SP. Tên trùng nhau (nhiều mã "Coca-Cola") tính là một."""
+        from src.pipeline import guard as G
+        key = set(G.content_tokens(q))
+        if not key:
+            return []
+        ntok, _ = self._name_tokens()
+        hits, seen = [], set()
+        for pid in pids:
+            toks = ntok.get(pid, set())
+            if not key <= toks:
+                continue
+            k = " ".join(sorted(toks))
+            if k not in seen:
+                seen.add(k)
+                hits.append(pid)
+        return hits[:limit] if len(hits) >= 2 else []
 
     def name_coverage(self, q: str, pid: str) -> float:
         """Tỉ lệ từ trong tên SP (bỏ dấu, >= 2 ký tự) xuất hiện trong câu hỏi, so mờ >= 85 cho lỗi gõ."""
@@ -1177,6 +1293,7 @@ class Pipeline:
             question = r.q
         trace: list[dict] = []
         t0 = time.time()
+        self.llm_fallback = None  # lý do Gemini không dùng được ở lượt này (đã chuyển sang Qwen)
         q = question.strip()
         if not q or len(q) > 500:
             return Result(q, ABSTAIN_VI, [], True, "câu hỏi rỗng hoặc quá dài (>500 ký tự)", "vi", "invalid",
@@ -1216,6 +1333,11 @@ class Pipeline:
         if lang == "vi" and cfg.translate and cfg.use_retrieval:
             with Timer(trace, "translate") as info:
                 q_en = self.translate(q)
+                if cfg.app_fixes:  # opus-mt hay dịch bừa tên SP ("Hảo Hảo" -> "good noodles"): giữ lại tên gốc
+                    from src.pipeline import guard as G
+                    names = [t for t in G.content_tokens(q) if t not in _fold(q_en)]
+                    if names:
+                        q_en = f"{q_en} ({' '.join(names)})"
                 info["q_en"] = q_en
 
         # B0: không retrieval
@@ -1274,6 +1396,16 @@ class Pipeline:
                 and not (route and route.context and self.pid_by_name(route.context))):
             cov = self.name_coverage(q, str(top.product_id.iloc[0]))
             trace.append({"step": "name_coverage", "ms": 0.0, "coverage": round(cov, 2)})
+            if cfg.app_fixes and cov < 1.0:  # SP khác trong top-3 có ĐỦ mọi từ của tên trong câu hỏi -> chọn SP đó
+                c3 = [str(x) for x in prod.product_id.head(3)]
+                full = [i for i, x in enumerate(c3) if i > 0 and self.name_coverage(q, x) >= 1.0]
+                if full:
+                    b = full[0]
+                    order = [c3[b]] + [x for x in prod.product_id.astype(str) if x != c3[b]]
+                    prod = prod.set_index(prod.product_id.astype(str)).loc[order].reset_index(drop=True)
+                    top = set_products(prod)
+                    trace.append({"step": "name_full_match", "ms": 0.0, "from_rank": b + 1})
+                    cov = 1.0
             if cov < cfg.name_abstain and cfg.name_rescue:
                 c3 = [str(x) for x in prod.product_id.head(3)]
                 covs = [self.name_coverage(q, x) for x in c3]
@@ -1287,6 +1419,23 @@ class Pipeline:
             if cov < cfg.name_abstain and self.name_unique(q, str(top.product_id.iloc[0])):
                 trace.append({"step": "name_unique", "ms": 0.0, "coverage": round(cov, 2)})
                 cov = cfg.name_abstain
+            if cfg.app_fixes and cov < 1.0 and route:
+                many = self.ambiguous_products(q, [str(x) for x in prod.product_id.head(10)], limit=10)
+                full = [x for x in many if self.name_coverage(q, x) >= 1.0]
+                if len(full) == 1:  # câu nêu ĐỦ tên đúng một SP ("Coca-Cola Zero (Coca Cola)", dev D009) -> chọn SP đó
+                    order = full + [x for x in prod.product_id.astype(str) if x != full[0]]
+                    prod = prod.set_index(prod.product_id.astype(str)).loc[order].reset_index(drop=True)
+                    top = set_products(prod)
+                    trace.append({"step": "name_full_match", "ms": 0.0, "from": "ambiguous"})
+                    many, cov = [], 1.0
+                if many:  # câu chỉ nêu hãng / dòng SP mà kho có nhiều SP khớp -> hỏi lại, không đoán
+                    many = many[:4]
+                    from src.pipeline import guard as G
+                    res.answer, res.abstained, res.intent = G.message(
+                        "ambiguous", lang, names=[self.product_label(x) for x in many]), True, "ambiguous"
+                    res.reason = f"[ambiguous] {len(many)} sản phẩm khớp tên trong câu hỏi"
+                    trace.append({"step": "ambiguous", "ms": 0.0, "products": many})
+                    return finish(res)
             if cov < cfg.name_abstain:
                 res.answer, res.abstained = abstain_text, True
                 res.reason = (f"tên sản phẩm không khớp (độ phủ tên {cov:.2f} < {cfg.name_abstain}): "
@@ -1321,16 +1470,43 @@ class Pipeline:
         with Timer(trace, "llm") as info:
             res.raw_answer = self.generate(cfg.llm, res.prompt)
             info["llm"] = cfg.llm
+            if getattr(self, "llm_fallback", None):
+                info["llm_fallback"] = self.llm_fallback
             # LLM 1,5B đôi khi trả lời tiếng Anh cho câu tiếng Việt (~10% ở lần chạy 1, đúng ít hơn hẳn)
-            if cfg.lang_guard and lang == "vi" and _looks_english(res.raw_answer, q):
-                res.prompt = re.sub(r"Answer:$", "Trả lời bằng tiếng Việt:", res.prompt)
+            if cfg.lang_guard and lang == "vi" and (_has_english(res.raw_answer, q) if cfg.app_fixes
+                                                    else _looks_english(res.raw_answer, q)):
+                if cfg.app_fixes:  # chỉ đổi đuôi "Answer:" chưa đủ với Qwen 1,5B: viết cả câu hỏi + chỉ dẫn tiếng Việt
+                    ex_id = res.evidence[0]["img_id"] if res.evidence else "IMG-0001"  # ví dụ thật, không "IMG-xxxx"
+                    res.prompt = re.sub(r"\nQuestion: (.*)\nAnswer:$",
+                                        lambda m: f"\nCâu hỏi: {m.group(1)}\nHãy trả lời bằng tiếng Việt, một câu ngắn, "
+                                                  f"giữ nguyên tên riêng và trích dẫn mã ảnh như [{ex_id}].\nTrả lời:",
+                                        res.prompt)
+                else:
+                    res.prompt = re.sub(r"Answer:$", "Trả lời bằng tiếng Việt:", res.prompt)
                 res.raw_answer = self.generate(cfg.llm, res.prompt)
                 info["lang_retry"] = True
+                # câu không dấu ("luong chat dam cua ... la bao nhieu"): sinh lại vẫn ra tiếng Anh -> câu dựng từ key
+                # fact (nếu có), không thì nhờ LLM dịch chính câu trả lời sang tiếng Việt
+                if cfg.app_fixes and _has_english(res.raw_answer, q):
+                    fx = (self.fact_answer(q, lang, "", res.evidence[0]["product_id"], allow_num=True)
+                          if facts and res.evidence else None)
+                    if fx:
+                        res.raw_answer, info["lang_fix"] = fx[0], "fact"
+                    else:
+                        tr = self.generate(cfg.llm, TRANSLATE_VI.format(a=res.raw_answer)).strip().strip('"')
+                        if tr and not _has_english(tr, q):
+                            res.raw_answer, info["lang_fix"] = tr, "translate"
         ev_ids = [e["img_id"] for e in res.evidence]
+        if cfg.app_fixes:  # LLM viết thiếu tiền tố: "[1855]" -> "[IMG-1855]" khi đúng là mã một ảnh bằng chứng
+            res.raw_answer = re.sub(r"\[(\d{4})\]", lambda m: f"[IMG-{m.group(1)}]" if f"IMG-{m.group(1)}" in ev_ids
+                                    else m.group(0), res.raw_answer)
         res.llm_citations = list(dict.fromkeys(re.findall(r"IMG-\d{4}", res.raw_answer)))
         # bỏ thẻ rác LLM tự sinh ("[TABLE-IMAGE-0615]", "[TABLE-1]") — không phải trích dẫn, làm hậu kiểm tưởng là số
         res.answer = re.sub(r"\[(?!IMG-\d{4}\])[^\]\n]{1,40}\]", " ", res.raw_answer)
         res.answer = re.sub(r"[ \t]+", " ", res.answer).strip()
+        if cfg.app_fixes and not re.sub(r"\[?IMG-\d{4}\]?", "", res.answer).strip(" .,"):
+            # LLM bọc cả câu trong ngoặc vuông ("[Có 0.02 gram muối…]", noisy ND024) -> bộ lọc thẻ rác xóa hết: bỏ ngoặc
+            res.answer = re.sub(r"\[(?!IMG-\d{4}\])([^\]\n]*)\]", r"\1", res.raw_answer).strip()
         res.citations = res.llm_citations
         if (cfg.fact_answer or cfg.fact_num) and facts and res.evidence:
             fx = self.fact_answer(q, lang, res.answer, res.evidence[0]["product_id"], allow_num=cfg.fact_num)
@@ -1339,6 +1515,13 @@ class Pipeline:
             if fx:
                 res.answer, res.citations = fx[0], [fx[1]]
                 trace.append({"step": "fact_answer", "ms": 0.0, "replaced": True})
+        if cfg.app_fixes and res.evidence and not res.abstained:
+            res.answer = self.keep_percent(res.answer, res.evidence[0]["product_id"])
+        if cfg.app_fixes and res.evidence:
+            mx = self.maker_answer(q, lang, res.answer, res.evidence)
+            if mx:
+                res.answer, res.citations = mx[0], [mx[1]]
+                trace.append({"step": "maker_answer", "ms": 0.0, "replaced": True})
         said_abstain = _fold(abstain_text)[:20] in _fold(res.raw_answer) or "not enough information" in res.raw_answer.lower()
 
         # 9: hậu kiểm + từ chối

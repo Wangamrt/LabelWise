@@ -53,3 +53,15 @@ def test_health_fact_strips_health_clause():
     assert r.intent == "health_fact" and r.q == "Oreo có bao nhiêu đường trên 100 g?"
     r = route("còn muối thì sao?", context_product="Fusilli (Cucina)")
     assert r.context == "Fusilli (Cucina)"
+
+
+def test_detect_lang_single_word_defaults_vi():
+    assert detect_lang("a") == "vi"
+    assert detect_lang("alo") == "vi"
+    assert detect_lang("Hello") == "en"
+
+
+def test_ambiguous_message_lists_products():
+    from src.pipeline.guard import message
+    t = message("ambiguous", "vi", names=["Original Oreo", "BÁNH QUY SÔCÔLA OREO VỊ"])
+    assert '"Original Oreo"; "BÁNH QUY SÔCÔLA OREO VỊ"' in t and "sản phẩm nào" in t
