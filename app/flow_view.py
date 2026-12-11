@@ -65,7 +65,7 @@ STEPS = [
      "phẩm cùng hãng."),
     ("rerank_blip_itm", 2, "Rerank bằng BLIP-ITM", "rerank", "BLIP-ITM base", False,
      "BLIP-ITM nhìn trực tiếp cặp (câu hỏi, ảnh đại diện của sản phẩm) và cho biết hai thứ có khớp nhau không. Khác "
-     "CLIP ở chỗ nó xét câu và ảnh cùng lúc nên chính xác hơn, nhưng chậm hơn, vì vậy chỉ chạy trên ~20 ứng viên chứ "
+     "CLIP ở chỗ nó xét câu và ảnh cùng lúc nên chính xác hơn, nhưng chậm hơn, vì vậy chỉ chạy trên 10–12 sản phẩm đầu chứ "
      "không chạy trên cả kho."),
     ("rerank_cross_encoder", 2, "Cross-encoder & trộn điểm", "rerank", "mMiniLMv2 cross-encoder", False,
      "Cross-encoder đọc câu hỏi cùng văn bản của từng sản phẩm và chấm mức liên quan. Sau đó mọi tín hiệu được trộn: "

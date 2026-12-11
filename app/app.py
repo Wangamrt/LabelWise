@@ -13,6 +13,22 @@ import sys
 import time
 from pathlib import Path
 
+
+def _hf_models_cached() -> bool:
+    """Mọi checkpoint Hugging Face trong configs/models.yaml đã có trong cache máy này chưa."""
+    hub = Path(os.environ.get("HF_HUB_CACHE") or Path(os.environ.get("HF_HOME") or Path.home() / ".cache" /
+                                                    "huggingface") / "hub")
+    yml = Path(__file__).resolve().parents[1] / "configs" / "models.yaml"
+    ckpts = re.findall(r"^\s*checkpoint:\s*(\S+)", yml.read_text(encoding="utf-8"), re.MULTILINE)
+    hub_ids = [c for c in ckpts if "/" in c and not c.startswith("models/")]  # bỏ mô hình tải về thư mục models/
+    return all(any((hub / f"models--{c.replace('/', '--')}" / "snapshots").glob("*")) for c in hub_ids)
+
+
+# đã có đủ mô hình trong cache thì chạy offline: không hỏi Hub mỗi lần khởi động (mất mạng thì đỡ ~7 s thử lại).
+# Máy mới clone về chưa có mô hình thì để online cho lần chạy đầu tự tải. Phải đặt TRƯỚC khi import gradio.
+if _hf_models_cached():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
 import gradio as gr
 import pandas as pd
 
@@ -28,10 +44,9 @@ for _ENV in (ROOT / "configs" / "final.env", ROOT / ".env"):
                 _k, _v = _ln.split("=", 1)
                 os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
+from app import flow_view as FV
 from src.pipeline.rag import Pipeline, preset
 from src.pipeline.registry import REGISTRY
-
-from app import flow_view as FV
 
 CONFIGS = ["B5", "B4", "B3", "B2", "B1", "B0"]
 LLMS = ["qwen2.5-1.5b", "flan-t5-large", "flan-t5-base"]
@@ -259,7 +274,7 @@ def ask(question, cfg_name, top_k, threshold, llm, use_guard, history, ctx):
 
 def n_kb() -> tuple[int, int]:
     m = pipe().meta
-    return int(len(m)), int(m.product_id.nunique())
+    return len(m), int(m.product_id.nunique())
 
 
 FLOW_EXAMPLES = FV.load_examples()

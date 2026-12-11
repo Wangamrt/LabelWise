@@ -27,3 +27,4 @@ sacremoses
 accelerate>=1
 tabulate
 gradio>=5
+matplotlib>=3.8             # vẽ hình báo cáo (src/eval/report.py, docs/ve_*.py)
