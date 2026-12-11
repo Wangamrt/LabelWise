@@ -135,3 +135,58 @@ def test_score_visual_pack_kind_cross_language_and_plural():
     assert hit("Coca-Cola comes in bottles.") == 1
     assert hit("It comes in cans.") == 0
     assert hit("It comes in bottles or cans.") == 0  # nước đôi
+
+
+def test_looks_english_skip_caps():
+    from src.pipeline.rag import _looks_english
+    q = "Ai sản xuất kẹo dẻo Boom vị nho?"
+    a = "The company that manufactures the Boom candy is Công ty TNHH Thực phẩm Orion Vinà."
+    assert not _looks_english(a, q)  # cách cũ (đánh giá) giữ nguyên
+    assert _looks_english(a, q, skip_caps=True)
+    assert not _looks_english("Kẹo dẻo Boom vị nho do Công ty Orion sản xuất.", q, skip_caps=True)
+
+
+def test_short_maker_drops_address():
+    from src.pipeline.rag import short_maker
+    assert short_maker("PT MAYORA INDAH Tbk., PO Box 6138, Jakarta 11840, Indonesia. CÔNG TY TNHH MAYORA") == \
+        "PT MAYORA INDAH Tbk"
+    assert short_maker("Công ty CP Dinh dưỡng Nutricare, Số 8, Khu A-TT2") == "Công ty CP Dinh dưỡng Nutricare"
+    assert short_maker("CÔNG TY TNHH CJ FOODS VIỆT - CHI HIỆP PHƯỚC Lô EA2-7, Khu") == \
+        "CÔNG TY TNHH CJ FOODS VIỆT - CHI HIỆP PHƯỚC"
+    assert short_maker("Zhongshan Hongmao Liuhe Food Co., Ltd. 26 đường Changsheng") == \
+        "Zhongshan Hongmao Liuhe Food Co. Ltd"
+    assert short_maker("CÔNG TY TNHH THỰC PHẨM ORION VINA.") == "CÔNG TY TNHH THỰC PHẨM ORION VINA"
+
+
+def test_maker_answer_points_to_label_for_address():
+    import pandas as pd
+    from src.pipeline.rag import Pipeline
+    p = Pipeline.__new__(Pipeline)
+    rows = {"A": "Công ty CP Dinh dưỡng Nutricare, Số 8, Khu A-TT2", "B": "CÔNG TY TNHH THỰC PHẨM ORION VINA."}
+    p.product_rows = lambda pid: pd.DataFrame([{"manufacturer": rows[pid]}])
+    p.product_label = lambda pid: "SP " + pid
+    t, c = p.maker_answer("Ai sản xuất SP A?", "vi", "", [{"product_id": "A", "img_id": "IMG-0001"}])
+    assert t == "Theo nhãn, SP A do Công ty CP Dinh dưỡng Nutricare sản xuất; địa chỉ xem trên ảnh nhãn [IMG-0001]."
+    t, _ = p.maker_answer("Who manufactures SP B?", "en", "", [{"product_id": "B", "img_id": "IMG-0002"}])
+    assert t == "According to the label, SP B is manufactured by CÔNG TY TNHH THỰC PHẨM ORION VINA [IMG-0002]."
+
+
+def test_has_english_catches_mixed_answers():
+    from src.pipeline.rag import _has_english
+    q = "theo nhan, luong chat dam cua sua bo huu co socola it beo koita la bao nhieu"
+    assert _has_english("The protein content in Sữa bò hữu cơ socola ít béo Koita là 3,5g (7%).", q)
+    assert _has_english("The Hảo Hảo hương vị Sườn heo tỏi phi có 2.4 gram của đường trong mỗi 73 gram.", "")
+    assert not _has_english("Theo nhãn, Sữa bò hữu cơ socola ít béo Koita có chất đạm: 3,5g (7%) [IMG-0105].", q)
+    assert not _has_english("Bánh ăn dặm BẮP NGỌT có 1.14 g chất béo (per 100 g) [IMG-0001].", "")
+
+
+def test_keep_percent_from_label():
+    from src.pipeline.rag import Pipeline
+    p = Pipeline.__new__(Pipeline)
+    p._fstruct = {"A": {"kind": "nutrient", "num": 3.5, "text": "3,5g (7%),"}}
+    a = "Theo nhãn của Sữa Koita, lượng chất đạm trong mỗi 100 ml là 3,5g [IMG-0105]."
+    assert p.keep_percent(a, "A") == "Theo nhãn của Sữa Koita, lượng chất đạm trong mỗi 100 ml là 3,5g (7%) [IMG-0105]."
+    assert p.keep_percent("Có 3,5g (7%) chất đạm.", "A") == "Có 3,5g (7%) chất đạm."   # đã có thì giữ nguyên
+    assert p.keep_percent("Có 4 g chất đạm.", "A") == "Có 4 g chất đạm."               # số khác thì không chèn
+    p._fstruct = {"A": {"kind": "nutrient", "num": 0.34, "text": "0.34 g"}}
+    assert p.keep_percent("Có 0.34 g.", "A") == "Có 0.34 g."                           # nhãn không có phần trăm

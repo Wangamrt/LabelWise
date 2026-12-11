@@ -76,6 +76,9 @@ def detect_lang(q: str) -> str:
     en = sum(_has(f, [w]) for w in EN_FUNC)
     if _ACCENT.search(q.lower()):
         return "en" if en > vi else "vi"
+    words = re.findall(r"[a-z]+", f)
+    if en == 0 and len(words) <= 1 and not set(words) & {"hello", "hi", "hey", "thanks", "ok", "yes", "no"}:
+        return "vi"  # một từ không dấu ("a", "alo"): không đủ để coi là tiếng Anh; app mặc định tiếng Việt
     return "vi" if vi >= 2 and vi > en else "en"
 
 
@@ -278,6 +281,10 @@ MSG = {
                         "Which product do you mean? Please tell me the product name (e.g. \"Oreo vanilla\")."),
     "not_in_kb": ("Mình không tìm thấy sản phẩm này trong kho dữ liệu{near}. Bạn kiểm tra lại tên sản phẩm giúp mình.",
                   "I couldn't find this product in the database{near}. Please check the product name."),
+    "ambiguous": ("Kho dữ liệu có nhiều sản phẩm khớp tên bạn hỏi: {names}. Bạn hỏi sản phẩm nào? Hãy ghi rõ tên "
+                  "sản phẩm (ví dụ hương vị, dòng sản phẩm).",
+                  "Several products in the database match that name: {names}. Which one do you mean? Please give "
+                  "the full product name (e.g. flavour or line)."),
     "invalid": ("Câu hỏi trống hoặc quá dài (tối đa 500 ký tự). Bạn hỏi ngắn gọn về một sản phẩm giúp mình nhé.",
                 "The question is empty or too long (max 500 characters). Please ask briefly about one product."),
     "conflict": ("Thông tin trên nhãn và dữ liệu sản phẩm không khớp nhau ({detail}), nên mình không đưa ra con số để "
@@ -294,6 +301,8 @@ def message(intent: str, lang: str, **kw) -> str:
         near = kw.get("near")
         t = t.replace("{near}", (f" (gần nhất là \"{near}\", nhưng không khớp tên)" if lang == "vi"
                                  else f" (closest is \"{near}\", but the name doesn't match)") if near else "")
+    if "{names}" in t:
+        t = t.replace("{names}", "; ".join(f"\"{n}\"" for n in kw.get("names", [])))
     detail = kw.get("detail", "")
     if lang != "vi":  # chi tiết mâu thuẫn do bộ dò ghi bằng tiếng Việt
         detail = detail.replace("nhưng VLM đọc trên nhãn", "but the VLM read").replace(

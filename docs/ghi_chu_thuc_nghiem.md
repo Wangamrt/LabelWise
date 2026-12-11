@@ -337,3 +337,37 @@ không mất gì), chạy `official.sh`, rồi chạy lại `overnight_kb.sh` (t
   áp dụng VietOCR cho OFF-VN (chênh ±1 câu, các câu đổi không thuộc OFF-VN).
 - Latency từng bước: BLIP-ITM rerank 688 ms (p50) là bước chậm nhất sau LLM (1.538 ms) dù trọng số chỉ 0,1; hướng
   tối ưu: bỏ BLIP-ITM hoặc chỉ chấm top-3.
+
+## Sửa lỗi phát hiện khi chạy thử app (11/12)
+
+Chạy thử app với ~20 câu, phát hiện và sửa (mọi thay đổi hành vi nằm sau cờ `app_fixes`, chỉ app bật; đánh giá
+không đổi — B5 trên dev không bật cờ trùng từng câu với `dev_r2_base`):
+- Chọn SP: top-1 khớp tên chưa đủ mà SP khác trong top-3 khớp đủ tên -> chọn SP đó ("kẹo dẻo Boom vị nho" ra VFL-0409
+  tên OCR gộp nhiều vị thay vì VFL-0001).
+- Câu chỉ nêu hãng/dòng SP khớp nhiều SP ("Bánh Oreo…", "Sữa Vinamilk…") -> hỏi lại SP nào (intent `ambiguous`), trừ
+  khi đúng một SP có đủ tên trong câu (dev D009 "Coca-Cola Zero (Coca Cola)").
+- Ngôn ngữ: nhận câu tiếng Anh dù có tên riêng tiếng Việt viết hoa; sinh lại bằng prompt tiếng Việt; câu không dấu vẫn
+  ra tiếng Anh -> câu dựng từ key fact hoặc nhờ LLM dịch. Chuẩn hóa "[1855]" -> "[IMG-1855]".
+- Câu hỏi nhà sản xuất: câu dựng từ metadata, chỉ tên công ty (bỏ địa chỉ, `short_maker`); nếu nhãn có địa chỉ thì
+  thêm "địa chỉ xem trên ảnh nhãn [IMG-…]". Lý do: 94/331 SP có địa chỉ (đều ViFoodLabel, OCR), trung vị 120 ký
+  tự, 29 SP > 200 ký tự, 25 SP ghi nhiều nhà sản xuất, chữ thường bị OCR đảo thứ tự.
+- Bản dịch làm mất tên SP -> nối tên gốc (bỏ dấu) vào câu tiếng Anh cho CLIP/ITM.
+- Không cờ (đã kiểm tra 0/1391 câu đánh giá đổi định tuyến): câu một từ không dấu ("a") coi là tiếng Việt; app: lý do
+  từ chối theo loại câu, không hiện khung từ chối cho câu chào và câu hỏi lại; khởi động chạy thử một câu (câu đầu
+  của người dùng không còn chờ ~20 s).
+- Kiểm tra trên dev (cùng code, có/không cờ), bản cuối: dev 99 câu answer_hit 96,0 -> 94,7%, R@1 94,7 -> 98,7%;
+  câu hỏi thực tế (noisy dev, 88 câu) answer_hit 93,8 -> 95,8%, R@1 93,8 -> 100%. Dev: D009 thành đúng; D063, D066
+  (hỏi nhà sản xuất) thành sai theo bộ chấm vì đáp án chuẩn gồm cả địa chỉ, câu trả lời nay chỉ nêu tên công ty (theo
+  yêu cầu người dùng) — tên công ty vẫn đúng như nhãn. Không câu nào khác đổi kết quả. Bọc cả câu trong ngoặc vuông
+  ("[Có 0.02 gram…]", noisy ND024) làm bộ lọc thẻ rác xóa hết câu -> bỏ ngoặc (sửa sau lần chạy này, thử lại trên app).
+- LLM phụ Gemini (`src/pipeline/gemini.py`, chọn trong app): REST API, khóa trong `.env`; tự giới hạn request/phút,
+  cache theo prompt, chờ theo retryDelay khi 429, hết hạn mức -> ngừng gọi một thời gian và dùng Qwen. Không dùng
+  trong đánh giá; mọi số liệu báo cáo đo trên Qwen2.5-1.5B.
+- Câu trộn Anh–Việt ("The protein content in Sữa bò … là 3,5g", noisy ND021; dev D047, D055, D104; noisy ND030,
+  ND037): `_has_english` (mở đầu bằng từ tiếng Anh hoặc ≥ 2 từ chức năng tiếng Anh) thay `_looks_english` ở cổng
+  sinh lại; dịch bằng prompt có ví dụ mẫu (`TRANSLATE_VI`). Lần chạy cuối (dev / noisy dev, có cờ): answer_hit 94,7% /
+  97,9% (không cờ 96,0% / 93,8%), không còn câu tiếng Việt nào được trả lời bằng tiếng Anh hay trộn lẫn. Dev so với
+  không cờ: đúng thêm D009, D062; sai thêm D063 (đáp án chuẩn gồm địa chỉ), D019 (thiếu "(7%)"), D059 (diễn đạt khác,
+  nội dung đúng).
+- Phần trăm in trên nhãn (`keep_percent`): câu dinh dưỡng nêu đúng số mà bỏ "(7%)" như nhãn in -> chèn ngay sau con
+  số (dev D019: "3,5g" -> "3,5g (7%)"). Thử trên app, chưa chạy lại bộ dev.

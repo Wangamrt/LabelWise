@@ -1,0 +1,16 @@
+{
+    // Môi trường chính của dự án (có gradio, torch...). .venv-paddle chỉ dùng cho so sánh PaddleOCR.
+    "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.envFile": "${workspaceFolder}\\.env",
+
+    // Tiện ích Code Runner (nút ▷ góc trên phải): mặc định gọi `python` của máy (.venv-paddle, không có gradio)
+    // -> dùng .venv; -X utf8 để in tiếng Việt đúng; chạy trong terminal để app (server) chạy liên tục, dừng bằng Ctrl+C
+    "code-runner.executorMap": {
+        // không đặt đường dẫn trong ngoặc kép: PowerShell sẽ báo "Unexpected token '-X'" (đường dẫn không có dấu cách)
+        "python": "$workspaceRoot\\.venv\\Scripts\\python.exe -X utf8 -u $fullFileName"
+    },
+    "code-runner.runInTerminal": true,
+    "code-runner.fileDirectoryAsCwd": false,
+    "code-runner.saveFileBeforeRun": true
+}
